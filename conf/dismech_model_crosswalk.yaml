@@ -106,7 +106,8 @@ types:
   # --- computational_models.model_type (ComputationalModelTypeEnum) ---------
   GENOME_SCALE_METABOLIC:
     namo_type: MetabolicModel
-    note: See #119, which curates DisMech's eight metabolic models by hand.
+    note: >-
+      See #119, which curates DisMech's eight metabolic models by hand.
   FLUX_BALANCE_ANALYSIS:
     namo_type: MetabolicModel
     needs_curator: >-
