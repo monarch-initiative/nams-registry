@@ -7,23 +7,24 @@
 # the paper's title claims.
 #
 # `model.type` is deliberately absent, for the same reason as on the zebrafish
-# record: NAMO has no class for a quantitative adverse outcome pathway model,
-# and the schema says to leave the type out where NAMO has no class for the
-# method. Proposed to NAMO as monarch-initiative/namo#82.
+# record: a qAOP is not an in silico model but the quantification of an AOP's
+# key event relationships from data measured in real test systems, and NAMO's
+# ModelSystem hierarchy is the wrong shape for it. Raised with NAMO as
+# monarch-initiative/namo#82.
 model:
   id: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
   name: >-
-    Fathead minnow quantitative AOP model of aromatase inhibition leading to
+    Fathead minnow quantitative AOP for aromatase inhibition leading to
     reproductive dysfunction (AOP 25)
   description: >-
-    A quantitative adverse outcome pathway (qAOP) model in the fathead minnow,
+    A quantitative adverse outcome pathway (qAOP) in the fathead minnow,
     Pimephales promelas, for the OECD-endorsed AOP linking aromatase inhibition
-    to reproductive dysfunction, AOPWiki AOP no. 25. A published qAOP model for
-    this pathway in fathead minnow predates this study; Yao et al. 2025 expanded
+    to reproductive dysfunction, AOPWiki AOP no. 25. A published qAOP for this
+    pathway in fathead minnow predates this study; Yao et al. 2025 expanded
     their zebrafish qAOP and applied it to cross-species prediction with fathead
     minnow, treating the species as a demonstrative case of that published
     model. The record therefore stands for a fathead minnow qAOP on AOP 25 as
-    this paper uses and extends it, not for a model this paper built from
+    this paper uses and extends it, not for one this paper quantified from
     scratch. Recorded from the abstract alone, which does not cite the prior
     fathead minnow qAOP, state which parameters were carried across from
     zebrafish and which were re-fitted to fathead minnow data, or report how the
@@ -129,11 +130,15 @@ limitations:
   supporting_references:
   - pmid:40359424
 - description: >-
-    NAMO has no class for a quantitative AOP model, so this record carries no
-    `model.type` and the fields a computational NAMO class would supply --
-    computational_method, software_platform, validation_datasets,
-    prediction_scope -- have nowhere to go. Queries that filter NAM records by
-    type will not return it. Proposed to NAMO as monarch-initiative/namo#82.
+    The registry cannot yet hold this NAM for what it is, as on the zebrafish
+    record: a qAOP quantifies the relationships between an AOP's key events
+    from data measured at several endpoints in real test systems, and is not an
+    in silico model. NAMO's ModelSystem hierarchy has no place for it or for the
+    quantitative key event relationship below it, so this record carries no
+    `model.type` and cannot say which key events it spans or which species the
+    data behind each quantified link came from -- which is exactly what is at
+    stake in a cross-species extension. The schema question is open at
+    monarch-initiative/namo#82.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
 compared_with:
