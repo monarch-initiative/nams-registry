@@ -2,18 +2,18 @@
 # model the paper developed for AOPWiki AOP 25, aromatase inhibition leading to
 # reproductive dysfunction.
 #
-# `model.type` is deliberately absent, and not because NAMO is missing one more
-# computational class. A qAOP is not an in silico model: it is the
-# quantification of the relationships between the key events an AOP defines,
-# and the data that quantify it have to come from real test systems measured at
-# several endpoints -- here the 21-day zebrafish exposure recorded in
-# zebrafish-aromatase-inhibitor-21-day-reproduction-assay. A computational
-# model may integrate that quantitative information, but it is not the same
-# thing as the qAOP. NAMO's ModelSystem hierarchy is therefore the wrong shape
-# for this record, rather than short of a subclass, and the quantified unit
-# below the pathway -- the quantitative key event relationship, one per link --
-# has no home either. Raised with NAMO as monarch-initiative/namo#82, where
-# this paper is one of the two worked examples.
+# `model.type` is deliberately absent. A qAOP is an in silico model, but one of
+# a particular kind: it is explicit about the other models it pulls data from.
+# What it quantifies is the relationships between the key events an AOP defines,
+# and those relationships are quantified from data measured at several endpoints
+# in real test systems -- here the 21-day zebrafish exposure recorded in
+# zebrafish-aromatase-inhibitor-21-day-reproduction-assay. So the class NAMO
+# needs sits under InSilicoModel, and what distinguishes it from QSARModel or
+# MLModel is that each quantified link names the model whose data stand behind
+# it. NAMO has neither the class nor that per-link provenance, and no
+# representation of the quantified unit below the pathway, the quantitative key
+# event relationship. Raised with NAMO as monarch-initiative/namo#82, where this
+# paper is one of the two worked examples; the type can be set once that lands.
 #
 # The in vivo exposure that produced the data this model is fitted to is its own
 # record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
@@ -32,8 +32,8 @@ model:
     estimated at each toxicological event along the cascade and the final
     adverse outcome be predicted from early key events rather than measured.
     Those relationships are quantified from data measured at several endpoints
-    in real test systems, one per key event, so the qAOP is not itself an in
-    silico model, however computational the fitting and integration are. Here it
+    in real test systems, one per key event, which makes a qAOP an in silico
+    model that is explicit about the other models it pulls its data from. Here it
     was quantified from newly generated zebrafish laboratory data for the
     prototypical aromatase inhibitor propiconazole and then challenged with a
     second triazole, tebuconazole, as an independent test of its performance and
@@ -158,14 +158,15 @@ limitations:
   supporting_references:
   - pmid:40359424
 - description: >-
-    The registry cannot yet hold this NAM for what it is. A qAOP quantifies the
-    relationships between the key events an AOP defines, from data measured at
-    several endpoints in real test systems; it is not an in silico model, even
-    though a computational model may integrate the quantitative information it
-    carries. NAMO's ModelSystem hierarchy has no place for it and no place for
-    the unit below it, the quantitative key event relationship, so this record
-    carries no `model.type`, the four key events it spans cannot be named as
-    such, the relationship quantified on each link cannot be recorded, and
+    The registry cannot yet hold this NAM for what it is. A qAOP is an in silico
+    model that is explicit about the other models it pulls data from: each link
+    it quantifies stands on data measured at a particular endpoint in a
+    particular real test system. NAMO has no class for one and, more generally,
+    no in silico model in NAMO declares the models its data came from --
+    `validation_datasets` on InSilicoModel is free text, and QSAR and ML models
+    carry only a training-set size. So this record carries no `model.type`, the
+    four key events it spans cannot be named as such, the relationship
+    quantified on each link and the model behind it cannot be recorded, and
     queries that filter NAM records by type will not return it. The record is
     kept, rather than deferred, because the NAM is real and the paper is cited;
     the schema question is open at monarch-initiative/namo#82.

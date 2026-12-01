@@ -7,9 +7,9 @@
 # the paper's title claims.
 #
 # `model.type` is deliberately absent, for the same reason as on the zebrafish
-# record: a qAOP is not an in silico model but the quantification of an AOP's
-# key event relationships from data measured in real test systems, and NAMO's
-# ModelSystem hierarchy is the wrong shape for it. Raised with NAMO as
+# record: a qAOP is an in silico model that is explicit about the other models
+# it pulls data from, and NAMO has neither a class for one nor any way for an in
+# silico model to declare those sources. Raised with NAMO as
 # monarch-initiative/namo#82.
 model:
   id: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
@@ -131,14 +131,13 @@ limitations:
   - pmid:40359424
 - description: >-
     The registry cannot yet hold this NAM for what it is, as on the zebrafish
-    record: a qAOP quantifies the relationships between an AOP's key events
-    from data measured at several endpoints in real test systems, and is not an
-    in silico model. NAMO's ModelSystem hierarchy has no place for it or for the
-    quantitative key event relationship below it, so this record carries no
-    `model.type` and cannot say which key events it spans or which species the
-    data behind each quantified link came from -- which is exactly what is at
-    stake in a cross-species extension. The schema question is open at
-    monarch-initiative/namo#82.
+    record: a qAOP is an in silico model explicit about the other models its
+    data come from, and NAMO has no class for one and no slot for those sources.
+    The cost is sharper here than on the zebrafish record. This record cannot
+    say which key events it spans, nor which of its quantified links rest on
+    zebrafish data carried across and which on fathead minnow data, which is
+    exactly what a cross-species extension turns on. The schema question is open
+    at monarch-initiative/namo#82.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
 compared_with:
