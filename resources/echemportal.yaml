@@ -19,13 +19,14 @@ domain_areas:
 - chemistry and biochemistry
 - environment
 - public health
-holds_nams: unclear
+holds_nams: None
 relevance_note: eChemPortal is an aggregation database for chemical information. There
   may be some information here related to NAMs somewhere, but only chemicals. It does
   not document animal models in any way.
 priority: low
 priority_rationale: We may seek to capture this information for some chemical cross
-  linking, but otherwise I don't think it helps us much.
+  linking, however eChemPortal does not provide substantial information on its own.
+  eChemPortal primarily provides links to other datasets.
 dismech_integration: None found.
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/14
 activity_status: active
