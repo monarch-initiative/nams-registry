@@ -14,6 +14,13 @@ synonyms:
 - Global Portal to Information on Chemical Substances
 homepage_url: https://www.echemportal.org/
 resource_type: Aggregator
+holds_nams: unclear
+relevance_note: eChemPortal is an aggregation database for chemical information. There may be
+  some information here related to NAMs, but it does not document animal models in any way.
+priority: low
+priority_rationale: We may seek to capture this information for some chemical cross linking, 
+  but otherwise I don't think it helps us much.
+dismech_integration: None found.
 domain_areas:
 - toxicology
 - chemistry and biochemistry
