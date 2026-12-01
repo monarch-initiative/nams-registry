@@ -41,8 +41,8 @@ publications:
   - Sally de Marcellus
   journal: Encyclopedia of Toxicology
   year: 2024
-creation_date: "2026-11-05"
-last_modified_date: "2026-11-12"
+creation_date: '2026-11-05'
+last_modified_date: '2026-11-12'
 imported_from:
 - source: kg_registry
   source_id: echemportal
