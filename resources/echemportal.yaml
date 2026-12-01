@@ -19,7 +19,7 @@ domain_areas:
 - chemistry and biochemistry
 - environment
 - public health
-holds_nams: None
+holds_nams: none
 relevance_note: eChemPortal is an aggregation database for chemical information. There
   may be some information here related to NAMs somewhere, but only chemicals. It does
   not document animal models in any way.
