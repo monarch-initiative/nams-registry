@@ -55,6 +55,13 @@ validate-references *files:
 fetch-reference ref:
   uv run linkml-reference-validator lookup {{ref}} --config .linkml-reference-validator.yaml
 
+# Inventory the models in DisMech entries as candidate NAM records, e.g. `just dismech-model-inventory Contact_Dermatitis`
+# Read-only: it writes no records. Pass --all for every entry, or --format tsv.
+[group('data')]
+[positional-arguments]
+dismech-model-inventory *args:
+  uv run --group research python scripts/fetch_dismech_models.py "$@"
+
 # Check each quote in a NAM record is really in its cited reference (imports DisMech's snippet audit)
 [group('research')]
 [positional-arguments]
