@@ -1,0 +1,173 @@
+# One paper for templates/nam_mining_registry.md. See the nam-mining-registry
+# skill (.claude/skills/nam-mining-registry/SKILL.md) for how each field is
+# authored. Written from the full text cached at
+# references_cache/PMID_39803375.md.
+
+# Report file stem: research/<stem>-deep-research-<provider>.md
+stem: reinke2024-sara-ice
+
+reference: >-
+  Reinke EN, Reynolds J, Gilmour N, Reynolds G, Strickland J, Germolec D,
+  Allen DG, Maxwell G, Kleinstreuer NC. The skin allergy risk
+  assessment-integrated chemical environment (SARA-ICE) defined approach to
+  derive points of departure for skin sensitization. Current Research in
+  Toxicology 2025 (published online 2024-12-14). PMID:39803375,
+  doi:10.1016/j.crtox.2024.100205.
+
+access: >-
+  Open access; full text in PMC (green OA) and cached, including Methods,
+  Results, Discussion and Tables 1-7. Quotes may come from any of those.
+  The supplementary file "SARA-ICE_Technical_Specification.docx", which the
+  paper says holds the complete mathematical specification of the probability
+  distributions, is NOT cached and must not be quoted or characterised; where
+  an answer depends on it, say so.
+
+paper_summary: >-
+  A primary methods-and-evaluation paper from NICEATM (NIEHS/NTP, with Inotiv)
+  and Unilever, describing the SARA-ICE defined approach for skin
+  sensitization and evaluating it. SARA-ICE is a Bayesian statistical model
+  that estimates the ED01, a human-relevant point of departure defined as the
+  human predictive patch test dermal dose at which there is a 1% chance of
+  inducing sensitization, together with GHS 1A/1B/NC classification
+  probabilities, from whatever combination of in chemico, in vitro and in vivo
+  test method data is available for a chemical. The paper has three parts: a
+  description of the model and how it differs from the two earlier published
+  SARA models; an evaluation (posterior predictive checks, performance against
+  the OECD TG 497 reference set of GHS classifications for 196 compounds,
+  cross-validation, and comparison with benchmark PODs); and a case study
+  applying it to six isothiazolinone preservatives under seven different
+  combinations of input data.
+
+  It is not a disease study. Skin sensitization is the endpoint throughout, and
+  the paper is about deriving a regulatory point of departure for it, not about
+  the pathology of allergic contact dermatitis.
+
+  Of registry interest beyond the model itself: SARA-ICE's declared inputs are
+  named test methods, five of which already have NAM records here (DPRA, kinetic
+  DPRA, KeratinoSens, h-CLAT, U-SENS) while two do not (the murine local lymph
+  node assay, and the human predictive patch tests HRIPT and HMT). This is the
+  registry's first case of a NAM whose data sources are mostly records that
+  already exist, and there is currently no slot to connect them; see
+  monarch-initiative/namo#82.
+
+systems: |-
+  1. The SARA-ICE defined approach: the Bayesian statistical model itself,
+     conditioned on a database of 434 chemicals and more than 4000 studies, which
+     takes any available combination of inputs and returns an ED01 with a 90%
+     credible interval, GHS classification probabilities, and the SARA-ICE
+     prediction uncertainty ratio (SPUR). Record what the paper states about its
+     inputs, outputs, database, software availability and regulatory status.
+     Table 1 names a separate "faster production model (to be hosted on ICE)",
+     derived from the posterior of the full model and checked to give the same
+     inferences. Say whether the full model and the production model are one
+     system or two, and give the paper's own evidence on their equivalence; do
+     not decide it silently.
+  2. The murine local lymph node assay (LLNA) as SARA-ICE uses it: an in vivo
+     input type, supplying EC3 values. The registry has no LLNA record. Collect
+     everything this paper says about the LLNA as an input and as a benchmark,
+     including what EC3 values were used for the ITs, how LLNA-only ED01
+     estimates behaved, and what the paper says about extrapolating murine to
+     human potency. Flag clearly that the method itself is defined in an OECD
+     test guideline this paper only cites: a record will be written from what
+     this paper supports, and no more.
+  3. The human predictive patch tests (HPPT) as SARA-ICE uses them: the human
+     repeat insult patch test (HRIPT) and the human maximization test (HMT),
+     which the paper treats collectively as HPPT. Also an input type, and the
+     scale the ED01 is expressed on. The registry has no record for either. Say
+     whether HRIPT and HMT are one system or two, with the paper's own reasons
+     for collapsing them into HPPT. Note that these are human clinical studies
+     on volunteers; record what the paper says about their provenance and
+     curation, and nothing it does not.
+  4. The five input methods that already have registry records: DPRA, kinetic
+     DPRA (log kmax), KeratinoSens, h-CLAT and U-SENS. Do NOT write these up as
+     new systems. Instead report, per method, what this paper adds that a record
+     of the method would not already hold: that cytotoxicity concentrations from
+     KeratinoSens, h-CLAT and U-SENS are themselves model inputs; which input
+     each contributes; and the paper's reported correlations between each input
+     type and the ED01. This is material for updating existing records.
+
+  The isothiazolinone case study is a use of system 1, not a system. The
+  posterior predictive checks, the cross-validation and the TG 497 reference-set
+  evaluation are evaluations of system 1, not systems.
+
+  Two earlier models, the SARA prototype (Reynolds et al. 2019, 30 chemicals)
+  and the SARA model (Reynolds et al. 2022, 81 chemicals), are described in
+  Table 1 for contrast and are not this paper's systems. Report what Table 1
+  says about how they differ from SARA-ICE, and leave whether they earn their
+  own records to the curator.
+
+claims_to_verify: |-
+  - The definition of the ED01, exactly as the paper words it, and the units it
+    is expressed in.
+  - The size of the database SARA-ICE is conditioned on, in chemicals and in
+    studies, and which data sources were combined to build it.
+  - The complete list of input types the model accepts, separated into in
+    chemico, in vitro and in vivo, as Table 1 gives them.
+  - Binary GHS classification performance against the human and LLNA benchmarks,
+    with the balanced accuracy figures and the thresholds used to obtain them.
+  - Subcategory (1A/1B/NC) classification performance, with its balanced accuracy
+    figures.
+  - The inconclusive rates, and the authors' own statement about how high the
+    inconclusive rate gets for some categories at the evaluated thresholds.
+  - The reported correlations between the ED01 and the latent parameters specific
+    to each non-HPPT input type, with the range of correlation coefficients.
+  - How adding inputs changes the estimate and its uncertainty: give the worked
+    MIT numbers the paper reports for HPPT-only, HPPT plus LLNA, and HPPT plus
+    LLNA plus in chemico/in vitro, with the SPUR at each step.
+  - How the ED01 compared with reference NESILs for the six ITs, for in
+    chemico/in vitro inputs only and for all available data, and in which
+    direction it was conservative.
+  - How the ED01 compared with the EPA POD derived from an artificial neural
+    network DA, including the fold-difference range.
+  - What happened to classification certainty when LLNA data were added, with
+    the BIT and MIT examples and their EC3 ranges.
+  - The model's regulatory status: what the paper says about OECD evaluation for
+    inclusion in TG 497, and about public availability of the software.
+  - Whether the paper claims SARA-ICE is a quantitative AOP or quantifies key
+    event relationships for skin sensitization. Quote the wording it does use
+    for how the assay inputs relate to the human outcome. If it makes no such
+    claim, say so plainly: that is a result, not a gap to fill.
+
+does_not_model: |-
+  Per system, the authors' own caveats first, quoted.
+  1. SARA-ICE:
+     - The inconclusive rate at the evaluated thresholds, which the authors
+       themselves say approaches 50% for some categories, and their statement
+       about what lowering the thresholds does.
+     - The classification thresholds are chosen, not derived; report the
+       authors' reasoning and what they say about the trade-off.
+     - The ED01 is a dose for a human-predictive-patch-test-eligible population
+       and allows a 1% chance of induction; the authors contrast it with the
+       NESIL, which is meant to be a dose at which sensitization is not
+       expected. State what population and what probability the number refers to.
+     - The risk model present in the 2022 SARA model was removed from SARA-ICE.
+       Say what the model therefore does not output, in the authors' words.
+     - Whether the model addresses induction only, or also elicitation in
+       already-sensitized people, and whether exposure or product context enters
+       at all.
+     - Whether the paper states an applicability domain or chemical-space
+       boundary, and what it says about chemicals with no reference values
+       (BBIT, which lacks both a NESIL and an LLNA output).
+     - The complete mathematical specification sits in an uncached supplementary
+       file, so the model's probability distributions cannot be verified here.
+  2. LLNA: what this paper says about the limits of murine potency as a stand-in
+     for human potency, including the uncertainty it reports when extrapolating,
+     and that adding LLNA data reduced classification certainty for some
+     chemicals.
+  3. HPPT: what the paper says, if anything, about the limits of historical human
+     patch test data -- how many studies per chemical were available, how that
+     affected uncertainty (the paper gives per-chemical study counts and SPURs
+     for CMIT/MIT, MIT and BIT), and any curation caveat it records.
+  4. For the five methods that already have records: anything this paper says
+     about an individual method's limits as an input, which should go to that
+     method's existing record rather than a new one.
+
+dismech_handoff: >-
+  None. Do not map this paper's mechanisms onto DisMech nodes, AOP-Wiki AOPs or
+  key events, or any other knowledge base in this run. Report the relationships
+  the paper establishes in its own terms, including how it words the link between
+  assay inputs and the human outcome. The skin sensitization AOP is well known,
+  and an existing AOP or key event must not shape how this paper's evidence is
+  read: if the paper does not claim to quantify a key event relationship, do not
+  supply one. Whether any of this belongs on a DisMech node, or on AOP-Wiki, is
+  a separate decision made afterwards by a person.
