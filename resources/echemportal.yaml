@@ -37,7 +37,7 @@ publications:
 - id: doi:10.1016/B978-0-12-824315-2.01159-3
   title: eChemPortal - The Global Portal to Information on Chemical Substances
   authors:
-    - Sally de Marcellus
+  - Sally de Marcellus
   journal: Encyclopedia of Toxicology
   year: 2024
 creation_date: "2026-11-05"
