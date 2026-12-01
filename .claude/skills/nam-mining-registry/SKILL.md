@@ -16,9 +16,8 @@ description: >
 
 One paper in, and one of three things out: NAM records written straight from the
 paper, a spec plus a run that the records are then written from, or a recorded
-reason for neither. Whatever the route, the work ends as a commit on a pushed
-branch here, with a row in the project's review log when the paper belongs to a
-project.
+reason for neither. Whatever the route, the work ends as a pull request here,
+with a row in the project's review log when the paper belongs to a project.
 
 This is the registry-first half of NAM mining. The question it answers is *what
 methods does this paper hold, and what does each record need?* Whether a method
@@ -134,7 +133,8 @@ near-misses.
    overwrite a report; a second run needs a new `stem`. Extra arguments go to the
    client, e.g. `--param max_iterations=8`.
 8. **Write the records**, from the paper. See below.
-9. **Record** the outcome and push the branch. See below.
+9. **Record** the outcome, push the branch and **open the pull request**. See
+   below.
 
 ## Using the report
 
@@ -200,10 +200,39 @@ property belongs in NAMO, follow the four steps in CLAUDE.md: add it to
   decided it, so it can be revisited.
 
 Follow CLAUDE.md for the branch: never commit to `main`, run `just test` before
-pushing, and `just validate-resources` when records changed. Saving the work
-means a commit on a pushed branch. Open a pull request when asked, and say in
-its body which report informed the records, with the provider and model from
-the report's frontmatter.
+pushing, and `just validate-resources` when records changed.
+
+## Opening the pull request
+
+A mining round ends with a pull request, not with a pushed branch. CLAUDE.md's
+rule that saving work means a commit on a pushed branch is about work in
+progress; a round that has produced records, passed the checks and recorded its
+outcome is finished work, and it is reviewed as a pull request without waiting
+to be asked. What still waits for the user is the triage decision before a run
+(step 5) and the granularity calls, not the pull request.
+
+Open it after the checks pass. The body opens with the 🤖 line CLAUDE.md
+prescribes, ends with the generated-with-Claude-Code line, and says:
+
+- **Which paper**, with its DOI and PMID, and **the triage decision**: a run, a
+  record written straight from the paper, or a set-aside with its reason. For a
+  record-only round say why there was no run — for an abstract-only paper, that
+  the fetcher cached the abstract alone.
+- **Which report informed the records**, with the provider and model from the
+  report's frontmatter, where there was a run.
+- **One line per record**, naming its NAMO type, or saying the type is absent
+  and why.
+- **The negatives**: a claim the paper does not support, a system the brief
+  listed that the paper lacks, a readout the abstract names but does not
+  describe. These belong in the body, not only in the record's `limitations`.
+- **The granularity calls**, including the ones the user settled and the ones
+  left open for a reviewer.
+- **Every issue filed alongside**, as `monarch-initiative/namo#N` or a schema
+  issue here, and what each record does in the meantime.
+
+A set-aside is also a pull request when it leaves a trail to commit — a review
+log row, a cached reference. A set-aside that changed no file has nothing to
+open one from; report it to the user instead.
 
 ## What the run cannot be asked to settle
 
