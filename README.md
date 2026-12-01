@@ -154,7 +154,9 @@ requires Python >=3.12, which is why this project's floor is >=3.12.
 The research client itself is the third-party `deep-research-client`, in the
 same group; DisMech does not implement one either. DisMech's own
 `just research-*` recipes are each keyed on a DisMech entity and none takes a
-PMID, which is why a paper with no DisMech anchor is run from here. Read
+PMID, which is why a paper with no DisMech anchor is run from here.
+`just nam-mining-registry` does that from a template and a committed spec per
+paper; see "Mining a paper for NAM records" in the research README. Read
 [research/README.md](research/README.md) before committing a report: a report
 is a lead, never a source.
 
@@ -193,6 +195,8 @@ is a lead, never a source.
       (edit this)
     * [datamodel/](src/nams_registry/datamodel) -- generated
       Python datamodel
+* [templates/](templates/) - deep-research prompt templates, and one spec
+  per paper for `just nam-mining-registry`
 * [tests/](tests/) - Python tests
   * [data/](tests/data) - Example data
 

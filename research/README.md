@@ -56,11 +56,41 @@ Two consequences worth knowing before sending a paper to DisMech:
 
 - **Every DisMech recipe is keyed on a DisMech entity, and none takes a PMID or DOI.**
   `just research-disorder` requires `kb/disorders/<name>.yaml` to exist and stops if it
-  does not. A paper with no DisMech anchor cannot be run through them, so step 4 of
-  [the Complement-ARIE project](../projects/COMPLEMENT_ARIE_DISEASE_PAPERS.md) is at
-  present a direct `deep-research-client` call with a prompt written for the paper.
-- **A report produced that way carries no `template_file`** in its frontmatter, because
-  no template file produced it. Record the prompt in the pull request instead.
+  does not. A paper with no DisMech anchor cannot be run through them. Run it from
+  here instead, with `just nam-mining-registry` (below).
+- **A report from a bare `just deep-research` call carries no `template_file`** in its
+  frontmatter, because no template file produced it. Record the prompt in the pull
+  request instead. A `just nam-mining-registry` report names its template and every
+  variable.
+
+## Mining a paper for NAM records
+
+`just nam-mining-registry` asks a provider to describe each method or system in one
+paper well enough to write one NAM record per system, and to report the mechanisms
+the paper establishes in the paper's own terms. It does not map them onto DisMech,
+AOP-Wiki or any other knowledge base unless the paper's spec asks for it.
+
+```bash
+just nam-mining-registry-prompt <slug>            # print the prompt; costs nothing
+just nam-mining-registry openscientist <slug>     # run it; spends credit
+```
+
+- [templates/nam_mining_registry.md](../templates/nam_mining_registry.md) is the
+  template, and `templates/nam_mining_registry/<slug>.yaml` is the spec for one paper:
+  its systems, the claims worth checking, and what the systems do not model.
+- The record field definitions in the prompt are generated from
+  `src/nams_registry/schema/nam_records.yaml` and NAMO at run time, by
+  [scripts/nam_mining_registry_vars.py](../scripts/nam_mining_registry_vars.py), so the
+  prompt and the schema cannot disagree.
+- The recipe refuses to run while the template, the spec or that script has
+  uncommitted changes, so a report can be traced to the revision that produced it. It
+  refuses to overwrite a report.
+- The `nam-mining-registry` skill
+  ([.claude/skills/nam-mining-registry/SKILL.md](../.claude/skills/nam-mining-registry/SKILL.md))
+  says when a paper earns a run and how to write its spec.
+
+The DisMech counterpart is dismech's `nam-mining-dismech` skill, which starts from
+named DisMech nodes and tests a paper's systems against them.
 
 ## Rules
 

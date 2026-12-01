@@ -1,0 +1,77 @@
+# One paper for templates/nam_mining_registry.md. See the nam-mining-registry
+# skill (.claude/skills/nam-mining-registry/SKILL.md) for how each field is
+# authored. Written from the full text cached at
+# references_cache/PMID_42907469.md.
+
+# Report file stem: research/<stem>-deep-research-<provider>.md
+stem: ringers2026-3d-cell-painting
+
+reference: >-
+  Ringers C, Holmberg D, Larsson A, ... Carreras-Puigvert J, Spjuth O.
+  High-content morphological profiling by Cell Painting in 3D spheroids.
+  Nature Communications 2026. PMID:42907469, doi:10.1038/s41467-026-78596-5.
+
+access: >-
+  Open access; full text in PMC (green OA) and cached. Quotes may come from the
+  full text, including Methods.
+
+paper_summary: >-
+  A methods paper from a phenomics group (Spjuth lab, Uppsala/SciLifeLab). It
+  adapts the Cell Painting assay from 2D monolayers to intact 3D spheroids of two
+  human colorectal cancer cell lines, using tissue clearing, spinning-disk
+  confocal imaging, an on-the-fly spheroid detection routine and per-plane
+  Cellpose segmentation, and compares single-cell aggregated profiles (scAgg)
+  with spheroid-wide maximum-intensity projections (MIP). It profiles 52
+  clinically relevant drugs in 3D and in matched 2D monolayers, and follows up
+  one format-dependent difference (5-fluorouracil versus olaparib) with
+  EdU/gammaH2AX imaging and bulk RNA-seq. The workflow was reproduced at a
+  second site. It is not a disease study; colorectal cancer lines are the
+  vehicle, not the subject.
+
+systems: |-
+  1. 3D Cell Painting in cleared colorectal cancer spheroids: HCT116 and HT29
+     spheroids grown in 384-well ultra-low-attachment plates, stained with the
+     Cell Painting panel, optically cleared, imaged on a spinning-disk confocal
+     with on-the-fly spheroid detection, segmented per optical section with
+     Cellpose, features extracted with CellProfiler, profiles aggregated as
+     scAgg and as MIP. Say whether HCT116 and HT29 spheroids are one system with
+     two cell lines or two systems, and whether scAgg and MIP are readouts of
+     one system.
+  2. 2D Cell Painting in monolayers of the same two lines, profiled with the
+     same 52 drugs as the comparator for system 1.
+  The EdU/gammaH2AX imaging and bulk RNA-seq of HCT116 spheroids are readouts
+  on system 1, not systems of their own.
+
+claims_to_verify: |-
+  - Tissue clearing combined with the on-the-fly focusing routine enables Cell
+    Painting at single-cell level inside intact spheroids.
+  - Across 52 drugs, single-cell (scAgg) fingerprints clustered by biological
+    pathway and resolved drug effects more robustly than spheroid-wide (MIP)
+    views. Give the replicate-reproducibility numbers the paper reports.
+  - 5-fluorouracil and olaparib are nearly indistinguishable in 2D monolayers
+    but diverge in spheroids, and the divergence was corroborated by
+    DNA-damage, cell-cycle and gene-expression assays.
+  - 5-FU activated the p53/p21 programme more strongly than olaparib yet caused
+    less DNA damage, and grouped with MDM2 inhibitors in the 3D profiles.
+  - The workflow runs on a spinning-disk confocal in a standard 384-well format
+    and was reproduced at a second site.
+  - The recommended operating defaults (magnification, clearing, z-step,
+    spheroid size), and the settings to avoid.
+
+does_not_model: |-
+  - Both systems are single-cell-line tumour cultures: no stroma, immune cells,
+    vasculature or extracellular matrix beyond what the cells make.
+  - Segmentation is per optical section, so a cell is detected several times;
+    the paper estimates this redundancy. Say what it means for single-cell
+    claims.
+  - The spheroid Cell Painting data come from one experimental run, and the
+    EdU/gammaH2AX experiment was performed once. Report the authors' own
+    statements of these.
+  - Anything the authors list as future work (liver models, organoids, immune
+    co-cultures) is not shown here.
+
+dismech_handoff: >-
+  None. Do not map the paper's mechanisms onto DisMech nodes or any other
+  knowledge base in this run; report them in the paper's own terms. Whether the
+  p53/p21 and DNA-damage findings belong on a DisMech node is a separate
+  decision, made afterwards with dismech's nam-mining-dismech skill.
