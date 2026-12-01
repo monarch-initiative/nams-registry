@@ -78,3 +78,55 @@ search-term adapter query:
 [group('data')]
 term-info adapter curie:
   uv run runoak -i {{adapter}} info {{curie}}
+
+# Print the prompt `just nam-mining-registry` would send for one paper, and stop. Read it before paying for a run.
+[group('research')]
+nam-mining-registry-prompt slug:
+  uv run --group research python scripts/nam_mining_registry_vars.py {{slug}} --format prompt
+
+# Goes through `just deep-research`'s wrapper, so DisMech's provider policy applies.
+# The spec is templates/nam_mining_registry/<slug>.yaml; the nam-mining-registry
+# skill says how to write one. Writes research/<stem>-deep-research-<provider>.md
+# and its _artifacts/, with every reference checked against references_cache/.
+# Extra arguments go to the client, e.g. `-- --param max_iterations=8`.
+#
+# Refuses to run while the template, the spec or the vars script has uncommitted
+# changes, so the report's frontmatter (template path and every variable) can be
+# traced to a revision. Refuses to overwrite a report; change the spec's stem.
+#
+# Mine one paper for registry records, e.g. `just nam-mining-registry openscientist ringers_2026_3d_cell_painting`
+[group('research')]
+nam-mining-registry provider slug *args="":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  template=templates/nam_mining_registry.md
+  spec=templates/nam_mining_registry/{{slug}}.yaml
+  dirty=$(git status --porcelain -- "$template" "$spec" scripts/nam_mining_registry_vars.py)
+  if [ -n "$dirty" ]; then
+    echo "Commit these before a run, so the report can be traced to them:" >&2
+    echo "$dirty" >&2
+    exit 1
+  fi
+  stem=$(uv run python scripts/nam_mining_registry_vars.py {{slug}} --format stem)
+  output="research/$stem-deep-research-{{provider}}.md"
+  if [ -e "$output" ] || [ -e "research/$stem-deep-research-{{provider}}_artifacts" ]; then
+    echo "$output already exists. Reports are never overwritten; give the spec a new stem." >&2
+    exit 1
+  fi
+  # The values are multi-line, so they pass through a NUL-separated file:
+  # command substitution would drop the separators.
+  vars_file=$(mktemp)
+  trap 'rm -f "$vars_file"' EXIT
+  uv run python scripts/nam_mining_registry_vars.py {{slug}} --format null > "$vars_file"
+  var_args=()
+  while IFS= read -r -d '' record; do
+    var_args+=(--var "$record")
+  done < "$vars_file"
+  echo "NAM mining (registry) {{slug}} ({{provider}}) -> $output"
+  uv run --group research python -m nams_registry.deep_research \
+    --template "$template" \
+    "${var_args[@]}" \
+    --provider {{provider}} \
+    --output "$output" \
+    --validate-references --validation-cache-dir references_cache \
+    {{args}}

@@ -47,7 +47,19 @@ review log.
 5. **Add** the NAM records to `nams/`, and record the outcome in the review
    log.
 
-Steps 3 and 4 run in [DisMech](https://github.com/monarch-initiative/dismech).
+Steps 3 and 4 run in [DisMech](https://github.com/monarch-initiative/dismech),
+with its `nam-mining-dismech` skill, which tests a paper's systems against
+named DisMech nodes.
+
+**The registry route.** A paper can instead be mined from this repository,
+with `just nam-mining-registry` and the `nam-mining-registry` skill (see
+[Mining a paper for NAM records](../research/README.md#mining-a-paper-for-nam-records)).
+That run describes each system well enough to write its record and reports
+the paper's mechanisms in the paper's own terms, without mapping them onto
+DisMech. Its report is committed here, in `research/`. Use it when a paper
+has no DisMech anchor, or when the records are wanted before the DisMech
+question is asked. The paper's row then has its DisMech columns empty until
+DisMech looks at it, and a later DisMech pass fills them in.
 
 ## Screening
 
