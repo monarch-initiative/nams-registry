@@ -70,9 +70,14 @@ supporting_scripts:
     inventory of candidate NAMs: one row per candidate, with the instances
     that were grouped into it, the NAMO class the crosswalk gives, whether a
     registry record already covers it, and what a curator has to decide.
-    Read-only; it writes no records. DisMech's knowledge base is resolved from
-    a local checkout (DISMECH_DIR, or ../dismech) or downloaded at the commit
-    pinned in pyproject.toml, never copied into this repository.
+    Read-only; it writes no records. DisMech's knowledge base is never copied
+    into this registry. It is read from DISMECH_DIR if that is set, else from
+    `dismech` beside this repository, and a checkout found either way is read
+    in place with nothing cached -- the usual case, since most people working
+    in this registry have DisMech checked out. Only with no checkout at all
+    does it read GitHub, at the commit pyproject.toml pins for the `dismech`
+    dependency (or DISMECH_REF): a named entry is fetched as the one file it
+    is, and the repository is downloaded only for `--all`.
 priority: high
 priority_rationale: >-
   DisMech is the largest curated supply of models available to this registry,

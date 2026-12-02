@@ -18,11 +18,13 @@ https://github.com/monarch-initiative/nams-registry/issues/150.
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
 import tomllib
 import unicodedata
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -34,6 +36,7 @@ CROSSWALK = REPO / "conf/dismech_model_crosswalk.yaml"
 CACHE = REPO / "cache/dismech"
 KB_DIRS = ("kb/disorders", "kb/modules")
 TARBALL = "https://codeload.github.com/monarch-initiative/dismech/tar.gz/{ref}"
+RAW = "https://raw.githubusercontent.com/monarch-initiative/dismech/{ref}/{path}"
 
 # Greek letters that appear in assay names (α-Sens), so that a candidate's key
 # does not depend on whether a curator typed the letter or spelled it out.
@@ -112,42 +115,115 @@ def head_of(root):
         return None
 
 
+def fetch_entry(ref, name):
+    """Return a cached path for one named DisMech entry at ref, or None.
+
+    One entry is one file of a few tens of kilobytes, which GitHub serves
+    directly, so a named entry never needs the repository. Which of the model
+    slots' directories holds it is not known from the name, so both are tried;
+    a name that is in neither -- spelled differently, or cased differently --
+    returns None, and the caller falls back to the whole knowledge base rather
+    than reporting the entry as missing.
+    """
+    stem = name.removesuffix(".yaml")
+    paths = [CACHE / ref / directory / f"{stem}.yaml" for directory in KB_DIRS]
+    for target in paths:
+        if target.is_file():
+            return target
+    for directory, target in zip(KB_DIRS, paths, strict=True):
+        url = RAW.format(ref=ref, path=f"{directory}/{stem}.yaml")
+        try:
+            with urllib.request.urlopen(url) as response:
+                body = response.read()
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                continue
+            raise
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+        print(f"DisMech: fetched {directory}/{stem}.yaml at {ref[:7]}", file=sys.stderr)
+        return target
+    return None
+
+
 def download_dismech(ref):
-    """Unpack the DisMech repository at ref under cache/dismech/, and return it."""
+    """Unpack the DisMech directories this registry reads, and return the root.
+
+    The last resort, for ``--all`` or a name GitHub does not serve directly.
+    Only the directories in KB_DIRS are unpacked: the whole of ``kb/`` is 401
+    MB, of which ``kb/hypotheses`` alone is 95 MB that nothing here reads.
+    """
     root = CACHE / ref
-    if (root / "kb").is_dir():
+    if all((root / directory).is_dir() for directory in KB_DIRS):
         return root
     CACHE.mkdir(parents=True, exist_ok=True)
     archive = CACHE / f"{ref}.tar.gz"
     print(f"DisMech: downloading {ref[:7]} from GitHub", file=sys.stderr)
     urllib.request.urlretrieve(TARBALL.format(ref=ref), archive)
+    unpacked = CACHE / f".unpack-{ref}"
     with tarfile.open(archive) as tar:
         prefix = tar.getnames()[0].split("/")[0]
-        members = [m for m in tar.getmembers() if m.name.startswith(f"{prefix}/kb/")]
-        tar.extractall(CACHE / f".unpack-{ref}", members=members, filter="data")
-    (CACHE / f".unpack-{ref}" / prefix).rename(root)
-    (CACHE / f".unpack-{ref}").rmdir()
+        wanted = tuple(f"{prefix}/{directory}/" for directory in KB_DIRS)
+        members = [m for m in tar.getmembers() if m.name.startswith(wanted)]
+        tar.extractall(unpacked, members=members, filter="data")
+    for directory in KB_DIRS:
+        target = root / directory
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.is_dir():
+            continue
+        (unpacked / prefix / directory).rename(target)
+    shutil.rmtree(unpacked)
     archive.unlink()
     return root
 
 
-def resolve_kb(crosswalk):
-    """Return (root, provenance) for the DisMech knowledge base to read."""
+def warn_if_not_checked_against(root, head, crosswalk):
+    """Warn when the knowledge base is not the commit the crosswalk was read."""
+    expected = crosswalk.get("checked_against") or ""
+    if head and expected and not head.startswith(expected):
+        print(
+            f"DisMech: warning: {root} is at {head[:7]}, but the crosswalk was "
+            f"checked against {expected[:7]}. New model types will be reported "
+            "as unmapped rather than mapped wrongly.",
+            file=sys.stderr,
+        )
+
+
+def dismech_files(crosswalk, entries, want_all):
+    """Return (files, provenance): the DisMech entry files to read.
+
+    A local DisMech is read in place, and is how anyone with a checkout --
+    which is most people working in this registry -- reads it: nothing is
+    downloaded or cached. In order,
+
+    1. ``DISMECH_DIR``, if it is set;
+    2. ``../dismech``, beside this repository;
+    3. GitHub, at the commit ``pyproject.toml`` pins, or ``DISMECH_REF``.
+
+    Only the third caches anything, under ``cache/dismech/<commit>/``, which is
+    not committed: named entries are fetched one file at a time, and the
+    repository is downloaded only for ``--all``.
+    """
     root = local_dismech()
     if root:
         head = head_of(root)
-        expected = crosswalk.get("checked_against") or ""
-        if head and expected and not head.startswith(expected):
-            print(
-                f"DisMech: warning: {root} is at {head[:7]}, but the crosswalk was "
-                f"checked against {expected[:7]}. New model types will be reported "
-                "as unmapped rather than mapped wrongly.",
-                file=sys.stderr,
-            )
-        return root, f"local checkout {root} at {(head or 'unknown')[:7]}"
+        warn_if_not_checked_against(root, head, crosswalk)
+        provenance = f"local checkout {root} at {(head or 'unknown')[:7]}"
+        return entry_files(root, entries, want_all), provenance
     ref = os.environ.get("DISMECH_REF") or pinned_ref()
+    if not want_all:
+        found = [(name, fetch_entry(ref, name)) for name in entries]
+        missing = [name for name, path in found if path is None]
+        if not missing:
+            files = [path for _, path in found]
+            return files, f"github at {ref[:7]}, {len(files)} file(s) fetched by name"
+        print(
+            f"DisMech: {', '.join(missing)} not served by that name; reading the "
+            "whole knowledge base to match it",
+            file=sys.stderr,
+        )
     root = download_dismech(ref)
-    return root, f"github tarball at {ref[:7]}"
+    return entry_files(root, entries, want_all), f"github tarball at {ref[:7]}"
 
 
 # --------------------------------------------------------------------------

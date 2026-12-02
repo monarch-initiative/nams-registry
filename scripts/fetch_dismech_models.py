@@ -12,15 +12,21 @@ It is read-only. It writes no records and does not touch ``nams/``: drafting is
 scripts/write_dismech_models.py, and the decisions in between belong to a
 curator. See https://github.com/monarch-initiative/nams-registry/issues/150.
 
-DisMech's knowledge base is never copied into this repository. It is read from:
+DisMech's knowledge base is never copied into this repository. It is read from,
+in order:
 
-1. A local checkout: the directory in ``DISMECH_DIR``, or else ``dismech`` next
-   to this repository. A warning says when it is not at the commit pyproject.toml
-   pins, because an entry curated since then may hold enum values this
-   registry's crosswalk has not seen.
-2. GitHub, when there is no local checkout: the repository tarball at the commit
-   pinned for the ``dismech`` dependency in pyproject.toml, unpacked under
-   ``cache/dismech/``.
+1. ``DISMECH_DIR``, if it is set: a local checkout, read in place.
+2. ``dismech`` next to this repository, read in place. This is the usual case,
+   since most people working in this registry have DisMech checked out, and it
+   needs no configuration. A warning says when the checkout is not at the
+   commit pyproject.toml pins, because an entry curated since then may hold
+   enum values this registry's crosswalk has not seen.
+3. GitHub, only when there is no local checkout, at the commit pinned for the
+   ``dismech`` dependency in pyproject.toml, or ``DISMECH_REF``. A named entry
+   is fetched as the one file it is, a few tens of kilobytes; the repository
+   tarball is downloaded only for ``--all``, or for a name GitHub does not
+   serve. Either way it is cached under ``cache/dismech/<commit>/``, which is
+   not committed.
 
 What the crosswalk cannot decide, the inventory reports rather than guesses: an
 unmapped model type, a DisMech field with nowhere to go, two instances that may
@@ -39,12 +45,11 @@ from pathlib import Path
 
 from nams_registry.dismech_models import (
     CROSSWALK,
-    entry_files,
+    dismech_files,
     group,
     harvest,
     questions_for,
     registry_index,
-    resolve_kb,
     yaml,
 )
 from nams_registry.dismech_models import existing as existing_record
@@ -179,8 +184,7 @@ def main():
         parser.error("name an entry, e.g. Contact_Dermatitis, or pass --all")
 
     crosswalk = yaml.safe_load(CROSSWALK.read_text())
-    root, provenance = resolve_kb(crosswalk)
-    files = entry_files(root, entries, args.all)
+    files, provenance = dismech_files(crosswalk, entries, args.all)
     instances, unmapped = harvest(files, crosswalk)
     candidates = group(instances)
     keys, token_sets, references = registry_index()
