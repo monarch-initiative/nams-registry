@@ -43,6 +43,7 @@ slots:
       from the data, so every candidate here is referred to a curator.
     type_field: category
     type_is_enum: false
+    namo_type: AnimalModel
     namo_type_field: null
     in_scope: true
     needs_curator: >-
@@ -55,8 +56,11 @@ slots:
       KNOCKOUT, Genetic, Transgenic, "Germline loss-of-function model". Mapping
       it would ask a curator to add a crosswalk rule against each of some 3,600
       animal candidates, for rules nobody intends to write; the slot's own
-      question is what those candidates need. NAMO's AnimalModel is the class
-      either way.
+      question is what those candidates need. The class does not depend on the
+      category: `namo_type: AnimalModel` above is the class for everything in
+      this slot, so the 3,600-odd animal candidates are typed rather than
+      reported with none. A candidate whose instances also sit in another slot
+      does not take it; that disagreement is a question.
 
 # DisMech's `namo_type` slot, where populated, states the NAMO class directly
 # and wins over anything derived from the type enums below. It is populated on

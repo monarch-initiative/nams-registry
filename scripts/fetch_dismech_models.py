@@ -45,12 +45,12 @@ from pathlib import Path
 
 from nams_registry.dismech_models import (
     CROSSWALK,
-    acronym_overlaps,
     dismech_files,
     group,
     harvest,
     questions_for,
     registry_index,
+    variant_overlaps,
     yaml,
 )
 from nams_registry.dismech_models import existing as existing_record
@@ -62,7 +62,7 @@ from nams_registry.dismech_models import existing as existing_record
 def rows(candidates, crosswalk, index):
     """Return one row per candidate, with its class, overlap and questions."""
     out = []
-    overlaps = acronym_overlaps(candidates)
+    overlaps = variant_overlaps(candidates)
     for candidate in sorted(candidates, key=lambda c: c["name"].lower()):
         namo_type, source, questions = questions_for(candidate, crosswalk, overlaps)
         record, how = existing_record(candidate, index)

@@ -10,12 +10,12 @@ review of #151 found, each kept so that it stays fixed. They run offline.
 import pytest
 
 from nams_registry.dismech_models import (
-    acronym_overlaps,
     existing,
     group,
     informative_bracket,
     keys_for,
     registry_index,
+    variant_overlaps,
 )
 
 
@@ -157,24 +157,47 @@ def test_a_shared_bracketed_fragment_becomes_a_question_on_both():
             instance("FBN1 truncation rabbit (CRISPR/Cas9)", entry="Other"),
         ]
     )
-    overlaps = acronym_overlaps(candidates)
+    overlaps = variant_overlaps(candidates)
     assert len(overlaps) == 2
     for name, others in overlaps.items():
         assert any("crisprcas9" in other for other in others), name
 
 
-def test_grouping_does_not_depend_on_the_order_instances_arrive():
-    """An instance whose keys reach two candidates merges them.
+def test_models_differing_only_in_a_bracket_are_not_grouped():
+    """The mirror image of the shared-fragment problem.
 
-    "Foo cells variant X" and "Foo cells" are two candidates until an instance
-    named "Foo cells (variant X)" arrives, whose whole name matches the first
-    and whose name outside the brackets matches the second.
+    Stripping the brackets leaves a name that is the same for models the
+    bracket is the only thing between. Measured on DisMech bfd0a8f, that key
+    alone joined 44 of the 88 multi-instance candidates -- two Alpk3 lines
+    differing by strain and laboratory, one Cbg knockout from two papers, a
+    Cdh11 null read out in calvaria and in cardiac valves -- every one wrongly.
     """
-    names = [
-        "Foo cells variant X",
-        "Foo cells",
-        "Foo cells (variant X)",
-    ]
+    candidates = group(
+        [
+            instance("Cbg knockout mouse (Petersen 2006)"),
+            instance("Cbg knockout mouse (Richard 2010)", entry="Other"),
+            instance("Primary keratinocytes (human)", entry="Third"),
+            instance("Primary keratinocytes (mouse)", entry="Fourth"),
+        ]
+    )
+    assert len(candidates) == 4
+
+
+def test_instances_of_one_model_in_two_entries_are_still_grouped():
+    """What grouping is for: DisMech curates a model once per disease."""
+    candidates = group(
+        [
+            instance("KeratinoSens", entry="Contact_Dermatitis"),
+            instance("KeratinoSens", entry="Asthma"),
+        ]
+    )
+    assert len(candidates) == 1
+    assert len(candidates[0]["instances"]) == 2
+
+
+def test_grouping_does_not_depend_on_the_order_instances_arrive():
+    """An instance whose key reaches two candidates merges them."""
+    names = ["Foo cells", "Foo cells", "Foo cells"]
     instances = [instance(n, entry=f"E{i}") for i, n in enumerate(names)]
     first = group(instances)
     second = group(list(reversed(instances)))
@@ -189,10 +212,10 @@ def test_a_match_on_the_acronym_alone_is_reported_as_a_check(tmp_path):
     )
     index = registry_index(tmp_path)
     candidate = candidate_for("Something else (HCLAT)")
-    candidate["acronyms"] = {"humancelllineactivationtest"}
+    candidate["variants"] = {"humancelllineactivationtest"}
     filename, how = existing(candidate, index)
     assert filename == "h-clat.yaml"
-    assert how == "acronym, check"
+    assert how == "name variant, check"
 
 
 def test_a_registry_records_own_bracketed_fragment_is_also_only_a_check(tmp_path):
@@ -208,7 +231,7 @@ def test_a_registry_records_own_bracketed_fragment_is_also_only_a_check(tmp_path
     index = registry_index(tmp_path)
     filename, how = existing(candidate_for("U-SENS"), index)
     assert filename == "u-sens.yaml"
-    assert how == "registry acronym, check"
+    assert how == "registry name variant, check"
 
 
 @pytest.mark.parametrize("bad", ["a string", None, 42])

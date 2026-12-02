@@ -324,29 +324,40 @@ def informative_bracket(inner):
 
 
 def name_keys(name):
-    """Return (names, acronyms): the keys to match a model name on.
+    """Return (whole, variants): the keys to match a model name on.
 
-    The full name and the name outside any parentheses are names. A
-    parenthesised fragment is an acronym key only when it looks like a name at
-    all, and is kept apart because a match made on it alone is weaker: it is
-    reported for a curator to check rather than as a name the registry holds.
+    Only the whole name is firm. Everything else -- the name with its
+    parentheses stripped, and each parenthesised fragment that could be a name
+    -- is a variant: good enough to find a record with and to raise a question
+    with, never good enough to merge two models or to call a match settled.
+
+    Both kinds of variant turned out to merge real models, in mirror-image
+    ways. A bracketed fragment merged models that share a qualifier:
+    "(Nothobranchius furzeri)" made nine killifish models one candidate.
+    Stripping the brackets merged models that differ *only* in the bracket,
+    where the bracket carries the whole distinction: "Cbg knockout mouse
+    (Petersen 2006)" with "(Richard 2010)", "Cdh11 null mouse (calvaria)" with
+    "(cardiac valves)", two Alpk3 lines distinguished by strain and laboratory.
+    Measured on DisMech bfd0a8f, that key alone joined 44 of the 88
+    multi-instance candidates, every one of them wrongly.
+
+    What is left is exact names, which is what DisMech produces when it curates
+    the same model for a second disease, and is the other 44.
     """
-    names = {normalise(name)}
-    outside = normalise(re.sub(r"\([^)]*\)", "", name or ""))
-    if outside:
-        names.add(outside)
-    acronyms = set()
+    whole = {k for k in {normalise(name)} if len(k) > 2}
+    variants = set()
+    if outside := normalise(re.sub(r"\([^)]*\)", "", name or "")):
+        variants.add(outside)
     for inner in re.findall(r"\(([^)]*)\)", name or ""):
         if informative_bracket(inner) and (key := normalise(inner)):
-            acronyms.add(key)
-    names = {k for k in names if len(k) > 2}
-    return names, {k for k in acronyms if len(k) > 2} - names
+            variants.add(key)
+    return whole, {k for k in variants if len(k) > 2} - whole
 
 
 def keys_for(name):
-    """Return every comparison key for a model name, names and acronyms."""
-    names, acronyms = name_keys(name)
-    return names | acronyms
+    """Return every comparison key for a model name, whole and variants."""
+    whole, variants = name_keys(name)
+    return whole | variants
 
 
 # Words that say what kind of thing a method is rather than which method it is.
@@ -524,21 +535,19 @@ def harvest(files, crosswalk):
 def group(instances):
     """Group model instances into candidate NAMs, one per distinct model.
 
-    Instances are grouped on the name keys they share: the whole name, and the
-    name outside any parentheses. Grouping by name alone can be wrong in both
-    directions, so each candidate records the publications and slots of its
-    instances, and a candidate that spans several of either is a question for a
-    curator rather than an answer.
+    Instances are grouped on the whole name they share. Grouping by name alone
+    can be wrong in both directions, so each candidate records the publications
+    and slots of its instances, and a candidate that spans several of either is
+    a question for a curator rather than an answer.
 
-    **An acronym key is never grouped on.** A bracketed fragment is kept as a
-    weaker key for matching against the registry, where a hit is reported as a
-    check, but grouping on one merged models that share a qualifier rather than
-    a name: "(Nothobranchius furzeri)" alone made nine distinct killifish
-    models into a single candidate, and "(CRISPR/Cas9)" five. Across DisMech,
-    no acronym key equals any instance's name key, so grouping on them buys
-    nothing and costs that. An acronym shared between two candidates becomes a
-    question on both instead, which a curator can act on; a merge is invisible,
-    and the model it swallows is never imported.
+    **Only the whole name is grouped on.** A variant key -- the name with its
+    brackets stripped, or a bracketed fragment -- is kept for matching against
+    the registry, where a hit through one is reported as a check, and for
+    raising a question where two candidates share it. Neither kind may merge
+    two models, because both kinds did: a fragment merged models sharing a
+    qualifier, and stripping the brackets merged models whose brackets were the
+    only thing telling them apart. A question is visible and a curator can act
+    on it; a merge is invisible, and the model it swallows is never imported.
 
     Where an instance's keys reach two candidates, those candidates are merged,
     so the grouping does not depend on the order the instances arrive in.
@@ -546,7 +555,7 @@ def group(instances):
     candidates, by_key = [], {}
     for instance in sorted(instances, key=lambda i: (i["name"], i["entry"])):
         if instance["named"]:
-            names, acronyms = name_keys(instance["name"])
+            whole, variants = name_keys(instance["name"])
             tokens = tokens_for(instance["name"])
         else:
             # A model DisMech gives no name is its own candidate. Grouping on
@@ -554,10 +563,10 @@ def group(instances):
             # in the knowledge base became a single candidate spanning slots
             # and entries, which could then be matched against the registry as
             # though it were one NAM.
-            names = {f"{instance['entry']}:{instance['slot']}:{instance['index']}"}
-            acronyms, tokens = set(), set()
+            whole = {f"{instance['entry']}:{instance['slot']}:{instance['index']}"}
+            variants, tokens = set(), set()
         reached = []
-        for key in sorted(names):
+        for key in sorted(whole):
             candidate = by_key.get(key)
             if candidate is not None and candidate not in reached:
                 reached.append(candidate)
@@ -566,8 +575,8 @@ def group(instances):
             found = {
                 "name": instance["name"],
                 "keys": set(),
-                "names": set(),
-                "acronyms": set(),
+                "whole": set(),
+                "variants": set(),
                 "tokens": set(),
                 "instances": [],
                 "publications": set(),
@@ -577,8 +586,8 @@ def group(instances):
         for other in reached[1:]:
             for field in (
                 "keys",
-                "names",
-                "acronyms",
+                "whole",
+                "variants",
                 "tokens",
                 "publications",
                 "slots",
@@ -586,30 +595,31 @@ def group(instances):
                 found[field] |= other[field]
             found["instances"].extend(other["instances"])
             candidates.remove(other)
-        found["names"] |= names
-        found["acronyms"] |= acronyms
-        found["keys"] |= names | acronyms
+        found["whole"] |= whole
+        found["variants"] |= variants
+        found["keys"] |= whole | variants
         found["tokens"] |= tokens
         found["instances"].append(instance)
         found["slots"].add(instance["slot"])
         if instance["publication"]:
             found["publications"].add(str(instance["publication"]))
-        for key in found["names"]:
+        for key in found["whole"]:
             by_key[key] = found
     return candidates
 
 
-def acronym_overlaps(candidates):
-    """Return {candidate name: the other candidates sharing an acronym key}.
+def variant_overlaps(candidates):
+    """Return {candidate name: the other candidates sharing a variant key}.
 
-    What grouping on acronyms used to do silently, offered as a question
-    instead. Two candidates whose bracketed fragments agree may be one model
-    named two ways, or two models that share a species, a strain or a
-    protocol: the fragment cannot tell them apart, and a curator can.
+    What grouping on variants used to do silently, offered as a question
+    instead. Two candidates whose bracket-stripped names or bracketed fragments
+    agree may be one model named two ways, or two models that share a species,
+    a strain, a protocol, or a bracket that is the only thing between them: the
+    key cannot tell those apart, and a curator can.
     """
     holders = defaultdict(list)
     for candidate in candidates:
-        for key in candidate["acronyms"]:
+        for key in candidate["variants"]:
             holders[key].append(candidate)
     overlaps = defaultdict(set)
     for key, sharing in holders.items():
@@ -624,7 +634,7 @@ def acronym_overlaps(candidates):
 # --------------------------------------------------------------------------
 # What the registry already holds
 
-RegistryIndex = namedtuple("RegistryIndex", "keys acronyms token_sets references")
+RegistryIndex = namedtuple("RegistryIndex", "keys variants token_sets references")
 
 
 def registry_index(directory=None):
@@ -633,19 +643,20 @@ def registry_index(directory=None):
     The directory is an argument so that the index can be built over a few
     records in a test; it defaults to this repository's ``nams/``.
 
-    keys maps a normalised name, synonym or record id to the record's file, for
-    equality matching, and acronyms does the same for the fragments inside a
-    record's parentheses. The two are kept apart because a record is named
-    "U937 cell line activation (U-SENS) Test": matching DisMech's "U-SENS"
-    against that bracketed fragment is worth reporting but is not the firm
-    match that the whole name would be, and the distinction is only honest if
-    it holds on the registry's side of the comparison as well as DisMech's.
+    keys maps a record's whole name, synonym or id to its file, for equality
+    matching, and variants does the same for the weaker keys: the name with its
+    parentheses stripped, and each bracketed fragment. The two are kept apart
+    because a record is named "U937 cell line activation (U-SENS) Test", and
+    because another is named "Primary keratinocytes" where DisMech writes
+    "Primary keratinocytes (mouse)". Both are worth reporting and neither is
+    the firm match a whole name would be -- a distinction that is only honest
+    if it holds on the registry's side of the comparison as well as DisMech's.
 
     tokens pairs each record's distinguishing words with its file, for
     word-level matching. references maps a reference CURIE to the files citing
     it, which catches a model the registry holds under a quite different name.
     """
-    keys, acronyms, token_sets, references = {}, {}, [], defaultdict(set)
+    keys, variants, token_sets, references = {}, {}, [], defaultdict(set)
     for path in sorted(Path(directory or REPO / "nams").glob("*.yaml")):
         try:
             record = yaml.safe_load(path.read_text())
@@ -656,11 +667,11 @@ def registry_index(directory=None):
         model = record.get("model") or {}
         names = [model.get("id"), model.get("name"), *(record.get("synonyms") or [])]
         for name in filter(None, names):
-            name_set, acronym_set = name_keys(str(name))
-            for key in name_set:
+            whole_set, variant_set = name_keys(str(name))
+            for key in whole_set:
                 keys.setdefault(key, path.name)
-            for key in acronym_set:
-                acronyms.setdefault(key, path.name)
+            for key in variant_set:
+                variants.setdefault(key, path.name)
             if words := tokens_for(str(name)):
                 token_sets.append((words, path.name))
         for reference in model.get("references") or []:
@@ -676,32 +687,33 @@ def registry_index(directory=None):
                 continue
             for reference in statement.get("supporting_references") or []:
                 references[str(reference).lower()].add(path.name)
-    return RegistryIndex(keys, acronyms, token_sets, references)
+    return RegistryIndex(keys, variants, token_sets, references)
 
 
 def existing(candidate, index):
     """Return (file_or_None, how) for a registry record already covering this.
 
     Passes in order of firmness, stopping at the first hit. Only a whole name
-    on both sides, or equal distinguishing words, is firm. Anything involving a
-    bracketed fragment -- on either side of the comparison -- is reported as a
-    check, as is a containment or a shared publication.
+    on both sides, or equal distinguishing words, is firm. A match that needs a
+    variant key -- brackets stripped, or a bracketed fragment -- on either side
+    of the comparison is reported as a check, as is a containment or a shared
+    publication.
 
     The asymmetry matters because the two ways of being wrong do not cost the
     same. A missed match duplicates a record, and a reviewer sees it. A wrong
     firm match hides a NAM that should have been imported, and nobody sees it.
     """
-    for key in sorted(candidate["names"]):
+    for key in sorted(candidate["whole"]):
         if key in index.keys:
             return index.keys[key], "name"
-    for key in sorted(candidate["names"]):
-        if key in index.acronyms:
-            return index.acronyms[key], "registry acronym, check"
-    for key in sorted(candidate["acronyms"]):
+    for key in sorted(candidate["whole"]):
+        if key in index.variants:
+            return index.variants[key], "registry name variant, check"
+    for key in sorted(candidate["variants"]):
         if key in index.keys:
-            return index.keys[key], "acronym, check"
-        if key in index.acronyms:
-            return index.acronyms[key], "acronym both sides, check"
+            return index.keys[key], "name variant, check"
+        if key in index.variants:
+            return index.variants[key], "name variants both sides, check"
     partials = set()
     for words, filename in index.token_sets:
         match = token_match(candidate["tokens"], words)
@@ -760,6 +772,16 @@ def classify(candidate, crosswalk):
     ]
     values = {i["type_value"] for i in typed if i.get("type_value")}
     if not values:
+        # A slot may state the class for everything in it, whatever its type
+        # field says: animal_models is AnimalModel whether DisMech wrote
+        # "Knockout", "Transgenic" or nothing at all. Only where every instance
+        # sits in slots that agree, so that a candidate spanning two slots is
+        # not typed from one of them.
+        from_slots = {
+            crosswalk["slots"][slot].get("namo_type") for slot in candidate["slots"]
+        }
+        if len(from_slots) == 1 and (only := from_slots.pop()):
+            return only, "crosswalk slot default", questions
         if typed:
             questions.append(
                 "DisMech records no model type for this model, so the NAMO class "
@@ -789,7 +811,7 @@ def classify(candidate, crosswalk):
 def questions_for(candidate, crosswalk, overlaps_by_name=None):
     """Return every question a candidate raises, class questions included.
 
-    overlaps_by_name comes from acronym_overlaps() over the whole candidate
+    overlaps_by_name comes from variant_overlaps() over the whole candidate
     list, since whether a bracketed fragment is shared cannot be seen from one
     candidate.
     """
@@ -819,11 +841,12 @@ def questions_for(candidate, crosswalk, overlaps_by_name=None):
         )
     if overlaps:
         questions.append(
-            "Shares a bracketed fragment with "
+            "Shares a name variant with "
             + "; ".join(sorted(overlaps))
-            + ". Not grouped on it -- a fragment can be a second name for one "
-            "model or a qualifier two models share -- so say whether these are "
-            "the same NAM."
+            + ". Not grouped on it -- the same name without its brackets, or "
+            "the same bracketed fragment, can mean one model named two ways or "
+            "two models a bracket apart -- so say whether these are the same "
+            "NAM."
         )
     if re.search(r"\bmodels\b", candidate["name"], re.IGNORECASE):
         questions.append(
