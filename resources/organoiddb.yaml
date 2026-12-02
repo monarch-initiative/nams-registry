@@ -26,7 +26,7 @@ domain_areas:
 - single-cell analysis
 - anatomy and development
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/26
-activity_status: active
+activity_status: unknown
 license:
   id: http://www.inbirg.com/organoid_db/
   label: Copyright Intelligent Bioinformatics Research Group, Chongqing Medical
