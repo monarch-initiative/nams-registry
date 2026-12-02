@@ -45,6 +45,7 @@ from pathlib import Path
 
 from nams_registry.dismech_models import (
     CROSSWALK,
+    acronym_overlaps,
     dismech_files,
     group,
     harvest,
@@ -58,12 +59,13 @@ from nams_registry.dismech_models import existing as existing_record
 # Output
 
 
-def rows(candidates, crosswalk, keys, token_sets, references):
+def rows(candidates, crosswalk, index):
     """Return one row per candidate, with its class, overlap and questions."""
     out = []
+    overlaps = acronym_overlaps(candidates)
     for candidate in sorted(candidates, key=lambda c: c["name"].lower()):
-        namo_type, source, questions = questions_for(candidate, crosswalk)
-        record, how = existing_record(candidate, keys, token_sets, references)
+        namo_type, source, questions = questions_for(candidate, crosswalk, overlaps)
+        record, how = existing_record(candidate, index)
         out.append(
             {
                 "name": candidate["name"],
@@ -197,8 +199,7 @@ def main():
     files, provenance = dismech_files(crosswalk, entries, args.all)
     instances, unmapped = harvest(files, crosswalk)
     candidates = group(instances)
-    keys, token_sets, references = registry_index()
-    inventory = rows(candidates, crosswalk, keys, token_sets, references)
+    inventory = rows(candidates, crosswalk, registry_index())
 
     with contextlib.ExitStack() as stack:
         out = stack.enter_context(args.out.open("w")) if args.out else sys.stdout

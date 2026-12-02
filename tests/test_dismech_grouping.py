@@ -10,11 +10,11 @@ review of #151 found, each kept so that it stays fixed. They run offline.
 import pytest
 
 from nams_registry.dismech_models import (
+    acronym_overlaps,
     existing,
     group,
     informative_bracket,
     keys_for,
-    name_keys,
     registry_index,
 )
 
@@ -103,30 +103,112 @@ def test_a_nameless_model_is_its_own_candidate():
     ]
 
 
+def candidate_for(name):
+    """One candidate, as group() builds it from a single instance."""
+    return group([instance(name)])[0]
+
+
+def test_what_is_certainly_not_a_name_is_not_a_key():
+    """Species, guideline references and bare guideline numbers."""
+    for qualifier in ("human", "mouse", "OECD TG 442E", "442E", "ISO 10993"):
+        assert informative_bracket(qualifier) is False, qualifier
+
+
+def test_a_bracketed_fragment_may_be_a_second_name():
+    """Not only single-word acronyms.
+
+    The registry holds "Interleukin-8 Reporter Gene Assay (IL-8 Luc assay)",
+    and DisMech writes "IL-8 Luc assay", so that fragment is how the two meet.
+    Requiring one capitalised word lost the match and still admitted
+    "(iPSC-derived)", which is why judging the text was abandoned in favour of
+    never grouping on a fragment at all.
+    """
+    for name in ("h-CLAT", "U-SENS", "MMA-6MWP", "IL-8 Luc assay"):
+        assert informative_bracket(name) is True, name
+
+
+def test_models_sharing_a_bracketed_qualifier_are_not_grouped():
+    """Nine distinct killifish models, one bracketed species name.
+
+    Measured on DisMech bfd0a8f: grouping on acronym keys made these one
+    candidate, and "(CRISPR/Cas9)" five more. No acronym key in DisMech equals
+    any instance's name key, so grouping on them only ever merged.
+    """
+    candidates = group(
+        [
+            instance("APRT heterozygous turquoise killifish (Nothobranchius furzeri)"),
+            instance(
+                "Aged killifish telencephalon stab-wound injury "
+                "(Nothobranchius furzeri)",
+                entry="Other",
+            ),
+            instance("Cnga1 knockout mouse (CRISPR/Cas9)", entry="Third"),
+            instance("FBN1 C-terminal truncation rabbit (CRISPR/Cas9)", entry="Fourth"),
+        ]
+    )
+    assert len(candidates) == 4
+
+
+def test_a_shared_bracketed_fragment_becomes_a_question_on_both():
+    """What grouping on it used to do silently, asked instead."""
+    candidates = group(
+        [
+            instance("Cnga1 knockout mouse (CRISPR/Cas9)"),
+            instance("FBN1 truncation rabbit (CRISPR/Cas9)", entry="Other"),
+        ]
+    )
+    overlaps = acronym_overlaps(candidates)
+    assert len(overlaps) == 2
+    for name, others in overlaps.items():
+        assert any("crisprcas9" in other for other in others), name
+
+
+def test_grouping_does_not_depend_on_the_order_instances_arrive():
+    """An instance whose keys reach two candidates merges them.
+
+    "Foo cells variant X" and "Foo cells" are two candidates until an instance
+    named "Foo cells (variant X)" arrives, whose whole name matches the first
+    and whose name outside the brackets matches the second.
+    """
+    names = [
+        "Foo cells variant X",
+        "Foo cells",
+        "Foo cells (variant X)",
+    ]
+    instances = [instance(n, entry=f"E{i}") for i, n in enumerate(names)]
+    first = group(instances)
+    second = group(list(reversed(instances)))
+    assert len(first) == len(second) == 1
+    assert len(first[0]["instances"]) == 3
+
+
 def test_a_match_on_the_acronym_alone_is_reported_as_a_check(tmp_path):
     """Right most of the time, and a wrong firm match hides a NAM."""
     (tmp_path / "h-clat.yaml").write_text(
         "model:\n  id: h-clat\n  name: Human Cell Line Activation Test\n"
     )
-    keys, token_sets, references = registry_index(tmp_path)
-    candidate = {
-        "name": "Something else (Human Cell Line Activation Test)",
-        **dict(
-            zip(
-                ("names", "acronyms"),
-                name_keys("Something else (Human Cell Line Activation Test)"),
-                strict=True,
-            )
-        ),
-        "keys": keys_for("Something else (Human Cell Line Activation Test)"),
-        "tokens": set(),
-        "publications": set(),
-        "instances": [],
-        "slots": set(),
-    }
-    filename, how = existing(candidate, keys, token_sets, references)
+    index = registry_index(tmp_path)
+    candidate = candidate_for("Something else (HCLAT)")
+    candidate["acronyms"] = {"humancelllineactivationtest"}
+    filename, how = existing(candidate, index)
     assert filename == "h-clat.yaml"
     assert how == "acronym, check"
+
+
+def test_a_registry_records_own_bracketed_fragment_is_also_only_a_check(tmp_path):
+    """The firm/check split has to hold on the registry's side too.
+
+    The record is named "U937 cell line activation (U-SENS) Test", so DisMech's
+    "U-SENS" meets it through a bracketed fragment. Worth reporting, not firm.
+    """
+    (tmp_path / "u-sens.yaml").write_text(
+        "model:\n  id: u937-cell-line-activation-u-sens-test\n"
+        "  name: U937 cell line activation (U-SENS) Test\n"
+    )
+    index = registry_index(tmp_path)
+    filename, how = existing(candidate_for("U-SENS"), index)
+    assert filename == "u-sens.yaml"
+    assert how == "registry acronym, check"
 
 
 @pytest.mark.parametrize("bad", ["a string", None, 42])
@@ -135,5 +217,4 @@ def test_a_record_the_schema_would_reject_does_not_abort_the_inventory(tmp_path,
     (tmp_path / "broken.yaml").write_text(
         f"model:\n  id: broken\n  name: Broken\napplications:\n- {bad}\n"
     )
-    keys, _, _ = registry_index(tmp_path)
-    assert "broken" in keys
+    assert "broken" in registry_index(tmp_path).keys
