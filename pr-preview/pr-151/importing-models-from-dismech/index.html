@@ -305,10 +305,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#the-name-keys">
+<a class="md-nav__link" href="#why-a-bracketed-fragment-is-never-grouped-on">
 <span class="md-ellipsis">
       
-        The name keys
+        Why a bracketed fragment is never grouped on
       
     </span>
 </a>
@@ -326,10 +326,10 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#what-the-inventory-never-decides">
+<a class="md-nav__link" href="#the-questions-the-inventory-raises">
 <span class="md-ellipsis">
       
-        What the inventory never decides
+        The questions the inventory raises
       
     </span>
 </a>
@@ -342,6 +342,19 @@
       
     </span>
 </a>
+<nav aria-label="Running it" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-dismech-is-read">
+<span class="md-ellipsis">
+      
+        Which DisMech is read
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#then-what">
@@ -460,10 +473,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#the-name-keys">
+<a class="md-nav__link" href="#why-a-bracketed-fragment-is-never-grouped-on">
 <span class="md-ellipsis">
       
-        The name keys
+        Why a bracketed fragment is never grouped on
       
     </span>
 </a>
@@ -481,10 +494,10 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#what-the-inventory-never-decides">
+<a class="md-nav__link" href="#the-questions-the-inventory-raises">
 <span class="md-ellipsis">
       
-        What the inventory never decides
+        The questions the inventory raises
       
     </span>
 </a>
@@ -497,6 +510,19 @@
       
     </span>
 </a>
+<nav aria-label="Running it" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-dismech-is-read">
+<span class="md-ellipsis">
+      
+        Which DisMech is read
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#then-what">
@@ -529,6 +555,9 @@ what was deliberately left open.</p>
 <p>The mapping itself — which DisMech type becomes which NAMO class, which field
 feeds which — is <code>conf/dismech_model_crosswalk.yaml</code>, and changing it is a
 change to that file rather than to a script.</p>
+<p>Every count on this page was measured at DisMech <code>f153783</code>, the commit
+<code>pyproject.toml</code> pins, on 2 December 2026. They will drift as DisMech is
+curated: re-run the inventory rather than trusting them.</p>
 <h2 id="where-models-come-from">Where models come from</h2>
 <p>Models are <strong>not</strong> read from the pathograph. They are read from three
 top-level list slots on a DisMech entry:</p>
@@ -560,8 +589,7 @@ other way: a DisMech model may carry <code>modeled_mechanisms</code>, a
 fidelity, model scale and typed divergences. This registry has no slot for any
 of that yet (<a href="https://github.com/monarch-initiative/nams-registry/issues/110">#110</a>),
 so a candidate carrying one is flagged rather than quietly flattened.</p>
-<p>Both disease entries and mechanism modules are read. As of DisMech
-<code>bfd0a8f</code> (2 December 2026):</p>
+<p>Both disease entries and mechanism modules are read:</p>
 <table>
 <thead>
 <tr>
@@ -573,27 +601,27 @@ so a candidate carrying one is flagged rather than quietly flattened.</p>
 <tbody>
 <tr>
 <td><code>kb/disorders</code></td>
-<td>4,278</td>
-<td>5,334 — 3,683 animal, 1,525 experimental, 126 computational</td>
+<td>4,253</td>
+<td>5,299 — 3,652 animal, 1,521 experimental, 126 computational</td>
 </tr>
 <tr>
 <td><code>kb/modules</code></td>
-<td>245</td>
+<td>244</td>
 <td>89 — 29 experimental, 36 computational, 24 animal</td>
 </tr>
 </tbody>
 </table>
-<p>Modules are 1.6% of the supply but a fifth of the computational models, so they
+<p>Modules are 1.7% of the supply but a fifth of the computational models, so they
 are worth reading even though the disease entries dominate.</p>
 <h2 id="the-three-passes">The three passes</h2>
 <p>Collection is not disease-at-a-time. Nothing is compared while DisMech is being
 read; the comparisons happen afterwards, over everything at once.</p>
 <pre class="mermaid"><code>flowchart TD
-    A[Pass 1: harvest&lt;br/&gt;one file at a time] --&gt; B[5,423 model instances&lt;br/&gt;flat list, nothing grouped]
+    A[Pass 1: harvest&lt;br/&gt;one file at a time] --&gt; B[5,388 model instances&lt;br/&gt;flat list, nothing grouped]
     B --&gt; C[Pass 2: group&lt;br/&gt;all instances at once]
     C --&gt; D[5,274 candidate NAMs]
     D --&gt; E[Pass 3: compare&lt;br/&gt;one candidate at a time]
-    E --&gt; F[43 already held&lt;br/&gt;5,231 not in the registry]</code></pre>
+    E --&gt; F[44 matched a record&lt;br/&gt;5,230 not in the registry]</code></pre>
 <h3 id="pass-1-harvest">Pass 1 — harvest</h3>
 <p>For each file in <code>kb/disorders/</code> and <code>kb/modules/</code>, for each of the three slots
 the crosswalk marks <code>in_scope</code>, for each model in that slot: record the entry,
@@ -607,50 +635,60 @@ question instead of disappearing.</p>
 <p>DisMech curates a model once per disease that uses it, so the same model appears
 in several entries. An instance is therefore not yet a NAM, and grouping comes
 before anything else.</p>
-<p>Instances are sorted by name and entry — for determinism, not because order
-carries meaning — and each one either joins an existing candidate or starts a
-new one.</p>
 <pre class="mermaid"><code>flowchart TD
     A[a model instance] --&gt; B{does DisMech&lt;br/&gt;give it a name?}
     B -- no --&gt; C["its own candidate, keyed&lt;br/&gt;entry:slot:index"]
-    B -- yes --&gt; D[derive its name keys]
-    D --&gt; E{any key already&lt;br/&gt;belongs to a candidate?}
-    E -- yes --&gt; F[join that candidate;&lt;br/&gt;its keys join too]
-    E -- no --&gt; G[start a new candidate]</code></pre>
+    B -- yes --&gt; D["name keys:&lt;br/&gt;the whole name, and the&lt;br/&gt;name outside any parentheses"]
+    D --&gt; E{do those keys reach&lt;br/&gt;an existing candidate?}
+    E -- "one" --&gt; F[join it]
+    E -- "two" --&gt; G[join the first&lt;br/&gt;and merge the second into it]
+    E -- none --&gt; H[start a new candidate]</code></pre>
 <p>Grouping is decided on <strong>names alone</strong>. The DisMech type, the slot, the
-publication and the description play no part in it — they become questions
-instead, which is the next section.</p>
-<h3 id="the-name-keys">The name keys</h3>
+publication and the description play no part in it; where they disagree inside
+a candidate, that becomes a question.</p>
+<p>Where an instance's keys reach two candidates they are merged, so grouping does
+not depend on the order instances arrive in.</p>
+<h3 id="why-a-bracketed-fragment-is-never-grouped-on">Why a bracketed fragment is never grouped on</h3>
+<p>A name's parentheses often hold a second name for the same method —
+<code>(h-CLAT)</code>, or the registry's own "Interleukin-8 Reporter Gene Assay <strong>(IL-8
+Luc assay)</strong>". They just as often hold a qualifier that unrelated models share:
+a species, a guideline, a mouse strain, a Cre driver, a protocol.</p>
 <pre class="mermaid"><code>flowchart TD
-    A["Human Cell Line Activation Test (h-CLAT)"] --&gt; B[name keys: firm]
-    A --&gt; C[acronym keys: weaker]
-    B --&gt; D["the whole name, normalised&lt;br/&gt;humancelllineactivationtesthclat"]
-    B --&gt; E["the name outside parentheses&lt;br/&gt;humancelllineactivationtest"]
-    C --&gt; F{is the bracketed&lt;br/&gt;fragment name-like?}
-    F -- "a species: human, mouse" --&gt; G[not a key]
-    F -- "a guideline: OECD, TG, ISO" --&gt; G
-    F -- "a bare number: 442E, 3" --&gt; G
-    F -- anything else --&gt; H["hclat"]</code></pre>
+    A["Human Cell Line Activation Test (h-CLAT)"] --&gt; B["name keys&lt;br/&gt;used for grouping and firm matches"]
+    A --&gt; C["acronym keys&lt;br/&gt;never used for grouping"]
+    B --&gt; D["humancelllineactivationtesthclat&lt;br/&gt;humancelllineactivationtest"]
+    C --&gt; E{"certainly not a name?&lt;br/&gt;a species, a guideline,&lt;br/&gt;a bare number"}
+    E -- yes --&gt; F[discarded]
+    E -- no --&gt; G["hclat — matches the registry&lt;br/&gt;as a check, and raises a&lt;br/&gt;question where shared"]</code></pre>
+<p>Nothing in the text separates a second name from a qualifier reliably. "IL-8
+Luc assay" is three words with capitals and a digit; so is "2D monolayer
+culture". So the filter removes only what is certainly not a name, and the
+safety is structural instead: a fragment cannot merge two models, and a
+registry match made through one is reported as a check.</p>
+<p>That matters because grouping on fragments merged real models. <code>(Nothobranchius
+furzeri)</code> alone made <strong>nine distinct killifish models</strong> into one candidate —
+an aging epigenome, a kidney marrow, a stab-wound injury, an APRT heterozygote
+— and <code>(CRISPR/Cas9)</code> merged five more. Across DisMech <strong>no acronym key equals
+any instance's name key</strong>, so grouping on them never once joined two namings of
+the same model. It only ever merged, and a merged candidate is reported under
+one name: the others are invisible, and nobody imports them.</p>
+<p>Where two candidates do share a fragment, both are asked about it instead. That
+is 55 candidates.</p>
 <p>Normalising a name drops case, punctuation, accents and trademark marks, and
 spells out Greek letters, so <code>α-Sens®</code> and <code>alpha-sens</code> are one key. Keys are
 compared only for equality, never as substrings: searching for "SARA" inside
 other names finds a tumour organoid, and "lymph node" finds a hyaluronan
 organoid, so substring matching invents duplicates.</p>
-<p>Two properties of this are worth holding in mind when reading a candidate list.</p>
-<p><strong>Grouping is transitive.</strong> A candidate keeps the union of its instances' keys,
-so if A shares a key with B and B shares a different key with C, all three
-become one candidate. A bad key is therefore expensive: keying on <code>(OECD TG
-442E)</code> once merged h-CLAT with U-SENS, and the merged candidate then matched the
-h-CLAT record firmly, so U-SENS vanished from the list of NAMs to import. That
-is why a bracketed fragment has to look like a name.</p>
 <p><strong>A nameless model stands alone.</strong> With no name there is nothing to group or
 match on, so each is its own candidate and carries a question asking for a name
 from its description. There are 420 of them.</p>
 <h3 id="pass-3-compare-each-candidate-with-the-registry">Pass 3 — compare each candidate with the registry</h3>
-<p>The records in <code>nams/</code> are indexed once: every record id, name and synonym
-becomes a key; each name's distinguishing words become a token set; every
-reference CURIE maps to the records citing it, which catches a NAM the registry
-holds under a quite different name.</p>
+<p>The records in <code>nams/</code> are indexed once. Each record's id, name and synonyms
+give <em>name</em> keys; the fragments inside their parentheses give <em>acronym</em> keys,
+kept apart for the same reason as on the DisMech side; each name's
+distinguishing words give a token set; and every reference CURIE maps to the
+records citing it, which catches a NAM the registry holds under a quite
+different name.</p>
 <p>Each candidate is then tested in order of firmness, stopping at the first hit:</p>
 <table>
 <thead>
@@ -659,102 +697,146 @@ holds under a quite different name.</p>
 <th>Test</th>
 <th>Reported as</th>
 <th>Firm?</th>
+<th>Count</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>a name key is in the index</td>
+<td>name key ↔ registry name</td>
 <td><code>name</code></td>
 <td>yes</td>
+<td>6</td>
 </tr>
 <tr>
 <td>2</td>
-<td>an acronym key is in the index</td>
-<td><code>acronym, check</code></td>
+<td>name key ↔ registry's bracketed fragment</td>
+<td><code>registry acronym, check</code></td>
 <td>no</td>
+<td>3</td>
 </tr>
 <tr>
 <td>3</td>
-<td>the token sets are equal</td>
-<td><code>name</code></td>
-<td>yes</td>
+<td>bracketed fragment ↔ registry name</td>
+<td><code>acronym, check</code></td>
+<td>no</td>
+<td>1</td>
 </tr>
 <tr>
 <td>4</td>
-<td>one token set contains the other</td>
-<td><code>partial name, check</code></td>
+<td>bracketed fragment ↔ registry's bracketed fragment</td>
+<td><code>acronym both sides, check</code></td>
 <td>no</td>
+<td>2</td>
 </tr>
 <tr>
 <td>5</td>
-<td>a cited publication matches a record's reference</td>
-<td><code>publication only, check</code></td>
-<td>no</td>
+<td>the token sets are equal</td>
+<td><code>name</code></td>
+<td>yes</td>
+<td>0</td>
 </tr>
 <tr>
 <td>6</td>
+<td>one token set contains the other</td>
+<td><code>partial name, check</code></td>
+<td>no</td>
+<td>32</td>
+</tr>
+<tr>
+<td>7</td>
+<td>a cited publication matches a record's reference</td>
+<td><code>publication only, check</code></td>
+<td>no</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
 <td>nothing matched</td>
 <td>—</td>
-<td>new candidate</td>
+<td>—</td>
+<td>5,230</td>
 </tr>
 </tbody>
 </table>
-<p>Only an exact name or equal distinguishing words are treated as settled.
-Everything else is reported for a curator to confirm, because the two ways of
-being wrong do not cost the same: a missed match duplicates a record, which a
-reviewer will see, while a wrong match hides a NAM that should have been
-imported, which nobody will see. Of 5,274 candidates, 43 matched a record and
-3 of those by an acronym alone.</p>
+<p>Only a whole name on both sides, or equal distinguishing words, is treated as
+settled — <strong>6 of 5,274 candidates</strong>. Everything else is reported for a curator
+to confirm, because the two ways of being wrong do not cost the same: a missed
+match duplicates a record, which a reviewer sees, while a wrong match hides a
+NAM that should have been imported, which nobody sees.</p>
 <p>Word-level matching exists because whole-string keys miss real overlaps — the
 registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
 name's distinguishing words are compared with the kind-of-thing words (<code>test</code>,
 <code>method</code>, <code>assay</code>, <code>model</code>, <code>system</code>, <code>in vitro</code>) dropped.</p>
-<h2 id="what-the-inventory-never-decides">What the inventory never decides</h2>
-<p>Each of these becomes a question against the candidate, in the <code>questions</code>
-column of the TSV or a list in the markdown report.</p>
+<h2 id="the-questions-the-inventory-raises">The questions the inventory raises</h2>
+<p>Each of these is attached to the candidate, in the <code>questions</code> column of the
+TSV and as a list in the markdown report. The inventory decides none of them.</p>
 <ul>
-<li><strong>Granularity.</strong> One record per NAM, however many endpoints it has. Where
-  instances grouped across entries cite different papers, they may be different
-  models sharing a name or one model with several papers. As of <code>bfd0a8f</code>, 72
-  candidates span more than one entry and 31 of those cite more than one paper.</li>
-<li><strong>A candidate spanning two slots.</strong> Two currently span <code>animal_models</code> and
-  <code>experimental_models</code>, which is either a DisMech inconsistency or a genuinely
-  dual system.</li>
-<li><strong>Whether an animal model belongs here at all.</strong> The <code>animal_models</code> slot
-  holds regulatory test methods, which this registry collects as NAM-adjacent,
-  alongside disease-mechanism models. The two cannot be told apart from the
-  data, so every animal candidate is referred to a curator.</li>
-<li><strong>A NAMO class the crosswalk cannot derive.</strong> DisMech's <code>namo_type</code>, where
-  populated, states the class directly and wins. Otherwise the type enums are
-  mapped through the crosswalk, and a type with no rule — or one NAMO has no
-  class for, such as an ex vivo tissue — is never guessed: the candidate is
-  drafted with no <code>model.type</code>, which the schema permits.</li>
+<li><strong>Instances citing different papers</strong>: they may be different models sharing a
+  name, or one model with several papers. 62 candidates span more than one
+  DisMech entry and 20 of those cite more than one paper.</li>
+<li><strong>No publication on any instance.</strong></li>
+<li><strong>No name</strong>, so the candidate was not grouped with anything.</li>
+<li><strong>A bracketed fragment shared with another candidate</strong>, which may be a second
+  name for one model or a qualifier two models share.</li>
+<li><strong>One name, instances in two slots</strong>: either DisMech types the same model two
+  ways or they are two models sharing a name. None at <code>f153783</code>; there were two
+  a day later.</li>
 <li><strong>A plural name</strong>, which may be a group of models rather than one NAM.</li>
-<li><strong>Every quote.</strong> A DisMech evidence snippet is a lead, not proof. It is
-  re-verified against <code>references_cache/</code> before it enters a record, which
-  <code>just check-snippets --strict</code> then enforces.</li>
+<li><strong>An <code>animal_models</code> instance</strong>, because the slot holds regulatory test
+  methods, which this registry collects as NAM-adjacent, alongside
+  disease-mechanism models, and the two cannot be told apart from the data.</li>
+<li><strong>A <code>ModelMechanismLink</code></strong>, which no registry slot holds.</li>
+<li><strong>The NAMO class</strong>, where the crosswalk cannot derive one. DisMech's
+  <code>namo_type</code>, where populated, states the class directly and wins. Otherwise
+  the type enums are mapped through the crosswalk, and a type with no rule —
+  or one NAMO has no class for, such as an ex vivo tissue — is never guessed:
+  the inventory reports no class, and a record drafted from it would carry no
+  <code>model.type</code>, which the schema permits.</li>
+<li><strong>Instances disagreeing on the DisMech type</strong>, or declaring more than one
+  <code>namo_type</code>.</li>
 </ul>
+<p><code>animal_models</code> is deliberately exempt from the class questions. Its type field
+is <code>category</code>, which is free text rather than an enum: 3,331 of 3,652 animal
+instances leave it empty and the rest spell it as they please — <code>Knockout</code>,
+<code>KNOCKOUT</code>, <code>Genetic</code>, <code>Transgenic</code>. Looking it up would have asked a curator
+to write a crosswalk rule against each of some 3,600 candidates, for rules
+nobody intends to write.</p>
+<p>Two things a curator has to do that the inventory does not ask about, because
+they belong to drafting rather than to collection: re-verify every DisMech
+evidence snippet against <code>references_cache/</code> before it enters a record, which
+<code>just check-snippets --strict</code> then enforces, and decide the granularity of a
+candidate that looks like a protocol variant rather than its own system.</p>
 <h2 id="running-it">Running it</h2>
 <div class="highlight"><pre><span></span><code>just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>Contact_Dermatitis<span class="w">          </span><span class="c1"># one entry</span>
 just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>Contact_Dermatitis<span class="w"> </span>Psoriasis
 just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--all<span class="w"> </span>--format<span class="w"> </span>tsv<span class="w"> </span>--out<span class="w"> </span>candidates.tsv
 </code></pre></div>
-<p>Without <code>--out</code> the report goes to standard output. The markdown report carries
-the candidate table, the questions and any unmapped DisMech fields; the TSV
-carries one row per candidate with the entries and slots it was grouped from,
-its publications, whether its instances carry evidence, any existing record and
-how it matched.</p>
-<p>DisMech's knowledge base is never copied into this registry. It is read from
-<code>DISMECH_DIR</code> if that is set, else from <code>dismech</code> beside this repository — the
-usual case, which needs no configuration and caches nothing — and only failing
-both from GitHub, at the commit <code>pyproject.toml</code> pins. A named entry is then
-fetched as the single file it is, and the repository is downloaded only for
-<code>--all</code>.</p>
+<p>Without <code>--out</code> the report goes to standard output and is not saved. The
+markdown report carries the candidate table, the questions and any unmapped
+DisMech fields; the TSV carries one row per candidate with the entries and
+slots it was grouped from, its publications, whether its instances carry
+evidence, any existing record and how it matched.</p>
+<h3 id="which-dismech-is-read">Which DisMech is read</h3>
+<p>Never a copy inside this registry. In order:</p>
+<ol>
+<li><code>DISMECH_DIR</code>, if set — a checkout, read in place, nothing cached.</li>
+<li><code>dismech</code> beside this repository — the same, and the usual case, needing
+   no configuration at all.</li>
+<li>GitHub, only when neither exists, at the commit <code>pyproject.toml</code> pins or at
+   <code>DISMECH_REF</code>.</li>
+</ol>
+<p>On the third path a named entry is fetched as the single file it is, a few
+hundred kilobytes. The repository tarball — some 300 MB — is downloaded for
+<code>--all</code>, and also when a named entry cannot be fetched directly: a name that is
+not a plain filename stem, or one GitHub answers with 404. A misspelled entry
+name on a machine with no checkout therefore costs a large download before the
+name is reported as missing. Either way the result is cached under
+<code>cache/dismech/&lt;commit&gt;/</code>, which is not committed.</p>
 <p>The inventory warns when the DisMech it reads is not the commit the crosswalk
 was checked against, because an entry curated since then may hold enum values
-the crosswalk has not seen. They will show up as unmapped types rather than as
-wrong classes.</p>
+the crosswalk has not seen. They show up as unmapped types rather than as wrong
+classes.</p>
 <h2 id="then-what">Then what</h2>
 <p>Import per entry, with a curator approving the candidate list before any record
 is written, never in bulk. The procedure and the first case are in
@@ -764,9 +846,6 @@ earlier imports were done by hand, in
 <a href="https://github.com/monarch-initiative/nams-registry/issues/122">#122</a>, and</p>
 <h1 id="119-is-worth-reading-for-what-close-attention-to-a-candidate-list-is-worth-it">119 is worth reading for what close attention to a candidate list is worth: it</h1>
 <p>reduced 18 DisMech listings to 8 models.</p>
-<p>The counts on this page were measured against DisMech <code>bfd0a8f</code> on 2 December
-2026 and will drift as DisMech is curated. Re-run the inventory rather than
-trusting them.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
