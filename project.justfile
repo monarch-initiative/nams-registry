@@ -97,7 +97,7 @@ nam-mining-registry-prompt slug:
 # The spec is templates/nam_mining_registry/<slug>.yaml; the nam-mining-registry
 # skill says how to write one. Writes research/<stem>-deep-research-<provider>.md
 # and its _artifacts/, with every reference checked against references_cache/.
-# Extra arguments go to the client, e.g. `-- --param max_iterations=8`.
+# Extra arguments go to the client, e.g. `--param max_iterations=8`.
 #
 # Refuses to run while the template, the spec or the vars script has uncommitted
 # changes, so the report's frontmatter (template path and every variable) can be
@@ -105,18 +105,38 @@ nam-mining-registry-prompt slug:
 #
 # Mine one paper for registry records, e.g. `just nam-mining-registry openscientist ringers_2026_3d_cell_painting`
 [group('research')]
-nam-mining-registry provider slug *args="":
+nam-mining-registry provider slug *args="": (_templated-research "NAM mining (registry)" "templates/nam_mining_registry.md" "templates/nam_mining_registry" "scripts/nam_mining_registry_vars.py" provider slug args)
+
+# Print the prompt `just nam-method-survey` would send for one method, and stop. Read it before paying for a run.
+[group('research')]
+nam-method-survey-prompt slug:
+  uv run --group research python scripts/nam_method_survey_vars.py {{slug}} --format prompt
+
+# A broad overview of one method across its literature: variants, how it changed
+# over time, who develops it, what it is used for, and which papers are worth
+# mining one at a time with `just nam-mining-registry`. The spec is
+# templates/nam_method_surveys/<slug>.yaml. Same wrapper, same refusals and same
+# output location as `just nam-mining-registry`.
+#
+# Survey one method's literature, e.g. `just nam-method-survey openscientist cell_painting`
+[group('research')]
+nam-method-survey provider slug *args="": (_templated-research "NAM method survey" "templates/nam_method_survey.md" "templates/nam_method_surveys" "scripts/nam_method_survey_vars.py" provider slug args)
+
+# The run shared by the templated research recipes above. `script` must accept
+# `<slug> --format stem` and `<slug> --format null`.
+[private]
+_templated-research label template specdir script provider slug args:
   #!/usr/bin/env bash
   set -euo pipefail
-  template=templates/nam_mining_registry.md
-  spec=templates/nam_mining_registry/{{slug}}.yaml
-  dirty=$(git status --porcelain -- "$template" "$spec" scripts/nam_mining_registry_vars.py)
+  template={{template}}
+  spec={{specdir}}/{{slug}}.yaml
+  dirty=$(git status --porcelain -- "$template" "$spec" {{script}})
   if [ -n "$dirty" ]; then
     echo "Commit these before a run, so the report can be traced to them:" >&2
     echo "$dirty" >&2
     exit 1
   fi
-  stem=$(uv run python scripts/nam_mining_registry_vars.py {{slug}} --format stem)
+  stem=$(uv run python {{script}} {{slug}} --format stem)
   output="research/$stem-deep-research-{{provider}}.md"
   if [ -e "$output" ] || [ -e "research/$stem-deep-research-{{provider}}_artifacts" ]; then
     echo "$output already exists. Reports are never overwritten; give the spec a new stem." >&2
@@ -126,12 +146,12 @@ nam-mining-registry provider slug *args="":
   # command substitution would drop the separators.
   vars_file=$(mktemp)
   trap 'rm -f "$vars_file"' EXIT
-  uv run python scripts/nam_mining_registry_vars.py {{slug}} --format null > "$vars_file"
+  uv run python {{script}} {{slug}} --format null > "$vars_file"
   var_args=()
   while IFS= read -r -d '' record; do
     var_args+=(--var "$record")
   done < "$vars_file"
-  echo "NAM mining (registry) {{slug}} ({{provider}}) -> $output"
+  echo "{{label}} {{slug}} ({{provider}}) -> $output"
   uv run --group research python -m nams_registry.deep_research \
     --template "$template" \
     "${var_args[@]}" \

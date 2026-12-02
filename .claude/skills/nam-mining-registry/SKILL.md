@@ -132,7 +132,7 @@ near-misses.
    It writes `research/<stem>-deep-research-<provider>.md` and its `_artifacts/`,
    and checks every reference against `references_cache/`. It refuses to
    overwrite a report; a second run needs a new `stem`. Extra arguments go to the
-   client after `--`, e.g. `-- --param max_iterations=8`.
+   client, e.g. `--param max_iterations=8`.
 8. **Write the records**, from the paper. See below.
 9. **Record** the outcome and push the branch. See below.
 
