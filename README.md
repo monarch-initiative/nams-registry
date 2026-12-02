@@ -25,8 +25,8 @@ A change is made to a record, to the schema, or to both:
 - **A resource record** describes a resource that may hold NAMs, in
   `resources/<id>.yaml`. Each resource has a review issue, labelled
   `resource-review`, where it is discussed; the registry browser links to
-  it. An example of a resource record is the US-hosted CAMERA database for
-  validated NAMs.
+  it. An example is [resources/camera.yaml](resources/camera.yaml), the NIH's
+  CAMERA database of validated NAMs.
 - **A NAM record** describes one NAM extracted from those resources, such
   as an organoid system, in `nams/<id>.yaml`. Its `model` is the NAM as an
   unmodified [NAMO](https://github.com/monarch-initiative/namo) model, whose
