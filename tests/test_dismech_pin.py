@@ -7,7 +7,13 @@ is not a wrong answer but no answer at all: the fallback dies. These run
 offline.
 """
 
-from nams_registry.dismech_models import pinned_ref, ref_from_requirement
+from nams_registry.dismech_models import (
+    CROSSWALK,
+    pinned_ref,
+    ref_from_requirement,
+    reusable,
+    yaml,
+)
 
 REQUIREMENT = (
     "dismech @ git+https://github.com/monarch-initiative/dismech"
@@ -65,3 +71,29 @@ def test_this_repository_has_a_readable_pin():
     ref = pinned_ref()
     assert len(ref) >= 7
     assert all(c in "0123456789abcdefABCDEF" for c in ref)
+
+
+def test_the_pin_is_the_commit_the_crosswalk_was_checked_against():
+    """The two state the same DisMech, or the inventory contradicts itself.
+
+    With no local checkout the inventory reads the pin, while the crosswalk's
+    `checked_against` says which commit its enum mappings were read from and
+    the counts in resources/dismech.yaml are quoted as of that same commit.
+    When they drift apart, CI reads one DisMech and the documentation
+    describes another. The inventory warns at run time; this fails the suite,
+    which is the earlier of the two.
+    """
+    crosswalk = yaml.safe_load(CROSSWALK.read_text())
+    assert pinned_ref().startswith(crosswalk["checked_against"])
+
+
+def test_a_moving_ref_is_not_reused_from_the_cache():
+    """A commit is immutable; a branch name is not.
+
+    A cache keyed on "main" would be read for ever as the commit it held the
+    day it was written, so only a commit-shaped ref may be reused.
+    """
+    assert reusable("f15378361f691976f07f0052a33fe29e7a5a3720") is True
+    assert reusable("e23ed98") is True
+    assert reusable("main") is False
+    assert reusable("v0.1.48") is False

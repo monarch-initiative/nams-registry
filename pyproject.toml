@@ -45,7 +45,13 @@ lint = [
 # Python >=3.12, which is this project's floor; it adds 18 packages to the
 # lockfile (matplotlib, seaborn, koza, duckdb and their dependencies).
 #
-# DisMech main at e23ed98 (2026-11-18). Its reference_snippet_audit takes the
+# DisMech main at f153783 (2026-12-01). Keep this in step with
+# `checked_against` in conf/dismech_model_crosswalk.yaml, which is the commit
+# the model crosswalk was read against and the one the model counts in
+# resources/dismech.yaml are quoted as of: the model inventory reads this pin
+# when there is no local checkout, and a test fails when the two disagree.
+#
+# Its reference_snippet_audit takes the
 # schema, the validator config and the cache directory as arguments, so it
 # audits this repository's records and references_cache/ unchanged. Its
 # deep_research_policy gates Biomni behind DISMECH_ENABLE_BIOMNI.
@@ -53,7 +59,7 @@ lint = [
 # deep-research-client is the same third-party client DisMech uses; DisMech
 # does not implement one, so it is required here rather than inherited.
 research = [
-    "dismech @ git+https://github.com/monarch-initiative/dismech@e23ed9889fe8e2e621879db5830e660d98f3c28f",
+    "dismech @ git+https://github.com/monarch-initiative/dismech@f15378361f691976f07f0052a33fe29e7a5a3720",
     "deep-research-client[terms,validation]>=0.2.14",
 ]
 

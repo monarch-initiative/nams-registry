@@ -115,6 +115,14 @@ def write_tsv(rows_, out):
         print("\t".join(values), file=out)
 
 
+def cell(value):
+    """Return a value safe to put in a markdown table cell.
+
+    A model name holding a "|" would otherwise shift every column after it.
+    """
+    return str(value or "").replace("|", r"\|")
+
+
 def write_md(rows_, out, provenance, unmapped):
     new = [r for r in rows_ if not r["existing_record"]]
     held = [r for r in rows_ if r["existing_record"]]
@@ -131,10 +139,12 @@ def write_md(rows_, out, provenance, unmapped):
     )
     print("|---|---|---|---|---|", file=out)
     for row in rows_:
+        matched = f" ({row['matched_by']})" if "check" in row["matched_by"] else ""
         print(
-            f"| {row['name']} | {row['instances']} | {', '.join(row['dismech_types']) or '--'} "
-            f"| {row['namo_type'] or '**none**'} | {row['existing_record'] or '--'}"
-            f"{' (' + row['matched_by'] + ')' if 'check' in row['matched_by'] else ''} |",
+            f"| {cell(row['name'])} | {row['instances']} "
+            f"| {cell(', '.join(row['dismech_types'])) or '--'} "
+            f"| {row['namo_type'] or '**none**'} "
+            f"| {cell(row['existing_record']) or '--'}{matched} |",
             file=out,
         )
     print("\n## Questions for a curator\n", file=out)

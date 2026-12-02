@@ -35,6 +35,13 @@ REPO = Path(__file__).resolve().parents[2]
 CROSSWALK = REPO / "conf/dismech_model_crosswalk.yaml"
 CACHE = REPO / "cache/dismech"
 KB_DIRS = ("kb/disorders", "kb/modules")
+
+# Inside cache/dismech/<ref>/: entries fetched one by one, the full unpack, and
+# the marker that says the unpack finished. The two must not share a tree; see
+# download_dismech.
+BY_NAME = "by-name"
+FULL = "full"
+COMPLETE = ".complete"
 TARBALL = "https://codeload.github.com/monarch-initiative/dismech/tar.gz/{ref}"
 RAW = "https://raw.githubusercontent.com/monarch-initiative/dismech/{ref}/{path}"
 
@@ -115,21 +122,43 @@ def head_of(root):
         return None
 
 
+def reusable(ref):
+    """Whether what was cached for ref can be trusted to still be ref.
+
+    A commit is immutable, so its cache never goes stale. A branch or tag name
+    moves, and a cache keyed on the name would be read for ever as though it
+    were the commit it held the day it was written. DISMECH_REF accepts either,
+    so anything that is not commit-shaped is fetched again every time.
+    """
+    return bool(re.fullmatch(r"[0-9a-fA-F]{7,40}", ref))
+
+
 def fetch_entry(ref, name):
     """Return a cached path for one named DisMech entry at ref, or None.
 
     One entry is one file of a few tens of kilobytes, which GitHub serves
     directly, so a named entry never needs the repository. Which of the model
-    slots' directories holds it is not known from the name, so both are tried;
-    a name that is in neither -- spelled differently, or cased differently --
-    returns None, and the caller falls back to the whole knowledge base rather
-    than reporting the entry as missing.
+    slots' directories holds it is not known from the name, so both are tried.
+
+    None means "ask for the whole knowledge base", and the caller falls back to
+    it rather than reporting the entry as missing. That covers a name GitHub
+    cannot serve as a filename at all: a name is only tried here when it is a
+    plain filename stem, because a space makes urlopen raise InvalidURL and a
+    non-ASCII character makes it raise UnicodeEncodeError, neither of which is
+    an HTTPError, so `just dismech-model-inventory "contact dermatitis"` used
+    to die in a traceback instead of falling back. The same check keeps "/" and
+    ".." out of the URL and out of the cache path.
     """
     stem = name.removesuffix(".yaml")
-    paths = [CACHE / ref / directory / f"{stem}.yaml" for directory in KB_DIRS]
-    for target in paths:
-        if target.is_file():
-            return target
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", stem) or stem.startswith("."):
+        return None
+    paths = [
+        CACHE / ref / BY_NAME / directory / f"{stem}.yaml" for directory in KB_DIRS
+    ]
+    if reusable(ref):
+        for target in paths:
+            if target.is_file():
+                return target
     for directory, target in zip(KB_DIRS, paths, strict=True):
         url = RAW.format(ref=ref, path=f"{directory}/{stem}.yaml")
         try:
@@ -152,28 +181,38 @@ def download_dismech(ref):
     The last resort, for ``--all`` or a name GitHub does not serve directly.
     Only the directories in KB_DIRS are unpacked: the whole of ``kb/`` is 401
     MB, of which ``kb/hypotheses`` alone is 95 MB that nothing here reads.
+
+    Files fetched one by one live apart from this unpack, under BY_NAME, and
+    completion is a marker file written last rather than the directories being
+    present. Sharing one tree did something worse than waste a download: a
+    by-name fetch left ``kb/disorders/`` holding a single entry, which this
+    function read as "already unpacked", so the next ``--all`` reported the
+    whole registry's worth of candidates from one file and said nothing.
     """
-    root = CACHE / ref
-    if all((root / directory).is_dir() for directory in KB_DIRS):
+    root = CACHE / ref / FULL
+    if (root / COMPLETE).is_file() and reusable(ref):
         return root
+    if root.exists():
+        shutil.rmtree(root)
     CACHE.mkdir(parents=True, exist_ok=True)
     archive = CACHE / f"{ref}.tar.gz"
     print(f"DisMech: downloading {ref[:7]} from GitHub", file=sys.stderr)
     urllib.request.urlretrieve(TARBALL.format(ref=ref), archive)
     unpacked = CACHE / f".unpack-{ref}"
-    with tarfile.open(archive) as tar:
-        prefix = tar.getnames()[0].split("/")[0]
-        wanted = tuple(f"{prefix}/{directory}/" for directory in KB_DIRS)
-        members = [m for m in tar.getmembers() if m.name.startswith(wanted)]
-        tar.extractall(unpacked, members=members, filter="data")
-    for directory in KB_DIRS:
-        target = root / directory
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if target.is_dir():
-            continue
-        (unpacked / prefix / directory).rename(target)
-    shutil.rmtree(unpacked)
-    archive.unlink()
+    try:
+        with tarfile.open(archive) as tar:
+            prefix = tar.getnames()[0].split("/")[0]
+            wanted = tuple(f"{prefix}/{directory}/" for directory in KB_DIRS)
+            members = [m for m in tar.getmembers() if m.name.startswith(wanted)]
+            tar.extractall(unpacked, members=members, filter="data")
+        for directory in KB_DIRS:
+            target = root / directory
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (unpacked / prefix / directory).rename(target)
+        (root / COMPLETE).write_text(f"{ref}\n")
+    finally:
+        shutil.rmtree(unpacked, ignore_errors=True)
+        archive.unlink(missing_ok=True)
     return root
 
 
@@ -211,6 +250,7 @@ def dismech_files(crosswalk, entries, want_all):
         provenance = f"local checkout {root} at {(head or 'unknown')[:7]}"
         return entry_files(root, entries, want_all), provenance
     ref = os.environ.get("DISMECH_REF") or pinned_ref()
+    warn_if_not_checked_against(f"GitHub at {ref[:7]}", ref, crosswalk)
     if not want_all:
         found = [(name, fetch_entry(ref, name)) for name in entries]
         missing = [name for name, path in found if path is None]
@@ -244,21 +284,51 @@ def normalise(text):
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
-def keys_for(name):
-    """Return the comparison keys a model name should be matched on.
+def informative_bracket(inner):
+    """Whether a parenthesised fragment is a name, or merely says something.
 
-    A DisMech name often carries its own acronym, as in "Human Cell Line
-    Activation Test (h-CLAT)". Both the full name and each parenthesised
-    fragment are keys, because the registry may hold either form.
+    A parenthesis often holds the method's acronym -- "(h-CLAT)" -- which is a
+    name and a good key. Just as often it holds something shared by models that
+    have nothing to do with each other: the species, a test-guideline
+    reference, a format. Keying on those merged "Primary keratinocytes (human)"
+    with "Primary hepatocytes (human)" into one candidate, and merged "h-CLAT
+    (OECD TG 442E)" with "U-SENS (OECD TG 442E)" -- which was then reported as
+    held by the h-CLAT record, so U-SENS vanished from the list of NAMs to
+    import. A silent wrong answer in the direction that loses work.
     """
-    keys = {normalise(name)}
-    for inner in re.findall(r"\(([^)]*)\)", name or ""):
-        if key := normalise(inner):
-            keys.add(key)
+    tokens = tokens_for(inner)
+    if not tokens or tokens & GUIDELINE_WORDS:
+        return False
+    return any(
+        token not in NOT_A_NAME and not re.fullmatch(r"\d+[a-z]?", token)
+        for token in tokens
+    )
+
+
+def name_keys(name):
+    """Return (names, acronyms): the keys to match a model name on.
+
+    The full name and the name outside any parentheses are names. A
+    parenthesised fragment is an acronym key only when it looks like a name at
+    all, and is kept apart because a match made on it alone is weaker: it is
+    reported for a curator to check rather than as a name the registry holds.
+    """
+    names = {normalise(name)}
     outside = normalise(re.sub(r"\([^)]*\)", "", name or ""))
     if outside:
-        keys.add(outside)
-    return {k for k in keys if len(k) > 2}
+        names.add(outside)
+    acronyms = set()
+    for inner in re.findall(r"\(([^)]*)\)", name or ""):
+        if informative_bracket(inner) and (key := normalise(inner)):
+            acronyms.add(key)
+    names = {k for k in names if len(k) > 2}
+    return names, {k for k in acronyms if len(k) > 2} - names
+
+
+def keys_for(name):
+    """Return every comparison key for a model name, names and acronyms."""
+    names, acronyms = name_keys(name)
+    return names | acronyms
 
 
 # Words that say what kind of thing a method is rather than which method it is.
@@ -287,6 +357,48 @@ GENERIC = {
     "vivo",
     "chemico",
     "silico",
+}
+
+# Words that can fill a parenthesis without naming the method: what the cells
+# came from, and which guideline the method is run under. See
+# informative_bracket.
+NOT_A_NAME = {
+    "human",
+    "humans",
+    "mouse",
+    "mice",
+    "murine",
+    "rat",
+    "rats",
+    "rabbit",
+    "guinea",
+    "pig",
+    "pigs",
+    "porcine",
+    "bovine",
+    "canine",
+    "dog",
+    "monkey",
+    "zebrafish",
+    "primary",
+    "donor",
+    "donors",
+    "patient",
+    "patients",
+    "healthy",
+    "control",
+    "controls",
+}
+
+GUIDELINE_WORDS = {
+    "oecd",
+    "oecdtg",
+    "tg",
+    "tgs",
+    "iso",
+    "astm",
+    "guideline",
+    "guidelines",
 }
 
 
@@ -379,6 +491,7 @@ def harvest(files, crosswalk):
                         "slot": slot,
                         "index": index,
                         "name": model.get("name") or "(unnamed)",
+                        "named": bool(model.get("name")),
                         "type_value": model.get(type_field) if type_field else None,
                         "namo_type": model.get(config.get("namo_type_field") or ""),
                         "publication": model.get("publication"),
@@ -400,20 +513,35 @@ def group(instances):
     """
     candidates, by_key = [], {}
     for instance in sorted(instances, key=lambda i: (i["name"], i["entry"])):
-        keys = keys_for(instance["name"])
+        if instance["named"]:
+            names, acronyms = name_keys(instance["name"])
+            tokens = tokens_for(instance["name"])
+        else:
+            # A model DisMech gives no name is its own candidate. Grouping on
+            # the "(unnamed)" placeholder made one key, so every nameless model
+            # in the knowledge base became a single candidate spanning slots
+            # and entries, which could then be matched against the registry as
+            # though it were one NAM.
+            names = {f"{instance['entry']}:{instance['slot']}:{instance['index']}"}
+            acronyms, tokens = set(), set()
+        keys = names | acronyms
         found = next((by_key[k] for k in keys if k in by_key), None)
         if found is None:
             found = {
                 "name": instance["name"],
                 "keys": set(),
+                "names": set(),
+                "acronyms": set(),
                 "tokens": set(),
                 "instances": [],
                 "publications": set(),
                 "slots": set(),
             }
             candidates.append(found)
+        found["names"] |= names
+        found["acronyms"] |= acronyms
         found["keys"] |= keys
-        found["tokens"] |= tokens_for(instance["name"])
+        found["tokens"] |= tokens
         found["instances"].append(instance)
         found["slots"].add(instance["slot"])
         if instance["publication"]:
@@ -427,8 +555,11 @@ def group(instances):
 # What the registry already holds
 
 
-def registry_index():
+def registry_index(directory=None):
     """Return (keys, tokens, references) indexes of the NAM records in nams/.
+
+    The directory is an argument so that the index can be built over a few
+    records in a test; it defaults to this repository's ``nams/``.
 
     keys maps a normalised name, synonym or record id to the record's file, for
     equality matching. tokens pairs each record's distinguishing words with its
@@ -437,7 +568,7 @@ def registry_index():
     different name.
     """
     keys, token_sets, references = {}, [], defaultdict(set)
-    for path in sorted((REPO / "nams").glob("*.yaml")):
+    for path in sorted(Path(directory or REPO / "nams").glob("*.yaml")):
         try:
             record = yaml.safe_load(path.read_text())
         except yaml.YAMLError:
@@ -457,6 +588,11 @@ def registry_index():
         for statement in (record.get("applications") or []) + (
             record.get("limitations") or []
         ):
+            # A record is read here before the schema has validated it, so a
+            # string or a null where a statement belongs must not abort an
+            # inventory of every other record.
+            if not isinstance(statement, dict):
+                continue
             for reference in statement.get("supporting_references") or []:
                 references[str(reference).lower()].add(path.name)
     return keys, token_sets, references
@@ -465,13 +601,22 @@ def registry_index():
 def existing(candidate, keys, token_sets, references):
     """Return (file_or_None, how) for a registry record already covering this.
 
-    Three passes, strongest first, so a curator can see how firm the match is: a
-    name the registry holds outright, a name whose distinguishing words contain
-    or are contained by it, and failing both, a record citing the same paper.
+    Four passes, strongest first, so a curator can see how firm the match is: a
+    name the registry holds outright, the method's acronym alone, a name whose
+    distinguishing words contain or are contained by it, and failing all three,
+    a record citing the same paper.
+
+    An acronym is reported as a check rather than a match. It is usually right
+    -- it found two of the seven Contact Dermatitis records -- but it is one
+    fragment of a name, and a wrong firm match hides a NAM that should be
+    imported, which is the costlier direction to be wrong in.
     """
-    for key in sorted(candidate["keys"]):
+    for key in sorted(candidate.get("names") or candidate["keys"]):
         if key in keys:
             return keys[key], "name"
+    for key in sorted(candidate.get("acronyms") or ()):
+        if key in keys:
+            return keys[key], "acronym, check"
     partials = set()
     for words, filename in token_sets:
         match = token_match(candidate["tokens"], words)
@@ -499,6 +644,13 @@ def classify(candidate, crosswalk):
     never guessed: it comes back as a question.
     """
     questions = []
+    # The slot questions first: a candidate grouped across experimental_models
+    # and animal_models has to carry the animal-model question whether or not
+    # DisMech states its NAMO class, and asking them after the namo_type return
+    # dropped it for exactly the candidates that span both.
+    for slot in sorted(candidate["slots"]):
+        if note := (crosswalk["slots"][slot].get("needs_curator")):
+            questions.append(f"{slot}: {note}")
     declared = {i["namo_type"] for i in candidate["instances"] if i.get("namo_type")}
     if declared and crosswalk.get("prefer_namo_type"):
         if len(declared) > 1:
@@ -510,9 +662,6 @@ def classify(candidate, crosswalk):
 
     types = crosswalk["types"]
     values = {i["type_value"] for i in candidate["instances"] if i.get("type_value")}
-    for slot in candidate["slots"]:
-        if note := (crosswalk["slots"][slot].get("needs_curator")):
-            questions.append(f"{slot}: {note}")
     if not values:
         questions.append(
             "DisMech records no model type for this model, so the NAMO class has "
@@ -551,6 +700,12 @@ def questions_for(candidate, crosswalk):
         )
     if not candidate["publications"]:
         questions.append("No DisMech instance names a publication.")
+    if not all(i["named"] for i in candidate["instances"]):
+        questions.append(
+            "DisMech records no name for this model, so it stands on its own "
+            "rather than being grouped with anything. Name it from the "
+            "description before writing a record."
+        )
     if re.search(r"\bmodels\b", candidate["name"], re.IGNORECASE):
         questions.append(
             "The name is plural, so this may be a group of models rather than one "
