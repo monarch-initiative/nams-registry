@@ -5,14 +5,20 @@ description: OrganoidDB is a database of curated bulk and single-cell transcript
   mouse) collected from GEO and ArrayExpress and organized into 1,069 datasets, 145
   of them single-cell RNA-seq. Primary tissue and cell line samples are included so
   that organoids can be compared against them, with GTEx and the Human Protein Atlas
-  linked as references. The web interface supports gene expression search across organoid
-  types, culture sources and protocols, sample types and developmental stages, plus
-  correlation analysis, and datasets can be browsed with culture details, differentially
-  expressed genes, enriched pathways and single-cell clusters. It is run by the Intelligent
-  Bioinformatics Research Group at the Institute of Life Sciences, Chongqing Medical
-  University.
+  linked as references. The web interface supports gene expression search across
+  organoid types, culture sources and protocols, sample types and developmental stages,
+  plus correlation analysis, and datasets can be browsed with culture details, 
+  differentially expressed genes, enriched pathways and single-cell clusters. It is run
+  by the Intelligent Bioinformatics Research Group at the Institute of Life Sciences,
+  Chongqing Medical University.
 homepage_url: http://www.inbirg.com/organoid_db/
 resource_type: DataSource
+holds_nams: primary
+relevance_note: Dataset of organoid models.
+priority: low
+priority_rationale: Non-open license makes integration complex. Website contains major
+  technical issues and does not seem to be actively maintained.
+discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/26
 domain_areas:
 - biomedical
 - genomics
@@ -24,8 +30,8 @@ discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/26
 activity_status: active
 license:
   id: http://www.inbirg.com/organoid_db/
-  label: Copyright Intelligent Bioinformatics Research Group, Chongqing Medical University
-    (all rights reserved)
+  label: Copyright Intelligent Bioinformatics Research Group, Chongqing Medical 
+    University (all rights reserved)
 publications:
 - id: doi:10.1093/nar/gkac942
   title: 'OrganoidDB: a comprehensive organoid database for the multi-perspective
