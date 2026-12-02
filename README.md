@@ -160,6 +160,41 @@ paper; see "Mining a paper for NAM records" in the research README. Read
 [research/README.md](research/README.md) before committing a report: a report
 is a lead, never a source.
 
+## Importing models from DisMech
+
+DisMech curates the models a paper used to establish something about a disease
+mechanism, which makes it the largest supply of candidate NAM records available
+to this registry. `just dismech-model-inventory <entry>` reads the model slots
+of DisMech entries and modules and reports what is there as candidate NAMs: the
+NAMO class [conf/dismech_model_crosswalk.yaml](conf/dismech_model_crosswalk.yaml)
+gives each one, whether a registry record already covers it, and what a curator
+has to decide. It is read-only and writes nothing to `nams/`.
+
+```bash
+just dismech-model-inventory Contact_Dermatitis          # one entry
+just dismech-model-inventory Contact_Dermatitis Psoriasis
+just dismech-model-inventory --all --format tsv --out candidates.tsv
+```
+
+**DisMech's knowledge base is never copied into this registry**, and a checkout
+is read in place. In order:
+
+1. `DISMECH_DIR`, if it is set — the path to a DisMech checkout. Set it in your
+   shell, not in `config.public.mk`, which is committed and shared: an absolute
+   path that is right on one machine is wrong on everyone else's.
+2. `dismech` next to this repository. This is the usual case and needs no
+   configuration at all. A warning says when the checkout is not at the commit
+   `pyproject.toml` pins, because an entry curated since then may hold enum
+   values the crosswalk has not seen.
+3. GitHub, only when neither exists, at the pinned commit or `DISMECH_REF`. A
+   named entry is fetched as the single file it is; the repository is
+   downloaded only for `--all`, or for a name GitHub does not serve directly.
+   Either way it lands in `cache/dismech/<commit>/`, which is not committed —
+   DisMech is a dependency, and the pin is the record of which commit was read.
+
+So nobody with a checkout downloads or caches anything, and the per-entry case
+without one costs kilobytes rather than the repository.
+
 ## Repository Structure
 
 * [docs/](docs/) - mkdocs-managed documentation
