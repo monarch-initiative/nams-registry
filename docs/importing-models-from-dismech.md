@@ -58,9 +58,9 @@ read; the comparisons happen afterwards, over everything at once.
 flowchart TD
     A[Pass 1: harvest<br/>one file at a time] --> B[5,388 model instances<br/>flat list, nothing grouped]
     B --> C[Pass 2: group<br/>all instances at once]
-    C --> D[5,274 candidate NAMs]
+    C --> D[5,320 candidate NAMs]
     D --> E[Pass 3: compare<br/>one candidate at a time]
-    E --> F[44 matched a record<br/>5,230 not in the registry]
+    E --> F[44 matched a record<br/>5,276 not in the registry]
 ```
 
 ### Pass 1 — harvest
@@ -85,53 +85,66 @@ before anything else.
 flowchart TD
     A[a model instance] --> B{does DisMech<br/>give it a name?}
     B -- no --> C["its own candidate, keyed<br/>entry:slot:index"]
-    B -- yes --> D["name keys:<br/>the whole name, and the<br/>name outside any parentheses"]
-    D --> E{do those keys reach<br/>an existing candidate?}
+    B -- yes --> D["its key is the whole name,<br/>normalised"]
+    D --> E{does that key reach<br/>an existing candidate?}
     E -- "one" --> F[join it]
     E -- "two" --> G[join the first<br/>and merge the second into it]
     E -- none --> H[start a new candidate]
 ```
 
-Grouping is decided on **names alone**. The DisMech type, the slot, the
-publication and the description play no part in it; where they disagree inside
-a candidate, that becomes a question.
+Grouping is decided on **the whole name alone**. The DisMech type, the slot,
+the publication and the description play no part in it; where they disagree
+inside a candidate, that becomes a question.
 
-Where an instance's keys reach two candidates they are merged, so grouping does
-not depend on the order instances arrive in.
+Where an instance's key reaches two candidates they are merged, so grouping
+does not depend on the order instances arrive in.
 
-### Why a bracketed fragment is never grouped on
+### Why only the whole name
 
-A name's parentheses often hold a second name for the same method —
-`(h-CLAT)`, or the registry's own "Interleukin-8 Reporter Gene Assay **(IL-8
-Luc assay)**". They just as often hold a qualifier that unrelated models share:
-a species, a guideline, a mouse strain, a Cre driver, a protocol.
+Two weaker keys are derived from a name and used for matching and for
+questions, but never for grouping: the name with its parentheses stripped, and
+each parenthesised fragment that could be a name.
 
 ```mermaid
 flowchart TD
-    A["Human Cell Line Activation Test (h-CLAT)"] --> B["name keys<br/>used for grouping and firm matches"]
-    A --> C["acronym keys<br/>never used for grouping"]
-    B --> D["humancelllineactivationtesthclat<br/>humancelllineactivationtest"]
-    C --> E{"certainly not a name?<br/>a species, a guideline,<br/>a bare number"}
-    E -- yes --> F[discarded]
-    E -- no --> G["hclat — matches the registry<br/>as a check, and raises a<br/>question where shared"]
+    A["Human Cell Line Activation Test (h-CLAT)"] --> B["the whole name<br/>groups, and matches firmly"]
+    A --> C["variants<br/>never group"]
+    B --> D["humancelllineactivationtesthclat"]
+    C --> E["brackets stripped:<br/>humancelllineactivationtest"]
+    C --> F{"a fragment that is<br/>certainly not a name?<br/>species, guideline,<br/>bare number"}
+    F -- yes --> G[discarded]
+    F -- no --> H["hclat"]
+    E --> I["matches the registry as a check,<br/>and raises a question where shared"]
+    H --> I
 ```
 
-Nothing in the text separates a second name from a qualifier reliably. "IL-8
-Luc assay" is three words with capitals and a digit; so is "2D monolayer
-culture". So the filter removes only what is certainly not a name, and the
-safety is structural instead: a fragment cannot merge two models, and a
-registry match made through one is reported as a check.
+Both variants merged real models when they were grouping keys, in mirror-image
+ways.
 
-That matters because grouping on fragments merged real models. `(Nothobranchius
-furzeri)` alone made **nine distinct killifish models** into one candidate —
-an aging epigenome, a kidney marrow, a stab-wound injury, an APRT heterozygote
-— and `(CRISPR/Cas9)` merged five more. Across DisMech **no acronym key equals
-any instance's name key**, so grouping on them never once joined two namings of
-the same model. It only ever merged, and a merged candidate is reported under
-one name: the others are invisible, and nobody imports them.
+**A shared fragment merged models that share a qualifier.**
+`(Nothobranchius furzeri)` alone made **nine distinct killifish models** into
+one candidate — an aging epigenome, a kidney marrow, a stab-wound injury, an
+APRT heterozygote — and `(CRISPR/Cas9)` merged five more. Across DisMech no
+fragment key equals any instance's whole name, so grouping on fragments never
+once joined two namings of one model.
 
-Where two candidates do share a fragment, both are asked about it instead. That
-is 55 candidates.
+**Stripping the brackets merged models the bracket was the only thing between.**
+"Cbg knockout mouse (Petersen 2006)" with "(Richard 2010)"; "Cdh11 null mouse
+(calvaria)" with "(cardiac valves)"; two Alpk3 knockout lines distinguished by
+strain and laboratory. That key alone joined **44 of the 88 multi-instance
+candidates, every one of them wrongly.**
+
+Nor can the text be judged. "IL-8 Luc assay" is a genuine second name, three
+words with a capital and a digit; so is "2D monolayer culture", which is a
+qualifier. Requiring a single capitalised word lost the real IL-8 Luc match and
+still admitted `(iPSC-derived)`. So the filter removes only what is certainly
+not a name, and the guarantee is structural: a variant cannot merge two models,
+and a match made through one is a check.
+
+What grouping has left is exact names, which is what DisMech produces when it
+curates the same model for a second disease — 47 candidates hold more than one
+instance on that basis. Where two candidates share a variant, both are asked
+about it: 116 candidates.
 
 Normalising a name drops case, punctuation, accents and trademark marks, and
 spells out Greek letters, so `α-Sens®` and `alpha-sens` are one key. Keys are
@@ -145,31 +158,44 @@ from its description. There are 420 of them.
 
 ### Pass 3 — compare each candidate with the registry
 
-The records in `nams/` are indexed once. Each record's id, name and synonyms
-give *name* keys; the fragments inside their parentheses give *acronym* keys,
-kept apart for the same reason as on the DisMech side; each name's
-distinguishing words give a token set; and every reference CURIE maps to the
+The records in `nams/` are indexed once, and split the same way as the DisMech
+side and for the same reason: each record's id, whole name and synonyms give
+*whole-name* keys, while their names with the parentheses stripped and the
+fragments inside those parentheses give *variant* keys. Each name's
+distinguishing words give a token set, and every reference CURIE maps to the
 records citing it, which catches a NAM the registry holds under a quite
 different name.
+
+The split has to hold on this side too. One record is named "U937 cell line
+activation (U-SENS) Test" where DisMech writes "U-SENS"; another is "Primary
+keratinocytes" where DisMech writes "Primary keratinocytes (mouse)". Both are
+worth reporting, and neither is what a whole name matching a whole name would
+be.
 
 Each candidate is then tested in order of firmness, stopping at the first hit:
 
 | Order | Test | Reported as | Firm? | Count |
 |---|---|---|---|---|
-| 1 | name key ↔ registry name | `name` | yes | 6 |
-| 2 | name key ↔ registry's bracketed fragment | `registry acronym, check` | no | 3 |
-| 3 | bracketed fragment ↔ registry name | `acronym, check` | no | 1 |
-| 4 | bracketed fragment ↔ registry's bracketed fragment | `acronym both sides, check` | no | 2 |
-| 5 | the token sets are equal | `name` | yes | 0 |
+| 1 | whole name ↔ a registry record's whole name | `name` | yes | 2 |
+| 2 | whole name ↔ a record's variant | `registry name variant, check` | no | 2 |
+| 3 | a variant ↔ a record's whole name | `name variant, check` | no | 3 |
+| 4 | a variant ↔ a record's variant | `name variants both sides, check` | no | 5 |
+| 5 | the token sets are equal | `name` | yes | (in row 1) |
 | 6 | one token set contains the other | `partial name, check` | no | 32 |
 | 7 | a cited publication matches a record's reference | `publication only, check` | no | 0 |
-| 8 | nothing matched | — | — | 5,230 |
+| 8 | nothing matched | — | — | 5,276 |
 
 Only a whole name on both sides, or equal distinguishing words, is treated as
-settled — **6 of 5,274 candidates**. Everything else is reported for a curator
+settled — **2 of 5,320 candidates**. Everything else is reported for a curator
 to confirm, because the two ways of being wrong do not cost the same: a missed
 match duplicates a record, which a reviewer sees, while a wrong match hides a
 NAM that should have been imported, which nobody sees.
+
+Contact Dermatitis shows the spread: of its 7 matches, KeratinoSens and LuSens
+are firm, GARDskin and IL-8 Luc meet records named more fully than DisMech
+names them, h-CLAT and U-SENS meet through parentheses on both sides, and the
+decision-tree defined approach is a containment of `derek-nexus.yaml`, which it
+uses rather than is.
 
 Word-level matching exists because whole-string keys miss real overlaps — the
 registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
@@ -186,8 +212,9 @@ TSV and as a list in the markdown report. The inventory decides none of them.
   DisMech entry and 20 of those cite more than one paper.
 - **No publication on any instance.**
 - **No name**, so the candidate was not grouped with anything.
-- **A bracketed fragment shared with another candidate**, which may be a second
-  name for one model or a qualifier two models share.
+- **A name variant shared with another candidate** — the same name without its
+  brackets, or the same bracketed fragment — which may be one model named two
+  ways or two models a bracket apart. 116 candidates.
 - **One name, instances in two slots**: either DisMech types the same model two
   ways or they are two models sharing a name. None at `f153783`; there were two
   a day later.
@@ -210,7 +237,10 @@ is `category`, which is free text rather than an enum: 3,331 of 3,652 animal
 instances leave it empty and the rest spell it as they please — `Knockout`,
 `KNOCKOUT`, `Genetic`, `Transgenic`. Looking it up would have asked a curator
 to write a crosswalk rule against each of some 3,600 candidates, for rules
-nobody intends to write.
+nobody intends to write. The class does not depend on the category, so the slot
+states it instead: `namo_type: AnimalModel` on the slot types all 3,648 animal
+candidates, reported as `crosswalk slot default`. A candidate whose instances
+also sit in another slot does not take it — that disagreement is a question.
 
 Two things a curator has to do that the inventory does not ask about, because
 they belong to drafting rather than to collection: re-verify every DisMech
