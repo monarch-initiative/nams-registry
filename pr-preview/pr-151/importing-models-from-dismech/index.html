@@ -305,10 +305,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#why-a-bracketed-fragment-is-never-grouped-on">
+<a class="md-nav__link" href="#why-only-the-whole-name">
 <span class="md-ellipsis">
       
-        Why a bracketed fragment is never grouped on
+        Why only the whole name
       
     </span>
 </a>
@@ -473,10 +473,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#why-a-bracketed-fragment-is-never-grouped-on">
+<a class="md-nav__link" href="#why-only-the-whole-name">
 <span class="md-ellipsis">
       
-        Why a bracketed fragment is never grouped on
+        Why only the whole name
       
     </span>
 </a>
@@ -619,9 +619,9 @@ read; the comparisons happen afterwards, over everything at once.</p>
 <pre class="mermaid"><code>flowchart TD
     A[Pass 1: harvest&lt;br/&gt;one file at a time] --&gt; B[5,388 model instances&lt;br/&gt;flat list, nothing grouped]
     B --&gt; C[Pass 2: group&lt;br/&gt;all instances at once]
-    C --&gt; D[5,274 candidate NAMs]
+    C --&gt; D[5,320 candidate NAMs]
     D --&gt; E[Pass 3: compare&lt;br/&gt;one candidate at a time]
-    E --&gt; F[44 matched a record&lt;br/&gt;5,230 not in the registry]</code></pre>
+    E --&gt; F[44 matched a record&lt;br/&gt;5,276 not in the registry]</code></pre>
 <h3 id="pass-1-harvest">Pass 1 — harvest</h3>
 <p>For each file in <code>kb/disorders/</code> and <code>kb/modules/</code>, for each of the three slots
 the crosswalk marks <code>in_scope</code>, for each model in that slot: record the entry,
@@ -638,42 +638,53 @@ before anything else.</p>
 <pre class="mermaid"><code>flowchart TD
     A[a model instance] --&gt; B{does DisMech&lt;br/&gt;give it a name?}
     B -- no --&gt; C["its own candidate, keyed&lt;br/&gt;entry:slot:index"]
-    B -- yes --&gt; D["name keys:&lt;br/&gt;the whole name, and the&lt;br/&gt;name outside any parentheses"]
-    D --&gt; E{do those keys reach&lt;br/&gt;an existing candidate?}
+    B -- yes --&gt; D["its key is the whole name,&lt;br/&gt;normalised"]
+    D --&gt; E{does that key reach&lt;br/&gt;an existing candidate?}
     E -- "one" --&gt; F[join it]
     E -- "two" --&gt; G[join the first&lt;br/&gt;and merge the second into it]
     E -- none --&gt; H[start a new candidate]</code></pre>
-<p>Grouping is decided on <strong>names alone</strong>. The DisMech type, the slot, the
-publication and the description play no part in it; where they disagree inside
-a candidate, that becomes a question.</p>
-<p>Where an instance's keys reach two candidates they are merged, so grouping does
-not depend on the order instances arrive in.</p>
-<h3 id="why-a-bracketed-fragment-is-never-grouped-on">Why a bracketed fragment is never grouped on</h3>
-<p>A name's parentheses often hold a second name for the same method —
-<code>(h-CLAT)</code>, or the registry's own "Interleukin-8 Reporter Gene Assay <strong>(IL-8
-Luc assay)</strong>". They just as often hold a qualifier that unrelated models share:
-a species, a guideline, a mouse strain, a Cre driver, a protocol.</p>
+<p>Grouping is decided on <strong>the whole name alone</strong>. The DisMech type, the slot,
+the publication and the description play no part in it; where they disagree
+inside a candidate, that becomes a question.</p>
+<p>Where an instance's key reaches two candidates they are merged, so grouping
+does not depend on the order instances arrive in.</p>
+<h3 id="why-only-the-whole-name">Why only the whole name</h3>
+<p>Two weaker keys are derived from a name and used for matching and for
+questions, but never for grouping: the name with its parentheses stripped, and
+each parenthesised fragment that could be a name.</p>
 <pre class="mermaid"><code>flowchart TD
-    A["Human Cell Line Activation Test (h-CLAT)"] --&gt; B["name keys&lt;br/&gt;used for grouping and firm matches"]
-    A --&gt; C["acronym keys&lt;br/&gt;never used for grouping"]
-    B --&gt; D["humancelllineactivationtesthclat&lt;br/&gt;humancelllineactivationtest"]
-    C --&gt; E{"certainly not a name?&lt;br/&gt;a species, a guideline,&lt;br/&gt;a bare number"}
-    E -- yes --&gt; F[discarded]
-    E -- no --&gt; G["hclat — matches the registry&lt;br/&gt;as a check, and raises a&lt;br/&gt;question where shared"]</code></pre>
-<p>Nothing in the text separates a second name from a qualifier reliably. "IL-8
-Luc assay" is three words with capitals and a digit; so is "2D monolayer
-culture". So the filter removes only what is certainly not a name, and the
-safety is structural instead: a fragment cannot merge two models, and a
-registry match made through one is reported as a check.</p>
-<p>That matters because grouping on fragments merged real models. <code>(Nothobranchius
-furzeri)</code> alone made <strong>nine distinct killifish models</strong> into one candidate —
-an aging epigenome, a kidney marrow, a stab-wound injury, an APRT heterozygote
-— and <code>(CRISPR/Cas9)</code> merged five more. Across DisMech <strong>no acronym key equals
-any instance's name key</strong>, so grouping on them never once joined two namings of
-the same model. It only ever merged, and a merged candidate is reported under
-one name: the others are invisible, and nobody imports them.</p>
-<p>Where two candidates do share a fragment, both are asked about it instead. That
-is 55 candidates.</p>
+    A["Human Cell Line Activation Test (h-CLAT)"] --&gt; B["the whole name&lt;br/&gt;groups, and matches firmly"]
+    A --&gt; C["variants&lt;br/&gt;never group"]
+    B --&gt; D["humancelllineactivationtesthclat"]
+    C --&gt; E["brackets stripped:&lt;br/&gt;humancelllineactivationtest"]
+    C --&gt; F{"a fragment that is&lt;br/&gt;certainly not a name?&lt;br/&gt;species, guideline,&lt;br/&gt;bare number"}
+    F -- yes --&gt; G[discarded]
+    F -- no --&gt; H["hclat"]
+    E --&gt; I["matches the registry as a check,&lt;br/&gt;and raises a question where shared"]
+    H --&gt; I</code></pre>
+<p>Both variants merged real models when they were grouping keys, in mirror-image
+ways.</p>
+<p><strong>A shared fragment merged models that share a qualifier.</strong>
+<code>(Nothobranchius furzeri)</code> alone made <strong>nine distinct killifish models</strong> into
+one candidate — an aging epigenome, a kidney marrow, a stab-wound injury, an
+APRT heterozygote — and <code>(CRISPR/Cas9)</code> merged five more. Across DisMech no
+fragment key equals any instance's whole name, so grouping on fragments never
+once joined two namings of one model.</p>
+<p><strong>Stripping the brackets merged models the bracket was the only thing between.</strong>
+"Cbg knockout mouse (Petersen 2006)" with "(Richard 2010)"; "Cdh11 null mouse
+(calvaria)" with "(cardiac valves)"; two Alpk3 knockout lines distinguished by
+strain and laboratory. That key alone joined <strong>44 of the 88 multi-instance
+candidates, every one of them wrongly.</strong></p>
+<p>Nor can the text be judged. "IL-8 Luc assay" is a genuine second name, three
+words with a capital and a digit; so is "2D monolayer culture", which is a
+qualifier. Requiring a single capitalised word lost the real IL-8 Luc match and
+still admitted <code>(iPSC-derived)</code>. So the filter removes only what is certainly
+not a name, and the guarantee is structural: a variant cannot merge two models,
+and a match made through one is a check.</p>
+<p>What grouping has left is exact names, which is what DisMech produces when it
+curates the same model for a second disease — 47 candidates hold more than one
+instance on that basis. Where two candidates share a variant, both are asked
+about it: 116 candidates.</p>
 <p>Normalising a name drops case, punctuation, accents and trademark marks, and
 spells out Greek letters, so <code>α-Sens®</code> and <code>alpha-sens</code> are one key. Keys are
 compared only for equality, never as substrings: searching for "SARA" inside
@@ -683,12 +694,18 @@ organoid, so substring matching invents duplicates.</p>
 match on, so each is its own candidate and carries a question asking for a name
 from its description. There are 420 of them.</p>
 <h3 id="pass-3-compare-each-candidate-with-the-registry">Pass 3 — compare each candidate with the registry</h3>
-<p>The records in <code>nams/</code> are indexed once. Each record's id, name and synonyms
-give <em>name</em> keys; the fragments inside their parentheses give <em>acronym</em> keys,
-kept apart for the same reason as on the DisMech side; each name's
-distinguishing words give a token set; and every reference CURIE maps to the
+<p>The records in <code>nams/</code> are indexed once, and split the same way as the DisMech
+side and for the same reason: each record's id, whole name and synonyms give
+<em>whole-name</em> keys, while their names with the parentheses stripped and the
+fragments inside those parentheses give <em>variant</em> keys. Each name's
+distinguishing words give a token set, and every reference CURIE maps to the
 records citing it, which catches a NAM the registry holds under a quite
 different name.</p>
+<p>The split has to hold on this side too. One record is named "U937 cell line
+activation (U-SENS) Test" where DisMech writes "U-SENS"; another is "Primary
+keratinocytes" where DisMech writes "Primary keratinocytes (mouse)". Both are
+worth reporting, and neither is what a whole name matching a whole name would
+be.</p>
 <p>Each candidate is then tested in order of firmness, stopping at the first hit:</p>
 <table>
 <thead>
@@ -703,38 +720,38 @@ different name.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>name key ↔ registry name</td>
+<td>whole name ↔ a registry record's whole name</td>
 <td><code>name</code></td>
 <td>yes</td>
-<td>6</td>
+<td>2</td>
 </tr>
 <tr>
 <td>2</td>
-<td>name key ↔ registry's bracketed fragment</td>
-<td><code>registry acronym, check</code></td>
+<td>whole name ↔ a record's variant</td>
+<td><code>registry name variant, check</code></td>
 <td>no</td>
-<td>3</td>
+<td>2</td>
 </tr>
 <tr>
 <td>3</td>
-<td>bracketed fragment ↔ registry name</td>
-<td><code>acronym, check</code></td>
+<td>a variant ↔ a record's whole name</td>
+<td><code>name variant, check</code></td>
 <td>no</td>
-<td>1</td>
+<td>3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>bracketed fragment ↔ registry's bracketed fragment</td>
-<td><code>acronym both sides, check</code></td>
+<td>a variant ↔ a record's variant</td>
+<td><code>name variants both sides, check</code></td>
 <td>no</td>
-<td>2</td>
+<td>5</td>
 </tr>
 <tr>
 <td>5</td>
 <td>the token sets are equal</td>
 <td><code>name</code></td>
 <td>yes</td>
-<td>0</td>
+<td>(in row 1)</td>
 </tr>
 <tr>
 <td>6</td>
@@ -755,15 +772,20 @@ different name.</p>
 <td>nothing matched</td>
 <td>—</td>
 <td>—</td>
-<td>5,230</td>
+<td>5,276</td>
 </tr>
 </tbody>
 </table>
 <p>Only a whole name on both sides, or equal distinguishing words, is treated as
-settled — <strong>6 of 5,274 candidates</strong>. Everything else is reported for a curator
+settled — <strong>2 of 5,320 candidates</strong>. Everything else is reported for a curator
 to confirm, because the two ways of being wrong do not cost the same: a missed
 match duplicates a record, which a reviewer sees, while a wrong match hides a
 NAM that should have been imported, which nobody sees.</p>
+<p>Contact Dermatitis shows the spread: of its 7 matches, KeratinoSens and LuSens
+are firm, GARDskin and IL-8 Luc meet records named more fully than DisMech
+names them, h-CLAT and U-SENS meet through parentheses on both sides, and the
+decision-tree defined approach is a containment of <code>derek-nexus.yaml</code>, which it
+uses rather than is.</p>
 <p>Word-level matching exists because whole-string keys miss real overlaps — the
 registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
 name's distinguishing words are compared with the kind-of-thing words (<code>test</code>,
@@ -777,8 +799,9 @@ TSV and as a list in the markdown report. The inventory decides none of them.</p
   DisMech entry and 20 of those cite more than one paper.</li>
 <li><strong>No publication on any instance.</strong></li>
 <li><strong>No name</strong>, so the candidate was not grouped with anything.</li>
-<li><strong>A bracketed fragment shared with another candidate</strong>, which may be a second
-  name for one model or a qualifier two models share.</li>
+<li><strong>A name variant shared with another candidate</strong> — the same name without its
+  brackets, or the same bracketed fragment — which may be one model named two
+  ways or two models a bracket apart. 116 candidates.</li>
 <li><strong>One name, instances in two slots</strong>: either DisMech types the same model two
   ways or they are two models sharing a name. None at <code>f153783</code>; there were two
   a day later.</li>
@@ -801,7 +824,10 @@ is <code>category</code>, which is free text rather than an enum: 3,331 of 3,652
 instances leave it empty and the rest spell it as they please — <code>Knockout</code>,
 <code>KNOCKOUT</code>, <code>Genetic</code>, <code>Transgenic</code>. Looking it up would have asked a curator
 to write a crosswalk rule against each of some 3,600 candidates, for rules
-nobody intends to write.</p>
+nobody intends to write. The class does not depend on the category, so the slot
+states it instead: <code>namo_type: AnimalModel</code> on the slot types all 3,648 animal
+candidates, reported as <code>crosswalk slot default</code>. A candidate whose instances
+also sit in another slot does not take it — that disagreement is a question.</p>
 <p>Two things a curator has to do that the inventory does not ask about, because
 they belong to drafting rather than to collection: re-verify every DisMech
 evidence snippet against <code>references_cache/</code> before it enters a record, which
