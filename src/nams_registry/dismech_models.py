@@ -45,9 +45,31 @@ GREEK = {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "μ": "mu"}
 # (U-SENS™) Test" and DisMech writes "U-SENS".
 MARKS = str.maketrans("", "", "™®©℠")
 
+# The commit in the `dismech` requirement in pyproject.toml. See
+# ref_from_requirement for why it is matched on the repository and not the host.
+PIN = re.compile(r"monarch-initiative/dismech(?:\.git)?@([0-9a-fA-F]{7,40})\b")
+
 
 # --------------------------------------------------------------------------
 # Finding DisMech
+
+
+def ref_from_requirement(entry):
+    """Return the commit a ``dismech @ git+…`` requirement pins, or None.
+
+    The requirement is written
+    ``dismech @ git+https://github.com/monarch-initiative/dismech@<rev>``, so
+    the rev follows the repository, after the last "@". Matching instead on a
+    literal "@github.com/" found nothing, because what precedes the host is the
+    scheme's "//": that left the tarball fallback dead whenever there was no
+    local checkout, which is the CI case. The repository and the rev are
+    matched together so that a requirement pointing elsewhere, or one pinning a
+    tag rather than a commit, is not mistaken for the pin.
+    """
+    if not isinstance(entry, str) or not entry.startswith("dismech @"):
+        return None
+    found = PIN.search(entry)
+    return found.group(1) if found else None
 
 
 def pinned_ref():
@@ -60,10 +82,9 @@ def pinned_ref():
         config = tomllib.load(f)
     for group in (config.get("dependency-groups") or {}).values():
         for entry in group:
-            if isinstance(entry, str) and entry.startswith("dismech @"):
-                _, _, rev = entry.partition("@github.com/monarch-initiative/dismech@")
-                if rev:
-                    return rev.strip()
+            ref = ref_from_requirement(entry)
+            if ref:
+                return ref
     sys.exit("No dismech pin found in pyproject.toml; add one or set DISMECH_DIR")
 
 

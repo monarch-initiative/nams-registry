@@ -158,22 +158,29 @@ def write_md(rows_, out, provenance, unmapped):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
+        "entries",
+        nargs="*",
+        metavar="NAME",
+        help="DisMech entries or modules, e.g. Contact_Dermatitis.",
+    )
+    parser.add_argument(
         "--entry",
         action="append",
         default=[],
         metavar="NAME",
-        help="A DisMech entry or module, e.g. Contact_Dermatitis. Repeatable.",
+        help="The same, named explicitly. Repeatable.",
     )
     parser.add_argument("--all", action="store_true", help="Every entry and module.")
     parser.add_argument("--format", choices=("tsv", "md"), default="md")
     parser.add_argument("--out", type=Path, help="Write here instead of stdout.")
     args = parser.parse_args()
-    if not args.entry and not args.all:
-        parser.error("give --entry NAME (repeatable) or --all")
+    entries = args.entries + args.entry
+    if not entries and not args.all:
+        parser.error("name an entry, e.g. Contact_Dermatitis, or pass --all")
 
     crosswalk = yaml.safe_load(CROSSWALK.read_text())
     root, provenance = resolve_kb(crosswalk)
-    files = entry_files(root, args.entry, args.all)
+    files = entry_files(root, entries, args.all)
     instances, unmapped = harvest(files, crosswalk)
     candidates = group(instances)
     keys, token_sets, references = registry_index()

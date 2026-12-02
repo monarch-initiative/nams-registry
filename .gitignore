@@ -153,3 +153,9 @@ dmypy.json
 # Lock files the ontology and reference validators leave beside their caches
 /cache/**/*.lock
 /references_cache/**/*.lock
+
+# DisMech knowledge bases the model inventory unpacks when there is no local
+# checkout. DisMech is a dependency, not content of this registry: the pin in
+# pyproject.toml records which commit was read, and the files are never
+# committed here.
+/cache/dismech/
