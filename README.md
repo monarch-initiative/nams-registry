@@ -22,9 +22,11 @@ together with the NAMO classes it imports, at the NAMO commit
 
 A change is made to a record, to the schema, or to both:
 
-- **A record** describes one resource, in `resources/<id>.yaml`. Each
-  resource has a review issue, labelled `resource-review`, where it is
-  discussed; the registry browser links to it.
+- **A resource record** describes a resource that may hold NAMs, in
+  `resources/<id>.yaml`. Each resource has a review issue, labelled
+  `resource-review`, where it is discussed; the registry browser links to
+  it. An example of a resource record is the US-hosted CAMERA database for
+  validated NAMs.
 - **A NAM record** describes one NAM extracted from those resources, such
   as an organoid system, in `nams/<id>.yaml`. Its `model` is the NAM as an
   unmodified [NAMO](https://github.com/monarch-initiative/namo) model, whose
@@ -163,12 +165,13 @@ is a lead, never a source.
 ## Importing models from DisMech
 
 DisMech curates the models a paper used to establish something about a disease
-mechanism, which makes it the largest supply of candidate NAM records available
-to this registry. `just dismech-model-inventory <entry>` reads the model slots
-of DisMech entries and modules and reports what is there as candidate NAMs: the
-NAMO class [conf/dismech_model_crosswalk.yaml](conf/dismech_model_crosswalk.yaml)
-gives each one, whether a registry record already covers it, and what a curator
-has to decide. It is read-only and writes nothing to `nams/`.
+mechanism, which makes it one of the largest supplies of candidate NAM records
+available to this registry. `just dismech-model-inventory <entry>` reads the
+model slots of DisMech entries and modules and reports what is there as
+candidate NAMs: the NAMO class
+[conf/dismech_model_crosswalk.yaml](conf/dismech_model_crosswalk.yaml) gives
+each one, whether a registry record already covers it, and what a curator has
+to decide. It is read-only and writes nothing to `nams/`.
 
 ```bash
 just dismech-model-inventory Contact_Dermatitis          # one entry
@@ -179,9 +182,9 @@ just dismech-model-inventory --all --format tsv --out candidates.tsv
 **DisMech's knowledge base is never copied into this registry**, and a checkout
 is read in place. In order:
 
-1. `DISMECH_DIR`, if it is set — the path to a DisMech checkout. Set it in your
-   shell, not in `config.public.mk`, which is committed and shared: an absolute
-   path that is right on one machine is wrong on everyone else's.
+1. `DISMECH_DIR`, if it is set — the path to a DisMech checkout. Set it in
+   your shell, not in `config.public.mk`, which is committed and shared: an
+   absolute path that is right on one machine is wrong on everyone else's.
 2. `dismech` next to this repository. This is the usual case and needs no
    configuration at all. A warning says when the checkout is not at the commit
    `pyproject.toml` pins, because an entry curated since then may hold enum
