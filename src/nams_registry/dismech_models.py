@@ -26,7 +26,7 @@ import tomllib
 import unicodedata
 import urllib.error
 import urllib.request
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from pathlib import Path
 
 import yaml
@@ -217,9 +217,18 @@ def download_dismech(ref):
 
 
 def warn_if_not_checked_against(root, head, crosswalk):
-    """Warn when the knowledge base is not the commit the crosswalk was read."""
+    """Warn when the knowledge base is not the commit the crosswalk was read.
+
+    Either abbreviation may be the shorter: DISMECH_REF can be given as a
+    seven-character ref while `checked_against` is eleven, and asking only
+    whether the ref starts with the expected commit then warned about two
+    spellings of the same commit.
+    """
     expected = crosswalk.get("checked_against") or ""
-    if head and expected and not head.startswith(expected):
+    agree = (
+        head and expected and (head.startswith(expected) or expected.startswith(head))
+    )
+    if head and expected and not agree:
         print(
             f"DisMech: warning: {root} is at {head[:7]}, but the crosswalk was "
             f"checked against {expected[:7]}. New model types will be reported "
@@ -250,7 +259,7 @@ def dismech_files(crosswalk, entries, want_all):
         provenance = f"local checkout {root} at {(head or 'unknown')[:7]}"
         return entry_files(root, entries, want_all), provenance
     ref = os.environ.get("DISMECH_REF") or pinned_ref()
-    warn_if_not_checked_against(f"GitHub at {ref[:7]}", ref, crosswalk)
+    warn_if_not_checked_against("GitHub", ref, crosswalk)
     if not want_all:
         found = [(name, fetch_entry(ref, name)) for name in entries]
         missing = [name for name, path in found if path is None]
@@ -285,16 +294,25 @@ def normalise(text):
 
 
 def informative_bracket(inner):
-    """Whether a parenthesised fragment is a name, or merely says something.
+    """Whether a parenthesised fragment may be another name for the method.
 
-    A parenthesis often holds the method's acronym -- "(h-CLAT)" -- which is a
-    name and a good key. Just as often it holds something shared by models that
-    have nothing to do with each other: the species, a test-guideline
-    reference, a format. Keying on those merged "Primary keratinocytes (human)"
-    with "Primary hepatocytes (human)" into one candidate, and merged "h-CLAT
-    (OECD TG 442E)" with "U-SENS (OECD TG 442E)" -- which was then reported as
-    held by the h-CLAT record, so U-SENS vanished from the list of NAMs to
-    import. A silent wrong answer in the direction that loses work.
+    A parenthesis holds a second name often enough to be worth reading --
+    "(h-CLAT)", and the registry's own "Interleukin-8 Reporter Gene Assay
+    (IL-8 Luc assay)" -- and a qualifier shared by unrelated models just as
+    often: the species, a guideline reference, a mouse strain, a Cre driver, a
+    differentiation protocol.
+
+    Nothing in the text separates the two reliably. "IL-8 Luc assay" is three
+    words with capitals and a digit; so is "2D monolayer culture". Requiring a
+    single capitalised word threw away the IL-8 Luc match and kept
+    "(iPSC-derived)", so the filter only removes what is certainly not a name:
+    a species, a guideline reference, a bare guideline number.
+
+    **The safety is elsewhere, and has to be.** A fragment admitted here is
+    never grouped on (see group()) and a registry match made through one is
+    reported as a check, never as a name. Judging a fragment by its text is
+    what failed; making the fragment unable to merge two models is what fixed
+    it.
     """
     tokens = tokens_for(inner)
     if not tokens or tokens & GUIDELINE_WORDS:
@@ -506,10 +524,24 @@ def harvest(files, crosswalk):
 def group(instances):
     """Group model instances into candidate NAMs, one per distinct model.
 
-    Instances are grouped on the normalised-name keys they share. Grouping by
-    name alone can be wrong in both directions, so each candidate records the
-    publications of its instances: one candidate citing several papers is a
-    question for a curator, not an answer.
+    Instances are grouped on the name keys they share: the whole name, and the
+    name outside any parentheses. Grouping by name alone can be wrong in both
+    directions, so each candidate records the publications and slots of its
+    instances, and a candidate that spans several of either is a question for a
+    curator rather than an answer.
+
+    **An acronym key is never grouped on.** A bracketed fragment is kept as a
+    weaker key for matching against the registry, where a hit is reported as a
+    check, but grouping on one merged models that share a qualifier rather than
+    a name: "(Nothobranchius furzeri)" alone made nine distinct killifish
+    models into a single candidate, and "(CRISPR/Cas9)" five. Across DisMech,
+    no acronym key equals any instance's name key, so grouping on them buys
+    nothing and costs that. An acronym shared between two candidates becomes a
+    question on both instead, which a curator can act on; a merge is invisible,
+    and the model it swallows is never imported.
+
+    Where an instance's keys reach two candidates, those candidates are merged,
+    so the grouping does not depend on the order the instances arrive in.
     """
     candidates, by_key = [], {}
     for instance in sorted(instances, key=lambda i: (i["name"], i["entry"])):
@@ -524,8 +556,12 @@ def group(instances):
             # though it were one NAM.
             names = {f"{instance['entry']}:{instance['slot']}:{instance['index']}"}
             acronyms, tokens = set(), set()
-        keys = names | acronyms
-        found = next((by_key[k] for k in keys if k in by_key), None)
+        reached = []
+        for key in sorted(names):
+            candidate = by_key.get(key)
+            if candidate is not None and candidate not in reached:
+                reached.append(candidate)
+        found = reached[0] if reached else None
         if found is None:
             found = {
                 "name": instance["name"],
@@ -538,21 +574,57 @@ def group(instances):
                 "slots": set(),
             }
             candidates.append(found)
+        for other in reached[1:]:
+            for field in (
+                "keys",
+                "names",
+                "acronyms",
+                "tokens",
+                "publications",
+                "slots",
+            ):
+                found[field] |= other[field]
+            found["instances"].extend(other["instances"])
+            candidates.remove(other)
         found["names"] |= names
         found["acronyms"] |= acronyms
-        found["keys"] |= keys
+        found["keys"] |= names | acronyms
         found["tokens"] |= tokens
         found["instances"].append(instance)
         found["slots"].add(instance["slot"])
         if instance["publication"]:
             found["publications"].add(str(instance["publication"]))
-        for key in found["keys"]:
+        for key in found["names"]:
             by_key[key] = found
     return candidates
 
 
+def acronym_overlaps(candidates):
+    """Return {candidate name: the other candidates sharing an acronym key}.
+
+    What grouping on acronyms used to do silently, offered as a question
+    instead. Two candidates whose bracketed fragments agree may be one model
+    named two ways, or two models that share a species, a strain or a
+    protocol: the fragment cannot tell them apart, and a curator can.
+    """
+    holders = defaultdict(list)
+    for candidate in candidates:
+        for key in candidate["acronyms"]:
+            holders[key].append(candidate)
+    overlaps = defaultdict(set)
+    for key, sharing in holders.items():
+        if len(sharing) < 2:
+            continue
+        for candidate in sharing:
+            others = [c["name"] for c in sharing if c is not candidate]
+            overlaps[candidate["name"]] |= {f"{name} (on `{key}`)" for name in others}
+    return overlaps
+
+
 # --------------------------------------------------------------------------
 # What the registry already holds
+
+RegistryIndex = namedtuple("RegistryIndex", "keys acronyms token_sets references")
 
 
 def registry_index(directory=None):
@@ -562,12 +634,18 @@ def registry_index(directory=None):
     records in a test; it defaults to this repository's ``nams/``.
 
     keys maps a normalised name, synonym or record id to the record's file, for
-    equality matching. tokens pairs each record's distinguishing words with its
-    file, for word-level matching. references maps a reference CURIE to the
-    files citing it, which catches a model the registry holds under a quite
-    different name.
+    equality matching, and acronyms does the same for the fragments inside a
+    record's parentheses. The two are kept apart because a record is named
+    "U937 cell line activation (U-SENS) Test": matching DisMech's "U-SENS"
+    against that bracketed fragment is worth reporting but is not the firm
+    match that the whole name would be, and the distinction is only honest if
+    it holds on the registry's side of the comparison as well as DisMech's.
+
+    tokens pairs each record's distinguishing words with its file, for
+    word-level matching. references maps a reference CURIE to the files citing
+    it, which catches a model the registry holds under a quite different name.
     """
-    keys, token_sets, references = {}, [], defaultdict(set)
+    keys, acronyms, token_sets, references = {}, {}, [], defaultdict(set)
     for path in sorted(Path(directory or REPO / "nams").glob("*.yaml")):
         try:
             record = yaml.safe_load(path.read_text())
@@ -578,8 +656,11 @@ def registry_index(directory=None):
         model = record.get("model") or {}
         names = [model.get("id"), model.get("name"), *(record.get("synonyms") or [])]
         for name in filter(None, names):
-            for key in keys_for(str(name)):
+            name_set, acronym_set = name_keys(str(name))
+            for key in name_set:
                 keys.setdefault(key, path.name)
+            for key in acronym_set:
+                acronyms.setdefault(key, path.name)
             if words := tokens_for(str(name)):
                 token_sets.append((words, path.name))
         for reference in model.get("references") or []:
@@ -595,30 +676,34 @@ def registry_index(directory=None):
                 continue
             for reference in statement.get("supporting_references") or []:
                 references[str(reference).lower()].add(path.name)
-    return keys, token_sets, references
+    return RegistryIndex(keys, acronyms, token_sets, references)
 
 
-def existing(candidate, keys, token_sets, references):
+def existing(candidate, index):
     """Return (file_or_None, how) for a registry record already covering this.
 
-    Four passes, strongest first, so a curator can see how firm the match is: a
-    name the registry holds outright, the method's acronym alone, a name whose
-    distinguishing words contain or are contained by it, and failing all three,
-    a record citing the same paper.
+    Passes in order of firmness, stopping at the first hit. Only a whole name
+    on both sides, or equal distinguishing words, is firm. Anything involving a
+    bracketed fragment -- on either side of the comparison -- is reported as a
+    check, as is a containment or a shared publication.
 
-    An acronym is reported as a check rather than a match. It is usually right
-    -- it found two of the seven Contact Dermatitis records -- but it is one
-    fragment of a name, and a wrong firm match hides a NAM that should be
-    imported, which is the costlier direction to be wrong in.
+    The asymmetry matters because the two ways of being wrong do not cost the
+    same. A missed match duplicates a record, and a reviewer sees it. A wrong
+    firm match hides a NAM that should have been imported, and nobody sees it.
     """
-    for key in sorted(candidate.get("names") or candidate["keys"]):
-        if key in keys:
-            return keys[key], "name"
-    for key in sorted(candidate.get("acronyms") or ()):
-        if key in keys:
-            return keys[key], "acronym, check"
+    for key in sorted(candidate["names"]):
+        if key in index.keys:
+            return index.keys[key], "name"
+    for key in sorted(candidate["names"]):
+        if key in index.acronyms:
+            return index.acronyms[key], "registry acronym, check"
+    for key in sorted(candidate["acronyms"]):
+        if key in index.keys:
+            return index.keys[key], "acronym, check"
+        if key in index.acronyms:
+            return index.acronyms[key], "acronym both sides, check"
     partials = set()
-    for words, filename in token_sets:
+    for words, filename in index.token_sets:
         match = token_match(candidate["tokens"], words)
         if match == "exact":
             return filename, "name"
@@ -627,7 +712,7 @@ def existing(candidate, keys, token_sets, references):
     if partials:
         return ", ".join(sorted(partials)), "partial name, check"
     for publication in candidate["publications"]:
-        if hits := references.get(publication.lower()):
+        if hits := index.references.get(publication.lower()):
             return ", ".join(sorted(hits)), "publication only, check"
     return None, ""
 
@@ -661,12 +746,25 @@ def classify(candidate, crosswalk):
         return value.split(":")[-1], "dismech namo_type", questions
 
     types = crosswalk["types"]
-    values = {i["type_value"] for i in candidate["instances"] if i.get("type_value")}
+    # A slot whose type field is free text is not looked up in `types`.
+    # animal_models carries `category`, which is not an enum at all: of 3,683
+    # animal instances, 3,331 leave it empty and the rest spell it as they
+    # like -- Knockout, KNOCKOUT, Genetic, Transgenic. Mapping it would have
+    # asked a curator to add a crosswalk rule for each of 3,600-odd animal
+    # candidates, for rules nobody intends to write. The slot's own question
+    # is what that candidate needs.
+    typed = [
+        i
+        for i in candidate["instances"]
+        if crosswalk["slots"][i["slot"]].get("type_is_enum") is not False
+    ]
+    values = {i["type_value"] for i in typed if i.get("type_value")}
     if not values:
-        questions.append(
-            "DisMech records no model type for this model, so the NAMO class has "
-            "to come from the description."
-        )
+        if typed:
+            questions.append(
+                "DisMech records no model type for this model, so the NAMO class "
+                "has to come from the description."
+            )
         return None, "none", questions
     if len(values) > 1:
         questions.append(
@@ -688,9 +786,15 @@ def classify(candidate, crosswalk):
     return mapped, source, questions
 
 
-def questions_for(candidate, crosswalk):
-    """Return every question a candidate raises, class questions included."""
+def questions_for(candidate, crosswalk, overlaps_by_name=None):
+    """Return every question a candidate raises, class questions included.
+
+    overlaps_by_name comes from acronym_overlaps() over the whole candidate
+    list, since whether a bracketed fragment is shared cannot be seen from one
+    candidate.
+    """
     namo_type, source, questions = classify(candidate, crosswalk)
+    overlaps = (overlaps_by_name or {}).get(candidate["name"]) or set()
     if len(candidate["publications"]) > 1:
         questions.append(
             "Instances cite different papers ("
@@ -705,6 +809,21 @@ def questions_for(candidate, crosswalk):
             "DisMech records no name for this model, so it stands on its own "
             "rather than being grouped with anything. Name it from the "
             "description before writing a record."
+        )
+    if len(candidate["slots"]) > 1:
+        questions.append(
+            "One name, instances in "
+            + " and ".join(sorted(candidate["slots"]))
+            + ": either DisMech types the same model two ways, or these are two "
+            "models sharing a name. Say which before writing a record."
+        )
+    if overlaps:
+        questions.append(
+            "Shares a bracketed fragment with "
+            + "; ".join(sorted(overlaps))
+            + ". Not grouped on it -- a fragment can be a second name for one "
+            "model or a qualifier two models share -- so say whether these are "
+            "the same NAM."
         )
     if re.search(r"\bmodels\b", candidate["name"], re.IGNORECASE):
         questions.append(
