@@ -673,8 +673,8 @@ once joined two namings of one model.</p>
 <p><strong>Stripping the brackets merged models the bracket was the only thing between.</strong>
 "Cbg knockout mouse (Petersen 2006)" with "(Richard 2010)"; "Cdh11 null mouse
 (calvaria)" with "(cardiac valves)"; two Alpk3 knockout lines distinguished by
-strain and laboratory. That key alone joined <strong>44 of the 88 multi-instance
-candidates, every one of them wrongly.</strong></p>
+strain and laboratory. That key alone joined <strong>45 of the 87 multi-instance
+candidates it produced, every one of them wrongly.</strong></p>
 <p>Nor can the text be judged. "IL-8 Luc assay" is a genuine second name, three
 words with a capital and a digit; so is "2D monolayer culture", which is a
 qualifier. Requiring a single capitalised word lost the real IL-8 Luc match and
@@ -683,8 +683,11 @@ not a name, and the guarantee is structural: a variant cannot merge two models,
 and a match made through one is a check.</p>
 <p>What grouping has left is exact names, which is what DisMech produces when it
 curates the same model for a second disease — 47 candidates hold more than one
-instance on that basis. Where two candidates share a variant, both are asked
-about it: 116 candidates.</p>
+instance on that basis. Where one candidate's variant is another's variant or
+whole name, both are asked about it: 141 candidates. A bare name against its
+own bracketed form — "Patient skin fibroblasts" against "Patient skin
+fibroblasts (GEMIN5 compound heterozygous with p.Arg1016Cys)" — is the pair
+most likely to be one model named twice, and 15 of the 141 are that shape.</p>
 <p>Normalising a name drops case, punctuation, accents and trademark marks, and
 spells out Greek letters, so <code>α-Sens®</code> and <code>alpha-sens</code> are one key. Keys are
 compared only for equality, never as substrings: searching for "SARA" inside
@@ -723,7 +726,7 @@ be.</p>
 <td>whole name ↔ a registry record's whole name</td>
 <td><code>name</code></td>
 <td>yes</td>
-<td>2</td>
+<td>0</td>
 </tr>
 <tr>
 <td>2</td>
@@ -751,7 +754,7 @@ be.</p>
 <td>the token sets are equal</td>
 <td><code>name</code></td>
 <td>yes</td>
-<td>(in row 1)</td>
+<td>2</td>
 </tr>
 <tr>
 <td>6</td>
@@ -777,7 +780,9 @@ be.</p>
 </tbody>
 </table>
 <p>Only a whole name on both sides, or equal distinguishing words, is treated as
-settled — <strong>2 of 5,320 candidates</strong>. Everything else is reported for a curator
+settled — <strong>2 of 5,320 candidates</strong>, and at <code>f153783</code> both of those are row 5
+rather than row 1: no DisMech name matches a registry name outright.
+Everything else is reported for a curator
 to confirm, because the two ways of being wrong do not cost the same: a missed
 match duplicates a record, which a reviewer sees, while a wrong match hides a
 NAM that should have been imported, which nobody sees.</p>
@@ -789,7 +794,12 @@ uses rather than is.</p>
 <p>Word-level matching exists because whole-string keys miss real overlaps — the
 registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
 name's distinguishing words are compared with the kind-of-thing words (<code>test</code>,
-<code>method</code>, <code>assay</code>, <code>model</code>, <code>system</code>, <code>in vitro</code>) dropped.</p>
+<code>method</code>, <code>assay</code>, <code>model</code>, <code>system</code>, <code>in vitro</code>) dropped. Dropping them is
+what carries both of the firm matches — DisMech's "KeratinoSens" against the
+record "KeratinoSens test method", and LuSens likewise — and it is also the
+row's one weakness: "X assay" and "X model" leave the same distinguishing
+words, so they would be reported as firm. Neither firm match at <code>f153783</code> is
+that shape, but a later one could be.</p>
 <h2 id="the-questions-the-inventory-raises">The questions the inventory raises</h2>
 <p>Each of these is attached to the candidate, in the <code>questions</code> column of the
 TSV and as a list in the markdown report. The inventory decides none of them.</p>
@@ -800,8 +810,9 @@ TSV and as a list in the markdown report. The inventory decides none of them.</p
 <li><strong>No publication on any instance.</strong></li>
 <li><strong>No name</strong>, so the candidate was not grouped with anything.</li>
 <li><strong>A name variant shared with another candidate</strong> — the same name without its
-  brackets, or the same bracketed fragment — which may be one model named two
-  ways or two models a bracket apart. 116 candidates.</li>
+  brackets, or the same bracketed fragment, held by the other candidate as a
+  variant or as its whole name — which may be one model named two ways or two
+  models a bracket apart. 141 candidates.</li>
 <li><strong>One name, instances in two slots</strong>: either DisMech types the same model two
   ways or they are two models sharing a name. None at <code>f153783</code>; there were two
   a day later.</li>
