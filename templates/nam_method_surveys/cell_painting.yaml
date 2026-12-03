@@ -131,3 +131,13 @@ questions: |-
   - Which results obtained with Cell Painting describe a sequence of events from
     a chemical or genetic perturbation to a cellular outcome, well enough to be
     written as a mechanistic chain?
+  - Has Cell Painting been used to follow a mechanism across tissues, cell
+    types or time, and not only within one cell type at one time point? Look
+    for designs that profile one cell type early and a different cell type or
+    tissue later; that expose a second cell type to what the first released
+    (conditioned medium, co-culture, linked organ-on-chip compartments); or
+    that profile cells exposed to serum, plasma or other circulating factors
+    from a patient or a treated animal. For each, say whether the paper shows
+    that an event in one tissue leads to an event in another, or only that
+    both changed, and what carried the signal between them. If no study has
+    done this, say so, and say what stands in the way.
