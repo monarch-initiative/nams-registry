@@ -1,0 +1,323 @@
+# The US EPA's form of Cell Painting for chemical hazard screening. It has its
+# own record, separate from cell-painting-morphological-profiling-assay,
+# because what it adds is a different output: a concentration-response design
+# that yields a potency value (a bioactivity threshold, later called the
+# phenotype altering concentration), carried to an administered equivalent
+# dose by reverse dosimetry. The staining is Cell Painting's. Whether that is
+# enough for a separate record is a granularity call made with the curator on
+# 2026-12-02; the survey in
+# research/cell-painting-method-survey-deep-research-openscientist.md classed
+# HTPP as the same system with a toxicological analysis layer.
+#
+# Every statement here was written from the cached abstracts, not from that
+# report. All six papers were read as abstracts only, so the dye panel, plate
+# format, feature set, the concentration-response model and the dosimetry
+# model are not itemised.
+model:
+  id: cell-painting-high-throughput-phenotypic-profiling-htpp
+  # No type: NAMO has no class for a cell-based profiling assay. See the base
+  # record.
+  name: High-throughput phenotypic profiling (HTPP) with Cell Painting, for chemical
+    bioactivity screening
+  description: >-
+    An adaptation of the Cell Painting assay for screening environmental
+    chemicals, developed at the US EPA. Cells are exposed to each chemical in
+    concentration-response format, labelled with Cell Painting's fluorescent
+    probes and imaged, and a workflow of phenotypic feature extraction and
+    concentration-response modelling gives an in vitro threshold for
+    bioactivity, the phenotype altering concentration (PAC). The PAC is
+    converted by reverse dosimetry (in vitro to in vivo extrapolation) to an
+    administered equivalent dose (AED), which can be compared with effect
+    values from animal studies or with predicted human exposure. The profile
+    itself is also used to group chemicals and to suggest mechanisms of action.
+    First reported in human U-2 OS cells with 462 ToxCast chemicals, then
+    extended to 1,201 chemicals; since adapted to the metabolically competent
+    human liver line HepaRG, where it was run at two laboratories, to
+    human neural progenitor (hNP1) cells for developmental neurotoxicity
+    screening, and to the rainbow trout gill line RTgill-W1 for fish hazard
+    assessment. The staining method is described in the record
+    cell-painting-morphological-profiling-assay. Recorded from the abstracts of
+    the six papers below.
+  description_scope: METHOD
+  references:
+  - id: pmid:31899216
+    title: Bioactivity screening of environmental chemicals using imaging-based
+      high-throughput phenotypic profiling
+    authors:
+    - J Nyffeler
+    - C Willis
+    - R Lougee
+    - A Richard
+    - K Paul-Friedman
+    - JA Harrill
+    journal: Toxicology and Applied Pharmacology
+    year: 2020
+    url: https://doi.org/10.1016/j.taap.2019.114876
+  - id: pmid:37044265
+    title: Application of Cell Painting for chemical hazard evaluation in support
+      of screening-level chemical assessments
+    authors:
+    - J Nyffeler
+    - C Willis
+    - FR Harris
+    - JA Harrill
+    journal: Toxicology and Applied Pharmacology
+    year: 2023
+    url: https://doi.org/10.1016/j.taap.2023.116513
+  - id: pmid:41081626
+    title: 'Cell painting in HepaRG cells: an interlaboratory reproducibility study'
+    authors:
+    - E Sherer
+    - W Chen
+    - JA Harrill
+    - J LaRocca
+    journal: Toxicological Sciences
+    year: 2025
+    url: https://doi.org/10.1093/toxsci/kfaf139
+  - id: pmid:35295155
+    title: Optimization of Human Neural Progenitor Cells for an Imaging-Based High-Throughput
+      Phenotypic Profiling Assay for Developmental Neurotoxicity Screening
+    journal: Frontiers in Toxicology
+    year: 2021
+    url: https://doi.org/10.3389/ftox.2021.803987
+  - id: pmid:39937625
+    title: A combination of high-throughput in vitro and in silico new approach
+      methods for ecotoxicology hazard assessment for fish
+    journal: Environmental Toxicology and Chemistry
+    year: 2025
+    url: https://doi.org/10.1093/etojnl/vgae083
+  - id: pmid:39842856
+    title: Bioactivity of the ubiquitous tire preservative 6PPD and degradant, 6PPD-quinone
+      in fish- and mammalian-based assays
+    journal: Toxicological Sciences
+    year: 2025
+    url: https://doi.org/10.1093/toxsci/kfaf008
+synonyms:
+- HTPP
+- high-throughput phenotypic profiling
+- imaging-based high-throughput phenotypic profiling
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+- id: NCBITaxon:8022
+  name: Oncorhynchus mykiss
+applications:
+- description: >-
+    Screening environmental chemicals for biological activity and potency. In
+    the first screen, of 462 ToxCast chemicals in U-2 OS cells, bioactivity
+    thresholds were converted to administered equivalent doses and compared
+    with effect values from mammalian toxicity studies; in 68% of cases the
+    HTPP-derived dose was more conservative than, or comparable to, the in
+    vivo value.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2019.114876
+  supporting_references:
+  - pmid:31899216
+  quotes:
+  - snippet: >-
+      In many instances (68%), the HTPP-derived AEDs were either more
+      conservative than or comparable to the in vivo effect values
+    reference: pmid:31899216
+  - snippet: >-
+      the HTPP assay can be used as an efficient, cost-effective and
+      reproducible screening method for characterizing the biological activity
+      and potency of environmental chemicals for potential use in in
+      vitro-based safety assessments
+    reference: pmid:31899216
+    note: The authors' own conclusion; "potential use" is their wording.
+- description: >-
+    Screening-level chemical assessment: estimating a phenotype altering
+    concentration for each active chemical, extrapolating it to an administered
+    equivalent dose, and comparing that with predicted human exposure. Of 1,201
+    ToxCast chemicals screened in U-2 OS cells, the doses for 18 of 412
+    overlapped with predicted exposures.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2023.116513
+  supporting_references:
+  - pmid:37044265
+  quotes:
+  - snippet: >-
+      AEDs for 18/412 chemicals overlapped with predicted human exposures
+    reference: pmid:37044265
+- description: >-
+    Grouping chemicals and proposing mechanisms of action from profile
+    similarity. Thirteen chemicals with profiles similar to glucocorticoids
+    went to a secondary screen, and one, pyrene, was confirmed by an orthogonal
+    gene expression assay as a putative glucocorticoid receptor modulator.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2023.116513
+  supporting_references:
+  - pmid:37044265
+  quotes:
+  - snippet: >-
+      one chemical, pyrene, was confirmed by an orthogonal gene expression
+      assay as a novel putative GR modulating chemical
+    reference: pmid:37044265
+- description: >-
+    Hazard screening in a metabolically competent human liver cell line. The
+    assay was adapted to HepaRG cells and run at two laboratories, the US EPA
+    and Corteva Agriscience, on 20 phenotypic reference chemicals; the authors
+    report that the two sites agreed in both potency estimates and phenotypic
+    profiles.
+  source_urls:
+  - https://doi.org/10.1093/toxsci/kfaf139
+  supporting_references:
+  - pmid:41081626
+  quotes:
+  - snippet: >-
+      The results from site 1 and site 2 were highly concordant both in terms
+      of PAC estimates and the profiles of phenotypic effects observed for the
+      test chemicals
+    reference: pmid:41081626
+    note: >-
+      The abstract gives no numbers. The survey report cites figures from the
+      full text, which was not read for this record.
+- description: >-
+    Developmental neurotoxicity screening, proposed as a multi-endpoint,
+    higher-throughput alternative to a battery of single-process assays, using
+    human neural progenitor (hNP1) cells.
+  source_urls:
+  - https://doi.org/10.3389/ftox.2021.803987
+  supporting_references:
+  - pmid:35295155
+  quotes:
+  - snippet: >-
+      we have adapted a high-throughput phenotypic profiling (HTPP) approach
+      for use with human-derived neural progenitor (hNP1) cells
+    reference: pmid:35295155
+- description: >-
+    Ecotoxicological hazard assessment for fish, in the rainbow trout gill cell
+    line RTgill-W1, run beside a miniaturised OECD Test Guideline 249 acute
+    toxicity assay. Across 225 chemicals the assay flagged more chemicals as
+    bioactive than either cell viability assay. For the 65 chemicals that could
+    be compared, 59% of PACs adjusted with an in vitro disposition model were
+    within one order of magnitude of the in vivo fish lethal concentration, and
+    the PACs were protective for 73%.
+  source_urls:
+  - https://doi.org/10.1093/etojnl/vgae083
+  supporting_references:
+  - pmid:39937625
+  - pmid:39842856
+  quotes:
+  - snippet: >-
+      59% of adjusted in vitro PACs were within one order of magnitude of in
+      vivo toxicity lethal concentrations for 50% of test organisms. In vitro
+      PACs were protective for 73% of chemicals
+    reference: pmid:39937625
+  - snippet: >-
+      it was highly potent in altering organelle morphology in RTgill-W1 cells
+      (phenotype-altering concentration = 0.024 µM compared with 0.96 µM for
+      6PPD)
+    reference: pmid:39842856
+    note: A use of the RTgill-W1 form on one hazard question, 6PPD-quinone.
+limitations:
+- description: >-
+    A profile points to a known mechanism of action for few chemical classes.
+    Of 58 known nuclear receptor modulators screened in U-2 OS cells, only
+    glucocorticoids and retinoids gave characteristic profiles, and most active
+    chemicals gave profiles not associated with any known mechanism. What can
+    be seen depends on what the cell line expresses: both of those receptor
+    types are expressed in U-2 OS cells.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2023.116513
+  supporting_references:
+  - pmid:37044265
+  quotes:
+  - snippet: >-
+      Of 58 known nuclear receptor modulators, only glucocorticoids and
+      retinoids produced characteristic profiles; and both receptor types are
+      expressed in U-2 OS cells
+    reference: pmid:37044265
+  - snippet: >-
+      Most active chemicals demonstrated profiles not associated with a known
+      mechanism-of-action
+    reference: pmid:37044265
+- description: >-
+    The phenotype altering concentration is less sensitive than the most
+    sensitive targeted assays: PACs tended to be higher than lower-bound
+    potency values from a broad collection of targeted high-throughput assays,
+    though lower than the threshold for cytotoxicity.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2023.116513
+  supporting_references:
+  - pmid:37044265
+  quotes:
+  - snippet: >-
+      PACs tended to be higher than lower bound potency values estimated from
+      a broad collection of targeted high-throughput assays, but lower than
+      the threshold for cytotoxicity
+    reference: pmid:37044265
+- description: >-
+    Structural similarity does not guarantee a similar profile. Many
+    structurally related chemicals gave similar profiles, but diniconazole's
+    differed from those of the other active conazoles.
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2023.116513
+  supporting_references:
+  - pmid:37044265
+  quotes:
+  - snippet: >-
+      many structurally related chemicals produced similar profiles, with
+      exceptions such as diniconazole, whose profile differed from other
+      active conazoles
+    reference: pmid:37044265
+- description: >-
+    Each new cell type needs its own optimisation before screening. For hNP1
+    cells this meant plating density, laminin concentration and the effect of
+    antibiotics on morphology.
+  source_urls:
+  - https://doi.org/10.3389/ftox.2021.803987
+  supporting_references:
+  - pmid:35295155
+  quotes:
+  - snippet: >-
+      This approach, however, required optimization of several laboratory
+      procedures prior to chemical screening
+    reference: pmid:35295155
+- description: >-
+    Whether the RTgill-W1 form uses Cell Painting's staining unchanged is not
+    stated in the abstract, which says only that the assay was adapted for
+    those cells. If the staining changed, that form may be its own system.
+  source_urls:
+  - https://doi.org/10.1093/etojnl/vgae083
+  supporting_references:
+  - pmid:39937625
+  quotes:
+  - snippet: >-
+      the Cell Painting (CP) assay was adapted for use in RTgill-W1 cells
+      along with an imaging-based cell viability assay
+    reference: pmid:39937625
+- description: >-
+    Abstract-only record. The dye panel, plate format, feature set, the
+    concentration-response and dosimetry models, and the numbers behind the
+    two-laboratory comparison are in the full texts, which were not read; seek
+    them and revisit.
+  supporting_references:
+  - pmid:31899216
+  - pmid:37044265
+  - pmid:41081626
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1016/j.taap.2019.114876
+  - https://doi.org/10.1016/j.taap.2023.116513
+  - https://doi.org/10.1093/toxsci/kfaf139
+  - https://doi.org/10.3389/ftox.2021.803987
+  - https://doi.org/10.1093/etojnl/vgae083
+  - https://doi.org/10.1093/toxsci/kfaf008
+  accessed_on: '2026-12-02'
+  text_consulted:
+  - source_url: https://doi.org/10.1016/j.taap.2019.114876
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1016/j.taap.2023.116513
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1093/toxsci/kfaf139
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.3389/ftox.2021.803987
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1093/etojnl/vgae083
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1093/toxsci/kfaf008
+    text: ABSTRACT_ONLY
+creation_date: '2026-12-02'
+last_modified_date: '2026-12-02'

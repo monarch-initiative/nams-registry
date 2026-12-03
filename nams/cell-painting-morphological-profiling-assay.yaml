@@ -1,0 +1,197 @@
+# The base Cell Painting method. Variants that change the staining chemistry
+# (the 3D cleared-spheroid form, Cell Painting PLUS, PERISCOPE, live-cell
+# panels) are to get their own records; a change of cell line or of image
+# analysis alone is not a separate record. That line is the one Willis et al.
+# 2020 draw, quoted under limitations. The survey that proposed it is
+# research/cell-painting-method-survey-deep-research-openscientist.md; every
+# statement here was written from the cached abstracts, not from that report.
+#
+# All four papers were read as abstracts only. Bray 2016 and Cimini 2023 are
+# free to read as author manuscripts in PMC (PMC5223290, PMC10536784), which
+# are not open-access licensed, so their full text is not cached. The dye
+# list, cell lines, plate format and the protocol's own Limitations section
+# are in those full texts and are not itemised here.
+model:
+  id: cell-painting-morphological-profiling-assay
+  # No type: NAMO has no class for a cell-based profiling assay. The record
+  # describes a staining and imaging readout, not a cell system, so
+  # TwoDCellCulture and CellLineModel would misdescribe it.
+  name: Cell Painting morphological profiling assay
+  description: >-
+    An image-based profiling assay in which cultured cells are perturbed,
+    stained with a fixed panel of fluorescent dyes, fixed and imaged on a
+    high-throughput microscope, and image-analysis software then measures many
+    morphological features of each cell to give a profile that can be compared
+    between treatments. The 2016 protocol multiplexes six fluorescent dyes,
+    imaged in five channels, to reveal eight cellular components, and measures
+    about 1,500 features per cell. The 2023 protocol names the eight components
+    as DNA, cytoplasmic RNA, nucleoli, actin, Golgi apparatus, plasma membrane,
+    endoplasmic reticulum and mitochondria. The assay was introduced in 2013 as
+    an unnamed multiplex cytological profiling assay detecting seven cellular
+    components, named and standardised as Cell Painting in 2016, and updated in
+    2023 as Cell Painting version 3 by the Joint Undertaking for Morphological
+    Profiling (JUMP) Cell Painting Consortium, with some steps simplified and
+    several stain concentrations reduced. Most studies have used the human
+    U-2 OS cell line, and the same staining protocol has been applied unchanged
+    to other human cell lines. The assay is untargeted: it needs no hypothesis
+    about mechanism, and detects effects of compounds whose targets are not
+    stained directly. Recorded from the abstracts of the four papers below.
+  description_scope: METHOD
+  references:
+  - id: pmid:27560178
+    title: Cell Painting, a high-content image-based assay for morphological profiling
+      using multiplexed fluorescent dyes
+    authors:
+    - MA Bray
+    - S Singh
+    - H Han
+    - CT Davis
+    - B Borgeson
+    - C Hartland
+    - M Kost-Alimova
+    - SM Gustafsdottir
+    - CC Gibson
+    - AE Carpenter
+    journal: Nature Protocols
+    year: 2016
+    url: https://doi.org/10.1038/nprot.2016.105
+  - id: pmid:37344608
+    title: Optimizing the Cell Painting assay for image-based profiling
+    authors:
+    - BA Cimini
+    - SN Chandrasekaran
+    - M Kost-Alimova
+    - AE Carpenter
+    journal: Nature Protocols
+    year: 2023
+    url: https://doi.org/10.1038/s41596-023-00840-9
+  - id: pmid:24312513
+    title: Multiplex cytological profiling assay to measure diverse cellular states
+    authors:
+    - SM Gustafsdottir
+    - V Ljosa
+    - KL Sokolnicki
+    - AE Carpenter
+    journal: PLoS One
+    year: 2013
+    url: https://doi.org/10.1371/journal.pone.0080999
+  - id: pmid:32546035
+    title: Phenotypic Profiling of Reference Chemicals across Biologically Diverse
+      Cell Types Using the Cell Painting Assay
+    authors:
+    - C Willis
+    - J Nyffeler
+    - J Harrill
+    journal: SLAS Discovery
+    year: 2020
+    url: https://doi.org/10.1177/2472555220928004
+synonyms:
+- Cell Painting
+- Cell Painting assay
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+applications:
+- description: >-
+    Comparing the morphological profiles of cell populations given different
+    chemical or genetic perturbations, to identify the phenotypic impact of a
+    perturbation, to group compounds or genes into functional pathways, and to
+    identify signatures of disease.
+  source_urls:
+  - https://doi.org/10.1038/nprot.2016.105
+  supporting_references:
+  - pmid:27560178
+  quotes:
+  - snippet: >-
+      identifying the phenotypic impact of chemical or genetic perturbations,
+      grouping compounds and/or genes into functional pathways, and identifying
+      signatures of disease
+    reference: pmid:27560178
+- description: >-
+    Clustering perturbations by the similarity of their morphological impact,
+    identifying disease phenotypes from differences between the profiles of
+    healthy and diseased cells, and predicting the outcomes of other assays by
+    machine learning. The 2023 protocol describes these as proven applications
+    of image-based profiling, for basic research and drug discovery.
+  source_urls:
+  - https://doi.org/10.1038/s41596-023-00840-9
+  supporting_references:
+  - pmid:37344608
+  quotes:
+  - snippet: >-
+      clustering chemical and genetic perturbations on the basis of their
+      similar morphological impact, identifying disease phenotypes by observing
+      differences in profiles between healthy and diseased cells and predicting
+      assay outcomes by using machine learning
+    reference: pmid:37344608
+- description: >-
+    Profiling in human cell lines other than U-2 OS. Six human-derived lines
+    (U-2 OS, MCF7, HepG2, A549, HTB-9 and ARPE-19) were stained with the same
+    protocol and gave qualitatively similar activity profiles for certain
+    reference chemicals.
+  source_urls:
+  - https://doi.org/10.1177/2472555220928004
+  supporting_references:
+  - pmid:32546035
+  quotes:
+  - snippet: >-
+      All cell lines were labeled using the same cytochemistry protocol, and
+      the same set of phenotypic features was calculated
+    reference: pmid:32546035
+limitations:
+- description: >-
+    Moving the assay to a new cell type needs its image acquisition settings
+    and cell segmentation parameters optimised for that cell type, even though
+    the staining protocol is unchanged.
+  source_urls:
+  - https://doi.org/10.1177/2472555220928004
+  supporting_references:
+  - pmid:32546035
+  quotes:
+  - snippet: >-
+      We found it necessary to optimize image acquisition settings and cell
+      segmentation parameters for each cell type, but did not adjust the
+      cytochemistry protocol
+    reference: pmid:32546035
+- description: >-
+    Cells are fixed before imaging, so a well is read once and gives a single
+    time point; following a response over time needs separate wells.
+  source_urls:
+  - https://doi.org/10.1038/nprot.2016.105
+  supporting_references:
+  - pmid:27560178
+  quotes:
+  - snippet: >-
+      Cells are plated in multiwell plates, perturbed with the treatments to
+      be tested, stained, fixed, and imaged on a high-throughput microscope
+    reference: pmid:27560178
+    note: >-
+      The protocol's own description of the workflow, not a caveat the authors
+      state. That fixation limits a well to one time point is the curator's
+      reading of it.
+- description: >-
+    Abstract-only record. The dyes, cell lines, plate formats, software
+    versions and the limitations the protocol papers themselves list are in
+    their full texts, which were not read; seek them and revisit.
+  supporting_references:
+  - pmid:27560178
+  - pmid:37344608
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/nprot.2016.105
+  - https://doi.org/10.1038/s41596-023-00840-9
+  - https://doi.org/10.1371/journal.pone.0080999
+  - https://doi.org/10.1177/2472555220928004
+  accessed_on: '2026-12-02'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/nprot.2016.105
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1038/s41596-023-00840-9
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1371/journal.pone.0080999
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1177/2472555220928004
+    text: ABSTRACT_ONLY
+creation_date: '2026-12-02'
+last_modified_date: '2026-12-02'
