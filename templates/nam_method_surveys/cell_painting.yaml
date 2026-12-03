@@ -10,7 +10,9 @@ stem: cell-painting-method-survey
 
 method: Cell Painting
 
-# From a NAMs glossary, supplied by the curator. Kept as written. The run is
+# From the "Cell Painting" entry of the NAMs Glossary of the National Center
+# to Accelerate Cures (NCAC), https://acceleratecures.org/glossary, accessed
+# 2026-12-02; supplied by the curator. Kept as written. The run is
 # asked to correct it, and one point is already known to need checking: the
 # 2016 protocol (doi:10.1038/nprot.2016.105) describes six dyes, imaged in five
 # channels, revealing eight cellular components, not six components.
