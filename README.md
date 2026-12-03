@@ -195,8 +195,9 @@ is a lead, never a source.
       (edit this)
     * [datamodel/](src/nams_registry/datamodel) -- generated
       Python datamodel
-* [templates/](templates/) - deep-research prompt templates, and one spec
-  per paper for `just nam-mining-registry`
+* [templates/](templates/) - deep-research prompt templates, with one spec
+  per paper for `just nam-mining-registry` and one per method for
+  `just nam-method-survey`
 * [tests/](tests/) - Python tests
   * [data/](tests/data) - Example data
 

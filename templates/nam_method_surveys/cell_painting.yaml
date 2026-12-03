@@ -1,0 +1,143 @@
+# One method for templates/nam_method_survey.md.
+#
+# The identifiers below were checked against OpenAlex on 2026-12-02. The seed
+# list is the most-cited work there with "cell painting" in the title or
+# abstract, plus the 2013 paper the 2016 protocol builds on and the 3D paper
+# already specified for per-paper mining (templates/nam_mining_registry/).
+
+# Report file stem: research/<stem>-deep-research-<provider>.md
+stem: cell-painting-method-survey
+
+method: Cell Painting
+
+# From the "Cell Painting" entry of the NAMs Glossary of the National Center
+# to Accelerate Cures (NCAC), https://acceleratecures.org/glossary, accessed
+# 2026-12-02; supplied by the curator. Kept as written. The run is
+# asked to correct it, and one point is already known to need checking: the
+# 2016 protocol (doi:10.1038/nprot.2016.105) describes six dyes, imaged in five
+# channels, revealing eight cellular components, not six components.
+definition: >-
+  Cell Painting is a widely used, openly published high-content imaging (HCI)
+  assay that stains six cellular components (the nucleus, endoplasmic reticulum,
+  nucleoli and cytoplasmic RNA, actin/Golgi/plasma membrane, mitochondria, and
+  cytoplasm) with multiplexed fluorescent dyes and extracts roughly 1,500
+  morphological features per cell using automated image-analysis software such
+  as CellProfiler. Because the assay is unbiased and does not require a
+  predefined mechanistic hypothesis, Cell Painting can classify compounds by
+  mechanism of action, flag off-target and cytotoxic effects, and support
+  read-across between structurally related chemicals; the JUMP Cell Painting
+  Consortium has generated one of the largest public image-based profiling
+  datasets built on the method. HCI is a primary readout for many NAMs because
+  it is non-perturbative to the system, sensitive to subtle phenotypes, and
+  scales to thousands of conditions.
+
+scope: |-
+  In scope: the Cell Painting assay and its direct descendants, meaning any
+  assay that stains several cellular compartments with a fixed dye panel and
+  turns the images into a morphological profile, in any cell system and with
+  any analysis method.
+
+  Out of scope: high-content imaging assays built around one or two targeted
+  markers; image-based profiling methods that do not derive from Cell Painting,
+  except where a paper compares them with it; and uses of the phrase "cell
+  painting" for other techniques, such as coating cells with targeting
+  molecules.
+
+  The method's claims in the working definition above are to be tested, not
+  assumed: that it classifies compounds by mechanism of action, that it flags
+  off-target and cytotoxic effects, that it supports read-across, and that it is
+  non-perturbative.
+
+literature: >-
+  OpenAlex, on 2026-12-02, held about 585 works with "cell painting" in the
+  title or abstract and about 1,200 that cite the 2016 protocol paper. The
+  literature is growing fast: 75 title-or-abstract works were published in 2023,
+  80 in 2024, 136 in 2025 and 202 in 2026. Weight the recent work accordingly,
+  and say what changed in 2023 to 2026 that the earlier reviews do not cover.
+
+seed_papers: |-
+  - Gustafsdottir SM, ... Shamji AF. Multiplex cytological profiling assay to
+    measure diverse cellular states. PLoS ONE 2013. PMID:24312513,
+    doi:10.1371/journal.pone.0080999. The assay before it was named.
+  - Bray MA, ... Carpenter AE. Cell Painting, a high-content image-based assay
+    for morphological profiling using multiplexed fluorescent dyes. Nature
+    Protocols 2016. PMID:27560178, doi:10.1038/nprot.2016.105. The protocol.
+  - Bray MA, ... Carpenter AE. A dataset of images and morphological profiles of
+    30 000 small-molecule treatments using the Cell Painting assay. GigaScience
+    2017. PMID:28327978, doi:10.1093/gigascience/giw014.
+  - Rohban MH, ... Carpenter AE. Systematic morphological profiling of human gene
+    and allele function via Cell Painting. eLife 2017. PMID:28315521,
+    doi:10.7554/elife.24060.
+  - Nyffeler J, ... Harrill J. Bioactivity screening of environmental chemicals
+    using imaging-based high-throughput phenotypic profiling. Toxicology and
+    Applied Pharmacology 2019. PMID:31899216, doi:10.1016/j.taap.2019.114876.
+  - Way GP, ... Carpenter AE. Morphology and gene expression profiling provide
+    complementary information for mapping cell state. Cell Systems 2022.
+    PMID:36395727, doi:10.1016/j.cels.2022.10.001.
+  - Cross-Zamirski J, ... Wang Y. Label-free prediction of cell painting from
+    brightfield images. Scientific Reports 2022. PMID:35705591,
+    doi:10.1038/s41598-022-12914-x.
+  - Cimini BA, ... Carpenter AE. Optimizing the Cell Painting assay for
+    image-based profiling. Nature Protocols 2023. PMID:37344608,
+    doi:10.1038/s41596-023-00840-9. The updated protocol.
+  - Chandrasekaran SN, et al. JUMP Cell Painting chemical dataset: morphological
+    map of 115,796 compounds in human cells. bioRxiv 2023.
+    doi:10.1101/2023.03.23.534023. A preprint.
+  - Nyffeler J, ... Harrill J. Application of Cell Painting for chemical hazard
+    evaluation in support of screening-level chemical assessments. Toxicology
+    and Applied Pharmacology 2023. PMID:37044265,
+    doi:10.1016/j.taap.2023.116513.
+  - Seal S, ... Carpenter AE. Cell Painting: a decade of discovery and innovation
+    in cellular imaging. Nature Methods 2024. PMID:39639168,
+    doi:10.1038/s41592-024-02528-8. A review; use it to find papers.
+  - Ramezani M, ... Neal JT. A genome-wide atlas of human cell morphology. Nature
+    Methods 2025. PMID:39870862, doi:10.1038/s41592-024-02537-7.
+  - Ringers C, ... Spjuth O. High-content morphological profiling by Cell
+    Painting in 3D spheroids. Nature Communications 2026. PMID:42907469,
+    doi:10.1038/s41467-026-78596-5.
+
+known_variants: |-
+  - The 2013 multiplex cytological profiling assay, and the 2016 protocol that
+    named it Cell Painting.
+  - The 2023 updated protocol.
+  - The JUMP Cell Painting Consortium's protocol and datasets.
+  - Cell Painting as used for chemical hazard screening, under the name
+    high-throughput phenotypic profiling.
+  - Cell Painting in 3D spheroids.
+  - Cell Painting combined with pooled genetic perturbation.
+  - Cell Painting paired with gene expression profiling of the same
+    perturbations.
+  - Prediction of Cell Painting images or profiles from label-free (brightfield)
+    images.
+  Look in particular for variants not on this list: live-cell versions, panels
+  with more or different dyes, and use in primary cells, iPSC-derived cells,
+  co-cultures and organoids.
+
+questions: |-
+  - Which uses of Cell Painting in toxicology and chemical safety have produced
+    a point of departure or a hazard call that an agency used or evaluated, and
+    which are still demonstrations?
+  - What is the evidence that a Cell Painting profile identifies a mechanism of
+    action, as opposed to grouping compounds that look alike? Give the cases
+    where the mechanism was confirmed by another method, and the cases where
+    profile similarity misled.
+  - How well do profiles reproduce between laboratories, microscopes and cell
+    lines? Give the numbers the inter-laboratory and batch-correction papers
+    report.
+  - What does moving from 2D monolayers to 3D or more complex cell systems
+    change in what the method can show?
+  - Has learned (deep-learning) feature extraction replaced hand-engineered
+    features in practice, and what was gained or lost in interpretability?
+  - Which results obtained with Cell Painting describe a sequence of events from
+    a chemical or genetic perturbation to a cellular outcome, well enough to be
+    written as a mechanistic chain?
+  - Has Cell Painting been used to follow a mechanism across tissues, cell
+    types or time, and not only within one cell type at one time point? Look
+    for designs that profile one cell type early and a different cell type or
+    tissue later; that expose a second cell type to what the first released
+    (conditioned medium, co-culture, linked organ-on-chip compartments); or
+    that profile cells exposed to serum, plasma or other circulating factors
+    from a patient or a treated animal. For each, say whether the paper shows
+    that an event in one tissue leads to an event in another, or only that
+    both changed, and what carried the signal between them. If no study has
+    done this, say so, and say what stands in the way.

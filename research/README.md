@@ -92,6 +92,37 @@ just nam-mining-registry openscientist <slug>     # run it; spends credit
 The DisMech counterpart is dismech's `nam-mining-dismech` skill, which starts from
 named DisMech nodes and tests a paper's systems against them.
 
+## Surveying a method
+
+`just nam-method-survey` asks a provider for a broad overview of one method across
+its literature, where `just nam-mining-registry` reads one paper closely. Run the
+survey first when a method has many papers and it is not yet clear which of them to
+mine.
+
+```bash
+just nam-method-survey-prompt <slug>            # print the prompt; costs nothing
+just nam-method-survey openscientist <slug>     # run it; spends credit
+```
+
+It asks for the method's variants, how the method changed over time and what each
+step improved, who develops and uses it, its contexts of use, what it has
+established, its limits, its public data and software, and a table of the papers
+worth mining one at a time. Findings are reported in the papers' own terms.
+Mechanistic chains are built from the evidence first, and only then compared with
+AOP-Wiki, so that a chain with no counterpart there is reported as a candidate for
+a new pathway.
+
+- [templates/nam_method_survey.md](../templates/nam_method_survey.md) is the
+  template, and `templates/nam_method_surveys/<slug>.yaml` is the spec for one
+  method: a working definition, the scope, seed papers with their identifiers, a
+  starting list of variants, and the specific questions.
+- Every variable is hand-written; nothing is generated from the schema, because a
+  survey fills no record.
+- The run uses the same recipe as `just nam-mining-registry`, so it also refuses to
+  start from uncommitted files or to overwrite a report.
+- A survey report is a lead like any other. Its table of papers is a list of
+  candidates for per-paper specs, not a set of facts for records.
+
 ## Rules
 
 - **Reports are committed.** They are provenance, and a provider run costs real money
@@ -132,3 +163,4 @@ they do not settle.
 | Report | Subject | Informs |
 |---|---|---|
 | `cable2025-nam-systemic-toxicity-toolbox-deep-research-openscientist.md` | Cable et al. 2025, *Advancing systemic toxicity risk assessment: evaluation of a NAM-based toolbox approach*, Toxicol Sci 204(1):79-95 ([10.1093/toxsci/kfae159](https://doi.org/10.1093/toxsci/kfae159), PMID:39693112) | four NAM records and four resources, in [#101](https://github.com/monarch-initiative/nams-registry/pull/101). Checked by [`cable2025-ipp-panel/`](cable2025-ipp-panel/README.md) |
+| `cell-painting-method-survey-deep-research-openscientist.md` | Cell Painting and its variants, surveyed as a method from the spec `templates/nam_method_surveys/cell_painting.yaml`. About 290 abstracts screened and nine papers read in full; one reference and three quotes did not validate, listed at the end of the report | the choice of which Cell Painting variants get their own NAM record, and which papers are mined one at a time (its Table 4). Records are written from the papers, not from this report |

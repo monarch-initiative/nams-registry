@@ -125,6 +125,8 @@ skip = [
   # EPA's CTX annotations, verbatim: OT is an assay source, and EPA's own
   # misspellings stay as EPA wrote them.
   "tests/data/toxcast/*",
+  # A provider's rendering of a report: generated, and never edited.
+  "research/*_artifacts/*",
 ]
 
 # Domain words codespell would otherwise flag, one per line.
