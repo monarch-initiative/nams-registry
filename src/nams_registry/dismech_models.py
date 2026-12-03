@@ -338,11 +338,12 @@ def name_keys(name):
     where the bracket carries the whole distinction: "Cbg knockout mouse
     (Petersen 2006)" with "(Richard 2010)", "Cdh11 null mouse (calvaria)" with
     "(cardiac valves)", two Alpk3 lines distinguished by strain and laboratory.
-    Measured on DisMech bfd0a8f, that key alone joined 44 of the 88
-    multi-instance candidates, every one of them wrongly.
+    Measured on DisMech f153783, that key alone joined 45 of the 87
+    multi-instance candidates it produced, every one of them wrongly.
 
     What is left is exact names, which is what DisMech produces when it curates
-    the same model for a second disease, and is the other 44.
+    the same model for a second disease: 47 candidates hold more than one
+    instance on that basis.
     """
     whole = {k for k in {normalise(name)} if len(k) > 2}
     variants = set()
@@ -616,17 +617,29 @@ def variant_overlaps(candidates):
     agree may be one model named two ways, or two models that share a species,
     a strain, a protocol, or a bracket that is the only thing between them: the
     key cannot tell those apart, and a curator can.
+
+    Whole names are indexed alongside variants, because the pair most likely to
+    be one model named twice is a bare name against its own bracketed form:
+    "h-CLAT" with "Human Cell Line Activation Test (h-CLAT)", or "Zebrafish"
+    with "Zebrafish (CRISPR knockout)". A bare name has no variant of its own --
+    stripping brackets it does not have returns the whole name, which
+    ``name_keys`` then drops -- so comparing variants with variants alone left
+    exactly that pair with no question. A key is worth asking about only where
+    at least one side holds it as a variant: two candidates cannot share a
+    whole name, because sharing one is what grouping has already acted on.
     """
     holders = defaultdict(list)
     for candidate in candidates:
         for key in candidate["variants"]:
-            holders[key].append(candidate)
+            holders[key].append((candidate, True))
+        for key in candidate["whole"]:
+            holders[key].append((candidate, False))
     overlaps = defaultdict(set)
     for key, sharing in holders.items():
-        if len(sharing) < 2:
+        if len(sharing) < 2 or not any(as_variant for _, as_variant in sharing):
             continue
-        for candidate in sharing:
-            others = [c["name"] for c in sharing if c is not candidate]
+        for candidate, _ in sharing:
+            others = [c["name"] for c, _ in sharing if c is not candidate]
             overlaps[candidate["name"]] |= {f"{name} (on `{key}`)" for name in others}
     return overlaps
 

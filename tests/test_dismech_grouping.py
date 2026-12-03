@@ -130,8 +130,8 @@ def test_a_bracketed_fragment_may_be_a_second_name():
 def test_models_sharing_a_bracketed_qualifier_are_not_grouped():
     """Nine distinct killifish models, one bracketed species name.
 
-    Measured on DisMech bfd0a8f: grouping on acronym keys made these one
-    candidate, and "(CRISPR/Cas9)" five more. No acronym key in DisMech equals
+    Measured on DisMech f153783: grouping on fragment keys made these one
+    candidate, and "(CRISPR/Cas9)" five more. No fragment key in DisMech equals
     any instance's name key, so grouping on them only ever merged.
     """
     candidates = group(
@@ -163,12 +163,43 @@ def test_a_shared_bracketed_fragment_becomes_a_question_on_both():
         assert any("crisprcas9" in other for other in others), name
 
 
+def test_a_bare_name_and_its_bracketed_form_become_a_question():
+    """The pair most likely to be one model named twice.
+
+    A bare name has no bracket-stripped variant of its own, so comparing
+    variants with variants alone left "Patient skin fibroblasts" and "Patient
+    skin fibroblasts (GEMIN5 ...)" as two candidates with nothing said about
+    it. 15 of the 141 overlap questions at DisMech f153783 are this shape.
+    """
+    candidates = group(
+        [
+            instance("Patient skin fibroblasts"),
+            instance("Patient skin fibroblasts (GEMIN5 p.Arg1016Cys)", entry="Other"),
+        ]
+    )
+    assert len(candidates) == 2
+    overlaps = variant_overlaps(candidates)
+    assert len(overlaps) == 2
+    for name, others in overlaps.items():
+        assert any("patientskinfibroblasts" in other for other in others), name
+
+
+def test_two_candidates_cannot_be_asked_about_a_shared_whole_name():
+    """Indexing whole names must not invent a question out of grouping.
+
+    Equal whole names are what grouping acts on, so a key held as a whole name
+    on both sides cannot reach two candidates. The guard says so explicitly.
+    """
+    candidates = group([instance("KeratinoSens"), instance("LuSens", entry="Other")])
+    assert variant_overlaps(candidates) == {}
+
+
 def test_models_differing_only_in_a_bracket_are_not_grouped():
     """The mirror image of the shared-fragment problem.
 
     Stripping the brackets leaves a name that is the same for models the
-    bracket is the only thing between. Measured on DisMech bfd0a8f, that key
-    alone joined 44 of the 88 multi-instance candidates -- two Alpk3 lines
+    bracket is the only thing between. Measured on DisMech f153783, that key
+    alone joined 45 of the 87 multi-instance candidates -- two Alpk3 lines
     differing by strain and laboratory, one Cbg knockout from two papers, a
     Cdh11 null read out in calvaria and in cardiac valves -- every one wrongly.
     """

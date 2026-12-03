@@ -131,8 +131,8 @@ once joined two namings of one model.
 **Stripping the brackets merged models the bracket was the only thing between.**
 "Cbg knockout mouse (Petersen 2006)" with "(Richard 2010)"; "Cdh11 null mouse
 (calvaria)" with "(cardiac valves)"; two Alpk3 knockout lines distinguished by
-strain and laboratory. That key alone joined **44 of the 88 multi-instance
-candidates, every one of them wrongly.**
+strain and laboratory. That key alone joined **45 of the 87 multi-instance
+candidates it produced, every one of them wrongly.**
 
 Nor can the text be judged. "IL-8 Luc assay" is a genuine second name, three
 words with a capital and a digit; so is "2D monolayer culture", which is a
@@ -143,8 +143,11 @@ and a match made through one is a check.
 
 What grouping has left is exact names, which is what DisMech produces when it
 curates the same model for a second disease — 47 candidates hold more than one
-instance on that basis. Where two candidates share a variant, both are asked
-about it: 116 candidates.
+instance on that basis. Where one candidate's variant is another's variant or
+whole name, both are asked about it: 141 candidates. A bare name against its
+own bracketed form — "Patient skin fibroblasts" against "Patient skin
+fibroblasts (GEMIN5 compound heterozygous with p.Arg1016Cys)" — is the pair
+most likely to be one model named twice, and 15 of the 141 are that shape.
 
 Normalising a name drops case, punctuation, accents and trademark marks, and
 spells out Greek letters, so `α-Sens®` and `alpha-sens` are one key. Keys are
@@ -176,17 +179,19 @@ Each candidate is then tested in order of firmness, stopping at the first hit:
 
 | Order | Test | Reported as | Firm? | Count |
 |---|---|---|---|---|
-| 1 | whole name ↔ a registry record's whole name | `name` | yes | 2 |
+| 1 | whole name ↔ a registry record's whole name | `name` | yes | 0 |
 | 2 | whole name ↔ a record's variant | `registry name variant, check` | no | 2 |
 | 3 | a variant ↔ a record's whole name | `name variant, check` | no | 3 |
 | 4 | a variant ↔ a record's variant | `name variants both sides, check` | no | 5 |
-| 5 | the token sets are equal | `name` | yes | (in row 1) |
+| 5 | the token sets are equal | `name` | yes | 2 |
 | 6 | one token set contains the other | `partial name, check` | no | 32 |
 | 7 | a cited publication matches a record's reference | `publication only, check` | no | 0 |
 | 8 | nothing matched | — | — | 5,276 |
 
 Only a whole name on both sides, or equal distinguishing words, is treated as
-settled — **2 of 5,320 candidates**. Everything else is reported for a curator
+settled — **2 of 5,320 candidates**, and at `f153783` both of those are row 5
+rather than row 1: no DisMech name matches a registry name outright.
+Everything else is reported for a curator
 to confirm, because the two ways of being wrong do not cost the same: a missed
 match duplicates a record, which a reviewer sees, while a wrong match hides a
 NAM that should have been imported, which nobody sees.
@@ -200,7 +205,12 @@ uses rather than is.
 Word-level matching exists because whole-string keys miss real overlaps — the
 registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
 name's distinguishing words are compared with the kind-of-thing words (`test`,
-`method`, `assay`, `model`, `system`, `in vitro`) dropped.
+`method`, `assay`, `model`, `system`, `in vitro`) dropped. Dropping them is
+what carries both of the firm matches — DisMech's "KeratinoSens" against the
+record "KeratinoSens test method", and LuSens likewise — and it is also the
+row's one weakness: "X assay" and "X model" leave the same distinguishing
+words, so they would be reported as firm. Neither firm match at `f153783` is
+that shape, but a later one could be.
 
 ## The questions the inventory raises
 
@@ -213,8 +223,9 @@ TSV and as a list in the markdown report. The inventory decides none of them.
 - **No publication on any instance.**
 - **No name**, so the candidate was not grouped with anything.
 - **A name variant shared with another candidate** — the same name without its
-  brackets, or the same bracketed fragment — which may be one model named two
-  ways or two models a bracket apart. 116 candidates.
+  brackets, or the same bracketed fragment, held by the other candidate as a
+  variant or as its whole name — which may be one model named two ways or two
+  models a bracket apart. 141 candidates.
 - **One name, instances in two slots**: either DisMech types the same model two
   ways or they are two models sharing a name. None at `f153783`; there were two
   a day later.
