@@ -1,5 +1,5 @@
 id: dismech
-name: DisMech (Disease Mechanism Knowledge Base)
+name: DisMech (Disorder Mechanisms Knowledge Base)
 description: >-
   DisMech is the Monarch Initiative's knowledge base of disease mechanisms:
   one entry per disease, each holding a pathograph of causal nodes and edges
@@ -16,11 +16,11 @@ description: >-
   curated by AI agents under human review, in the open, and released as YAML
   with KGX, CX2 and OMEX exports.
 synonyms:
-- Disease Mechanism Knowledge Base
+- Disorder Mechanisms Knowledge Base
 - dismech
 homepage_url: https://monarch-initiative.github.io/dismech/
 repository: https://github.com/monarch-initiative/dismech
-resource_type: KnowledgeGraph
+resource_type: DataSource
 domain_areas:
 - biomedical
 - biological systems
