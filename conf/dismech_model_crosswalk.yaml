@@ -1,0 +1,275 @@
+# How a DisMech model record becomes a NAM record in this registry.
+#
+# Read by scripts/fetch_dismech_models.py (the inventory) and
+# scripts/write_dismech_models.py (the drafts). Adding a mapping is a change to
+# this file, not to either script. See
+# https://github.com/monarch-initiative/nams-registry/issues/150.
+#
+# Three things live here:
+#
+#   1. `slots`    -- which DisMech model slots are harvested, and what kind of
+#                    thing each holds.
+#   2. `types`    -- DisMech's model type enums to NAMO classes.
+#   3. `fields`   -- which DisMech field feeds which record field.
+#
+# A mapping that cannot be made mechanically says so with `needs_curator`, and
+# the inventory reports it rather than guessing. The scripts never invent a
+# NAMO class: a candidate whose class is unresolved is drafted with no
+# `model.type`, which the schema permits and which the registry already does
+# for 277 of its records.
+
+# DisMech commit this crosswalk was last checked against. The scripts print a
+# warning when the knowledge base they read reports a different commit, because
+# a new enum value here shows up as an unmapped type rather than as an error.
+checked_against: f15378361f6
+
+slots:
+  experimental_models:
+    holds: Non-animal experimental systems -- in vitro, ex vivo, cell-free.
+    type_field: experimental_model_type
+    namo_type_field: namo_type
+    in_scope: true
+  computational_models:
+    holds: In silico models and defined approaches.
+    type_field: model_type
+    namo_type_field: null
+    in_scope: true
+  animal_models:
+    holds: >-
+      Whole-animal models. Two different kinds share this slot: regulatory
+      animal test methods, which this registry collects as NAM-adjacent, and
+      disease-mechanism animal models, which it collects when a paper used them
+      alongside a NAM. Neither is excluded, and the two cannot be told apart
+      from the data, so every candidate here is referred to a curator.
+    type_field: category
+    type_is_enum: false
+    namo_type: AnimalModel
+    namo_type_field: null
+    in_scope: true
+    needs_curator: >-
+      Say whether this is a regulatory test method or a disease-mechanism
+      model, and whether the registry should hold it.
+    note: >-
+      `category` is free text, not an enum, so it is reported but never looked
+      up in `types` below. Of 3,683 animal instances at dismech f153783, 3,331
+      leave it empty and the rest spell it as they please -- Knockout,
+      KNOCKOUT, Genetic, Transgenic, "Germline loss-of-function model". Mapping
+      it would ask a curator to add a crosswalk rule against each of some 3,600
+      animal candidates, for rules nobody intends to write; the slot's own
+      question is what those candidates need. The class does not depend on the
+      category: `namo_type: AnimalModel` above is the class for everything in
+      this slot, so the 3,600-odd animal candidates are typed rather than
+      reported with none. A candidate whose instances also sit in another slot
+      does not take it; that disagreement is a question.
+
+# DisMech's `namo_type` slot, where populated, states the NAMO class directly
+# and wins over anything derived from the type enums below. It is populated on
+# 100 of 5,388 model instances, so most candidates fall through to `types`.
+prefer_namo_type: true
+
+types:
+  # --- experimental_model_type (ExperimentalModelTypeEnum) -------------------
+  CELL_LINE:
+    namo_type: CellLineModel
+    note: >-
+      The class is right but the dimensionality is not stated: NAMO separates
+      TwoDCellCulture and ThreeDCellCulture, and CellLineModel says only that
+      the cells are immortalised. Left as CellLineModel, which is true.
+  PRIMARY_CELL_CULTURE:
+    namo_type: null
+    needs_curator: >-
+      NAMO has no primary-cell class. The format decides it -- TwoDCellCulture
+      for a monolayer, ThreeDCellCulture, Organoid, CoCulture -- and the cell
+      source goes in `cell_source`. Read the description.
+  IPSC_DERIVED_MODEL:
+    namo_type: null
+    needs_curator: >-
+      Derivation is not a model type. NAMO argues the format is the class and
+      the derivation belongs in `cell_source` (namo#24). Read the description
+      for the format.
+  ORGANOID:
+    namo_type: Organoid
+  CO_CULTURE:
+    namo_type: CoCulture
+  ORGAN_ON_CHIP:
+    namo_type: OrganOnChip
+    note: >-
+      NAMO also has TissueOnChip, for a chip that models a tissue rather than
+      an organ. Worth a second look where the description names a tissue.
+  # CELL_FREE, PSC_DERIVED_MODEL and EX_VIVO_TISSUE are not listed: they are
+  # proposed in dismech#16010, which has not merged, so the enum does not have
+  # them and no entry uses them. If DisMech adds them, the inventory reports
+  # each as an unmapped type and the rows get written then.
+  OTHER:
+    namo_type: null
+    needs_curator: >-
+      DisMech's fallback, on 208 instances. The description is the only guide;
+      read it and choose, or leave the type out.
+
+  # --- computational_models.model_type (ComputationalModelTypeEnum) ---------
+  GENOME_SCALE_METABOLIC:
+    namo_type: MetabolicModel
+    note: >-
+      See #119, which curates DisMech's eight metabolic models by hand.
+  FLUX_BALANCE_ANALYSIS:
+    namo_type: MetabolicModel
+    needs_curator: >-
+      NAMO has no flux-balance class, so this collapses into MetabolicModel.
+      #119 asks for that decision to be recorded rather than made silently.
+  MACHINE_LEARNING:
+    namo_type: MLModel
+    needs_curator: >-
+      Check the method before accepting MLModel. DisMech uses MACHINE_LEARNING
+      for models NAMO would type otherwise, including Bayesian statistical
+      models: NAMO's MLAlgorithmEnum has no Bayesian value, and a quantitative
+      AOP or a defined approach built on one is not an MLModel at all
+      (namo#82). SARA-ICE is the case in hand.
+  QSAR:
+    namo_type: QSARModel
+  PBPK:
+    namo_type: PBPKModel
+  MOLECULAR_DYNAMICS:
+    namo_type: MolecularModel
+  DOCKING:
+    namo_type: MolecularModel
+  AGENT_BASED:
+    namo_type: null
+    needs_curator: NAMO has no agent-based class. Draft with no type.
+  NETWORK:
+    namo_type: null
+    needs_curator: NAMO has no network-model class. Draft with no type.
+
+# Every DisMech field the scripts read, and where it goes. A field absent here
+# is reported by the inventory as unmapped rather than dropped silently, so a
+# new DisMech slot surfaces instead of disappearing.
+fields:
+  name:
+    to: model.name
+  description:
+    to: model.description
+    note: >-
+      Carried over, then edited by a curator: DisMech writes a description for
+      a reader who arrived from a disease, and a registry record describes the
+      method on its own terms.
+  organism:
+    to: species
+  species:
+    to: model.species
+    note: On animal models, where NAMO's AnimalModel holds species itself.
+  cell_types:
+    to: model.cell_types
+  cell_source:
+    to: model.cell_source
+  culture_system:
+    to: model.culture_system
+  tissue_term:
+    to: model.organ_modeled
+    note: >-
+      One tissue only, and a multi-tissue system records just part of what it
+      models (dismech#14254, namo#39). Check before carrying it over.
+  genes:
+    to: measured_targets
+    needs_curator: >-
+      DisMech's `genes` are the genes the model bears on, which is not the same
+      as a panel the NAM screens. Only becomes measured_targets where the model
+      really does measure a defined panel.
+  publication:
+    to: model.references
+    note: The paper DisMech cites. Also the source_url for scientific-literature.
+  evidence:
+    to: applications.quotes / limitations.quotes
+    needs_curator: >-
+      A DisMech snippet is a lead, not proof. Re-verify every quote against
+      references_cache/ and attach it to the statement it actually supports;
+      `just check-snippets --strict` then enforces it. DisMech's evidence also
+      carries supports/directness/quote_role, which this registry has no slots
+      for.
+  notes:
+    to: null
+    note: >-
+      Curation notes for DisMech's own reviewers. Read them -- they often hold
+      the granularity reasoning -- but do not copy them into a record.
+  modeled_mechanisms:
+    to: null
+    needs_curator: >-
+      The ModelMechanismLink: the mechanism modelled, with fidelity, model
+      scale, readouts, limitations and typed divergences. This registry has no
+      slot for any of it (#110). The link's `limitations` can inform a record's
+      limitations; the rest is lost on import, and that loss is the strongest
+      argument in the crosswalk.
+  findings:
+    to: null
+    needs_curator: >-
+      What the paper found with the model. May inform `applications`, but is a
+      result rather than a property of the method.
+  repository_url:
+    to: null
+    needs_curator: >-
+      Where the model's code lives. No registry or NAMO slot holds it; worth a
+      NAMO issue if it recurs.
+  model_software:
+    to: model.software_platform
+  model_format:
+    to: null
+    note: SBML, MATLAB and so on. No NAMO slot.
+  model_id:
+    to: null
+    note: An identifier in an external model repository. No NAMO slot.
+  base_model:
+    to: null
+    needs_curator: >-
+      The model this one was built from, e.g. Recon3D behind a knockout. Bears
+      directly on granularity: a perturbation of a base model may be an
+      application of that model rather than its own NAM (#119).
+  perturbations:
+    to: null
+    needs_curator: As base_model -- a perturbation is often an application.
+  variables:
+    to: null
+    needs_curator: >-
+      A computational model's inputs and outputs, with units. The registry has
+      no slot, and DisMech cannot say which are inputs and which outputs
+      (dismech#16307). For a model whose declared inputs are other models, this
+      is exactly what namo#82 is about.
+  conditions:
+    to: null
+  genotype:
+    to: null
+    note: On animal models.
+  background:
+    to: model.strain
+    note: On animal models.
+  alleles:
+    to: null
+    note: On animal models.
+  associated_phenotypes:
+    to: null
+    note: On animal models.
+  category:
+    to: null
+    note: On animal models; feeds the curator question on the animal_models slot.
+  experimental_model_type:
+    to: model.type
+    note: Through `types` above.
+  model_type:
+    to: model.type
+    note: Through `types` above.
+  namo_type:
+    to: model.type
+    note: Directly, where populated; wins over `types`.
+
+# Provenance every imported record carries.
+provenance:
+  source_resources:
+  - resource: dismech
+    note: >-
+      With the DisMech entry's page as source_url, accessed_on set to the
+      import date, and the DisMech commit recorded.
+  - resource: scientific-literature
+    note: The paper DisMech cites, as source_url.
+  dismech_status:
+    processed_through_dismech: true
+    present_in_dismech: true
+    note: >-
+      True by construction: the model is in DisMech, which is where the record
+      came from. The assessed_on date is the import date.

@@ -1,0 +1,109 @@
+id: dismech
+name: DisMech (Disorder Mechanisms Knowledge Base)
+description: >-
+  DisMech is the Monarch Initiative's knowledge base of disease mechanisms:
+  one entry per disease, each holding a pathograph of causal nodes and edges
+  from an initiating insult through to the clinical outcome, with every claim
+  carrying a reference and an exact quote from it. Alongside the mechanism
+  itself, an entry curates the models used to study it, in three slots:
+  `experimental_models` for in vitro and other non-animal systems,
+  `animal_models`, and `computational_models`. Each model record names the
+  paper it comes from, the mechanisms it is held to model
+  (`modeled_mechanisms`, through a `ModelMechanismLink` carrying fidelity,
+  model scale and typed divergences), and its evidence. Entries also hold
+  phenotypes, genetics, environmental exposures, treatments, diagnosis,
+  clinical trials and modules of mechanism shared across diseases. It is
+  curated by AI agents under human review, in the open, and released as YAML
+  with KGX, CX2 and OMEX exports.
+synonyms:
+- Disorder Mechanisms Knowledge Base
+- dismech
+homepage_url: https://monarch-initiative.github.io/dismech/
+repository: https://github.com/monarch-initiative/dismech
+resource_type: DataSource
+domain_areas:
+- biomedical
+- biological systems
+- pathways
+- adverse outcome pathways
+- rare disease
+- toxicology
+- clinical
+- genetic variation
+holds_nams: secondary
+relevance_note: >-
+  DisMech exists to record disease mechanisms, not to inventory methods, so
+  its NAMs are held as a means to an end: a model is curated because a paper
+  used it to establish something about a mechanism. That makes it a secondary
+  but unusually rich source for this registry. As of DisMech f15378361f6 its
+  entries and modules hold 5,388 model instances -- 3,676 animal, 1,550
+  experimental and 162 computational -- of which 4,514 name a publication and
+  2,732 carry evidence snippets. Because a model is curated per disease, the
+  same model appears in several entries, so model instances have to be grouped
+  into NAMs before they become records. DisMech's `ExperimentalModel` also
+  carries a `namo_type` slot, which states the NAMO class directly; it is
+  populated on 100 models, so for the rest the class is derived from
+  `experimental_model_type` through conf/dismech_model_crosswalk.yaml.
+
+  What DisMech holds that this registry cannot yet express is the link from a
+  model to the specific mechanism it models, with fidelity, scale and
+  divergences. What this registry holds that DisMech does not is the method as
+  a thing in its own right, independent of any one disease.
+curation_model:
+- maintainers
+- automated
+dismech_integration: >-
+  This resource is DisMech. The relationship runs the other way from every
+  other resource here: DisMech is not a source to be checked against DisMech
+  but the knowledge base itself, and a record imported from it is a model
+  DisMech has already curated and quoted. A record drawn from a DisMech entry
+  therefore sets `dismech_status.present_in_dismech` to true, and its
+  `source_resources` names both this resource and `scientific-literature`
+  with the paper DisMech cites. Checked against dismech commit f15378361f6.
+supporting_scripts:
+- name: fetch_dismech_models.py
+  repository: https://github.com/monarch-initiative/nams-registry
+  path: scripts/fetch_dismech_models.py
+  command: just dismech-model-inventory <entry>
+  description: >-
+    Reads the model slots of DisMech entries and modules and writes an
+    inventory of candidate NAMs: one row per candidate, with the instances
+    that were grouped into it, the NAMO class the crosswalk gives, whether a
+    registry record already covers it, and what a curator has to decide.
+    Read-only; it writes no records. DisMech's knowledge base is never copied
+    into this registry. It is read from DISMECH_DIR if that is set, else from
+    `dismech` beside this repository, and a checkout found either way is read
+    in place with nothing cached -- the usual case, since most people working
+    in this registry have DisMech checked out. Only with no checkout at all
+    does it read GitHub, at the commit pyproject.toml pins for the `dismech`
+    dependency (or DISMECH_REF): a named entry is fetched as the one file it
+    is, and the repository is downloaded only for `--all`.
+priority: high
+priority_rationale: >-
+  DisMech is the largest curated supply of models available to this registry,
+  its records already carry references and quotes in the shape the registry
+  needs, and two imports have already been done by hand (#119, #122). It is
+  also the one source whose schema this registry is actively crosswalking
+  against (#110), so each import tests that crosswalk on a real record.
+extraction_effort: medium
+effort_rationale: >-
+  The mechanical part is straightforward: the knowledge base is YAML with a
+  published LinkML schema, DisMech is already a pinned dependency, and most
+  model records name a publication. The effort is in the judgment the import
+  cannot make for itself -- grouping instances across entries into one NAM,
+  deciding granularity where DisMech and this registry draw the line
+  differently, typing the 208 models whose `experimental_model_type` is
+  `OTHER`, separating regulatory animal methods from disease-mechanism animal
+  models, and re-verifying every quote against references_cache/ rather than
+  trusting the snippet as given.
+expectations: >-
+  Import per entry, not in bulk, with a curator approving the candidate list
+  before any record is written. See #150 for the procedure and the
+  Contact Dermatitis first case.
+discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/150
+activity_status: active
+license:
+  id: https://creativecommons.org/licenses/by/4.0/
+  label: Creative Commons Attribution 4.0 International
+creation_date: '2026-12-01'
+last_modified_date: '2026-12-01'
