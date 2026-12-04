@@ -96,21 +96,10 @@ types:
     note: >-
       NAMO also has TissueOnChip, for a chip that models a tissue rather than
       an organ. Worth a second look where the description names a tissue.
-  CELL_FREE:
-    namo_type: CellFreeSystem
-    note: >-
-      Added to DisMech by dismech#16010. NAMO's CellFreeSystem has the
-      subclasses BiochemicalAssay, PeptideReactivityAssay,
-      PhysicochemicalAssay and SimulatedFluidSystem; prefer the subclass where
-      the description supports it.
-  EX_VIVO_TISSUE:
-    namo_type: null
-    needs_curator: >-
-      NAMO has no ex vivo class (namo#55). Draft with no type and record the
-      gap in the record's limitations.
-  PSC_DERIVED_MODEL:
-    namo_type: null
-    needs_curator: As IPSC_DERIVED_MODEL -- the format is the class.
+  # CELL_FREE, PSC_DERIVED_MODEL and EX_VIVO_TISSUE are not listed: they are
+  # proposed in dismech#16010, which has not merged, so the enum does not have
+  # them and no entry uses them. If DisMech adds them, the inventory reports
+  # each as an unmapped type and the rows get written then.
   OTHER:
     namo_type: null
     needs_curator: >-
