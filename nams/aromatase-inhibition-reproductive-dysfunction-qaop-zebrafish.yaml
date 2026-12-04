@@ -1,0 +1,187 @@
+# A NAM from Yao et al. 2025 (PMID:40359424): the zebrafish quantitative AOP
+# model the paper developed for AOPWiki AOP 25, aromatase inhibition leading to
+# reproductive dysfunction.
+#
+# `model.type` is deliberately absent. A qAOP is an in silico model, but one of
+# a particular kind: it is explicit about the other models it pulls data from.
+# What it quantifies is the relationships between the key events an AOP defines,
+# and those relationships are quantified from data measured at several endpoints
+# in real test systems -- here the 21-day zebrafish exposure recorded in
+# zebrafish-aromatase-inhibitor-21-day-reproduction-assay. So the class NAMO
+# needs sits under InSilicoModel, and what distinguishes it from QSARModel or
+# MLModel is that each quantified link names the model whose data stand behind
+# it. NAMO has neither the class nor that per-link provenance, and no
+# representation of the quantified unit below the pathway, the quantitative key
+# event relationship. Raised with NAMO as monarch-initiative/namo#82, where this
+# paper is one of the two worked examples; the type can be set once that lands.
+#
+# The in vivo exposure that produced the data this model is fitted to is its own
+# record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
+# cross-species extension is
+# aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow.
+model:
+  id: aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish
+  name: >-
+    Zebrafish quantitative AOP for aromatase inhibition leading to reproductive
+    dysfunction (AOP 25)
+  description: >-
+    A quantitative adverse outcome pathway (qAOP) in zebrafish for the
+    OECD-endorsed AOP linking aromatase inhibition to reproductive dysfunction,
+    AOPWiki AOP no. 25. A qAOP puts dose- and time-resolved quantitative
+    relationships on the links of an AOP, which lets points of departure be
+    estimated at each toxicological event along the cascade and the final
+    adverse outcome be predicted from early key events rather than measured.
+    Those relationships are quantified from data measured at several endpoints
+    in real test systems, one per key event, which makes a qAOP an in silico
+    model that is explicit about the other models it pulls its data from. Here it
+    was quantified from newly generated zebrafish laboratory data for the
+    prototypical aromatase inhibitor propiconazole and then challenged with a
+    second triazole, tebuconazole, as an independent test of its performance and
+    applicability; the events it spans are aromatase CYP19, vitellogenin,
+    steroidogenesis and reproduction. The paper reports that female and male
+    zebrafish differ in how the AOP is established after propiconazole exposure,
+    so sex is a parameter of the quantification. Recorded from the abstract
+    alone: the form of each quantified relationship, the software used, the
+    fitted parameters and the estimated points of departure are not stated
+    there.
+  description_scope: METHOD
+  references:
+  - id: pmid:40359424
+    title: >-
+      Development and Cross-Validation of a Zebrafish Quantitative Adverse
+      Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive
+      Dysfunction
+    authors:
+    - W Yao
+    - X Liu
+    - H Liu
+    - Y Song
+    journal: Environmental Science & Technology
+    year: 2025
+    url: https://doi.org/10.1021/acs.est.4c12090
+synonyms:
+- zebrafish qAOP for AOP 25
+- zebrafish quantitative adverse outcome pathway model of aromatase inhibition
+species:
+- id: NCBITaxon:7955
+  name: Danio rerio
+applications:
+- description: >-
+    Estimating points of departure along the aromatase-inhibition cascade and
+    predicting the reproductive adverse outcome from early key events, so that a
+    molecular or biochemical measurement can support prioritisation,
+    classification and hazard assessment in place of a reproduction study.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      Quantitative AOPs (qAOPs) further allow estimation of points of departure
+      (PODs) along a cascade of toxicological events and prediction of final
+      adverse outcome(s) based on early key events.
+    reference: pmid:40359424
+    note: >-
+      The authors' statement of what a qAOP is for in general, which this model
+      is an instance of; the abstract gives no points of departure of its own.
+- description: >-
+    Putting a quantitative zebrafish model on an AOP that already carries OECD
+    endorsement, AOPWiki AOP no. 25.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      The present study developed a zebrafish-based qAOP model for an
+      OECD-endorsed AOP linking aromatase inhibition to reproductive
+      dysfunction (AOPWiki, AOP no. 25).
+    reference: pmid:40359424
+- description: >-
+    Testing a fitted qAOP against a chemical it was not built on: the model was
+    challenged with tebuconazole after being built on propiconazole data, as an
+    evaluation of its performance and applicability.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      further challenged by another chemical tebuconazole (TEB) to evaluate the
+      model's performance and applicability
+    reference: pmid:40359424
+limitations:
+- description: >-
+    The model's applicability domain is narrow in what this study establishes:
+    two triazole fungicides sharing one molecular initiating event. Propiconazole
+    supplied the training data and tebuconazole the challenge, so the model is
+    not shown to hold for aromatase inhibitors of other chemical classes, nor
+    for reproductive toxicants that act through a different initiating event.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    It is not sex-neutral. The paper reports that female and male zebrafish
+    differ in how the AOP is established after propiconazole exposure, so a
+    prediction made with the wrong sex's parameters is not supported by this
+    study.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      We found that female and male zebrafish have different effects to
+      establish AOP after exposure to PRO
+    reference: pmid:40359424
+- description: >-
+    The model rests on an in vivo 21-day zebrafish exposure for its data
+    (zebrafish-aromatase-inhibitor-21-day-reproduction-assay). It reduces animal
+    use only in assessments that use the model afterwards, and re-parameterising
+    it for a new chemical class would mean generating such data again.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    Abstract-only record. The full text of Yao et al. 2025 is subscription-only
+    and was not available to the curator, so the model's mathematical form, the
+    response-response functions on each key event relationship, the software,
+    the fitted parameters, the estimated points of departure and the criteria by
+    which the tebuconazole challenge was judged to pass are not captured here.
+    The abstract says the qAOP was "further linked with in vitro" without naming
+    the in vitro system, so that link is unrecorded. Seek the full text and
+    revisit.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The registry cannot yet hold this NAM for what it is. A qAOP is an in silico
+    model that is explicit about the other models it pulls data from: each link
+    it quantifies stands on data measured at a particular endpoint in a
+    particular real test system. NAMO has no class for one and, more generally,
+    no in silico model in NAMO declares the models its data came from --
+    `validation_datasets` on InSilicoModel is free text, and QSAR and ML models
+    carry only a training-set size. So this record carries no `model.type`, the
+    four key events it spans cannot be named as such, the relationship
+    quantified on each link and the model behind it cannot be recorded, and
+    queries that filter NAM records by type will not return it. The record is
+    kept, rather than deferred, because the NAM is real and the paper is cited;
+    the schema question is open at monarch-initiative/namo#82.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+compared_with:
+- nam: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
+  reference: pmid:40359424
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  accessed_on: '2026-12-01'
+  text_consulted:
+  - source_url: https://doi.org/10.1021/acs.est.4c12090
+    text: ABSTRACT_ONLY
+creation_date: '2026-12-01'
+last_modified_date: '2026-12-01'

@@ -1,0 +1,155 @@
+# A NAM from Yao et al. 2025 (PMID:40359424): the fathead minnow arm of this
+# paper's quantitative AOP work on AOPWiki AOP 25, aromatase inhibition leading
+# to reproductive dysfunction. Recorded separately from the zebrafish qAOP
+# (aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish) on the reading
+# that a qAOP parameterised for another species is its own system; the two are
+# linked through `compared_with`, since cross-validation between them is what
+# the paper's title claims.
+#
+# `model.type` is deliberately absent, for the same reason as on the zebrafish
+# record: a qAOP is an in silico model that is explicit about the other models
+# it pulls data from, and NAMO has neither a class for one nor any way for an in
+# silico model to declare those sources. Raised with NAMO as
+# monarch-initiative/namo#82.
+model:
+  id: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
+  name: >-
+    Fathead minnow quantitative AOP for aromatase inhibition leading to
+    reproductive dysfunction (AOP 25)
+  description: >-
+    A quantitative adverse outcome pathway (qAOP) in the fathead minnow,
+    Pimephales promelas, for the OECD-endorsed AOP linking aromatase inhibition
+    to reproductive dysfunction, AOPWiki AOP no. 25. A published qAOP for this
+    pathway in fathead minnow predates this study; Yao et al. 2025 expanded
+    their zebrafish qAOP and applied it to cross-species prediction with fathead
+    minnow, treating the species as a demonstrative case of that published
+    model. The record therefore stands for a fathead minnow qAOP on AOP 25 as
+    this paper uses and extends it, not for one this paper quantified from
+    scratch. Recorded from the abstract alone, which does not cite the prior
+    fathead minnow qAOP, state which parameters were carried across from
+    zebrafish and which were re-fitted to fathead minnow data, or report how the
+    cross-species predictions compared with fathead minnow observations.
+  description_scope: METHOD
+  references:
+  - id: pmid:40359424
+    title: >-
+      Development and Cross-Validation of a Zebrafish Quantitative Adverse
+      Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive
+      Dysfunction
+    authors:
+    - W Yao
+    - X Liu
+    - H Liu
+    - Y Song
+    journal: Environmental Science & Technology
+    year: 2025
+    url: https://doi.org/10.1021/acs.est.4c12090
+synonyms:
+- fathead minnow qAOP for AOP 25
+- Pimephales promelas quantitative adverse outcome pathway model of aromatase
+  inhibition
+species:
+- id: NCBITaxon:90988
+  name: Pimephales promelas
+applications:
+- description: >-
+    Cross-species prediction of aromatase-inhibitor-mediated reproductive
+    dysfunction: the zebrafish qAOP was expanded and applied to fathead minnow,
+    so that a model parameterised in one fish species can be used to predict the
+    outcome in another.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      qAOP was expanded and applied to cross-species prediction with fathead
+      minnow
+    reference: pmid:40359424
+- description: >-
+    Serving as the demonstrative case that ties this work to the already
+    published qAOP model for AOP 25 in fathead minnow, extending
+    aromatase-inhibitor-mediated reproductive dysfunction in that species.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      which extended aromatase inhibitor-mediated reproductive dysfunction as a
+      demonstrative case of published qAOP model in fathead minnow Pimephales
+      promelas (AOPWiki, AOP no. 25)
+    reference: pmid:40359424
+limitations:
+- description: >-
+    What this paper contributes to the fathead minnow side is a cross-species
+    extension of a zebrafish model, not fathead minnow data. The abstract
+    reports no fathead minnow exposure of its own, so the cross-species
+    predictions are not shown here to have been checked against measurements in
+    that species.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      The model was built based on newly generated laboratory data from a
+      prototypical aromatase inhibitor propiconazole (PRO)
+    reference: pmid:40359424
+    note: >-
+      Quoted for what it does not say: the newly generated data are zebrafish
+      data, and the abstract names no new fathead minnow experiment.
+- description: >-
+    The boundary between this record and the previously published fathead minnow
+    qAOP is unresolved from the abstract, which neither cites that model nor says
+    how much of it was reused. Until the full text is read, this record may
+    describe a model that is largely prior work; revisit the granularity then,
+    including whether the published fathead minnow qAOP deserves its own record
+    from its own paper.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The applicability domain is bounded by the zebrafish work it was extended
+    from: two triazole fungicides, propiconazole and tebuconazole, sharing one
+    molecular initiating event. Nothing in this study bounds its behaviour for
+    aromatase inhibitors of other chemical classes.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    Abstract-only record. The full text of Yao et al. 2025 is subscription-only
+    and was not available to the curator, so the model's mathematical form, the
+    software, which parameters were species-specific, the estimated points of
+    departure and the cross-validation criteria are not captured here. Seek the
+    full text and revisit.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The registry cannot yet hold this NAM for what it is, as on the zebrafish
+    record: a qAOP is an in silico model explicit about the other models its
+    data come from, and NAMO has no class for one and no slot for those sources.
+    The cost is sharper here than on the zebrafish record. This record cannot
+    say which key events it spans, nor which of its quantified links rest on
+    zebrafish data carried across and which on fathead minnow data, which is
+    exactly what a cross-species extension turns on. The schema question is open
+    at monarch-initiative/namo#82.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+compared_with:
+- nam: aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish
+  reference: pmid:40359424
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  accessed_on: '2026-12-01'
+  text_consulted:
+  - source_url: https://doi.org/10.1021/acs.est.4c12090
+    text: ABSTRACT_ONLY
+creation_date: '2026-12-01'
+last_modified_date: '2026-12-01'
