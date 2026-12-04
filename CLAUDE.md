@@ -87,6 +87,10 @@ Only the property moves. The NAM records in `nams/` stay in this registry.
 
 - **Never commit to `main`.** Branch, then open a pull request when asked. A
   request to save work means a commit on a pushed branch, not a pull request.
+  The exception is a completed `nam-mining-registry` round: once its records
+  are written, the checks pass and the outcome is recorded, it is finished
+  work and ends with a pull request without waiting to be asked (see the
+  skill's "Opening the pull request").
 - **Run `just test` before pushing**, not bare `pytest` — CI's `just test`
   checks the examples that pytest skips. `just validate-resources` too when
   records changed.
