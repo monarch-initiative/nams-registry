@@ -731,21 +731,21 @@ be.</p>
 <tr>
 <td>2</td>
 <td>whole name ↔ a record's variant</td>
-<td><code>registry name variant, check</code></td>
+<td><code>matches name variant</code></td>
 <td>no</td>
 <td>2</td>
 </tr>
 <tr>
 <td>3</td>
 <td>a variant ↔ a record's whole name</td>
-<td><code>name variant, check</code></td>
+<td><code>matches name variant</code></td>
 <td>no</td>
 <td>3</td>
 </tr>
 <tr>
 <td>4</td>
 <td>a variant ↔ a record's variant</td>
-<td><code>name variants both sides, check</code></td>
+<td><code>matches name variant</code></td>
 <td>no</td>
 <td>5</td>
 </tr>
@@ -759,14 +759,14 @@ be.</p>
 <tr>
 <td>6</td>
 <td>one token set contains the other</td>
-<td><code>partial name, check</code></td>
+<td><code>partial name match</code></td>
 <td>no</td>
 <td>32</td>
 </tr>
 <tr>
 <td>7</td>
 <td>a cited publication matches a record's reference</td>
-<td><code>publication only, check</code></td>
+<td><code>same publication only</code></td>
 <td>no</td>
 <td>0</td>
 </tr>
@@ -779,6 +779,10 @@ be.</p>
 </tr>
 </tbody>
 </table>
+<p>Rows 2 to 4 are reported alike, as <code>matches name variant</code>: which side the
+variant is on is not something a curator needs to read off the report. A firm
+match is shown as the record alone; any note beside a record means the match
+is for a curator to confirm.</p>
 <p>Only a whole name on both sides, or equal distinguishing words, is treated as
 settled — <strong>2 of 5,320 candidates</strong>, and at <code>f153783</code> both of those are row 5
 rather than row 1: no DisMech name matches a registry name outright.
@@ -801,8 +805,9 @@ row's one weakness: "X assay" and "X model" leave the same distinguishing
 words, so they would be reported as firm. Neither firm match at <code>f153783</code> is
 that shape, but a later one could be.</p>
 <h2 id="the-questions-the-inventory-raises">The questions the inventory raises</h2>
-<p>Each of these is attached to the candidate, in the <code>questions</code> column of the
-TSV and as a list in the markdown report. The inventory decides none of them.</p>
+<p>Each of these is attached to the candidate, in the <code>to_decide</code> column of the
+TSV and as a list in the markdown report. The inventory decides none of them,
+and it records no answers: a curator answers by what they write in the record.</p>
 <ul>
 <li><strong>Instances citing different papers</strong>: they may be different models sharing a
   name, or one model with several papers. 62 candidates span more than one
@@ -820,7 +825,6 @@ TSV and as a list in the markdown report. The inventory decides none of them.</p
 <li><strong>An <code>animal_models</code> instance</strong>, because the slot holds regulatory test
   methods, which this registry collects as NAM-adjacent, alongside
   disease-mechanism models, and the two cannot be told apart from the data.</li>
-<li><strong>A <code>ModelMechanismLink</code></strong>, which no registry slot holds.</li>
 <li><strong>The NAMO class</strong>, where the crosswalk cannot derive one. DisMech's
   <code>namo_type</code>, where populated, states the class directly and wins. Otherwise
   the type enums are mapped through the crosswalk, and a type with no rule —
@@ -830,6 +834,11 @@ TSV and as a list in the markdown report. The inventory decides none of them.</p
 <li><strong>Instances disagreeing on the DisMech type</strong>, or declaring more than one
   <code>namo_type</code>.</li>
 </ul>
+<p>What a curator should know but has nothing to decide about goes in the <code>notes</code>
+column instead, and the markdown report counts it once rather than repeating it
+under each candidate. There is one such note so far: the candidate carries a
+<code>ModelMechanismLink</code>, which no registry slot holds
+(<a href="https://github.com/monarch-initiative/nams-registry/issues/110">#110</a>).</p>
 <p><code>animal_models</code> is deliberately exempt from the class questions. Its type field
 is <code>category</code>, which is free text rather than an enum: 3,331 of 3,652 animal
 instances leave it empty and the rest spell it as they please — <code>Knockout</code>,
@@ -850,10 +859,11 @@ just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>Conta
 just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--all<span class="w"> </span>--format<span class="w"> </span>tsv<span class="w"> </span>--out<span class="w"> </span>candidates.tsv
 </code></pre></div>
 <p>Without <code>--out</code> the report goes to standard output and is not saved. The
-markdown report carries the candidate table, the questions and any unmapped
-DisMech fields; the TSV carries one row per candidate with the entries and
-slots it was grouped from, its publications, whether its instances carry
-evidence, any existing record and how it matched.</p>
+markdown report carries the candidate table, the questions, the notes and any
+unmapped DisMech fields; the TSV carries one row per candidate with the slots
+it was grouped from, its DisMech type and NAMO class, any existing record and
+how it matched, then its entries, publications and whether its instances carry
+evidence, and last what there is to decide and the notes.</p>
 <h3 id="which-dismech-is-read">Which DisMech is read</h3>
 <p>Never a copy inside this registry. In order:</p>
 <ol>
