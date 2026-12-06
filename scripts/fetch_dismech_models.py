@@ -48,6 +48,7 @@ from nams_registry.dismech_models import (
     dismech_files,
     group,
     harvest,
+    notes_for,
     questions_for,
     registry_index,
     variant_overlaps,
@@ -60,7 +61,7 @@ from nams_registry.dismech_models import existing as existing_record
 
 
 def rows(candidates, crosswalk, index):
-    """Return one row per candidate, with its class, overlap and questions."""
+    """Return one row per candidate, with its class, overlap, decisions and notes."""
     out = []
     overlaps = variant_overlaps(candidates)
     for candidate in sorted(candidates, key=lambda c: c["name"].lower()):
@@ -71,7 +72,7 @@ def rows(candidates, crosswalk, index):
                 "name": candidate["name"],
                 "instances": len(candidate["instances"]),
                 "entries": sorted({i["entry"] for i in candidate["instances"]}),
-                "slots": sorted(candidate["slots"]),
+                "slots_from_dismech": sorted(candidate["slots"]),
                 "dismech_types": sorted(
                     {
                         str(i["type_value"])
@@ -85,7 +86,8 @@ def rows(candidates, crosswalk, index):
                 "evidence": sum(1 for i in candidate["instances"] if i["has_evidence"]),
                 "existing_record": record,
                 "matched_by": how,
-                "questions": questions,
+                "to_decide": questions,
+                "notes": notes_for(candidate),
             }
         )
     return out
@@ -94,17 +96,18 @@ def rows(candidates, crosswalk, index):
 def write_tsv(rows_, out):
     columns = [
         "name",
-        "instances",
-        "entries",
-        "slots",
+        "slots_from_dismech",
         "dismech_types",
         "namo_type",
-        "namo_type_source",
-        "publications",
-        "evidence",
         "existing_record",
         "matched_by",
-        "questions",
+        "namo_type_source",
+        "instances",
+        "entries",
+        "publications",
+        "evidence",
+        "to_decide",
+        "notes",
     ]
     print("\t".join(columns), file=out)
     for row in rows_:
@@ -136,12 +139,19 @@ def write_md(rows_, out, provenance, unmapped):
         file=out,
     )
     print(
+        "A registry record with a note in brackets is a likely match for a "
+        "curator to confirm; one with no note matched on its name.\n",
+        file=out,
+    )
+    print(
         "| Candidate | Instances | DisMech type | NAMO class | Registry record |",
         file=out,
     )
     print("|---|---|---|---|---|", file=out)
     for row in rows_:
-        matched = f" ({row['matched_by']})" if "check" in row["matched_by"] else ""
+        matched = (
+            f" ({row['matched_by']})" if row["matched_by"] not in ("", "name") else ""
+        )
         print(
             f"| {cell(row['name'])} | {row['instances']} "
             f"| {cell(', '.join(row['dismech_types'])) or '--'} "
@@ -149,18 +159,28 @@ def write_md(rows_, out, provenance, unmapped):
             f"| {cell(row['existing_record']) or '--'}{matched} |",
             file=out,
         )
-    print("\n## Questions for a curator\n", file=out)
+    print("\n## For a curator to decide\n", file=out)
     asked = False
     for row in rows_:
-        if not row["questions"]:
+        if not row["to_decide"]:
             continue
         asked = True
         print(f"**{row['name']}**", file=out)
-        for question in row["questions"]:
+        for question in row["to_decide"]:
             print(f"- {question}", file=out)
         print(file=out)
     if not asked:
         print("None.\n", file=out)
+    print("## Notes\n", file=out)
+    noted = {}
+    for row in rows_:
+        for note in row["notes"]:
+            noted.setdefault(note, []).append(row["name"])
+    for note, names in noted.items():
+        print(f"- {len(names)} of {len(rows_)} candidates: {note}", file=out)
+    if not noted:
+        print("None.", file=out)
+    print(file=out)
     if unmapped:
         print("## DisMech fields with no mapping\n", file=out)
         print(

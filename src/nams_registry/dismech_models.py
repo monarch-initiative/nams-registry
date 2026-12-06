@@ -721,12 +721,12 @@ def existing(candidate, index):
             return index.keys[key], "name"
     for key in sorted(candidate["whole"]):
         if key in index.variants:
-            return index.variants[key], "registry name variant, check"
+            return index.variants[key], "matches name variant"
     for key in sorted(candidate["variants"]):
         if key in index.keys:
-            return index.keys[key], "name variant, check"
+            return index.keys[key], "matches name variant"
         if key in index.variants:
-            return index.variants[key], "name variants both sides, check"
+            return index.variants[key], "matches name variant"
     partials = set()
     for words, filename in index.token_sets:
         match = token_match(candidate["tokens"], words)
@@ -735,10 +735,10 @@ def existing(candidate, index):
         if match == "partial":
             partials.add(filename)
     if partials:
-        return ", ".join(sorted(partials)), "partial name, check"
+        return ", ".join(sorted(partials)), "partial name match"
     for publication in candidate["publications"]:
         if hits := index.references.get(publication.lower()):
-            return ", ".join(sorted(hits)), "publication only, check"
+            return ", ".join(sorted(hits)), "same publication only"
     return None, ""
 
 
@@ -866,9 +866,19 @@ def questions_for(candidate, crosswalk, overlaps_by_name=None):
             "The name is plural, so this may be a group of models rather than one "
             "NAM. One record per NAM: say which."
         )
+    return namo_type, source, questions
+
+
+def notes_for(candidate):
+    """Return what a curator should know about a candidate but need not decide.
+
+    Kept apart from questions_for() so that the decisions are not buried: the
+    mechanism-link note alone sits on most candidates.
+    """
+    notes = []
     if any(i["has_mechanism_link"] for i in candidate["instances"]):
-        questions.append(
+        notes.append(
             "Carries a ModelMechanismLink (mechanism, fidelity, scale, "
             "divergences) that no registry slot holds; see #110."
         )
-    return namo_type, source, questions
+    return notes

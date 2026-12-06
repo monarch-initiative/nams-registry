@@ -246,7 +246,7 @@ def test_a_match_on_the_acronym_alone_is_reported_as_a_check(tmp_path):
     candidate["variants"] = {"humancelllineactivationtest"}
     filename, how = existing(candidate, index)
     assert filename == "h-clat.yaml"
-    assert how == "name variant, check"
+    assert how == "matches name variant"
 
 
 def test_a_registry_records_own_bracketed_fragment_is_also_only_a_check(tmp_path):
@@ -262,7 +262,7 @@ def test_a_registry_records_own_bracketed_fragment_is_also_only_a_check(tmp_path
     index = registry_index(tmp_path)
     filename, how = existing(candidate_for("U-SENS"), index)
     assert filename == "u-sens.yaml"
-    assert how == "registry name variant, check"
+    assert how == "matches name variant"
 
 
 @pytest.mark.parametrize("bad", ["a string", None, 42])

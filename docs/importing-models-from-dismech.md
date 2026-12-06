@@ -180,13 +180,18 @@ Each candidate is then tested in order of firmness, stopping at the first hit:
 | Order | Test | Reported as | Firm? | Count |
 |---|---|---|---|---|
 | 1 | whole name ↔ a registry record's whole name | `name` | yes | 0 |
-| 2 | whole name ↔ a record's variant | `registry name variant, check` | no | 2 |
-| 3 | a variant ↔ a record's whole name | `name variant, check` | no | 3 |
-| 4 | a variant ↔ a record's variant | `name variants both sides, check` | no | 5 |
+| 2 | whole name ↔ a record's variant | `matches name variant` | no | 2 |
+| 3 | a variant ↔ a record's whole name | `matches name variant` | no | 3 |
+| 4 | a variant ↔ a record's variant | `matches name variant` | no | 5 |
 | 5 | the token sets are equal | `name` | yes | 2 |
-| 6 | one token set contains the other | `partial name, check` | no | 32 |
-| 7 | a cited publication matches a record's reference | `publication only, check` | no | 0 |
+| 6 | one token set contains the other | `partial name match` | no | 32 |
+| 7 | a cited publication matches a record's reference | `same publication only` | no | 0 |
 | 8 | nothing matched | — | — | 5,276 |
+
+Rows 2 to 4 are reported alike, as `matches name variant`: which side the
+variant is on is not something a curator needs to read off the report. A firm
+match is shown as the record alone; any note beside a record means the match
+is for a curator to confirm.
 
 Only a whole name on both sides, or equal distinguishing words, is treated as
 settled — **2 of 5,320 candidates**, and at `f153783` both of those are row 5
@@ -214,8 +219,9 @@ that shape, but a later one could be.
 
 ## The questions the inventory raises
 
-Each of these is attached to the candidate, in the `questions` column of the
-TSV and as a list in the markdown report. The inventory decides none of them.
+Each of these is attached to the candidate, in the `to_decide` column of the
+TSV and as a list in the markdown report. The inventory decides none of them,
+and it records no answers: a curator answers by what they write in the record.
 
 - **Instances citing different papers**: they may be different models sharing a
   name, or one model with several papers. 62 candidates span more than one
@@ -233,7 +239,6 @@ TSV and as a list in the markdown report. The inventory decides none of them.
 - **An `animal_models` instance**, because the slot holds regulatory test
   methods, which this registry collects as NAM-adjacent, alongside
   disease-mechanism models, and the two cannot be told apart from the data.
-- **A `ModelMechanismLink`**, which no registry slot holds.
 - **The NAMO class**, where the crosswalk cannot derive one. DisMech's
   `namo_type`, where populated, states the class directly and wins. Otherwise
   the type enums are mapped through the crosswalk, and a type with no rule —
@@ -242,6 +247,12 @@ TSV and as a list in the markdown report. The inventory decides none of them.
   `model.type`, which the schema permits.
 - **Instances disagreeing on the DisMech type**, or declaring more than one
   `namo_type`.
+
+What a curator should know but has nothing to decide about goes in the `notes`
+column instead, and the markdown report counts it once rather than repeating it
+under each candidate. There is one such note so far: the candidate carries a
+`ModelMechanismLink`, which no registry slot holds
+([#110](https://github.com/monarch-initiative/nams-registry/issues/110)).
 
 `animal_models` is deliberately exempt from the class questions. Its type field
 is `category`, which is free text rather than an enum: 3,331 of 3,652 animal
@@ -268,10 +279,11 @@ just dismech-model-inventory --all --format tsv --out candidates.tsv
 ```
 
 Without `--out` the report goes to standard output and is not saved. The
-markdown report carries the candidate table, the questions and any unmapped
-DisMech fields; the TSV carries one row per candidate with the entries and
-slots it was grouped from, its publications, whether its instances carry
-evidence, any existing record and how it matched.
+markdown report carries the candidate table, the questions, the notes and any
+unmapped DisMech fields; the TSV carries one row per candidate with the slots
+it was grouped from, its DisMech type and NAMO class, any existing record and
+how it matched, then its entries, publications and whether its instances carry
+evidence, and last what there is to decide and the notes.
 
 ### Which DisMech is read
 
