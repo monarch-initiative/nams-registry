@@ -103,9 +103,19 @@ SOURCE_KEYS = {
 }
 
 
+# Misspellings in CAMERA's text, corrected in the records. Kept here, not in
+# the record files, so they survive a rerun. Report new ones to CAMERA as well.
+WORD_CORRECTIONS = {"accpted": "accepted"}
+WORD_PATTERN = re.compile(r"\b(" + "|".join(WORD_CORRECTIONS) + r")\b")
+
+
 def clean(text):
-    """Collapse whitespace, including non-breaking spaces."""
-    return " ".join(text.split()) if text else text
+    """Collapse whitespace, including non-breaking spaces, and correct known misspellings."""
+    if not text:
+        return text
+    return WORD_PATTERN.sub(
+        lambda m: WORD_CORRECTIONS[m.group(1)], " ".join(text.split())
+    )
 
 
 def split(text):
