@@ -1,0 +1,117 @@
+{
+ "id": "32",
+ "camid": "32",
+ "testMethodFullname": "2 of 3 [ADRA, KeratinoSens, h-CLAT]",
+ "testMethodShortname": "2o3 [ADRA, KeratinoSens, h-CLAT]",
+ "applicabilityDomain": "The limitations of the defined approach are based on the limitations of the individual in chemico/in vitro/in silico test methods.",
+ "predictedEndpoint": "Skin Sensitization",
+ "measuredEffect": "NAC Depletion; NAL Depletion; Nrf2 Activation; CD86 Expression; CD54 Expression",
+ "organ": "Skin",
+ "relatedKeyEvents": "KE 396: Covalent Binding, Protein; KE 826: Activation, Keratinocytes; KE 398: Activation, Dendritic Cells",
+ "testMethodType": "Defined Approach",
+ "testMethodTypeDetails": "Please refer to individual test methods for more information on test method type details.",
+ "cellLineName": "THP-1; HaCaT",
+ "cellSpeciesCommonName": "Human",
+ "cellSpeciesLatinName": "Homo sapiens",
+ "cellNcbiTaxid": "ncbitaxon:9606",
+ "transfectSpeciesCommonName": null,
+ "transfectSpeciesLatinName": null,
+ "transfectNcbiTaxid": null,
+ "testMethodOverview": "The 2 out of 3 (2o3) DA is intended for the identification of the skin sensitization hazard of a chemical without the use of animal testing, i.e. UN GHS Cat. 1 vs. UN GHS NC. It is not intended to provide information on the potency of a sensitizer. The combination of test methods included in the 2o3 DA covers at least two of the first three KEs of the AOP leading to skin sensitization as formally described by the OECD: KE1: protein binding (i.e. via the amino acid derivative reactivity assay (ADRA; OECD TG 442C)); KE2: keratinocyte activation (i.e. KeratinoSens; OECD TG 442D); and KE3: dendritic cell activation (i.e. via the human cell line activation test (h-CLAT; OECD TG 442E)). Rather than a single directly measured endpoint, the 2o3 approach applies a fixed, majority-rule interpretation to the individual positive/negative calls from these three assays: a test chemical is classified as a sensitizer if two of the three tests are positive, and as a non-sensitizer if two of the three are negative, with no specific testing order required and borderline results excluded from being used as one of the two concordant calls. This combined result is used to predict whether a chemical will cause allergic contact dermatitis (skin sensitization) in humans, providing a hazard classification (sensitizer vs. non-sensitizer) in line with the UN GHS system. Because the 2o3 approach has been shown to provide information equal to or better than the murine Local Lymph Node Assay (LLNA) for hazard identification, it allows the LLNA and older guinea pig tests (Buehler test, Guinea Pig Maximization Test) to be reduced or replaced.",
+ "validationOrgName": "EURL ECVAM",
+ "validationOrgLink": "https://joint-research-centre.ec.europa.eu/projects-and-activities/reference-and-measurement/european-union-reference-laboratories/eu-reference-laboratory-alternatives-animal-testing-eurl-ecvam_en",
+ "approvingOrgName": "OECD",
+ "approvingOrgLink": "https://www.oecd.org/en/publications/guidance-document-on-the-validation-and-international-acceptance-of-new-or-updated-test-methods-for-hazard-assessment_e1f1244b-en.html",
+ "createdDate": "2026-06-30T00:00Z",
+ "modifiedDate": "2026-11-30T19:34:46Z",
+ "associatedTestMethods": "000002; 000004; 000005",
+ "oecdTestGuidelineNumber": null,
+ "relatedAop": "AOP 40: Covalent Protein binding leading to Skin Sensitisation",
+ "associatedTestMethodData": [
+  {
+   "id": "2",
+   "name": "ADRA"
+  },
+  {
+   "id": "4",
+   "name": "h-CLAT"
+  },
+  {
+   "id": "5",
+   "name": "KeratinoSens"
+  }
+ ],
+ "testMethodPerformance": [],
+ "guidanceGuideline": [
+  {
+   "id": 78,
+   "organization": "OECD",
+   "organizationCenter": null,
+   "guidanceGuidelineIdentifier": "OECD TG 497",
+   "guidanceGuidelineName": "Guideline No. 497: Defined Approaches on Skin Sensitisation",
+   "guidanceGuidelineDate": "2025",
+   "guidanceGuidelineLink": "https://www.oecd.org/en/publications/guideline-no-497-defined-approaches-on-skin-sensitisation_b92879a4-en.html",
+   "guidanceGuidelineText": null,
+   "organizationContactInfo": null,
+   "disclaimerText": null,
+   "createdDate": "2026-06-30T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 79,
+   "organization": "FDA",
+   "organizationCenter": "CDER",
+   "guidanceGuidelineIdentifier": "FDA-2019-D-5607",
+   "guidanceGuidelineName": "Nonclinical Evaluation of the Immunotoxic Potential of Pharmaceuticals",
+   "guidanceGuidelineDate": "2023",
+   "guidanceGuidelineLink": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-evaluation-immunotoxic-potential-pharmaceuticals",
+   "guidanceGuidelineText": "As an assessment of skin sensitization for individual chemicals, FDA will consider a battery of studies (e.g., in silico, in chemico, in vitro) that have been shown to adequately predict human skin sensitization with an accuracy similar to existing in vivo methods. Several in chemico and in vitro assays for skin sensitization and defined approaches for combining data are described in the Organisation for Economic Co-operation and Development (OECD) test guidelines. Additionally, FDA also currently accepts the guinea pig maximization test using the clinical formulation to assess the sensitization potential of a topical drug product. FDA will also accept the murine local lymph node assay but no longer recommends this assay because of its technical limitations (Basketter and Kimber 2011).",
+   "organizationContactInfo": "druginfo@fda.hhs.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-06-30T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 80,
+   "organization": "EPA",
+   "organizationCenter": "OPP",
+   "guidanceGuidelineIdentifier": "EPA-HQ-OPP-2016-0093-0090",
+   "guidanceGuidelineName": "Interim Science Policy: Use of Alternative Approaches for Skin Sensitization as a Replacement for Laboratory Animal Testing Draft for Public Comment",
+   "guidanceGuidelineDate": "2018",
+   "guidanceGuidelineLink": "https://www.regulations.gov/document/EPA-HQ-OPP-2016-0093-0090",
+   "guidanceGuidelineText": "Consistent with OCSPP’s commitment to advancing the implementation of NAMs in human health risk assessment, this document describes the science supporting an interim science policy on the acceptance of alternative (in vitro, in silico, in chemico) approaches for identifying skin sensitization hazard. These approaches will be accepted in lieu of laboratory animal studies, most often the local lymph node assay (LLNA) in the mouse (OECD TG 429; OECD 2010a), and Buehler or maximization tests in the guinea pig (OECD TG 406, OECD 2010a).",
+   "organizationContactInfo": "NAM@EPA.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-06-30T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  }
+ ],
+ "supportingDocument": [],
+ "methodImage": [],
+ "aopWikiEntry": [
+  {
+   "id": "1",
+   "entryType": "AOP",
+   "aopWikiId": 40,
+   "aopWikiTitle": "Covalent Protein binding leading to Skin Sensitisation"
+  },
+  {
+   "id": "2",
+   "entryType": "KE",
+   "aopWikiId": 396,
+   "aopWikiTitle": "Covalent Binding, Protein"
+  },
+  {
+   "id": "3",
+   "entryType": "KE",
+   "aopWikiId": 398,
+   "aopWikiTitle": "Activation, Dendritic Cells"
+  },
+  {
+   "id": "4",
+   "entryType": "KE",
+   "aopWikiId": 826,
+   "aopWikiTitle": "Activation, Keratinocytes"
+  }
+ ]
+}

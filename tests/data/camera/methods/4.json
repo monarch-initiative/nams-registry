@@ -1,0 +1,133 @@
+{
+ "id": "4",
+ "camid": "4",
+ "testMethodFullname": "Human Cell Line Activation Test",
+ "testMethodShortname": "h-CLAT",
+ "applicabilityDomain": "Some chemicals, designated \"pro-haptens\", require a metabolic transformation step to act as haptens capable of activating the immune system. If the in vitro test system (i.e. the THP-1 cells in the h-CLAT assay) does not provide adequate metabolic activity, the detection of such pro-haptens may be impaired.",
+ "predictedEndpoint": "Skin Sensitization",
+ "measuredEffect": "CD86 Expression; CD54 Expression",
+ "organ": "Skin",
+ "relatedKeyEvents": "KE 398: Activation, Dendritic Cells",
+ "testMethodType": "In Vitro",
+ "testMethodTypeDetails": "The expression of cell surface phenotypic biomarkers (CD86 and CD54) is quanitfied by flow cytometric analysis following 24 hour exposure of the THP-1 cell line to test chemicals.",
+ "cellLineName": "THP-1",
+ "cellSpeciesCommonName": "Human",
+ "cellSpeciesLatinName": "Homo sapiens",
+ "cellNcbiTaxid": "ncbitaxon:9606",
+ "transfectSpeciesCommonName": null,
+ "transfectSpeciesLatinName": null,
+ "transfectNcbiTaxid": null,
+ "testMethodOverview": "The Human Cell Line Activation Test (h-CLAT, OECD TG 442E) uses the THP-1 cell line — a human monocytic leukemia cell line that serves as a surrogate for dendritic cells — and directly measures changes in the expression of two cell surface markers, CD86 and CD54, via flow cytometry following 24-hour exposure to a test chemical. This marker expression models the third key event (KE 398 Activation, Dendritic Cells) in the skin sensitization adverse outcome pathway (AOP 40): dendritic cell activation, which plays a critical role in T-cell priming and the initiation of an allergic immune response. Chemicals are classified as sensitizers if the relative fluorescence intensity of CD86 and/or CD54 exceeds defined thresholds (CD86 ≥150%, CD54 ≥200% induction) compared to vehicle controls, and this result is used to help predict whether a chemical can cause allergic contact dermatitis in humans. As part of an Integrated Approach to Testing and Assessment (IATA) or Defined Approaches (OECD TG 497), h-CLAT — often combined with DPRA and a keratinocyte-based assay like KeratinoSens — helps reduce or replace traditional animal sensitization tests such as the murine Local Lymph Node Assay (LLNA) and guinea pig methods (Buehler test, Guinea Pig Maximization Test). As with the other key event related assays, a single h-CLAT result alone is not considered sufficient for a full sensitization determination.",
+ "validationOrgName": "EURL ECVAM",
+ "validationOrgLink": "https://joint-research-centre.ec.europa.eu/projects-and-activities/reference-and-measurement/european-union-reference-laboratories/eu-reference-laboratory-alternatives-animal-testing-eurl-ecvam_en",
+ "approvingOrgName": "EURL ECVAM",
+ "approvingOrgLink": "https://joint-research-centre.ec.europa.eu/projects-and-activities/reference-and-measurement/european-union-reference-laboratories/eu-reference-laboratory-alternatives-animal-testing-eurl-ecvam_en",
+ "createdDate": "2026-01-05T00:00Z",
+ "modifiedDate": "2026-11-30T19:34:46Z",
+ "associatedTestMethods": "000009; 000010; 000011;  000032; 000033; 000034; 000040; 000054; 000057; 000058",
+ "oecdTestGuidelineNumber": null,
+ "relatedAop": "AOP 40: Covalent Protein binding leading to Skin Sensitisation",
+ "associatedTestMethodData": [
+  {
+   "id": "9",
+   "name": "2o3 [DPRA, KeratinoSens, h-CLAT]"
+  },
+  {
+   "id": "10",
+   "name": "ITS [Derek, DPRA, h-CLAT]"
+  },
+  {
+   "id": "11",
+   "name": "ITS [QSARtb, DPRA, h-CLAT]"
+  },
+  {
+   "id": "32",
+   "name": "2o3 [ADRA, KeratinoSens, h-CLAT]"
+  },
+  {
+   "id": "33",
+   "name": "2o3 [DPRA, LuSens, h-CLAT]"
+  },
+  {
+   "id": "34",
+   "name": "2o3 [DPRA, EpiSensA, h-CLAT]"
+  },
+  {
+   "id": "40",
+   "name": "2o3 [ADRA, EpiSensA, h-CLAT]"
+  },
+  {
+   "id": "54",
+   "name": "2o3 [ADRA, LuSens, h-CLAT]"
+  },
+  {
+   "id": "57",
+   "name": "ITS [Derek, ADRA, h-CLAT]"
+  },
+  {
+   "id": "58",
+   "name": "ITS [QSAR TB, ADRA, h-CLAT]"
+  }
+ ],
+ "testMethodPerformance": [],
+ "guidanceGuideline": [
+  {
+   "id": 9,
+   "organization": "FDA",
+   "organizationCenter": "CDER",
+   "guidanceGuidelineIdentifier": "FDA-2019-D-5607",
+   "guidanceGuidelineName": "Nonclinical Evaluation of the Immunotoxic Potential of Pharmaceuticals",
+   "guidanceGuidelineDate": "2023",
+   "guidanceGuidelineLink": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-evaluation-immunotoxic-potential-pharmaceuticals",
+   "guidanceGuidelineText": "As an assessment of skin sensitization for individual chemicals, FDA will consider a battery of studies (e.g., in silico, in chemico, in vitro) that have been shown to adequately predict human skin sensitization with an accuracy similar to existing in vivo methods. Several in chemico and in vitro assays for skin sensitization and defined approaches for combining data are described in the Organisation for Economic Co-operation and Development (OECD) test guidelines. Additionally, FDA also currently accepts the guinea pig maximization test using the clinical formulation to assess the sensitization potential of a topical drug product. FDA will also accept the murine local lymph node assay but no longer recommends this assay because of its technical limitations (Basketter and Kimber 2011).",
+   "organizationContactInfo": "druginfo@fda.hhs.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-01-05T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 10,
+   "organization": "EPA",
+   "organizationCenter": "OPP",
+   "guidanceGuidelineIdentifier": "EPA-HQ-OPP-2016-0093-0090",
+   "guidanceGuidelineName": "Interim Science Policy: Use of Alternative Approaches for Skin Sensitization as a Replacement for Laboratory Animal Testing Draft for Public Comment",
+   "guidanceGuidelineDate": "2018",
+   "guidanceGuidelineLink": "https://www.regulations.gov/document/EPA-HQ-OPP-2016-0093-0090",
+   "guidanceGuidelineText": "Consistent with OCSPP’s commitment to advancing the implementation of NAMs in human health risk assessment, this document describes the science supporting an interim science policy on the acceptance of alternative (in vitro, in silico, in chemico) approaches for identifying skin sensitization hazard. These approaches will be accepted in lieu of laboratory animal studies, most often the local lymph node assay (LLNA) in the mouse (OECD TG 429; OECD 2010a), and Buehler or maximization tests in the guinea pig (OECD TG 406, OECD 2010a).",
+   "organizationContactInfo": "NAM@EPA.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-01-05T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 11,
+   "organization": "OECD",
+   "organizationCenter": null,
+   "guidanceGuidelineIdentifier": "OECD TG 442E",
+   "guidanceGuidelineName": "Test No. 442E: In Vitro Skin Sensitisation assays addressing the Key Event on activation of dendritic cells on the Adverse Outcome Pathway for Skin Sensitisation",
+   "guidanceGuidelineDate": "2024",
+   "guidanceGuidelineLink": "https://www.oecd.org/en/publications/test-no-442e-in-vitro-skin-sensitisation_9789264264359-en.html",
+   "guidanceGuidelineText": null,
+   "organizationContactInfo": null,
+   "disclaimerText": null,
+   "createdDate": "2026-01-05T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  }
+ ],
+ "supportingDocument": [],
+ "methodImage": [],
+ "aopWikiEntry": [
+  {
+   "id": "1",
+   "entryType": "AOP",
+   "aopWikiId": 40,
+   "aopWikiTitle": "Covalent Protein binding leading to Skin Sensitisation"
+  },
+  {
+   "id": "3",
+   "entryType": "KE",
+   "aopWikiId": 398,
+   "aopWikiTitle": "Activation, Dendritic Cells"
+  }
+ ]
+}

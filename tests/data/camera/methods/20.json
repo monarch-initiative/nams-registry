@@ -1,0 +1,74 @@
+{
+ "id": "20",
+ "camid": "20",
+ "testMethodFullname": "Defined Approach for Solids [SkinEthic HCE EITS, BCOP LLBO]",
+ "testMethodShortname": "DAS [SkinEthic HCE EITS, BCOP LLBO]",
+ "applicabilityDomain": "DAS [SkinEthic HCE EITS; BCOP LLBO] is not applicable to liquids. The defined approach is applicable to non-surfactant neat solids (i.e., not pipettable test substances).",
+ "predictedEndpoint": "Eye Irritation",
+ "measuredEffect": "Cell Viability; Corneal Opacity; Corneal Permeability",
+ "organ": "Eye",
+ "relatedKeyEvents": null,
+ "testMethodType": "Defined Approach",
+ "testMethodTypeDetails": "The DAS [SkinEthic HCE EITS; BCOP LLBO] defined approach describes the combination of two in vitro test methods (SkinEthic™ HCE EITS: OECD TG 492 and BCOP LLBO: OECD TG437) for the identification of the eye hazard potential of neat solids primarily for the purposes of classification and labelling without the use of animal testing.",
+ "cellLineName": "SkinEthic HCE",
+ "cellSpeciesCommonName": "Human",
+ "cellSpeciesLatinName": "Homo sapiens",
+ "cellNcbiTaxid": "ncbitaxon:9606",
+ "transfectSpeciesCommonName": null,
+ "transfectSpeciesLatinName": null,
+ "transfectNcbiTaxid": null,
+ "testMethodOverview": "The DAS [SkinEthic HCE EITL; BCOP LLBO] is intended for the identification of the eye irritation hazard of a test chemical without the use of animal testing, i.e., UN GHS Cat. 1 vs. UN GHS Cat. 2 vs. UN GHS No Cat. The data interpretation procedure (DIP) is not designed to provide information on sub-categorization of Cat. 2 into 2A and 2B. This tiered biological readout — cytotoxic damage to human corneal epithelial tissue followed by structural damage assessment in whole bovine corneal tissue — reflects the general mechanistic progression underlying ocular irritation and damage, though it is not framed around a formally structured adverse outcome pathway (AOP). The overall classification predicts whether a solid chemical will cause serious eye damage, eye irritation, or does not require classification in humans according to the UN GHS system, and the DAS approach serves to reduce or replace the in vivo Draize rabbit eye test (OECD TG 405) for solid substances.",
+ "validationOrgName": "OECD",
+ "validationOrgLink": "https://www.oecd.org/en/publications/guidance-document-on-the-validation-and-international-acceptance-of-new-or-updated-test-methods-for-hazard-assessment_e1f1244b-en.html",
+ "approvingOrgName": "OECD",
+ "approvingOrgLink": "https://www.oecd.org/en/publications/guidance-document-on-the-validation-and-international-acceptance-of-new-or-updated-test-methods-for-hazard-assessment_e1f1244b-en.html",
+ "createdDate": "2026-01-12T00:00Z",
+ "modifiedDate": "2026-11-30T19:34:46Z",
+ "associatedTestMethods": "000028; 000012",
+ "oecdTestGuidelineNumber": null,
+ "relatedAop": null,
+ "associatedTestMethodData": [
+  {
+   "id": "12",
+   "name": "BCOP"
+  },
+  {
+   "id": "28",
+   "name": "SkinEthic HCE EITS"
+  }
+ ],
+ "testMethodPerformance": [],
+ "guidanceGuideline": [
+  {
+   "id": 50,
+   "organization": "OECD",
+   "organizationCenter": null,
+   "guidanceGuidelineIdentifier": "OECD TG 467",
+   "guidanceGuidelineName": "Test No. 467: Defined Approaches for Serious Eye Damage and Eye Irritation",
+   "guidanceGuidelineDate": "2025",
+   "guidanceGuidelineLink": "https://www.oecd.org/en/publications/test-no-467-defined-approaches-for-serious-eye-damage-and-eye-irritation_28fe2841-en.html",
+   "guidanceGuidelineText": null,
+   "organizationContactInfo": null,
+   "disclaimerText": null,
+   "createdDate": "2026-01-12T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 51,
+   "organization": "EPA",
+   "organizationCenter": "OPPT",
+   "guidanceGuidelineIdentifier": "EPA-HQ-OPPT-2023-0627-0002",
+   "guidanceGuidelineName": "New Chemicals Program Decision Framework for Hazard Identification of Eye Irritation and Corrosion",
+   "guidanceGuidelineDate": "2024",
+   "guidanceGuidelineLink": "https://www.regulations.gov/document/EPA-HQ-OPPT-2023-0627-0002",
+   "guidanceGuidelineText": "Multiple test methods are available to assess the eye irritation or corrosion potential of new chemical substances. It has been demonstrated that the in vivo eye irritation test in rabbits lacks reproducibility, particularly in the mild to moderate range of irritancy, which questions the relevance of the in vivo data to humans. When available in chemico, in vitro, ex vivo and in vivo eye irritation/corrosion test methods were assessed for their reproducibility and relevance to mechanisms of human eye irritation/corrosion, these methods were found to perform as well as or better than the in vivo rabbit eye irritation test. Many of these in chemico, in vitro and ex vivo methods have been formally validated and accepted internationally and their accuracy, specificity and sensitivity have been assessed in relation to historical in vivo rabbit eye irritation/corrosion data and the eye irritation/serious eye damage classifications derived from those data as described in the Globally Harmonized System of Classification and Labeling of Chemicals (GHS).",
+   "organizationContactInfo": "NAM@EPA.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-01-12T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  }
+ ],
+ "supportingDocument": [],
+ "methodImage": [],
+ "aopWikiEntry": []
+}

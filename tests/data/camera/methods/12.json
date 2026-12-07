@@ -1,0 +1,96 @@
+{
+ "id": "12",
+ "camid": "12",
+ "testMethodFullname": "Bovine Corneal Opacity and Permeability",
+ "testMethodShortname": "BCOP",
+ "applicabilityDomain": "Substances amenable to testing include, but are not limited to, inorganic chemicals; aliphatic, aromatic, and heterocyclic chemicals; and mixtures/formulations. Water insoluble solid substance that are less dense than water do not adequately contact the cornea. Colored substances may interfere with opacity and/or permeability measurements. Highly volatile compounds may not be adequate either.",
+ "predictedEndpoint": "Eye Irritation",
+ "measuredEffect": "Corneal Opacity; Corneal Permeability",
+ "organ": "Eye",
+ "relatedKeyEvents": null,
+ "testMethodType": "In Vitro",
+ "testMethodTypeDetails": "In the BCOP test method, opacity is determined by the amount of light transmitted through the cornea, and permeability is determined by the amount of sodium fluorescein dye that passes through all corneal cell layers. Both measurements are used to calculate an IVIS, which is used to assign an in vitro irritancy classification to predict the in vivo ocular irritation potential of a test substance.",
+ "cellLineName": null,
+ "cellSpeciesCommonName": "Domestic Cattle",
+ "cellSpeciesLatinName": "Bos taurus",
+ "cellNcbiTaxid": "ncbitaxon:9913",
+ "transfectSpeciesCommonName": null,
+ "transfectSpeciesLatinName": null,
+ "transfectNcbiTaxid": null,
+ "testMethodOverview": "The Bovine Corneal Opacity and Permeability (BCOP) test, under OECD TG 437, uses whole, isolated corneas excised from the eyes of cattle slaughtered for commercial purposes — not a cell line, but ex vivo tissue obtained as a byproduct of the food industry, so it doesn't require dedicated laboratory animal use. It directly measures two endpoints after chemical exposure: corneal opacity (quantified as light transmission through the tissue, reflecting protein denaturation or stromal swelling) and corneal permeability (quantified as dye/fluorescein passage through the tissue, reflecting loss of corneal barrier function and cell-to-cell junction integrity), which are combined into an In Vitro Irritancy Score (IVIS). This assay is not explicitly framed around a formal adverse outcome pathway, but it functionally models the corneal-damage mechanisms underlying ocular corrosion/irritation — i.e., direct chemical injury to corneal epithelial and stromal structure and barrier function. Based on the IVIS score, BCOP is used to predict whether a chemical will cause \"serious eye damage\" (GHS Category 1) or does not require classification for eye irritation in humans, and it does not evaluate reversibility or conjunctival/iridal injury. BCOP is used to reduce or replace the in vivo Draize rabbit eye test (OECD TG 405), though it is generally regarded as most reliable for identifying strong irritants/corrosives and chemicals requiring no classification, rather than as a standalone replacement across the whole range of ocular irritancy.",
+ "validationOrgName": "ICCVAM/NICEATM",
+ "validationOrgLink": "https://ntp.niehs.nih.gov/whatwestudy/niceatm",
+ "approvingOrgName": "ICCVAM/NICEATM",
+ "approvingOrgLink": "https://ntp.niehs.nih.gov/whatwestudy/niceatm",
+ "createdDate": "2026-01-09T00:00Z",
+ "modifiedDate": "2026-11-30T19:34:46Z",
+ "associatedTestMethods": "000018; 000017; 000020; 000019",
+ "oecdTestGuidelineNumber": null,
+ "relatedAop": null,
+ "associatedTestMethodData": [
+  {
+   "id": "17",
+   "name": "DAL-1 [PCP, EpiOcular EIT, BCOP LLBO]"
+  },
+  {
+   "id": "18",
+   "name": "DAL-1 [PCP, SkinEthic HCE EITL, BCOP LLBO]"
+  },
+  {
+   "id": "19",
+   "name": "DAL-2 [STE, BCOP LLBO]"
+  },
+  {
+   "id": "20",
+   "name": "DAS [SkinEthic HCE EITS, BCOP LLBO]"
+  }
+ ],
+ "testMethodPerformance": [],
+ "guidanceGuideline": [
+  {
+   "id": 33,
+   "organization": "CPSC",
+   "organizationCenter": null,
+   "guidanceGuidelineIdentifier": null,
+   "guidanceGuidelineName": "Staff Response to the ICCVAM Recommendations on Three Test Method Evaluation Reports Regarding Ocular Toxicity Testing",
+   "guidanceGuidelineDate": "2011",
+   "guidanceGuidelineLink": "https://www.cpsc.gov/s3fs-public/StaffResponsetoICCVAMRecommendationsonFourTestMethodEvaluationReportsRegardingOcularToxicityTesting.pdf?VersionId=aylEujMtO9lBveQccVFIrbQWtsZu29iY",
+   "guidanceGuidelineText": "The BCOP can be used as a screening test to identify severe ocular irritants and ocular corrosives as a part of a tiered testing strategy. This strategy calls for a follow-up in vivo study when a negative result is obtained via the BCOP. A positive result does not require further testing. The BCOP is not recommended for identifying reversible eye irritants (i.e., EPA Category II and III; GHS Category 2A and 2B), as defined by the EPA and GHS classification systems.",
+   "organizationContactInfo": "AlternativeMethods@cpsc.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-01-09T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 34,
+   "organization": "OECD",
+   "organizationCenter": null,
+   "guidanceGuidelineIdentifier": "OECD TG 437",
+   "guidanceGuidelineName": "Test No. 437: Bovine Corneal Opacity and Permeability Test Method for Identifying i) Chemicals Inducing Serious Eye Damage and ii) Chemicals Not Requiring Classification for Eye Irritation or Serious Eye Damage",
+   "guidanceGuidelineDate": "2025",
+   "guidanceGuidelineLink": "https://www.oecd.org/en/publications/2023/07/test-no-437-bovine-corneal-opacity-and-permeability-test-method-for-identifying-i-chemicals-inducing-serious-eye-damage-and-ii-chemicals-not-requiring-classification-for-eye-irritation-or-serious-eye-damage_g1g34044.html",
+   "guidanceGuidelineText": null,
+   "organizationContactInfo": null,
+   "disclaimerText": null,
+   "createdDate": "2026-01-09T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  },
+  {
+   "id": 35,
+   "organization": "EPA",
+   "organizationCenter": "OPPT",
+   "guidanceGuidelineIdentifier": "EPA-HQ-OPPT-2023-0627-0002",
+   "guidanceGuidelineName": "New Chemicals Program Decision Framework for Hazard Identification of Eye Irritation and Corrosion",
+   "guidanceGuidelineDate": "2024",
+   "guidanceGuidelineLink": "https://www.regulations.gov/document/EPA-HQ-OPPT-2023-0627-0002",
+   "guidanceGuidelineText": "Multiple test methods are available to assess the eye irritation or corrosion potential of new chemical substances. It has been demonstrated that the in vivo eye irritation test in rabbits lacks reproducibility, particularly in the mild to moderate range of irritancy, which questions the relevance of the in vivo data to humans. When available in chemico, in vitro, ex vivo and in vivo eye irritation/corrosion test methods were assessed for their reproducibility and relevance to mechanisms of human eye irritation/corrosion, these methods were found to perform as well as or better than the in vivo rabbit eye irritation test. Many of these in chemico, in vitro and ex vivo methods have been formally validated and accepted internationally and their accuracy, specificity and sensitivity have been assessed in relation to historical in vivo rabbit eye irritation/corrosion data and the eye irritation/serious eye damage classifications derived from those data as described in the Globally Harmonized System of Classification and Labeling of Chemicals (GHS).",
+   "organizationContactInfo": "NAM@EPA.gov",
+   "disclaimerText": null,
+   "createdDate": "2026-01-09T00:00Z",
+   "modifiedDate": "2026-11-30T19:34:33Z"
+  }
+ ],
+ "supportingDocument": [],
+ "methodImage": [],
+ "aopWikiEntry": []
+}

@@ -33,6 +33,15 @@ supporting_scripts:
     filter facets, each method's full record (performance values, guidance,
     supporting documents, the parts of a defined approach, AOP-Wiki AOPs and
     Key Events) and its reference chemicals.
+- name: write_camera.py
+  repository: https://github.com/monarch-initiative/nams-registry
+  path: scripts/write_camera.py
+  command: uv run python scripts/write_camera.py
+  description: >-
+    Writes a NAM record into nams/ for each test method fetched by
+    fetch_camera.py and one for each defined approach rule, merging the
+    entries CAMERA lists once per combination of methods, and reports the
+    existing records that may be the same NAM.
 priority: medium
 priority_rationale: Moved to medium priority; NAMs Network is now the only high-priority resource.
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/10
