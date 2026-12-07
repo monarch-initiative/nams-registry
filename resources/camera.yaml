@@ -49,7 +49,7 @@ supporting_scripts:
     description when its entries' overviews differ, which is so for the
     first three. (2) A method that already has a record from another
     resource still gets its own CAMERA record; the script reports the likely
-    matches (21 of 27 methods and all 5 defined approaches) and nothing is
+    matches (19 of 27 methods and all 5 defined approaches) and nothing is
     merged until a person adds the camera source entry to the existing
     record. (3) Performance values, reference chemicals, applicability
     domain, supporting documents, and validating and approving organisations
@@ -60,8 +60,10 @@ supporting_scripts:
     class clear. (5) Species names come from the registry's term cache, not
     from CAMERA, which labels NCBITaxon:9986 "Lepus cuniculus". (6) CAMERA's
     misspelling "accpted" is corrected in the records. (7) A record whose id
-    was already taken has "-camera-" and its CAMERA id appended (four
-    records).
+    was already taken has "-camera-" and its CAMERA id appended (five
+    records: four ids were taken by NAMs.network records, and the two
+    SkinEthic eye irritation tests, for liquids and for solids, shorten to
+    the same id).
 priority: medium
 priority_rationale: Moved to medium priority; NAMs Network is now the only high-priority resource.
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/10
