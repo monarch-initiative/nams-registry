@@ -1,0 +1,43 @@
+model:
+  id: labcyte-epi-model24-skin-irritation-test-camera-22
+  name: LabCyte EPI-MODEL24 Skin Irritation Test
+  description: The LabCyte EPI-MODEL24 Skin Irritation Test, one of several reconstructed
+    human epidermis (RhE) methods included in OECD TG 439, uses normal human epidermal keratinocytes
+    (sourced from neonatal foreskin) cultured into a multilayered, differentiated epidermal
+    tissue construct at the air-liquid interface, designed to mimic the biochemical and physiological
+    properties of native human skin. It directly measures tissue viability after topical chemical
+    exposure via enzymatic conversion of the vital dye MTT into a blue formazan product by
+    living cells, quantified after extraction from the tissue and compared to a negative control.
+    Decreased viability reflects cytotoxic damage to keratinocytes and loss of epidermal barrier
+    integrity — the underlying mechanism thought to drive skin irritation — though the guideline
+    does not frame this method around a formally structured adverse outcome pathway (AOP).
+    Based on a defined viability threshold, the test helps predict whether a chemical will
+    cause skin irritation (UN GHS Category 2) in humans, and it serves as a validated alternative
+    to (and can fully replace) the in vivo Draize skin irritation/corrosion test conducted
+    in rabbits (OECD TG 404).
+  description_scope: METHOD
+synonyms:
+- LabCyte EPI-MODEL24 SIT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/22
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '22'
+  method_type: In Vitro
+  endpoints:
+  - Skin Irritation
+  organs:
+  - Skin
+  cell_lines:
+  - LabCyte EPI-MODEL24
+  guidelines:
+  - OECD TG 439
+  - EPA 747/B-26-001
+  methods_biomarkers:
+  - Cell Viability
+  - IL-1alpha Concentration

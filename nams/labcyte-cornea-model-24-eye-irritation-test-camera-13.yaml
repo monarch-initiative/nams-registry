@@ -1,0 +1,41 @@
+model:
+  id: labcyte-cornea-model-24-eye-irritation-test-camera-13
+  name: LabCyte CORNEA-MODEL 24 Eye Irritation Test
+  description: The LabCyte CORNEA-MODEL24 Eye Irritation Test (EIT), one of several reconstructed
+    human cornea-like epithelium (RhCE) test methods included in OECD TG 492, uses primary
+    human corneal epithelial cells cultured into a multi-layered, three-dimensional tissue
+    construct at the air-liquid interface, designed to mimic the native human corneal epithelium.
+    It directly measures tissue viability after chemical exposure via enzymatic conversion
+    of a vital dye (WST-8, rather than MTT) into a colored formazan product by living cells,
+    quantified by absorbance and compared against a negative control to give a percent viability
+    score. This viability loss reflects cytotoxic damage to corneal epithelial cells and their
+    barrier function, the underlying mechanism thought to drive ocular irritation and serious
+    eye damage upon chemical exposure. The guideline doesn't frame this around a formally
+    structured adverse outcome pathway (AOP). Based on this viability threshold (>60% viability
+    = No Category, i.e., not requiring classification for eye irritation or serious eye damage
+    under UN GHS), the test helps predict whether a chemical will cause eye irritation in
+    humans, and it is one of several validated alternatives to the in vivo Draize rabbit eye
+    test (OECD TG 405) used to identify chemicals that do not require eye-hazard classification.
+  description_scope: METHOD
+synonyms:
+- LabCyte24 EIT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/13
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '13'
+  method_type: In Vitro
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  guidelines:
+  - OECD TG 492
+  - EPA-HQ-OPPT-2023-0627-0002
+  methods_biomarkers:
+  - Cell Viability

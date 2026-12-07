@@ -1,0 +1,42 @@
+model:
+  id: direct-peptide-reactivity-assay
+  name: Direct Peptide Reactivity Assay
+  description: The Direct Peptide Reactivity Assay (DPRA, OECD TG 442C) is an in chemico method
+    that measures the reactivity of a test chemical against synthetic cysteine- and lysine-containing
+    peptides after 24 hours of incubation, with peptide depletion quantified by HPLC-UV. This
+    peptide-depletion measurement models the first key event (KE 396 Covalent Binding, Protein)
+    in the skin sensitization adverse outcome pathway (AOP 40); the molecular initiating step
+    thought to trigger allergic contact dermatitis. Based on this reactivity data, the assay
+    helps predict whether a chemical is a skin sensitizer or non-sensitizer in humans, supporting
+    hazard classification under the UN GHS system. As part of an Integrated Approach to Testing
+    and Assessment (IATA), the DPRA is used to reduce or replace traditional animal sensitization
+    tests such as the murine Local Lymph Node Assay (LLNA) and older guinea pig methods (e.g.,
+    the Buehler test and Guinea Pig Maximization Test). Because a negative DPRA result alone
+    is not sufficient to rule out sensitization, it is generally used alongside methods addressing
+    later AOP key events, such as keratinocyte- or dendritic cell-based assays.
+  description_scope: METHOD
+synonyms:
+- DPRA
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/1
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '1'
+  method_type: In Chemico
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 442C
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - Cysteine Depletion
+  - Lysine Depletion
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:396

@@ -1,0 +1,50 @@
+model:
+  id: lusens-assay
+  name: LuSens Assay
+  description: The LuSens assay (OECD TG 442D) uses a transgenic HaCaT-derived human keratinocyte
+    cell line stably transfected with a luciferase reporter gene under the control of an antioxidant
+    response element (ARE) derived from the rat NADPH quinone oxidoreductase 1 gene. This
+    distinguishes it from the related KeratinoSens assay, which uses an ARE from the human
+    AKR1C2 gene. It directly measures luciferase-driven luminescence as an indicator of Nrf2
+    transcription factor activation, which occurs when electrophilic sensitizing chemicals
+    modify the sensor protein Keap1, causing Nrf2 to dissociate and activate ARE-dependent
+    genes. This response models the second key event (KE 826 Activation, Keratinocytes) in
+    the skin sensitization adverse outcome pathway (AOP 40) and, being conceptually based
+    on the same principle as KeratinoSens, is used to help predict whether a chemical is a
+    skin sensitizer capable of causing allergic contact dermatitis in humans. As part of an
+    Integrated Approach to Testing and Assessment (IATA) or Defined Approaches (OECD TG 497),
+    typically combined with DPRA and h-CLAT, LuSens contributes to reducing or replacing traditional
+    animal sensitization tests such as the murine Local Lymph Node Assay (LLNA) and guinea
+    pig methods (Buehler test, Guinea Pig Maximization Test). As with the other key event
+    related assays, a negative LuSens result alone is not considered sufficient to classify
+    a chemical as a non-sensitizer.
+  description_scope: METHOD
+synonyms:
+- LuSens
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/6
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '6'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - HaCaT
+  guidelines:
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  - OECD TG 442D
+  methods_biomarkers:
+  - Nrf-2 Transcription Factor Activation
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:826

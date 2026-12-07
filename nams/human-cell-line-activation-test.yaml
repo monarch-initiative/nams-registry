@@ -1,0 +1,50 @@
+model:
+  id: human-cell-line-activation-test
+  name: Human Cell Line Activation Test
+  description: 'The Human Cell Line Activation Test (h-CLAT, OECD TG 442E) uses the THP-1
+    cell line — a human monocytic leukemia cell line that serves as a surrogate for dendritic
+    cells — and directly measures changes in the expression of two cell surface markers, CD86
+    and CD54, via flow cytometry following 24-hour exposure to a test chemical. This marker
+    expression models the third key event (KE 398 Activation, Dendritic Cells) in the skin
+    sensitization adverse outcome pathway (AOP 40): dendritic cell activation, which plays
+    a critical role in T-cell priming and the initiation of an allergic immune response. Chemicals
+    are classified as sensitizers if the relative fluorescence intensity of CD86 and/or CD54
+    exceeds defined thresholds (CD86 ≥150%, CD54 ≥200% induction) compared to vehicle controls,
+    and this result is used to help predict whether a chemical can cause allergic contact
+    dermatitis in humans. As part of an Integrated Approach to Testing and Assessment (IATA)
+    or Defined Approaches (OECD TG 497), h-CLAT — often combined with DPRA and a keratinocyte-based
+    assay like KeratinoSens — helps reduce or replace traditional animal sensitization tests
+    such as the murine Local Lymph Node Assay (LLNA) and guinea pig methods (Buehler test,
+    Guinea Pig Maximization Test). As with the other key event related assays, a single h-CLAT
+    result alone is not considered sufficient for a full sensitization determination.'
+  description_scope: METHOD
+synonyms:
+- h-CLAT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/4
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '4'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - THP-1
+  guidelines:
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  - OECD TG 442E
+  methods_biomarkers:
+  - CD86 Expression
+  - CD54 Expression
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:398

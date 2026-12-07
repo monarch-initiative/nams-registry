@@ -1,0 +1,44 @@
+model:
+  id: amino-acid-derivative-reactivity-assay
+  name: Amino acid Derivative Reactivity Assay
+  description: The Amino acid Derivative Reactivity Assay (ADRA, OECD TG 442C) is an in chemico
+    method that directly measures the depletion of two synthetic nucleophilic reagents, N-(2-(1-naphthyl)acetyl)-L-cysteine
+    (NAC) and α-N-(2-(1-naphthyl)acetyl)-L-lysine (NAL), after 24-hour incubation with a test
+    chemical, typically quantified by HPLC. Similar to DPRA, this reactivity measurement models
+    the first key event (KE 396 Covalent Binding, Protein) in the skin sensitization adverse
+    outcome pathway (AOP 40; the molecular initiating event thought to trigger allergic contact
+    dermatitis. Based on this reactivity data, ADRA helps predict whether a chemical is a
+    skin sensitizer or non-sensitizer in humans, supporting hazard classification under the
+    UN GHS system, and it was designed in part to address solubility and co-elution problems
+    that can affect DPRA results. As part of an Integrated Approach to Testing and Assessment
+    (IATA), ADRA is used to reduce or replace traditional animal sensitization tests such
+    as the murine Local Lymph Node Assay (LLNA) and older guinea pig methods (e.g., the Buehler
+    test and Guinea Pig Maximization Test). As with DPRA, a negative ADRA result alone is
+    not sufficient to classify a chemical as a non-sensitizer, so it is generally used alongside
+    assays addressing later AOP key events, such as keratinocyte- or dendritic cell-based
+    methods.
+  description_scope: METHOD
+synonyms:
+- ADRA
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/2
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '2'
+  method_type: In Chemico
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 442C
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - NAC Depletion
+  - NAL Depletion
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:396

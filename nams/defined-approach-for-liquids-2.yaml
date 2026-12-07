@@ -1,0 +1,41 @@
+model:
+  id: defined-approach-for-liquids-2
+  name: Defined Approach for Liquids-2
+  description: 'The DAL-2 [STE; BCOP LLBO] describes the combination of two in vitro test
+    methods (STE: OECD TG 491 and BCOP LLBO: OECD TG 437) for the identification of the eye
+    hazard potential of non-surfactant neat liquids, liquids and solids dissolved in water
+    primarily for the purposes of classification and labelling without the use of animal testing.
+    This combined readout — cytotoxic damage to corneal epithelial cells alongside structural
+    opacity/permeability changes in whole corneal tissue — reflects the general mechanistic
+    pathway thought to cause ocular irritation and damage, though it is not framed around
+    a formally structured adverse outcome pathway (AOP). The overall classification from this
+    fixed data interpretation procedure predicts whether a liquid chemical will cause "serious
+    eye damage" (GHS Category 1), eye irritation (Category 2), or does not require classification,
+    in humans, and DAL-2 serves as a full replacement for the in vivo Draize rabbit eye test
+    (OECD TG 405) for these substances.'
+  description_scope: METHOD
+synonyms:
+- DAL-2
+species:
+- id: NCBITaxon:9986
+  name: Oryctolagus cuniculus
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/19
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '19'
+  method_type: Defined Approach
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  cell_lines:
+  - SIRC
+  guidelines:
+  - EPA-HQ-OPPT-2023-0627-0002
+  - OECD TG 467
+  methods_biomarkers:
+  - STE
+  - BCOP LLBO

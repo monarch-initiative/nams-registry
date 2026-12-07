@@ -1,0 +1,53 @@
+model:
+  id: h295r-cell-based-assay-for-steroidogenesis
+  name: H295R Cell-Based Assay for Steroidogenesis
+  description: The H295R Steroidogenesis Assay directly measures changes in the amount of
+    17β-estradiol (E2) and testosterone (T) released into the culture medium (typically by
+    immunoassay or LC-MS/MS), expressed as fold change relative to solvent controls, with
+    cell viability checked in the same wells. The test system is the human NCI-H295R adrenocortical
+    carcinoma cell line, which expresses genes that encode for all the key enzymes for steroidogenesis.
+    Cells are acclimated for 24 h in multi-well plates, then exposed for 48 h to seven concentrations
+    of the test chemical in at least triplicate, alongside solvent, inhibitor, and inducer
+    controls. The predicted human health outcome is disrupted sex-steroid hormone synthesis
+    (chemicals that increase or decrease E2 and T production), which is a mechanistic concern
+    for reproductive and developmental endocrine toxicity. The key event is altered steroid
+    hormone production, but the guideline is not formally tied to a single adverse outcome
+    pathway, so any AOP linkage (e.g., steroidogenesis inhibition leading to reduced hormone
+    levels and adverse reproductive effects) is an inference rather than something the guideline
+    states. It is a Level 2 in vitro assay in the OECD Conceptual Framework and a Tier 1 EDSP
+    screen, and it does not formally replace any specific animal test. It can instead reduce
+    reliance on in vivo endocrine screens that also capture steroidogenic effects, such as
+    the rodent pubertal assays and the fish short-term reproduction assay, but you should
+    confirm the exact replacement claim against the full text of the guideline for your purposes.
+  description_scope: METHOD
+synonyms:
+- H295R Steroidogenesis Assay
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/67
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '67'
+  method_type: In Vitro
+  endpoints:
+  - Steroidogenic activity
+  organs:
+  - Endocrine System
+  cell_lines:
+  - H295R
+  guidelines:
+  - OECD TG 456
+  - EPA-HQ-OPPT-2009-0576-0011
+  methods_biomarkers:
+  - Testosterone production
+  - Estradiol production
+  key_events:
+  - aop.events:1076
+  - aop.events:1973
+  - aop.events:2272
+  - aop.events:2298
+  - aop.events:2358

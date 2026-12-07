@@ -1,0 +1,42 @@
+model:
+  id: keraskin-skin-irritation-test
+  name: KeraSkin Skin Irritation Test
+  description: The KeraSkin Skin Irritation Test, one of several reconstructed human epidermis
+    (RhE) methods included in OECD TG 439, uses a three-dimensional tissue construct built
+    from primary human-derived, non-transformed keratinocytes, cultured into a multi-layered,
+    fully differentiated epidermis at the air-liquid interface designed to mimic the biochemical
+    and physiological properties of native human skin. It directly measures tissue viability
+    after topical chemical exposure via enzymatic conversion of the vital dye MTT into a blue
+    formazan product by living cells, quantified after extraction from the tissue and compared
+    to a negative control. Decreased viability reflects cytotoxic damage to keratinocytes
+    and the epidermal barrier — the underlying mechanism thought to drive skin irritation
+    — though the guideline does not frame this method around a formally structured adverse
+    outcome pathway (AOP). Based on a defined viability threshold, the test helps predict
+    whether a chemical will cause skin irritation (UN GHS Category 2) in humans, and it serves
+    as a validated alternative to (and can fully replace) the in vivo Draize skin irritation/corrosion
+    test conducted in rabbits (OECD TG 404).
+  description_scope: METHOD
+synonyms:
+- KeraSkin SIT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/21
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '21'
+  method_type: In Vitro
+  endpoints:
+  - Skin Irritation
+  organs:
+  - Skin
+  cell_lines:
+  - KeraSkin-VM
+  guidelines:
+  - OECD TG 439
+  - EPA 747/B-26-001
+  methods_biomarkers:
+  - Cell Viability

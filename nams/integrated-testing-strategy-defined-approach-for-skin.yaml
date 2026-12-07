@@ -1,0 +1,64 @@
+model:
+  id: integrated-testing-strategy-defined-approach-for-skin
+  name: Integrated Testing Strategy defined approach for skin sensitization
+synonyms:
+- ITS
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/10
+  - https://camera.od.nih.gov/method-detail/11
+  - https://camera.od.nih.gov/method-detail/55
+  - https://camera.od.nih.gov/method-detail/56
+  - https://camera.od.nih.gov/method-detail/57
+  - https://camera.od.nih.gov/method-detail/58
+  - https://camera.od.nih.gov/method-detail/59
+  - https://camera.od.nih.gov/method-detail/60
+  - https://camera.od.nih.gov/method-detail/61
+  - https://camera.od.nih.gov/method-detail/62
+  - https://camera.od.nih.gov/method-detail/63
+  - https://camera.od.nih.gov/method-detail/64
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '10'
+  - '11'
+  - '55'
+  - '56'
+  - '57'
+  - '58'
+  - '59'
+  - '60'
+  - '61'
+  - '62'
+  - '63'
+  - '64'
+  method_type: Defined Approach
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - THP-1
+  - SenzaCell
+  - U937
+  guidelines:
+  - FDA-2019-D-5607
+  - OECD TG 497
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - Derek
+  - DPRA
+  - h-CLAT
+  - QSAR TB
+  - ADRA
+  - GARDskin
+  - U-SENS
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:396
+  - aop.events:398
+  - aop.events:827

@@ -1,0 +1,49 @@
+model:
+  id: genomic-allergen-rapid-detection-assay
+  name: Genomic Allergen Rapid Detection Assay
+  description: The Genomic Allergen Rapid Detection assay for skin sensitizers (GARDskin),
+    one of the four in vitro methods included in OECD TG 442E, uses SenzaCell — a human myeloid
+    leukemia-derived, dendritic-like cell line — and directly measures the expression pattern
+    of a 196-gene genomic biomarker signature via gene expression profiling after chemical
+    exposure, classified using a machine-learning-based prediction algorithm rather than a
+    single-marker cutoff. This broad transcriptional response captures multiple immunobiological
+    mechanisms tied to dendritic cell activation — the third key event (KE 398 Activation,
+    Dendritic Cells) in the skin sensitization adverse outcome pathway (AOP 40) — reflecting
+    the same immune-activation step targeted by the other TG 442E methods (h-CLAT, U-SENS,
+    IL-8 Luc assay). Based on this gene-signature classification, GARDskin provides a binary
+    prediction of whether a chemical is a skin sensitizer capable of causing allergic contact
+    dermatitis in humans, and a related extension (GARDpotency) can further support GHS potency
+    sub-categorization. As part of an Integrated Approach to Testing and Assessment (IATA)
+    or Defined Approaches (OECD TG 497), GARDskin contributes to reducing or replacing traditional
+    animal sensitization tests such as the murine Local Lymph Node Assay (LLNA) and guinea
+    pig methods (Buehler test, Guinea Pig Maximization Test).
+  description_scope: METHOD
+synonyms:
+- GARDskin
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/31
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '31'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - SenzaCell
+  guidelines:
+  - EPA-HQ-OPP-2016-0093-0090
+  - FDA-2019-D-5607
+  - OECD TG 442E
+  methods_biomarkers:
+  - Gene Expression
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:398

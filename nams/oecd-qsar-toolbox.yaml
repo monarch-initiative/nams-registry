@@ -1,0 +1,43 @@
+model:
+  id: oecd-qsar-toolbox
+  name: OECD QSAR Toolbox
+  description: The OECD QSAR Toolbox, as used within OECD TG 497 (Defined Approaches on Skin
+    Sensitisation), is an in silico computational tool. Rather than directly measuring a biological
+    endpoint, it generates predictions by using analogue-based read-across or structural alerts
+    to estimate a chemical's potential for protein binding/reactivity, based on chemical structure
+    and known data for similar substances. Within TG 497's "Integrated Testing Strategy" (ITS)
+    Defined Approaches, these QSAR Toolbox predictions are combined algorithmically with data
+    from in chemico assays and in vitro assays under a fixed, rules-based interpretation procedure
+    to reach an overall conclusion on skin sensitization hazard and potency. This defined
+    approach is used to predict whether a chemical will cause allergic contact dermatitis
+    (skin sensitization) in humans and, notably, has been shown to provide equal or better
+    information than the murine Local Lymph Node Assay (LLNA) for hazard identification, allowing
+    it to replace or reduce use of the LLNA as well as older guinea pig tests (Buehler test,
+    Guinea Pig Maximization Test). Because the QSAR Toolbox is only one information source
+    feeding into the broader Defined Approach, it is never used as a standalone replacement
+    for animal testing on its own.
+  description_scope: METHOD
+synonyms:
+- QSAR TB
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/7
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '7'
+  method_type: In Silico
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 497
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - Predicted Protein Binding
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:396

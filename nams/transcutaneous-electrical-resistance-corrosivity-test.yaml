@@ -1,0 +1,40 @@
+model:
+  id: transcutaneous-electrical-resistance-corrosivity-test
+  name: Transcutaneous Electrical Resistance Corrosivity Test
+  description: The Transcutaneous Electrical Resistance (TER) test, under OECD TG 430, uses
+    ex vivo epidermal skin discs excised from young rats (28–30 days old) rather than any
+    cultured cell line — the skin discs serve as a physical barrier separating two chambers
+    of a test system. It directly measures a reduction in electrical resistance across the
+    skin disc after chemical exposure (up to 24 hours), which reflects loss of normal stratum
+    corneum integrity and barrier function, with a resistance value below a 5 kΩ threshold
+    indicating corrosive damage; a dye-penetration confirmation step is also used to verify
+    barrier disruption. This loss of skin barrier integrity is the key mechanistic event underlying
+    chemical-induced skin corrosion, though the guideline does not frame this method around
+    a formally structured adverse outcome pathway (AOP). Based on this resistance threshold,
+    the test predicts whether a chemical will cause skin corrosion (irreversible tissue damage,
+    UN GHS Category 1) versus being non-corrosive in humans (though it cannot distinguish
+    corrosive sub-categories 1A/1B/1C), and it serves as a validated replacement for the in
+    vivo Draize skin corrosion/irritation test in rabbits (OECD TG 404).
+  description_scope: METHOD
+synonyms:
+- TER Test
+species:
+- id: NCBITaxon:10116
+  name: Rattus norvegicus
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/25
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '25'
+  method_type: In Vitro
+  endpoints:
+  - Skin Corrosion
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 430
+  - EPA 747/B-26-001
+  methods_biomarkers:
+  - Electrical Resistance

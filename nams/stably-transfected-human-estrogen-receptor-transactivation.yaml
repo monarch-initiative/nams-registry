@@ -1,0 +1,47 @@
+model:
+  id: stably-transfected-human-estrogen-receptor-transactivation
+  name: Stably Transfected Human Estrogen Receptor-α Transactivation Assay
+  description: 'The Stably Transfected Transactivation (STTA) Assay, under OECD TG 455, is
+    a performance-based guideline encompassing several mechanistically similar cell lines
+    — including hERα-HeLa-9903 (derived from a human cervical tumor cell line) and VM7Luc4E2
+    (derived from MCF-7-related human breast adenocarcinoma cells) — all stably transfected
+    with an estrogen-responsive luciferase reporter construct. It is important to note that
+    while the OECD 455 Test Guideline adopted the VM7luc4E2 cell line in 2021, the U.S. EPA
+    has only accepted the hERα-HeLa-9903 for regulatory purposes. The assays directly measure
+    luciferase luminescence as a readout of estrogen receptor (ER)-mediated transactivation:
+    when a test chemical binds the ER, the receptor-ligand complex translocates to the nucleus
+    and activates the reporter gene, with the assay able to detect both agonist (ER-activating)
+    and antagonist (ER-suppressing) activity. This response models receptor-ligand binding
+    and downstream transcriptional activation, the molecular initiating event in the endocrine-disruption-related
+    adverse outcome pathway for estrogenic effects. Based on this luciferase response, the
+    assay helps predict a chemical''s potential to act as an estrogen agonist or antagonist,
+    informing human health hazard assessment for endocrine-disrupting potential, and it serves
+    as an in vitro screening/prioritization tool that can reduce reliance on in vivo endocrine
+    assays such as the rodent uterotrophic assay (OECD TG 440), though it is generally used
+    for screening purposes within a broader endocrine disruptor testing strategy rather than
+    as a complete standalone replacement.'
+  description_scope: METHOD
+synonyms:
+- ER-STTA
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/66
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '66'
+  method_type: In Vitro
+  endpoints:
+  - Estrogenic activity
+  organs:
+  - Endocrine System
+  cell_lines:
+  - hERa-HeLa-9903
+  guidelines:
+  - OECD TG 455
+  - EPA-HQ-OPPT-2009-0576-0006
+  methods_biomarkers:
+  - human estrogen receptor alpha activity

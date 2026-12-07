@@ -1,0 +1,55 @@
+model:
+  id: epidermal-sensitization-assay
+  name: Epidermal Sensitization Assay
+  description: The Epidermal Sensitization Assay (EpiSensA, OECD TG 442D) uses a three-dimensional
+    reconstructed human epidermis (RhE) model built from human-derived keratinocytes and directly
+    measures the fold-induction of four marker genes — ATF3, GCLM, DNAJB4, and IL-8 — via
+    reverse transcription-quantitative PCR (RT-qPCR) after chemical exposure, alongside a
+    parallel cytotoxicity check to ensure gene changes are read at sub-cytotoxic concentrations.
+    This gene expression response models the second key event (KE 826 Activation, Keratinocytes)
+    in the skin sensitization adverse outcome pathway (AOP 40), reflecting inflammatory and
+    antioxidant/electrophile response element (ARE)-related signaling triggered by sensitizing
+    chemicals. Based on defined fold-change cut-offs for these genes, the assay helps predict
+    whether a chemical is a skin sensitizer capable of causing allergic contact dermatitis
+    in humans, and it's noted for being able to test difficult chemical classes (e.g., lipophilic
+    substances, pre-haptens, and pro-haptens) that other in vitro methods like DPRA, KeratinoSens,
+    or h-CLAT struggle with. As part of an Integrated Approach to Testing and Assessment (IATA)
+    or Defined Approaches (e.g., OECD TG 497), EpiSensA contributes to reducing or replacing
+    traditional animal sensitization tests such as the murine Local Lymph Node Assay (LLNA)
+    and guinea pig methods (Buehler test, Guinea Pig Maximization Test). A positive or negative
+    EpiSensA result is typically interpreted together with assays addressing other AOP key
+    events (e.g., DPRA for protein reactivity, h-CLAT for dendritic cell activation) rather
+    than in isolation.
+  description_scope: METHOD
+synonyms:
+- EpiSensA
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/3
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '3'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - LabCyte EPI-MODEL 24
+  guidelines:
+  - OECD TG 442D
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - ATF3 Expression
+  - GCLM Expression
+  - DNAJB4 Expression
+  - IL-8 Expression
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:826

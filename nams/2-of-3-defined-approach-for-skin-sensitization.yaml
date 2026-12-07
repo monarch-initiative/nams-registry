@@ -1,0 +1,93 @@
+model:
+  id: 2-of-3-defined-approach-for-skin-sensitization
+  name: 2 of 3 defined approach for skin sensitization
+synonyms:
+- 2o3
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/9
+  - https://camera.od.nih.gov/method-detail/32
+  - https://camera.od.nih.gov/method-detail/33
+  - https://camera.od.nih.gov/method-detail/34
+  - https://camera.od.nih.gov/method-detail/35
+  - https://camera.od.nih.gov/method-detail/36
+  - https://camera.od.nih.gov/method-detail/37
+  - https://camera.od.nih.gov/method-detail/38
+  - https://camera.od.nih.gov/method-detail/39
+  - https://camera.od.nih.gov/method-detail/40
+  - https://camera.od.nih.gov/method-detail/41
+  - https://camera.od.nih.gov/method-detail/42
+  - https://camera.od.nih.gov/method-detail/43
+  - https://camera.od.nih.gov/method-detail/44
+  - https://camera.od.nih.gov/method-detail/45
+  - https://camera.od.nih.gov/method-detail/46
+  - https://camera.od.nih.gov/method-detail/47
+  - https://camera.od.nih.gov/method-detail/48
+  - https://camera.od.nih.gov/method-detail/49
+  - https://camera.od.nih.gov/method-detail/50
+  - https://camera.od.nih.gov/method-detail/51
+  - https://camera.od.nih.gov/method-detail/52
+  - https://camera.od.nih.gov/method-detail/53
+  - https://camera.od.nih.gov/method-detail/54
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '9'
+  - '32'
+  - '33'
+  - '34'
+  - '35'
+  - '36'
+  - '37'
+  - '38'
+  - '39'
+  - '40'
+  - '41'
+  - '42'
+  - '43'
+  - '44'
+  - '45'
+  - '46'
+  - '47'
+  - '48'
+  - '49'
+  - '50'
+  - '51'
+  - '52'
+  - '53'
+  - '54'
+  method_type: Defined Approach
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - THP-1
+  - HaCaT
+  - LabCyte EPI-MODEL 24
+  - SenzaCell
+  - THP-G8
+  - U937
+  guidelines:
+  - OECD TG 497
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - DPRA
+  - KeratinoSens
+  - h-CLAT
+  - ADRA
+  - LuSens
+  - EpiSensA
+  - GARDskin
+  - IL-8 Luc
+  - U-SENS
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:396
+  - aop.events:398
+  - aop.events:826

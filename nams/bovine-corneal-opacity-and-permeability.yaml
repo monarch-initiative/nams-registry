@@ -1,0 +1,45 @@
+model:
+  id: bovine-corneal-opacity-and-permeability
+  name: Bovine Corneal Opacity and Permeability
+  description: 'The Bovine Corneal Opacity and Permeability (BCOP) test, under OECD TG 437,
+    uses whole, isolated corneas excised from the eyes of cattle slaughtered for commercial
+    purposes — not a cell line, but ex vivo tissue obtained as a byproduct of the food industry,
+    so it doesn''t require dedicated laboratory animal use. It directly measures two endpoints
+    after chemical exposure: corneal opacity (quantified as light transmission through the
+    tissue, reflecting protein denaturation or stromal swelling) and corneal permeability
+    (quantified as dye/fluorescein passage through the tissue, reflecting loss of corneal
+    barrier function and cell-to-cell junction integrity), which are combined into an In Vitro
+    Irritancy Score (IVIS). This assay is not explicitly framed around a formal adverse outcome
+    pathway, but it functionally models the corneal-damage mechanisms underlying ocular corrosion/irritation
+    — i.e., direct chemical injury to corneal epithelial and stromal structure and barrier
+    function. Based on the IVIS score, BCOP is used to predict whether a chemical will cause
+    "serious eye damage" (GHS Category 1) or does not require classification for eye irritation
+    in humans, and it does not evaluate reversibility or conjunctival/iridal injury. BCOP
+    is used to reduce or replace the in vivo Draize rabbit eye test (OECD TG 405), though
+    it is generally regarded as most reliable for identifying strong irritants/corrosives
+    and chemicals requiring no classification, rather than as a standalone replacement across
+    the whole range of ocular irritancy.'
+  description_scope: METHOD
+synonyms:
+- BCOP
+species:
+- id: NCBITaxon:9913
+  name: Bos taurus
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/12
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '12'
+  method_type: In Vitro
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  guidelines:
+  - OECD TG 437
+  - EPA-HQ-OPPT-2023-0627-0002
+  methods_biomarkers:
+  - Corneal Opacity
+  - Corneal Permeability

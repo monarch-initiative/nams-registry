@@ -1,0 +1,46 @@
+model:
+  id: epiderm-skin-irritation-test
+  name: EpiDerm Skin Irritation Test
+  description: The EpiDerm Skin Irritation Test (also referred to as the EPI-200-SIT), one
+    of the original validated reconstructed human epidermis (RhE) methods included in OECD
+    TG 439, uses normal, non-transformed human-derived keratinocytes (produced by MatTek Corporation)
+    organized into a highly differentiated tissue construct — with basal, spinous, and granular
+    layers plus a multilayered stratum corneum — cultured at the air-liquid interface to mimic
+    native human epidermis. It directly measures tissue viability after a single topical chemical
+    exposure via enzymatic conversion of the vital dye MTT into a blue formazan product by
+    living cells, quantified after extraction and compared to a negative control. Decreased
+    viability reflects cytotoxic damage to keratinocytes and loss of epidermal barrier integrity
+    — the underlying mechanism thought to drive skin irritation — following a cascade in which
+    chemicals penetrate the stratum corneum and damage underlying keratinocytes and other
+    skin cells, though this is not framed around a formally structured adverse outcome pathway
+    (AOP). Based on a defined viability threshold, the test discriminates between UN GHS Category
+    2 irritants and non-irritants, helping predict whether a chemical will cause skin irritation
+    in humans, and it serves as a validated alternative that has replaced the in vivo Draize
+    skin irritation/corrosion test conducted in rabbits (OECD TG 404) for neat chemicals and
+    mixtures.
+  description_scope: METHOD
+synonyms:
+- EpiDerm SIT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/23
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '23'
+  method_type: In Vitro
+  endpoints:
+  - Skin Irritation
+  organs:
+  - Skin
+  cell_lines:
+  - EPI-200
+  guidelines:
+  - OECD TG 439
+  - EPA 747/B-26-001
+  methods_biomarkers:
+  - Cell Viability
+  - IL-1alpha Concentration

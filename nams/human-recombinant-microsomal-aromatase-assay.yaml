@@ -1,0 +1,49 @@
+model:
+  id: human-recombinant-microsomal-aromatase-assay
+  name: Human Recombinant Microsomal Aromatase Assay
+  description: 'The Human Recombinant Microsomal Aromatase Assay directly measures the catalytic
+    activity of aromatase (CYP19), a cytochrome P450 enzyme, by quantifying the rate of tritiated
+    water released when human recombinant microsomes convert radiolabeled androstenedione
+    to estrone in the presence of test chemical and NADPH cofactor. The test system is not
+    a living cell line but a cell-free microsomal preparation containing recombinant human
+    CYP19 plus reductase, distinguishing it from other EDSP Tier 1 assays like the H295R (steroidogenesis)
+    or HeLa-9903 (estrogen receptor transactivation) assays, which do use intact human cell
+    lines. Aromatase converts androgens to estrogens during steroidogenesis and is expressed
+    in tissues including the ovary, placenta, uterus, testis, brain, and adipose tissue, and
+    is essential for normal reproductive development and function in males and females; inhibition
+    of its catalytic activity reduces tissue estrogen levels and disrupts estrogen-mediated
+    physiological responses. The assay screens for this is the adverse outcome pathway, with
+    predicted human health outcomes centered on reproductive and endocrine-mediated developmental
+    effects. As an in vitro biochemical assay, it serves as an animal-sparing alternative
+    within the EDSP Tier 1 battery, reducing reliance on whole-animal endocrine studies (such
+    as the Hershberger, uterotrophic, or pubertal assays) for initial screening of aromatase-inhibiting
+    activity. Chemicals are ultimately classified as inhibitors, non-inhibitors, or equivocal
+    based on the percent inhibition of enzyme activity observed across a concentration-response
+    curve relative to solvent and positive (4-hydroxy androstenedione) controls. Note: EPA
+    Guidance states "Any source of human recombinant microsomes containing CYP19 + reductase
+    can be used in this assay provided the performance criteria described in this test guideline
+    can be met."'
+  description_scope: METHOD
+synonyms:
+- Aromatase (Human Recombinant)
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/65
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '65'
+  method_type: In Vitro
+  endpoints:
+  - Aromatase Inhibition
+  organs:
+  - Endocrine System
+  guidelines:
+  - EPA 740-C-09-004
+  methods_biomarkers:
+  - Aromatase Activity
+  aops:
+  - aop:25
+  - aop:346
+  key_events:
+  - aop.events:36

@@ -1,0 +1,50 @@
+model:
+  id: keratinosens-assay
+  name: KeratinoSens Assay
+  description: The KeratinoSens™ assay (OECD TG 442D) uses a stably transfected human keratinocyte
+    cell line derived from HaCaT cells, engineered to carry a luciferase reporter gene linked
+    to the antioxidant/electrophile response element (ARE)-dependent pathway. It directly
+    measures luciferase luminescence activity as a readout of Nrf2-dependent gene activation
+    following chemical exposure, alongside a parallel cytotoxicity assessment to confirm results
+    are read at non-cytotoxic concentrations. This luciferase induction models the second
+    key event (KE 826 Activation, Keratinocytes) in the skin sensitization adverse outcome
+    pathway (AOP 40), which involves inflammatory responses and ARE-related gene expression
+    in the skin following contact with electrophilic sensitizers. Based on the magnitude of
+    luciferase induction relative to controls, KeratinoSens helps predict whether a chemical
+    is a skin sensitizer capable of causing allergic contact dermatitis in humans, and as
+    part of an Integrated Approach to Testing and Assessment (IATA) or Defined Approaches
+    (OECD TG 497) — often combined with DPRA and h-CLAT — it contributes to reducing or replacing
+    traditional animal sensitization tests such as the murine Local Lymph Node Assay (LLNA)
+    and guinea pig methods (Buehler test, Guinea Pig Maximization Test). As with the other
+    key-event assays, a negative KeratinoSens result alone is not sufficient to classify a
+    chemical as a non-sensitizer.
+  description_scope: METHOD
+synonyms:
+- KeratinoSens
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/5
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '5'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - HaCaT
+  guidelines:
+  - OECD TG 442D
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - Nrf2 Activation
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:826

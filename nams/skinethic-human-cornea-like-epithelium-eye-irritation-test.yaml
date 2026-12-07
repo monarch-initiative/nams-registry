@@ -1,0 +1,44 @@
+model:
+  id: skinethic-human-cornea-like-epithelium-eye-irritation-test
+  name: SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Liquids
+  description: The SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Liquids
+    (HCE EITL), one of the reconstructed human cornea-like epithelium (RhCE) test methods
+    under OECD TG 492, uses an immortalized human corneal epithelial cell line cultured into
+    a multi-layered, stratified tissue construct at the air-liquid interface, designed to
+    mimic the histological and physiological properties of the native human cornea. It directly
+    measures tissue viability after a defined liquid-chemical exposure via enzymatic conversion
+    of the vital dye MTT into a blue formazan product by living cells, quantified after extraction
+    and compared to a negative control to yield a percent viability score. This viability
+    loss reflects cytotoxic damage to corneal epithelial cells and their barrier integrity,
+    the underlying mechanism thought to drive ocular irritation and serious eye damage. The
+    guideline does not frame this method around a formally structured adverse outcome pathway
+    (AOP). Based on the viability threshold (>60% viability = No Category, i.e., not requiring
+    classification for eye irritation or serious eye damage under UN GHS for liquids), the
+    test helps predict whether a liquid chemical will cause eye irritation in humans, and
+    it serves as one of several validated in vitro alternatives to the Draize rabbit eye test
+    (OECD TG 405).
+  description_scope: METHOD
+synonyms:
+- SkinEthic HCE EITL
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/16
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '16'
+  method_type: In Vitro
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  cell_lines:
+  - SkinEthic HCE
+  guidelines:
+  - OECD TG 492
+  - EPA-HQ-OPPT-2023-0627-0002
+  methods_biomarkers:
+  - Cell Viability

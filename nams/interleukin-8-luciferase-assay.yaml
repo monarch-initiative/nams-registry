@@ -1,0 +1,60 @@
+model:
+  id: interleukin-8-luciferase-assay
+  name: Interleukin-8 Luciferase Assay
+  description: 'The Interleukin-8 Luciferase Assay (IL-8 Luc assay), one of the four in vitro
+    methods included in OECD TG 442E, uses THP-G8 cells — a stable reporter cell line derived
+    from the human monocytic leukemia cell line THP-1 — engineered to carry luciferase genes
+    under the control of the IL-8 promoter (as an activation signal) and the GAPDH promoter
+    (as a viability/normalization control). It directly measures the fold-induction of IL-8
+    promoter-driven luciferase activity (normalized to the GAPDH-driven signal) following
+    a 6-hour chemical exposure, using thresholds such as a fold-induction ≥1.4 combined with
+    an inhibition index cutoff to judge sensitizing potential. This IL-8 upregulation serves
+    as a biomarker for dendritic cell activation — the third key event (KE 398 Activation,
+    Dendritic Cells) in the skin sensitization adverse outcome pathway (AOP 40) — reflecting
+    the same immune-activation step targeted by the other TG 442E methods (h-CLAT, U-SENS,
+    GARD-skin). Based on this response, the assay helps predict whether a chemical is a skin
+    sensitizer capable of causing allergic contact dermatitis in humans, and as part of an
+    Integrated Approach to Testing and Assessment (IATA) or Defined Approaches (OECD TG 497)
+    — typically combined with DPRA and a keratinocyte-based assay — it contributes to reducing
+    or replacing traditional animal sensitization tests such as the murine Local Lymph Node
+    Assay (LLNA) and guinea pig methods (Buehler test, Guinea Pig Maximization Test). NOTE:
+    The IL-8 Luc Assay protocol has been through multiple revisions during and after the validation
+    process. The original IL-8 Luc Assay that was submitted for validation was utilized for
+    the technical transfer. Following technical transfer, three statistical criterion were
+    tested based on fold induction and inhibition index. The third criterion was selected
+    for validation, and the protocol was modified to include X-VIVO as a solvent rather than
+    DMSO. This protocol was validated, and included the original OECD Test Guideline. In 2017,
+    a revised test method protocol which measures expression of GAPDH in addition to IL-8
+    was developed, tested and validated. The OECD Test Guideline 442E was updated to reflect
+    these changes. Information on this page, including test method performance and reference
+    chemical data are only shown for the most current protocol.'
+  description_scope: METHOD
+synonyms:
+- IL-8 Luc
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/29
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '29'
+  method_type: In Vitro
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  cell_lines:
+  - THP-G8
+  guidelines:
+  - EPA-HQ-OPP-2016-0093-0090
+  - FDA-2019-D-5607
+  - OECD TG 442E
+  methods_biomarkers:
+  - IL-8 Promoter Activity
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:398

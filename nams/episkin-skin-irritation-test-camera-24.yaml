@@ -1,0 +1,45 @@
+model:
+  id: episkin-skin-irritation-test-camera-24
+  name: EpiSkin Skin Irritation Test
+  description: The EpiSkin Skin Irritation Test — the Validated Reference Method (VRM) for
+    OECD TG 439, developed by L'Oréal — uses normal, non-transformed human-derived keratinocytes
+    cultured into a highly differentiated, multilayered tissue construct (with organized basal,
+    spinous, and granular layers plus a stratum corneum) at the air-liquid interface, designed
+    to mimic native human epidermis. It directly measures tissue viability after topical chemical
+    exposure via enzymatic conversion of the vital dye MTT into a blue formazan product by
+    living cells, quantified after extraction and compared to a negative control. Decreased
+    viability (≤50% in this method's specific cut-off) reflects cytotoxic damage to keratinocytes
+    and loss of epidermal barrier integrity, following a cascade in which chemicals penetrate
+    the stratum corneum and damage underlying skin cells — the mechanism thought to drive
+    skin irritation, though it is not framed around a formally structured adverse outcome
+    pathway (AOP). Based on this viability threshold, the test predicts whether a chemical
+    will cause skin irritation (UN GHS Category 2) in humans, and as the first reconstructed
+    epidermis model validated for this purpose (in 2007), it served as a full replacement
+    for the in vivo Draize acute skin irritation test in rabbits, later formalized as OECD
+    TG 439 in 2009.
+  description_scope: METHOD
+synonyms:
+- EpiSkin SIT
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/24
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '24'
+  method_type: In Vitro
+  endpoints:
+  - Skin Irritation
+  organs:
+  - Skin
+  cell_lines:
+  - EpiSkin-SM
+  guidelines:
+  - OECD TG 439
+  - EPA 747/B-26-001
+  methods_biomarkers:
+  - Cell Viability
+  - IL-1alpha Concentration

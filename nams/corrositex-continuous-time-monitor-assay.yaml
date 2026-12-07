@@ -1,0 +1,39 @@
+model:
+  id: corrositex-continuous-time-monitor-assay
+  name: Corrositex Continuous Time Monitor Assay
+  description: The Corrositex Continuous Time Monitor Assay, under OECD TG 435, uses no cells
+    or biological tissue at all — instead, it relies on a proprietary, artificial bio barrier
+    membrane paired with a chemical detection system (CDS), designed to respond to corrosive
+    chemicals in a manner similar to living skin. It directly measures the time required for
+    a test chemical to penetrate this membrane and become detectable in the underlying chemical
+    detection fluid (via diffusion, erosion, or membrane destruction), which serves as a proxy
+    for the physical breakdown of skin barrier integrity that occurs with true dermal corrosion.
+    This membrane-penetration mechanism models the same fundamental barrier-disruption event
+    underlying chemical-induced skin corrosion, though it is a purely physicochemical readout
+    rather than a biologically or AOP-framed endpoint. Based on defined breakthrough-time
+    cutoffs, the test predicts a chemical's dermal corrosivity potential in humans, assigning
+    it to UN GHS Category 1 (with sub-categories 1A, 1B, 1C) or classifying it as non-corrosive,
+    and it fully replaces the in vivo Draize dermal corrosivity test in rabbits (part of OECD
+    TG 404) — notably, it's also the only in vitro method accepted by the U.S. Department
+    of Transportation for assigning UN transport packing groups to certain corrosive chemical
+    classes.
+  description_scope: METHOD
+synonyms:
+- Corrositex
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/26
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '26'
+  method_type: In Vitro
+  endpoints:
+  - Skin Corrosion
+  organs:
+  - Skin
+  guidelines:
+  - EPA 747/B-26-001
+  - OECD TG 435
+  methods_biomarkers:
+  - Breakthrough Time

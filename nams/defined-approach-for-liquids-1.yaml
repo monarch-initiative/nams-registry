@@ -1,0 +1,33 @@
+model:
+  id: defined-approach-for-liquids-1
+  name: Defined Approach for Liquids-1
+synonyms:
+- DAL-1
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/17
+  - https://camera.od.nih.gov/method-detail/18
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '17'
+  - '18'
+  method_type: Defined Approach
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  cell_lines:
+  - EpiOcular OCL-200
+  - SkinEthic HCE
+  guidelines:
+  - OECD TG 467
+  - EPA-HQ-OPPT-2023-0627-0002
+  methods_biomarkers:
+  - PCP
+  - EpiOcular EIT
+  - BCOP LLBO
+  - SkinEthic HCE EITL

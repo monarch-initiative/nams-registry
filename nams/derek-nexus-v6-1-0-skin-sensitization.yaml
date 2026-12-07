@@ -1,0 +1,45 @@
+model:
+  id: derek-nexus-v6-1-0-skin-sensitization
+  name: Derek Nexus v6.1.0 Skin Sensitization
+  description: Derek Nexus is an expert knowledge-based tool which provides predictions of
+    skin sensitization potential uDerek Nexus, as used within OECD TG 497 (Defined Approaches
+    on Skin Sensitisation), is an in silico tool. Rather than directly measuring a biological
+    endpoint, it generates predictions by applying structural alerts (rules linking chemical
+    substructures to known toxicological mechanisms) to a chemical's structure, flagging features
+    associated with protein-reactive, electrophilic behavior. Within TG 497's "Integrated
+    Testing Strategy" (ITS) Defined Approaches, Derek Nexus's structural-alert predictions
+    are combined algorithmically with data from in chemico assays and in vitro assays under
+    a fixed, rules-based interpretation procedure to reach an overall conclusion on skin sensitization
+    hazard and potency. This defined approach is used to predict whether a chemical will cause
+    allergic contact dermatitis (skin sensitization) in humans, and it has been shown to provide
+    equal or better information than the murine Local Lymph Node Assay (LLNA) for hazard identification,
+    allowing it to replace or reduce use of the LLNA as well as older guinea pig tests (Buehler
+    test, Guinea Pig Maximization Test). Because Derek Nexus is only one information source
+    feeding into the broader Defined Approach, it is never used as a standalone replacement
+    for animal testing on its own.sing structural alerts. The model contains 133 alerts for
+    skin sensitization, together with reasoning rules encoding physicochemical descriptors.
+  description_scope: METHOD
+synonyms:
+- Derek
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/8
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '8'
+  method_type: In Silico
+  endpoints:
+  - Skin Sensitization
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 497
+  - FDA-2019-D-5607
+  - EPA-HQ-OPP-2016-0093-0090
+  methods_biomarkers:
+  - Skin Sensitization Potential
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:827

@@ -1,0 +1,43 @@
+model:
+  id: short-time-exposure
+  name: Short Time Exposure
+  description: The Short Time Exposure (STE) test, under OECD TG 491, uses a confluent monolayer
+    of Statens Seruminstitut Rabbit Cornea (SIRC) cells — a rabbit corneal cell line — cultured
+    on a 96-well microplate. It directly measures cytotoxicity by exposing the cells to 5%
+    and 0.05% concentrations of a test chemical for just five minutes (approximating real-world
+    ocular exposure/clearance times), then quantifying relative cell viability via the MTT
+    assay. Decreased viability reflects the cytotoxic mode of action underlying corneal epithelial
+    damage, which is the key mechanism thought to drive eye irritation and serious eye damage.
+    This method is not framed around a formally structured adverse outcome pathway (AOP).
+    Based on viability thresholds (≤70% at both concentrations = GHS Category 1, "serious
+    eye damage"; >70% at both = "No Category," not requiring classification; a 0.5% surfactant-specific
+    cutoff also exists), the STE test helps predict whether a chemical will cause serious
+    eye damage or does not require eye-hazard classification in humans, and it serves as one
+    of several in vitro alternatives to the in vivo Draize rabbit eye test (OECD TG 405),
+    typically used within a tiered/bottom-up testing strategy alongside other assays like
+    BCOP.
+  description_scope: METHOD
+synonyms:
+- STE
+species:
+- id: NCBITaxon:9986
+  name: Oryctolagus cuniculus
+source_resources:
+- resource: camera
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/14
+  accessed_on: '2026-12-07'
+  source_ids:
+  - '14'
+  method_type: In Vitro
+  endpoints:
+  - Eye Irritation
+  organs:
+  - Eye
+  cell_lines:
+  - SIRC
+  guidelines:
+  - OECD TG 491
+  - EPA-HQ-OPPT-2023-0627-0002
+  methods_biomarkers:
+  - Cytoxicity
