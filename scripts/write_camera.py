@@ -27,9 +27,9 @@ What a record holds:
   cuniculus"). A defined approach also has the species of the methods it
   combines: CAMERA gives a defined approach entry one species, and the
   Defined Approach for Solids, entered as human, includes the bovine BCOP.
-  The species of a transfected or recombinant protein (CAMERA's "transfect"
-  fields) is not recorded, because the slot is for the cells' species; the
-  run reports the entries that have one.
+  An entry with no cells takes the species of its recombinant protein
+  (CAMERA's "transfect" fields): the Human Recombinant Microsomal Aromatase
+  Assay, a cell-free system with a human enzyme, is Homo sapiens.
 - ``source_resources``: one ``camera`` entry with the CAMERA ids and pages,
   the method type, predicted endpoint, organ, cell lines, guidance and test
   guideline identifiers, and the AOP-Wiki AOPs and Key Events CAMERA links.
@@ -255,16 +255,23 @@ def taxon_names(root):
 
 
 def species(methods, names, report):
-    """The cells' species across the given entries, in first-seen order."""
+    """The species across the given entries, in first-seen order.
+
+    An entry's species is that of its cells. A cell-free entry, with no
+    cells' species, takes that of its recombinant protein.
+    """
     found = {}
     for method in methods:
-        taxon = method.get("cellNcbiTaxid")
+        taxon, latin = method.get("cellNcbiTaxid"), method.get("cellSpeciesLatinName")
+        if not taxon:
+            taxon = method.get("transfectNcbiTaxid")
+            latin = method.get("transfectSpeciesLatinName")
         if not taxon:
             continue
         taxon = "NCBITaxon:" + taxon.split(":")[-1]
         if taxon not in names:
             report["taxa_not_in_cache"].add(taxon)
-        found[taxon] = names.get(taxon) or method.get("cellSpeciesLatinName")
+        found[taxon] = names.get(taxon) or latin
     return [{"id": taxon, "name": name} for taxon, name in found.items()]
 
 
@@ -301,10 +308,6 @@ def build_record(methods, accessed_on, names, catalogue, report):
 
     aops, events = [], []
     for method in methods:
-        if method.get("transfectNcbiTaxid"):
-            report["transfected_species_not_recorded"][method["camid"]] = (
-                f"{method['transfectNcbiTaxid']} ({method.get('transfectSpeciesLatinName')})"
-            )
         aops += numbers(method.get("relatedAop"), "AOP")
         events += numbers(method.get("relatedKeyEvents"), "KE")
         for entry in method.get("aopWikiEntry") or []:
@@ -509,7 +512,6 @@ def main(argv=None):
         "taxa_not_in_cache": set(),
         "components_from_the_name_only": [],
         "components_differ_from_camera_list": {},
-        "transfected_species_not_recorded": {},
     }
     names = taxon_names(ROOT)
     catalogue = Catalogue(methods)
@@ -572,7 +574,6 @@ def main(argv=None):
             r["model"]["id"] for r in records if "description" not in r["model"]
         ],
         "taxa_not_in_cache": sorted(report["taxa_not_in_cache"]),
-        "transfected_species_not_recorded": report["transfected_species_not_recorded"],
         "components_from_the_name_only": report["components_from_the_name_only"],
         "components_differ_from_camera_list": report[
             "components_differ_from_camera_list"

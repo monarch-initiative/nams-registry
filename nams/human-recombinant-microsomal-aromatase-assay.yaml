@@ -26,6 +26,9 @@ model:
   description_scope: METHOD
 synonyms:
 - Aromatase (Human Recombinant)
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
 source_resources:
 - resource: camera
   source_urls:

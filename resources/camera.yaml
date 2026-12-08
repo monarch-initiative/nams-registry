@@ -71,10 +71,10 @@ supporting_scripts:
     the record it collided with. (8) A defined approach record has the
     species of the methods it combines as well as the one CAMERA gives the
     entry, which adds Bos taurus (BCOP) to the three eye irritation defined
-    approaches. (9) The species of a recombinant or transfected protein is
-    not recorded, because the species slot is for the cells' species: the
-    Human Recombinant Microsomal Aromatase Assay (CAMERA id 65), a
-    cell-free method with a human enzyme, has no species. (10) The methods a
+    approaches. (9) A method with no cells takes the species of its
+    recombinant protein: the Human Recombinant Microsomal Aromatase Assay
+    (CAMERA id 65), a cell-free system with a human enzyme, is Homo
+    sapiens. (10) The methods a
     defined approach combines are read from its name and matched to
     CAMERA's entries by short name, not taken from CAMERA's list of
     associated methods, which is empty for 10 of the 40 entries (ids 41 to

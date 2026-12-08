@@ -249,3 +249,18 @@ def test_curated_defined_approach_stands_for_its_whole_rule(tmp_path, capsys):
     assert [stem for stem in after if stem.startswith("2-of-3")] == [path.stem]
     summary = json.loads(capsys.readouterr().err)
     assert summary["entries_to_add_to_a_curated_record"] == {path.stem: ["32"]}
+
+
+def test_cell_free_method_takes_the_species_of_its_protein():
+    # CAMERA id 65, the Human Recombinant Microsomal Aromatase Assay.
+    entry = {
+        "cellNcbiTaxid": None,
+        "cellSpeciesLatinName": None,
+        "transfectNcbiTaxid": "ncbitaxon:9606",
+        "transfectSpeciesLatinName": "Homo sapiens",
+    }
+    report = {"taxa_not_in_cache": set()}
+    names = {"NCBITaxon:9606": "Homo sapiens"}
+    assert write_camera.species([entry], names, report) == [
+        {"id": "NCBITaxon:9606", "name": "Homo sapiens"}
+    ]
