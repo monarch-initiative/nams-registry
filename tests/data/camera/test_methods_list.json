@@ -1,0 +1,38 @@
+[
+ {
+  "camid": "1",
+  "testMethodFullname": "Direct Peptide Reactivity Assay",
+  "testMethodShortname": "DPRA",
+  "testMethodType": "In Chemico"
+ },
+ {
+  "camid": "4",
+  "testMethodFullname": "Human Cell Line Activation Test",
+  "testMethodShortname": "h-CLAT",
+  "testMethodType": "In Vitro"
+ },
+ {
+  "camid": "9",
+  "testMethodFullname": "2 of 3 [DPRA, KeratinoSens, h-CLAT]",
+  "testMethodShortname": "2o3 [DPRA, KeratinoSens, h-CLAT]",
+  "testMethodType": "Defined Approach"
+ },
+ {
+  "camid": "12",
+  "testMethodFullname": "Bovine Corneal Opacity and Permeability",
+  "testMethodShortname": "BCOP",
+  "testMethodType": "In Vitro"
+ },
+ {
+  "camid": "20",
+  "testMethodFullname": "Defined Approach for Solids [SkinEthic HCE EITS, BCOP LLBO]",
+  "testMethodShortname": "DAS [SkinEthic HCE EITS, BCOP LLBO]",
+  "testMethodType": "Defined Approach"
+ },
+ {
+  "camid": "32",
+  "testMethodFullname": "2 of 3 [ADRA, KeratinoSens, h-CLAT]",
+  "testMethodShortname": "2o3 [ADRA, KeratinoSens, h-CLAT]",
+  "testMethodType": "Defined Approach"
+ }
+]

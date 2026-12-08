@@ -24,25 +24,55 @@ What a record holds:
 - ``synonyms``: CAMERA's short name, e.g. DPRA.
 - ``species``: the species CAMERA gives for the cells, named as the
   registry's term cache names it (CAMERA calls NCBITaxon:9986 "Lepus
-  cuniculus").
+  cuniculus"). A defined approach also has the species of the methods it
+  combines: CAMERA gives a defined approach entry one species, and the
+  Defined Approach for Solids, entered as human, includes the bovine BCOP.
+  The species of a transfected or recombinant protein (CAMERA's "transfect"
+  fields) is not recorded, because the slot is for the cells' species; the
+  run reports the entries that have one.
 - ``source_resources``: one ``camera`` entry with the CAMERA ids and pages,
   the method type, predicted endpoint, organ, cell lines, guidance and test
   guideline identifiers, and the AOP-Wiki AOPs and Key Events CAMERA links.
   ``methods_biomarkers`` holds the measured effects of a method, or the
   methods a defined approach combines.
 
+The methods a defined approach combines are read from the brackets of its
+name and matched to CAMERA's own entries by short name, ignoring case and
+spacing ("QSARtb" is "QSAR TB"), so each is written as its entry spells it.
+A part with no entry of its own is kept as written: "PCP", the
+physicochemical properties, and "BCOP LLBO", the BCOP read with a laser
+light-based opacitometer, which is matched to BCOP through the entry's list
+of associated methods. That list (``associatedTestMethodData``) is not the
+main source because, in the 2026-12-07 fetch, 10 of the 40 defined approach
+entries have none and one names a method its own name does not; the run
+reports both.
+
 CAMERA's performance values, reference chemicals, applicability domain,
 supporting documents and validating and approving organisations are not in
-the records: the schema has no slot for them. They stay in the fetched files
-and on the CAMERA page each record links to.
+the records: the schema has no slot for them. They are on the CAMERA page
+each record links to, and in the fetched files, which are not committed.
 
 The script owns only the records it writes. A record in nams/ with anything
 the script does not write (applications, another source, ...) has been
 curated and is left alone, and a CAMERA entry that a curated record already
-names (in a camera source_ids) gets no record of its own. The script's own
-records are rewritten on each run, so a hand edit to a field it writes is
-lost: curate a record by adding to it. Records of entries CAMERA no longer
-lists are removed.
+names (in a camera source_ids) gets no record of its own. Nor does any other
+entry of the same defined approach rule: a curated record that names one "2
+of 3" entry stands for the rule, and the run reports the rule's entries it
+does not name yet, to be added to it by hand. The script's own records are
+rewritten on each run, so a hand edit to a field it writes is lost: curate a
+record by adding to it. Records of entries CAMERA no longer lists are
+removed.
+
+Nothing is written or removed unless the fetch is complete: the manifest
+reports no failed method query, and ``methods/`` holds exactly the entries in
+``test_methods_list.json``. Otherwise a method whose query failed would look
+like one CAMERA had delisted.
+
+A record keeps its id. The id is made from the name when the record is first
+written, with "-camera-" and the entry's CAMERA id appended if another record
+has that id already. Later runs find the record by its CAMERA ids and reuse
+its id, whatever has since happened to the record it once collided with, and
+whether or not CAMERA has renamed the method.
 
 Many CAMERA methods already have a record from another resource. The script
 does not merge into those; it writes its own record and reports the records
@@ -72,9 +102,7 @@ PAGE = "https://camera.od.nih.gov/method-detail/{}"
 MAX_ID_LENGTH = 60
 DEFINED_APPROACH = "Defined Approach"
 
-# Spellings CAMERA uses for one method inside defined approach names, by the
-# spelling it uses for the method's own entry.
-PART_SPELLINGS = {"QSARtb": "QSAR TB", "GARDSkin": "GARDskin", "Il-8 Luc": "IL-8 Luc"}
+METHOD_QUERY = "getTestMethodByCamid"
 
 # Words too common in method names to suggest two records are the same NAM.
 GENERIC_WORDS = {
@@ -149,7 +177,61 @@ def parts(name):
     """The methods named in brackets in a defined approach's name."""
     inside = re.search(r"\[(.*)\]", name)
     names = re.split(r"[,;]", inside.group(1)) if inside else []
-    return [PART_SPELLINGS.get(clean(n), clean(n)) for n in names if n.strip()]
+    return [clean(n) for n in names if n.strip()]
+
+
+def name_key(name):
+    """A name without case, spacing or punctuation: "QSARtb" and "QSAR TB" agree."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+class Catalogue:
+    """Every fetched CAMERA entry, by id and, for a method, by short name."""
+
+    def __init__(self, methods):
+        self.by_id = {m["camid"]: m for m in methods}
+        self.by_short = {
+            name_key(m["testMethodShortname"]): m
+            for m in methods
+            if m["testMethodType"] != DEFINED_APPROACH
+        }
+
+    def components(self, method, report):
+        """A defined approach entry's parts, as (label, method entry or None).
+
+        A part is matched by short name. One with no match is matched to a
+        method CAMERA lists for the entry whose short name it starts with
+        ("BCOP LLBO" to BCOP), and otherwise has no entry ("PCP").
+        """
+        listed = {
+            str(d["id"]): self.by_id.get(str(d["id"]))
+            for d in method.get("associatedTestMethodData") or []
+        }
+        found = []
+        for part in parts(method["testMethodFullname"]):
+            match = self.by_short.get(name_key(part))
+            if match:
+                found.append((clean(match["testMethodShortname"]), match))
+                continue
+            match = next(
+                (
+                    m
+                    for m in listed.values()
+                    if m
+                    and name_key(part).startswith(name_key(m["testMethodShortname"]))
+                ),
+                None,
+            )
+            found.append((part, match))
+        named = {m["camid"] for _, m in found if m}
+        if not listed:
+            report["components_from_the_name_only"].append(method["camid"])
+        elif set(listed) != named:
+            report["components_differ_from_camera_list"][method["camid"]] = {
+                "in_the_name": sorted(named, key=int),
+                "listed_by_camera": sorted(listed, key=int),
+            }
+        return found, [m for m in listed.values() if m]
 
 
 def numbers(text, label):
@@ -173,6 +255,7 @@ def taxon_names(root):
 
 
 def species(methods, names, report):
+    """The cells' species across the given entries, in first-seen order."""
     found = {}
     for method in methods:
         taxon = method.get("cellNcbiTaxid")
@@ -185,7 +268,7 @@ def species(methods, names, report):
     return [{"id": taxon, "name": name} for taxon, name in found.items()]
 
 
-def build_record(methods, accessed_on, names, report):
+def build_record(methods, accessed_on, names, catalogue, report):
     """One record from a method, or from the entries of a defined approach rule."""
     methods = sorted(methods, key=lambda m: int(m["camid"]))
     first = methods[0]
@@ -197,8 +280,15 @@ def build_record(methods, accessed_on, names, report):
         short = rule_name(first["testMethodShortname"])
         if "defined approach" not in name.lower():
             name = f"{name} defined approach for {endpoints[0].lower()}"
-        linked = union(p for m in methods for p in parts(m["testMethodFullname"]))
+        # The entries' own species first, then those of the methods combined.
+        linked, combined = [], []
+        for method in methods:
+            found, listed = catalogue.components(method, report)
+            linked += [label for label, _ in found]
+            combined += [m for _, m in found if m] + listed
+        linked = union(linked)
     else:
+        combined = []
         name = clean(first["testMethodFullname"])
         short = clean(first["testMethodShortname"])
         linked = union(e for m in methods for e in split(m["measuredEffect"]))
@@ -211,6 +301,10 @@ def build_record(methods, accessed_on, names, report):
 
     aops, events = [], []
     for method in methods:
+        if method.get("transfectNcbiTaxid"):
+            report["transfected_species_not_recorded"][method["camid"]] = (
+                f"{method['transfectNcbiTaxid']} ({method.get('transfectSpeciesLatinName')})"
+            )
         aops += numbers(method.get("relatedAop"), "AOP")
         events += numbers(method.get("relatedKeyEvents"), "KE")
         for entry in method.get("aopWikiEntry") or []:
@@ -237,7 +331,7 @@ def build_record(methods, accessed_on, names, report):
     record = {
         "model": model,
         "synonyms": [short] if short and short.lower() != name.lower() else [],
-        "species": species(methods, names, report),
+        "species": species(methods + combined, names, report),
         "source_resources": [{k: v for k, v in source.items() if v not in (None, [])}],
     }
     return {k: v for k, v in record.items() if v != []}
@@ -265,13 +359,46 @@ def read_nams(nams_dir):
 
 
 def curated_camids(curated):
-    """The CAMERA ids that curated NAM records name."""
-    camids = set()
-    for record in curated.values():
+    """The CAMERA ids that curated NAM records name, with the record's id."""
+    camids = {}
+    for path, record in curated.items():
         for source in record.get("source_resources", []):
             if source.get("resource") == RESOURCE:
-                camids.update(str(i) for i in source.get("source_ids", []))
+                for camid in source.get("source_ids", []):
+                    camids.setdefault(str(camid), path.stem)
     return camids
+
+
+def fetch_problems(input_dir, manifest, methods):
+    """Why the fetched files are not one whole fetch; empty when they are."""
+    problems = []
+    failed = [
+        f["camid"]
+        for f in manifest.get("failed_queries") or []
+        if f.get("query") == METHOD_QUERY
+    ]
+    if failed:
+        problems.append(f"the fetch failed for methods {', '.join(failed)}")
+    reported, listed_n = (
+        manifest.get("methods_reported"),
+        manifest.get("methods_listed"),
+    )
+    if reported != listed_n:
+        problems.append(f"CAMERA reported {reported} methods and listed {listed_n}")
+    list_path = input_dir / "test_methods_list.json"
+    if not list_path.exists():
+        return [*problems, f"{list_path} is missing"]
+    listed = {row["camid"] for row in json.loads(list_path.read_text())}
+    have = {m["camid"] for m in methods}
+    if not listed:
+        problems.append("the list of methods is empty")
+    if listed - have:
+        missing = ", ".join(sorted(listed - have, key=int))
+        problems.append(f"methods/ has no file for listed methods {missing}")
+    if have - listed:
+        extra = ", ".join(sorted(have - listed, key=int))
+        problems.append(f"methods/ has files for methods not in the list: {extra}")
+    return problems
 
 
 def possible_overlaps(records, curated):
@@ -334,10 +461,12 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    accessed_on = args.accessed_on
-    if not accessed_on:
-        manifest = json.loads((args.input / "manifest.json").read_text())
-        accessed_on = manifest["fetched_at"][:10]
+    manifest_path = args.input / "manifest.json"
+    if not manifest_path.exists():
+        print(f"error: {manifest_path} is missing; nothing written", file=sys.stderr)
+        return 1
+    manifest = json.loads(manifest_path.read_text())
+    accessed_on = args.accessed_on or manifest["fetched_at"][:10]
     datetime.date.fromisoformat(accessed_on)
 
     methods = [
@@ -346,22 +475,66 @@ def main(argv=None):
     ]
     methods.sort(key=lambda m: int(m["camid"]))
 
+    problems = fetch_problems(args.input, manifest, methods)
+    if problems:
+        print(
+            "error: the fetch is incomplete, so nothing is written or removed; "
+            "run scripts/fetch_camera.py again",
+            file=sys.stderr,
+        )
+        for problem in problems:
+            print(f"  {problem}", file=sys.stderr)
+        return 1
+
     args.output.mkdir(parents=True, exist_ok=True)
     generated, curated = read_nams(args.output)
+
+    # An entry a curated record names gets no record, and neither do the
+    # other entries of its defined approach rule.
     named = curated_camids(curated)
-    groups = {}
+    key_of = {m["camid"]: group_key(m) for m in methods}
+    curated_groups = {}
+    for camid, stem in named.items():
+        if camid in key_of:
+            curated_groups.setdefault(key_of[camid], stem)
+    groups, unnamed = {}, {}
     for method in methods:
-        if method["camid"] not in named:
-            groups.setdefault(group_key(method), []).append(method)
+        key = key_of[method["camid"]]
+        if key not in curated_groups:
+            groups.setdefault(key, []).append(method)
+        elif method["camid"] not in named:
+            unnamed.setdefault(curated_groups[key], []).append(method["camid"])
 
-    report = {"taxa_not_in_cache": set()}
+    report = {
+        "taxa_not_in_cache": set(),
+        "components_from_the_name_only": [],
+        "components_differ_from_camera_list": {},
+        "transfected_species_not_recorded": {},
+    }
     names = taxon_names(ROOT)
-    records = [build_record(g, accessed_on, names, report) for g in groups.values()]
+    catalogue = Catalogue(methods)
+    records = [
+        build_record(g, accessed_on, names, catalogue, report) for g in groups.values()
+    ]
 
-    # Ids from names; a name that slugs the same as another's, or as a
-    # curated record's id, gets "camera" and its first CAMERA id appended.
+    # A record already written keeps its id: it is found by its CAMERA ids.
+    # A new record's id comes from its name; if that id is taken, "camera"
+    # and the record's first CAMERA id are appended.
+    existing = {}
+    for path, record in generated.items():
+        for camid in record["source_resources"][0].get("source_ids", []):
+            existing.setdefault(str(camid), path.stem)
     taken = {path.stem for path in curated}
+    new_records = []
     for record in records:
+        camids = record["source_resources"][0]["source_ids"]
+        kept = next((existing[c] for c in camids if c in existing), None)
+        if kept and kept not in taken:
+            taken.add(kept)
+            record["model"]["id"] = kept
+        else:
+            new_records.append(record)
+    for record in new_records:
         record_id = slug(record["model"]["name"])
         if record_id in taken:
             record_id = (
@@ -389,6 +562,7 @@ def main(argv=None):
     summary = {
         "camera_entries": len(methods),
         "named_by_a_curated_record": len([m for m in methods if m["camid"] in named]),
+        "entries_to_add_to_a_curated_record": unnamed,
         "records": len(records),
         "new": len([p for p in written if p not in generated]),
         "removed": len(removed),
@@ -398,6 +572,11 @@ def main(argv=None):
             r["model"]["id"] for r in records if "description" not in r["model"]
         ],
         "taxa_not_in_cache": sorted(report["taxa_not_in_cache"]),
+        "transfected_species_not_recorded": report["transfected_species_not_recorded"],
+        "components_from_the_name_only": report["components_from_the_name_only"],
+        "components_differ_from_camera_list": report[
+            "components_differ_from_camera_list"
+        ],
         "possible_overlaps": possible_overlaps(records, curated),
     }
     print(json.dumps(summary, indent=1), file=sys.stderr)
