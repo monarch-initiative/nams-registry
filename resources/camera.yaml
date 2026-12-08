@@ -54,8 +54,8 @@ supporting_scripts:
     resource still gets its own CAMERA record; the script reports the likely
     matches (19 of 27 methods and all 5 defined approaches) and nothing is
     merged until a person adds the camera source entry to the existing
-    record. (3) Performance values, reference chemicals, applicability
-    domain, supporting documents, and validating and approving organisations
+    record. (3) Performance values, reference chemicals, supporting
+    documents, and validating and approving organisations
     are not in the records, because the NAM record schema has no slot for
     them; they are on the CAMERA page each record links to and in the files
     fetch_camera.py writes, which are not committed, so the registry itself
@@ -81,7 +81,14 @@ supporting_scripts:
     50) and for id 34 names ADRA where the entry's name says DPRA. (11) A
     curated record that names one entry of a defined approach rule stands
     for the whole rule: the script writes no record for the rule's other
-    entries and reports them, to be added by hand.
+    entries and reports them, to be added by hand. (12) What CAMERA calls
+    the applicability domain (shown on its pages as "Validated Chemical
+    Applicability") goes into the record's limitations, with the CAMERA
+    pages it is from. It is free text on which substances a method can and
+    cannot test and what it cannot detect, copied as given, so some
+    limitations open with what the method is applicable to. Every CAMERA
+    entry has one; 36 of the 40 defined approach entries share one sentence
+    saying their limits are those of the methods they combine.
 priority: medium
 priority_rationale: Moved to medium priority; NAMs Network is now the only high-priority resource.
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/10
