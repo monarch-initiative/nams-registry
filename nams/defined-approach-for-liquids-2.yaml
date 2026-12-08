@@ -19,6 +19,8 @@ synonyms:
 species:
 - id: NCBITaxon:9986
   name: Oryctolagus cuniculus
+- id: NCBITaxon:9913
+  name: Bos taurus
 source_resources:
 - resource: camera
   source_urls:
