@@ -54,12 +54,15 @@ supporting_scripts:
     resource still gets its own CAMERA record; the script reports the likely
     matches (19 of 27 methods and all 5 defined approaches) and nothing is
     merged until a person adds the camera source entry to the existing
-    record. (3) Performance values, reference chemicals, supporting
-    documents, and validating and approving organisations
-    are not in the records, because the NAM record schema has no slot for
-    them; they are on the CAMERA page each record links to and in the files
-    fetch_camera.py writes, which are not committed, so the registry itself
-    does not hold them. (4) No record has a NAMO type, because CAMERA's method type
+    record. (3) CAMERA holds more for each method than the NAM records
+    carry. Four properties are available from CAMERA but not currently
+    included in the records: performance values (1,755 rows in the
+    2026-12-07 fetch), reference chemicals (12,630 rows, with DTXSID and
+    CASRN), supporting documents (212), and the validating and approving
+    organisations. They are on the CAMERA page each record links to, and
+    fetch_camera.py fetches all four into tmp/camera, which is not
+    committed. Adding them would need new properties in the NAM record
+    schema. (4) No record has a NAMO type, because CAMERA's method type
     (in vitro, in chemico, in silico, defined approach) does not make the
     class clear. (5) Species names come from the registry's term cache, not
     from CAMERA, which labels NCBITaxon:9986 "Lepus cuniculus". (6) CAMERA's
