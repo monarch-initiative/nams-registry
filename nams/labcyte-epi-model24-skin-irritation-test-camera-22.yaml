@@ -21,6 +21,11 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The LabCyte EPI-MODEL24 SIT is applicable to solids, semi-solids, liquids,
+    waxes, and mixtures.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/22
 source_resources:
 - resource: camera
   source_urls:

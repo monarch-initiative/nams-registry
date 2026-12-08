@@ -23,6 +23,11 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: On the basis of currently available data, there are no specific classes and/or
+    types of chemistries excluded from the applicability domain.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/31
 source_resources:
 - resource: camera
   source_urls:

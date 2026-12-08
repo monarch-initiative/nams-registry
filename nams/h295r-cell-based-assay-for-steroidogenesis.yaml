@@ -25,6 +25,13 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The H295R Steroidogenesis Assay does not cover effects acting through the hypothalamus
+    or pituitary. Test chemicals must be soluble in DMSO or ethanol up to about 100 µM, and
+    only non-cytotoxic concentrations count. The assay cells have limited metabolic capacity,
+    so chemicals that need metabolic activation may be missed.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/67
 source_resources:
 - resource: camera
   source_urls:

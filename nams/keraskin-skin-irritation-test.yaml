@@ -21,6 +21,13 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The KeraSkin SIT is applicable to solids, liquids, semi-solids and waxes. The
+    liquids may be aqueous or non-aqueous; solids may be soluble or insoluble in water. Whenever
+    possible, solids should be ground to a fine powder before application; no other pre-treatment
+    of the sample is required. Gases and aerosols are not currently covered in the test guideline.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/21
 source_resources:
 - resource: camera
   source_urls:

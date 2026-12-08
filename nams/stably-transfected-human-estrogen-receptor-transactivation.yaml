@@ -26,6 +26,13 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: This assay was validated for detecting direct ERa agonist activity of unmetabolized
+    industrial chemicals, with no prediction model for in vivo outcomes, no validation for
+    antagonist activity or metabolic activation, and potential interference from phytoestrogens
+    at high concentrations.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/66
 source_resources:
 - resource: camera
   source_urls:

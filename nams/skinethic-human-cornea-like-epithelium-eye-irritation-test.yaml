@@ -23,6 +23,10 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: Liquid substances and mixtures. Liquids may be aqueous or non-aqueous.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/16
 source_resources:
 - resource: camera
   source_urls:

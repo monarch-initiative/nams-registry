@@ -26,6 +26,18 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The EpiSensA test method as well as all other skin sensitization test methods,
+    require the preparation of a stable test chemical solution or suspension with an appropriate
+    vehicle. The SOP of EpiSensA contains provisions for the use of three different solvents
+    (AOO, DW, 50% EtOH). The assay was performed using the vehicle that permitted the test
+    chemical to be dissolved or allowed us to make a stable suspension at the highest concentration.
+    If the chemical is not soluble or does not form a stable dispersion at 0.0122% in any
+    vehicle, the chemical is not applicable for testing with EpiSensA. However, another vehicle
+    could be employed if sufficient scientific rationale can be provided. Additionally, chemicals
+    that affect the expression of GAPDH might not be suitable for testing.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/3
 source_resources:
 - resource: camera
   source_urls:

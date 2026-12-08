@@ -21,6 +21,18 @@ model:
   description_scope: METHOD
 synonyms:
 - Derek
+limitations:
+- description: The scopes of the structure-activity relationships describing the skin sensitisation
+    endpoint are defined by the developer to be the applicability domain for the model. Therefore,
+    if a chemical activates an alert describing a structure-activity for skin sensitisation
+    it can be considered to be within the applicability domain. The applicability of potency
+    predictions may be judged, and modified, by the user based on the displayed data for nearest
+    neighbours. If a compound does not activate an alert or reasoning rule then Derek makes
+    a negative prediction. The applicability of the negative prediction to the query compounds
+    can be determined by an expert, if required, by investigating the presence (or absence)
+    of misclassified and/or unclassified features.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/8
 source_resources:
 - resource: camera
   source_urls:

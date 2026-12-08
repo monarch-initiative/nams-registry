@@ -20,6 +20,17 @@ model:
   description_scope: METHOD
 synonyms:
 - ADRA
+limitations:
+- description: The ADRA test method has been shown to be applicable to a broad range of chemicals
+    covering relevant chemical classes, reaction mechanisms, skin sensitization potency (as
+    determined with in vivo studies) and physicochemical properties. However, the ADRA test
+    method does not contain a metabolic/bioactivation system, therefore pre-haptens (i.e.
+    chemicals requiring biochemical activation) and pro-haptens (i.e. chemicals requiring
+    enzymatic activation) are not systematically detected. In addition, metals which sensitize
+    via non-covalent bonding mechanisms or interact with amino acids other than cysteine and
+    lysine (e.g. nickel) fall outside the applicability domain.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/2
 source_resources:
 - resource: camera
   source_urls:

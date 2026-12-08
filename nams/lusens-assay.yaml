@@ -24,6 +24,12 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: As described in Urbisch and coworkers, the applicability domain of the LuSens
+    as well as KeratinoSens assay is good for Michael acceptors, quinone precursors, Schiff
+    base formers and nucleophilic substitutions, but not accurate for acylating agents.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/6
 source_resources:
 - resource: camera
   source_urls:

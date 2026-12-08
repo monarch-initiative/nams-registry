@@ -6,6 +6,34 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The limitations of the defined approach are based on the limitations of the
+    individual in chemico/in vitro/in silico test methods.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/9
+  - https://camera.od.nih.gov/method-detail/32
+  - https://camera.od.nih.gov/method-detail/33
+  - https://camera.od.nih.gov/method-detail/34
+  - https://camera.od.nih.gov/method-detail/35
+  - https://camera.od.nih.gov/method-detail/36
+  - https://camera.od.nih.gov/method-detail/37
+  - https://camera.od.nih.gov/method-detail/38
+  - https://camera.od.nih.gov/method-detail/39
+  - https://camera.od.nih.gov/method-detail/40
+  - https://camera.od.nih.gov/method-detail/41
+  - https://camera.od.nih.gov/method-detail/42
+  - https://camera.od.nih.gov/method-detail/43
+  - https://camera.od.nih.gov/method-detail/44
+  - https://camera.od.nih.gov/method-detail/45
+  - https://camera.od.nih.gov/method-detail/46
+  - https://camera.od.nih.gov/method-detail/47
+  - https://camera.od.nih.gov/method-detail/48
+  - https://camera.od.nih.gov/method-detail/49
+  - https://camera.od.nih.gov/method-detail/50
+  - https://camera.od.nih.gov/method-detail/51
+  - https://camera.od.nih.gov/method-detail/52
+  - https://camera.od.nih.gov/method-detail/53
+  - https://camera.od.nih.gov/method-detail/54
 source_resources:
 - resource: camera
   source_urls:

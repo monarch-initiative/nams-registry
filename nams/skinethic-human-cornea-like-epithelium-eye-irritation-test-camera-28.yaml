@@ -22,6 +22,10 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: Solid substances and mixtures, including semi-solids and waxes.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/28
 source_resources:
 - resource: camera
   source_urls:

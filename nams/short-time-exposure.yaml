@@ -22,6 +22,13 @@ synonyms:
 species:
 - id: NCBITaxon:9986
   name: Oryctolagus cuniculus
+limitations:
+- description: Applicability domain 1 excludes liquids with vapor pressures greater than or
+    equal to 6 kilopascals (kPa) solid alcohols, hydrocarbons, and salts. Applicability domain
+    2 excludes liquids with vapor pressures greater than or equal to 6 kilopascals (kPa) and
+    nonsurfactant solids.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/14
 source_resources:
 - resource: camera
   source_urls:

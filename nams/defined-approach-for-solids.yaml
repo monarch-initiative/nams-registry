@@ -21,6 +21,11 @@ species:
   name: Homo sapiens
 - id: NCBITaxon:9913
   name: Bos taurus
+limitations:
+- description: DAS [SkinEthic HCE EITS; BCOP LLBO] is not applicable to liquids. The defined
+    approach is applicable to non-surfactant neat solids (i.e., not pipettable test substances).
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/20
 source_resources:
 - resource: camera
   source_urls:

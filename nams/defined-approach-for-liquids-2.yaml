@@ -21,6 +21,12 @@ species:
   name: Oryctolagus cuniculus
 - id: NCBITaxon:9913
   name: Bos taurus
+limitations:
+- description: DAL-2 [STE, BCOP LLBO] is not applicable for surfactants and solids dispersed
+    in water. The defined approach is applicable to non-surfact neat liquid, liquids and solids
+    dissolved in water.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/19
 source_resources:
 - resource: camera
   source_urls:

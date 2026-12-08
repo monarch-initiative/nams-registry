@@ -34,6 +34,15 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The IL-8 Luc assay cannot evaluate the skin sensitization potential of detergents.
+    Therefore, detergents, irrespective of their classification, fall outside the applicability
+    domain. On the other hand, the IL-8 Luc assay can evaluate a broad range of chemicals
+    other than detergents, even if they are pre/prohaptens or poorly water soluble. However,
+    since it is believed that the metabolic activity of THP-G8 cells is insufficient to metabolize
+    prohaptens, negative results for prohaptens should be interpreted with caution.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/29
 source_resources:
 - resource: camera
   source_urls:

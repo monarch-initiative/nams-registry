@@ -24,6 +24,19 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: KeratinoSens assay seems applicable to a wide range of chemicals. Nevertheless,
+    negative results should be interpreted with some caution due to (a) the cysteine-dependent
+    mechanism of activation of the signalling pathway; (b) although some pro-haptens are reported
+    to be correctly predicted, those requiring biotransformation by P450 enzymes are not detected;
+    (c) while a variety of pre-haptens are reported to be detected, pre-haptens with a slow
+    oxidation rate may go undetected unless oxidised before the actual experiment. KeratinoSens
+    test method can be considered as a valuable component of integrated approaches for skin
+    sensitization testing although further work is required to fully understand its limitations
+    and to be specific about what complementary data would be desirable depending on the use
+    case.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/5
 source_resources:
 - resource: camera
   source_urls:

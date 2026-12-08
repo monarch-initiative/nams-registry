@@ -29,6 +29,16 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: Unlike cell-based assays such as the JEG, KGN, or H295R assays, the human recombinant
+    microsomal aromatase assay cannot detect chemicals that induce aromatase because aromatase
+    is already preformed in the microsome rather than synthesized in situ during exposure
+    to the chemical. In addition, the simple assay, as conducted, cannot distinguish between
+    competitive, non-competitive, and un-competitive inhibition. Furthermore, because the
+    microsome does not have a full complement of metabolizing enzymes, the assay has limited
+    ability to metabolize xenobiotics.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/65
 source_resources:
 - resource: camera
   source_urls:

@@ -8,6 +8,23 @@ species:
   name: Homo sapiens
 - id: NCBITaxon:9913
   name: Bos taurus
+limitations:
+- description: DAL-1 [PCP, EpiOcular EIT, BCOP LLBO] is not applicable for surfactants and
+    solids. The defined approach is applicable to neat liquids, excluding mixtures, UVCBs
+    and multi-constituent substances. For impurities with concentration > 5% and < 20%, the
+    physicochemical properties of the impurities also need to be determined, and only when
+    all components meet the exclusion criteria, the liquid is predicted No Cat., in all other
+    cases, proceed with an RhCE test method.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/17
+- description: DAL-1 [PCP, SkinEthic HCE EITL, BCOP LLBO] is not applicable for surfactants
+    and solids. The defined approach is applicable to neat liquids, excluding mixtures, UVCBs
+    and multi-constituent substances. For impurities with concentration > 5% and < 20%, the
+    physicochemical properties of the impurities also need to be determined, and only when
+    all components meet the exclusion criteria, the liquid is predicted No Cat., in all other
+    cases, proceed with an RhCE test method.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/18
 source_resources:
 - resource: camera
   source_urls:

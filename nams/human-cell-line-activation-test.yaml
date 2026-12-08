@@ -23,6 +23,13 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: Some chemicals, designated "pro-haptens", require a metabolic transformation
+    step to act as haptens capable of activating the immune system. If the in vitro test system
+    (i.e. the THP-1 cells in the h-CLAT assay) does not provide adequate metabolic activity,
+    the detection of such pro-haptens may be impaired.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/4
 source_resources:
 - resource: camera
   source_urls:

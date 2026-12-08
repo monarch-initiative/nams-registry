@@ -22,6 +22,12 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: The U-SENS test method is applicable to all mono-substances or mixtures that
+    are soluble in the aqueous testing conditions and compatible with flow cytometry analysis,
+    except membrane disrupting substances (like surfactants).
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/30
 source_resources:
 - resource: camera
   source_urls:

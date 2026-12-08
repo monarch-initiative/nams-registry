@@ -23,6 +23,12 @@ synonyms:
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
+limitations:
+- description: Applicable to solids, liquids, semi-solids, and waxes. The liquids may be aqueous
+    or non-aqueous; solids may be soluble or insoluble in water. Not applicable to gases and
+    aerosols.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/24
 source_resources:
 - resource: camera
   source_urls:

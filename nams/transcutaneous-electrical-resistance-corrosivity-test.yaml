@@ -21,6 +21,10 @@ synonyms:
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus
+limitations:
+- description: The TER Test is not suitable for colored or viscous substances.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/25
 source_resources:
 - resource: camera
   source_urls:

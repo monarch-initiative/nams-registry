@@ -20,6 +20,12 @@ model:
   description_scope: METHOD
 synonyms:
 - Corrositex
+limitations:
+- description: Corrositex can be used to test liquids (aqueous and non-aqueous), solids (soluble
+    and insoluble in water), emulsions, pure chemicals, dilutions formulations and waste.
+    It is not suitable for volatile compounds.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/26
 source_resources:
 - resource: camera
   source_urls:

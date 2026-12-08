@@ -25,6 +25,14 @@ synonyms:
 species:
 - id: NCBITaxon:9913
   name: Bos taurus
+limitations:
+- description: Substances amenable to testing include, but are not limited to, inorganic chemicals;
+    aliphatic, aromatic, and heterocyclic chemicals; and mixtures/formulations. Water insoluble
+    solid substance that are less dense than water do not adequately contact the cornea. Colored
+    substances may interfere with opacity and/or permeability measurements. Highly volatile
+    compounds may not be adequate either.
+  source_urls:
+  - https://camera.od.nih.gov/method-detail/12
 source_resources:
 - resource: camera
   source_urls:
