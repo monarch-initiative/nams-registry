@@ -32,7 +32,9 @@ supporting_scripts:
     Fetches every test method from CAMERA's public GraphQL API: the list and
     filter facets, each method's full record (performance values, guidance,
     supporting documents, the parts of a defined approach, AOP-Wiki AOPs and
-    Key Events) and its reference chemicals.
+    Key Events) and its reference chemicals. The output directory holds
+    one fetch only: files from an earlier fetch are replaced, and a query
+    that fails is recorded in manifest.json.
 - name: write_camera.py
   repository: https://github.com/monarch-initiative/nams-registry
   path: scripts/write_camera.py
@@ -41,8 +43,9 @@ supporting_scripts:
     Writes a NAM record into nams/ for each test method fetched by
     fetch_camera.py and one for each defined approach rule, merging the
     entries CAMERA lists once per combination of methods, and reports the
-    existing records that may be the same NAM. Choices made in the
-    2026-12-07 run, each open to change: (1) Defined approaches are one
+    existing records that may be the same NAM. Writes and removes nothing
+    when the fetch is missing any method. Choices made in the 2026-12-07
+    run and the 2026-12-08 revision, each open to change: (1) Defined approaches are one
     record per rule, not per combination: 40 CAMERA entries became 5 records
     (2 of 3: 24 entries, Integrated Testing Strategy: 12, Defined Approach
     for Liquids-1: 2, Liquids-2: 1, Solids: 1). A merged record has no
@@ -54,8 +57,9 @@ supporting_scripts:
     record. (3) Performance values, reference chemicals, applicability
     domain, supporting documents, and validating and approving organisations
     are not in the records, because the NAM record schema has no slot for
-    them; they stay in the fetched files and on the CAMERA page each record
-    links to. (4) No record has a NAMO type, because CAMERA's method type
+    them; they are on the CAMERA page each record links to and in the files
+    fetch_camera.py writes, which are not committed, so the registry itself
+    does not hold them. (4) No record has a NAMO type, because CAMERA's method type
     (in vitro, in chemico, in silico, defined approach) does not make the
     class clear. (5) Species names come from the registry's term cache, not
     from CAMERA, which labels NCBITaxon:9986 "Lepus cuniculus". (6) CAMERA's
@@ -63,7 +67,21 @@ supporting_scripts:
     was already taken has "-camera-" and its CAMERA id appended (five
     records: four ids were taken by NAMs.network records, and the two
     SkinEthic eye irritation tests, for liquids and for solids, shorten to
-    the same id).
+    the same id). A record keeps its id on later runs, whatever happens to
+    the record it collided with. (8) A defined approach record has the
+    species of the methods it combines as well as the one CAMERA gives the
+    entry, which adds Bos taurus (BCOP) to the three eye irritation defined
+    approaches. (9) The species of a recombinant or transfected protein is
+    not recorded, because the species slot is for the cells' species: the
+    Human Recombinant Microsomal Aromatase Assay (CAMERA id 65), a
+    cell-free method with a human enzyme, has no species. (10) The methods a
+    defined approach combines are read from its name and matched to
+    CAMERA's entries by short name, not taken from CAMERA's list of
+    associated methods, which is empty for 10 of the 40 entries (ids 41 to
+    50) and for id 34 names ADRA where the entry's name says DPRA. (11) A
+    curated record that names one entry of a defined approach rule stands
+    for the whole rule: the script writes no record for the rule's other
+    entries and reports them, to be added by hand.
 priority: medium
 priority_rationale: Moved to medium priority; NAMs Network is now the only high-priority resource.
 discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/10
@@ -86,7 +104,7 @@ publications:
   journal: figshare
   year: 2026
 creation_date: '2026-11-05'
-last_modified_date: '2026-12-07'
+last_modified_date: '2026-12-08'
 imported_from:
 - source: kg_registry
   source_id: camera
