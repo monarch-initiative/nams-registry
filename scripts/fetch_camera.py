@@ -34,6 +34,20 @@ Writes, into the output directory:
 Image files are not fetched: the API serves them through short-lived signed
 links, so only each image's file name and caption are kept.
 
+The output directory always holds one fetch and nothing else. A run writes
+into a ``.partial`` folder inside it and, once every query has been tried,
+replaces the files listed above with the new ones, so no file from an earlier
+fetch is left beside a newer manifest: a method CAMERA has delisted, or one
+whose query failed this time, has no file afterwards. With ``--no-chemicals``
+that includes the reference chemicals of an earlier fetch. If the filters or
+the list cannot be fetched, the run stops and the earlier fetch is left as it
+was.
+
+A query that fails (after retries, for a timeout, a dropped connection, a
+server error or an answer that is not JSON) is recorded in the manifest's
+``failed_queries`` and the run exits 1. scripts/write_camera.py refuses to
+write from a fetch that is missing any method.
+
 Requests are made one at a time with a pause between them. A full run is
 about 140 requests (the 2026-12-07 fetch: 67 methods), under two minutes at
 the default pause.
@@ -45,7 +59,9 @@ the default pause.
 
 import argparse
 import datetime
+import http.client
 import json
+import shutil
 import sys
 import time
 import urllib.error
@@ -136,7 +152,21 @@ FILTERS_QUERY = """query GetTestMethodFilters {
 }"""
 
 
-class GraphQLError(Exception):
+# What a fetch writes into the output directory, and replaces there.
+OUTPUT_NAMES = (
+    "filters.json",
+    "test_methods_list.json",
+    "methods",
+    "reference_chemicals",
+    "manifest.json",
+)
+
+
+class FetchError(Exception):
+    """A query got no usable answer."""
+
+
+class GraphQLError(FetchError):
     """The API answered, but with errors instead of data."""
 
 
@@ -152,24 +182,33 @@ def graphql(query, variables=None, retries=3, pause=1.0):
             "User-Agent": USER_AGENT,
         },
     )
+    problem = None
     for attempt in range(1, retries + 1):
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 answer = json.load(response)
-            if answer.get("errors"):
-                raise GraphQLError(json.dumps(answer["errors"])[:600])
-            return answer["data"]
         except urllib.error.HTTPError as error:
             # Retry only what may pass on a later attempt: rate limiting (429)
             # and server errors (5xx).
-            retryable = error.code == 429 or error.code >= 500
-            if not retryable or attempt == retries:
-                raise
-        except urllib.error.URLError:
-            if attempt == retries:
-                raise
-        time.sleep(pause * 2**attempt)
-    raise AssertionError("unreachable")
+            if error.code != 429 and error.code < 500:
+                raise FetchError(f"HTTP {error.code} {error.reason}") from error
+            problem = error
+        except (OSError, http.client.HTTPException, ValueError) as error:
+            # A timeout or refused or dropped connection (OSError, which
+            # URLError is), a response cut short (HTTPException), or a body
+            # that is not JSON, such as an HTML error page (ValueError).
+            problem = error
+        else:
+            if not isinstance(answer, dict):
+                raise FetchError("the answer is not a JSON object")
+            if answer.get("errors"):
+                raise GraphQLError(json.dumps(answer["errors"])[:600])
+            if not isinstance(answer.get("data"), dict):
+                raise FetchError("the answer has no data")
+            return answer["data"]
+        if attempt < retries:
+            time.sleep(pause * 2**attempt)
+    raise FetchError(f"{type(problem).__name__}: {problem}") from problem
 
 
 def fetch_list(pause, size=50):
@@ -189,7 +228,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=1, ensure_ascii=False))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
         "--output",
@@ -206,9 +245,9 @@ def main():
     parser.add_argument(
         "--no-chemicals",
         action="store_true",
-        help="Skip each method's reference chemicals",
+        help="Skip each method's reference chemicals (and remove an earlier fetch's)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     started = datetime.datetime.now(datetime.timezone.utc)
     per_method = [("methods", METHOD_QUERY, "getTestMethodByCamid")]
@@ -220,22 +259,35 @@ def main():
                 "getAllReferenceChemicalsByCamid",
             )
         )
-    args.output.mkdir(parents=True, exist_ok=True)
+    # Everything is written into a folder of its own and moved into place at
+    # the end, so the output directory never mixes two fetches.
+    stage = args.output / ".partial"
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir(parents=True)
     for folder, _, _ in per_method:
-        (args.output / folder).mkdir(exist_ok=True)
+        (stage / folder).mkdir()
 
-    filters = graphql(FILTERS_QUERY, pause=args.pause)["getTestMethodFilters"]
-    write_json(args.output / "filters.json", filters)
-    time.sleep(args.pause)
-
-    rows, count = fetch_list(args.pause)
+    try:
+        filters = graphql(FILTERS_QUERY, pause=args.pause)["getTestMethodFilters"]
+        time.sleep(args.pause)
+        rows, count = fetch_list(args.pause)
+    except (FetchError, KeyError, TypeError) as error:
+        shutil.rmtree(stage)
+        print(
+            f"error: could not fetch the filters and the list ({error!r}); "
+            f"{args.output} is left as it was",
+            file=sys.stderr,
+        )
+        return 1
+    write_json(stage / "filters.json", filters)
     if len(rows) != count:
         print(
             f"warning: the list reports {count} methods but {len(rows)} rows were returned",
             file=sys.stderr,
         )
     rows.sort(key=lambda row: int(row["camid"]))
-    write_json(args.output / "test_methods_list.json", rows)
+    write_json(stage / "test_methods_list.json", rows)
     print(f"{len(rows)} test methods listed", file=sys.stderr)
 
     failed = []
@@ -247,13 +299,15 @@ def main():
             time.sleep(args.pause)
             try:
                 value = graphql(query, {"camid": camid}, pause=args.pause)[field]
-            except (urllib.error.URLError, GraphQLError, KeyError) as error:
+                if value is None:
+                    raise FetchError("the answer is empty")
+            except (FetchError, KeyError) as error:
                 failed.append({"camid": camid, "query": field, "error": str(error)})
                 continue
-            write_json(args.output / folder / f"{camid}.json", value)
+            write_json(stage / folder / f"{camid}.json", value)
             fetched[folder] += 1
             if folder == "reference_chemicals":
-                chemical_rows += len(value or [])
+                chemical_rows += len(value)
         print(f"methods: {n}/{len(rows)}", file=sys.stderr, end="\r")
     print(file=sys.stderr)
 
@@ -275,7 +329,17 @@ def main():
         ),
         "failed_queries": failed,
     }
-    write_json(args.output / "manifest.json", manifest)
+    write_json(stage / "manifest.json", manifest)
+
+    for name in OUTPUT_NAMES:
+        old, new = args.output / name, stage / name
+        if old.is_dir():
+            shutil.rmtree(old)
+        elif old.exists():
+            old.unlink()
+        if new.exists():
+            new.rename(old)
+    stage.rmdir()
     print(json.dumps(manifest, indent=1))
     return 1 if failed else 0
 
