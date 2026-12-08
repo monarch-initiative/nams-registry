@@ -264,3 +264,28 @@ def test_cell_free_method_takes_the_species_of_its_protein():
     assert write_camera.species([entry], names, report) == [
         {"id": "NCBITaxon:9606", "name": "Homo sapiens"}
     ]
+
+
+def test_applicability_domain_becomes_limitations(written):
+    (limitation,) = written["direct-peptide-reactivity-assay"]["limitations"]
+    assert limitation["description"].startswith("The DPRA test method has been shown")
+    assert limitation["source_urls"] == ["https://camera.od.nih.gov/method-detail/1"]
+    # The two 2 of 3 entries share one text, so the rule has one limitation.
+    (limitation,) = written["2-of-3-defined-approach-for-skin-sensitization"][
+        "limitations"
+    ]
+    assert limitation["source_urls"] == [
+        "https://camera.od.nih.gov/method-detail/9",
+        "https://camera.od.nih.gov/method-detail/32",
+    ]
+
+
+def test_limitation_added_by_a_person_makes_a_record_curated(tmp_path):
+    run(tmp_path)
+    path = tmp_path / "direct-peptide-reactivity-assay.yaml"
+    record = yaml.safe_load(path.read_text())
+    assert write_camera.is_generated(record)
+    record["limitations"].append(
+        {"description": "x", "source_urls": ["https://doi.org/10.1/x"]}
+    )
+    assert not write_camera.is_generated(record)

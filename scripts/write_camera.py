@@ -47,14 +47,20 @@ main source because, in the 2026-12-07 fetch, 10 of the 40 defined approach
 entries have none and one names a method its own name does not; the run
 reports both.
 
-CAMERA's performance values, reference chemicals, applicability domain,
-supporting documents and validating and approving organisations are not in
+- ``limitations``: what CAMERA calls the applicability domain, and shows as
+  "Validated Chemical Applicability": a paragraph on which substances the
+  method can and cannot test and what it cannot detect. It is copied as
+  given, so a limitation may open with what the method is applicable to.
+  Each one links the CAMERA pages it is from. A merged defined approach has
+  one limitation per distinct text among its entries.
+
+CAMERA's performance values, reference chemicals, supporting documents and validating and approving organisations are not in
 the records: the schema has no slot for them. They are on the CAMERA page
 each record links to, and in the fetched files, which are not committed.
 
 The script owns only the records it writes. A record in nams/ with anything
-the script does not write (applications, another source, ...) has been
-curated and is left alone, and a CAMERA entry that a curated record already
+the script does not write (applications, another source, a limitation that
+does not link a CAMERA page, ...) has been curated and is left alone, and a CAMERA entry that a curated record already
 names (in a camera source_ids) gets no record of its own. Nor does any other
 entry of the same defined approach rule: a curated record that names one "2
 of 3" entry stands for the rule, and the run reports the rule's entries it
@@ -113,7 +119,8 @@ GENERIC_WORDS = {
 
 # The keys a record this script writes can have. A record with any other key
 # has been curated, and the script leaves it alone.
-RECORD_KEYS = {"model", "synonyms", "species", "source_resources"}
+RECORD_KEYS = {"model", "synonyms", "species", "limitations", "source_resources"}
+LIMITATION_KEYS = {"description", "source_urls"}
 MODEL_KEYS = {"id", "name", "description", "description_scope"}
 SOURCE_KEYS = {
     "resource",
@@ -331,20 +338,40 @@ def build_record(methods, accessed_on, names, catalogue, report):
         "aops": [f"aop:{n}" for n in sorted(set(aops))],
         "key_events": [f"aop.events:{n}" for n in sorted(set(events))],
     }
+    # CAMERA's applicability domain, one limitation per distinct text.
+    domains = {}
+    for method in methods:
+        text = clean(method.get("applicabilityDomain"))
+        if text:
+            domains.setdefault(text, []).append(PAGE.format(method["camid"]))
     record = {
         "model": model,
         "synonyms": [short] if short and short.lower() != name.lower() else [],
         "species": species(methods + combined, names, report),
+        "limitations": [
+            {"description": text, "source_urls": urls} for text, urls in domains.items()
+        ],
         "source_resources": [{k: v for k, v in source.items() if v not in (None, [])}],
     }
     return {k: v for k, v in record.items() if v != []}
 
 
 def is_generated(record):
-    """Whether a record in nams/ is one this script writes, not a curated one."""
+    """Whether a record in nams/ is one this script writes, not a curated one.
+
+    The script's limitations each link CAMERA pages and nothing else; one
+    without a link, or with another page or a quote, was added by a person.
+    """
     sources = record.get("source_resources") or []
+    prefix = PAGE.format("")
     return (
         set(record) <= RECORD_KEYS
+        and all(
+            set(limitation) <= LIMITATION_KEYS
+            and limitation.get("source_urls")
+            and all(url.startswith(prefix) for url in limitation["source_urls"])
+            for limitation in record.get("limitations") or []
+        )
         and set(record.get("model") or {}) <= MODEL_KEYS
         and len(sources) == 1
         and sources[0].get("resource") == RESOURCE
