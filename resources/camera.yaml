@@ -62,9 +62,19 @@ supporting_scripts:
     organisations. They are on the CAMERA page each record links to, and
     fetch_camera.py fetches all four into tmp/camera, which is not
     committed. Adding them would need new properties in the NAM record
-    schema. (4) No record has a NAMO type, because CAMERA's method type
-    (in vitro, in chemico, in silico, defined approach) does not make the
-    class clear. (5) Species names come from the registry's term cache, not
+    schema. (4) Each method's NAMO type comes from a table in the
+    script, by CAMERA id, chosen by reading CAMERA's description of the
+    method and its cell line, because CAMERA's method type alone does not
+    give the class ("In Vitro" covers cell lines, reconstructed tissues,
+    excised tissue and a recombinant enzyme). 25 of the 32 records have a
+    type: PeptideReactivityAssay (DPRA, ADRA), QSARModel (Derek Nexus, OECD
+    QSAR Toolbox), ThreeDCellCulture (the 10 reconstructed human epidermis
+    and cornea tests), CellLineModel (the 9 cell line assays),
+    CellFreeSystem (Corrositex) and BiochemicalAssay (the recombinant
+    aromatase assay). Seven have none, because NAMO has no class for them:
+    the 5 defined approaches (monarch-initiative/namo#70) and the 2 methods
+    on excised animal tissue (BCOP, the TER test). A method CAMERA adds
+    later has no type until it is added to the table. (5) Species names come from the registry's term cache, not
     from CAMERA, which labels NCBITaxon:9986 "Lepus cuniculus". (6) CAMERA's
     misspelling "accpted" is corrected in the records. (7) A record whose id
     was already taken has "-camera-" and its CAMERA id appended (five
