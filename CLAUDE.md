@@ -15,14 +15,14 @@ and they apply beyond that round.
 
 **A single NAM can have multiple endpoints; create one record for the NAM.**
 For example, a paper describing an organoid, a lesioned mouse and the chimera
-made by grafting one into the other yields three records. The assays, stains,
-reporter lines and behavioural batteries associated with those models are not
-model records: they are readouts on a model record, or entries in
-`applications`. That rule is about the readouts one paper uses on its models.
-A named method that is itself the NAM, run across many cell systems and
-studies, does get a record: Cell Painting, or a ToxCast or CAMERA assay. It
-takes the NAMO type of the kind of system it runs on, as the CAMERA cell line
-assays do, until NAMO separates a method from the system it measures
+made by grafting one into the other yields three records. An assay can be a readout or a
+record, depending on the case. When a paper uses assays, stains, reporter
+lines or behavioural batteries to measure its models, they are readouts on the
+model's record, or entries in `applications`. When an assay is itself the NAM,
+a named method used across many cell systems and studies, it gets a record of
+its own: Cell Painting, or a ToxCast or CAMERA assay. Such a record takes the
+NAMO type of the kind of system it runs on, as the CAMERA cell line assays do,
+until NAMO separates a method from the system it measures
 (monarch-initiative/namo#77). If a variant of a protocol differs enough that it looks like
 its own system, say so rather than deciding silently — the granularity rule is
 meant to be revisited with a case in hand.
