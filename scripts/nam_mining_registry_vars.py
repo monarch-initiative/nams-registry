@@ -32,12 +32,9 @@ DisMech nodes. This one starts from the registry record instead.
 
 from __future__ import annotations
 
-import argparse
 import pathlib
-import re
-import sys
 
-import yaml
+from nams_registry import templated_research
 
 TEMPLATE = pathlib.Path("templates/nam_mining_registry.md")
 USE_CASES = pathlib.Path("templates/nam_mining_registry")
@@ -52,7 +49,6 @@ HAND_WRITTEN = (
     "dismech_handoff",
 )
 GENERATED = ("record_field_definitions",)
-STEM = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # The record slots a run can inform. The rest (source_resources, dismech_status,
 # the dates) are written by the curator, not read from a paper.
@@ -71,19 +67,7 @@ NESTED_CLASSES = ("NAMStatement", "Excerpt", "MeasuredTarget", "Comparison")
 
 def use_case(slug: str) -> dict:
     """Load one spec, insisting on every field the template needs."""
-    spec_path = USE_CASES / f"{slug}.yaml"
-    if not spec_path.is_file():
-        available = (
-            ", ".join(sorted(p.stem for p in USE_CASES.glob("*.yaml"))) or "none"
-        )
-        raise SystemExit(f"No spec {slug!r}. Available: {available}")
-    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
-    missing = [k for k in ("stem", *HAND_WRITTEN) if not spec.get(k)]
-    if missing:
-        raise SystemExit(f"{spec_path} is missing: {', '.join(missing)}")
-    if not STEM.match(spec["stem"]):
-        raise SystemExit(f"{spec_path}: stem must be lower-case words joined by '-'")
-    return spec
+    return templated_research.load_spec(USE_CASES, slug, HAND_WRITTEN)
 
 
 def _text(description: str | None) -> str:
@@ -156,7 +140,7 @@ def record_field_definitions(schema: pathlib.Path = SCHEMA) -> str:
 
 def variables(spec: dict, fields: str | None = None) -> dict[str, str]:
     """Return every template variable for one paper."""
-    values = {k: str(spec[k]).rstrip() for k in HAND_WRITTEN}
+    values = templated_research.hand_written(spec, HAND_WRITTEN)
     values["record_field_definitions"] = (
         fields if fields is not None else record_field_definitions()
     )
@@ -164,45 +148,17 @@ def variables(spec: dict, fields: str | None = None) -> dict[str, str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    return templated_research.run(
+        argv,
+        doc=__doc__,
+        template=TEMPLATE,
+        spec_dir=USE_CASES,
+        use_case=use_case,
+        variables=variables,
+        extra_formats={
+            "fields": ("the generated field definitions", record_field_definitions)
+        },
     )
-    ap.add_argument(
-        "slug", help="spec in templates/nam_mining_registry/, without .yaml"
-    )
-    ap.add_argument(
-        "--format",
-        choices=("null", "stem", "fields", "prompt"),
-        default="null",
-        help="NUL-separated name=value records (default), the report stem, "
-        "the generated field definitions, or the rendered prompt",
-    )
-    args = ap.parse_args(argv)
-
-    if not TEMPLATE.is_file():
-        print(f"{TEMPLATE} not found. Run from the repository root.", file=sys.stderr)
-        return 1
-
-    spec = use_case(args.slug)
-    if args.format == "stem":
-        print(spec["stem"])
-        return 0
-    if args.format == "fields":
-        print(record_field_definitions())
-        return 0
-
-    values = variables(spec)
-    if args.format == "prompt":
-        from deep_research_client.processing.template_processor import (
-            TemplateProcessor,
-        )
-
-        print(TemplateProcessor().render_template(TEMPLATE, values))
-        return 0
-
-    for name, value in values.items():
-        sys.stdout.write(f"{name}={value}\0")
-    return 0
 
 
 if __name__ == "__main__":

@@ -123,14 +123,16 @@ nam-method-survey-prompt slug:
 nam-method-survey provider slug *args="": (_templated-research "NAM method survey" "templates/nam_method_survey.md" "templates/nam_method_surveys" "scripts/nam_method_survey_vars.py" provider slug args)
 
 # The run shared by the templated research recipes above. `script` must accept
-# `<slug> --format stem` and `<slug> --format null`.
+# `<slug> --format stem` and `<slug> --format null`, which it does by calling
+# nams_registry.templated_research.run.
 [private]
 _templated-research label template specdir script provider slug args:
   #!/usr/bin/env bash
   set -euo pipefail
   template={{template}}
   spec={{specdir}}/{{slug}}.yaml
-  dirty=$(git status --porcelain -- "$template" "$spec" {{script}})
+  dirty=$(git status --porcelain -- "$template" "$spec" {{script}} \
+    src/nams_registry/templated_research.py)
   if [ -n "$dirty" ]; then
     echo "Commit these before a run, so the report can be traced to them:" >&2
     echo "$dirty" >&2
