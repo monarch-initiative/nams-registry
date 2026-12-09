@@ -289,3 +289,22 @@ def test_limitation_added_by_a_person_makes_a_record_curated(tmp_path):
         {"description": "x", "source_urls": ["https://doi.org/10.1/x"]}
     )
     assert not write_camera.is_generated(record)
+
+
+def test_namo_type_comes_from_the_table(written):
+    assert written["direct-peptide-reactivity-assay"]["model"]["type"] == (
+        "PeptideReactivityAssay"
+    )
+    assert written["human-cell-line-activation-test"]["model"]["type"] == (
+        "CellLineModel"
+    )
+    # NAMO has no class for excised tissue or for a defined approach.
+    assert "type" not in written["bovine-corneal-opacity-and-permeability"]["model"]
+    assert "type" not in written["defined-approach-for-solids"]["model"]
+
+
+def test_every_namo_class_in_the_table_is_a_namo_class():
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    classes = SchemaView(str(NAM_SCHEMA_PATH)).all_classes()
+    assert set(write_camera.NAMO_CLASS.values()) <= set(classes)

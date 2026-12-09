@@ -19,8 +19,14 @@ What a record holds:
 - ``model``: the name and, as the description, CAMERA's overview of the
   method. A merged defined approach has a description only when all of its
   entries share one overview, because CAMERA's overviews name the methods of
-  one combination. No NAMO type: CAMERA's method type (in vitro, in chemico,
-  in silico, defined approach) does not make the class clear.
+  one combination. The NAMO type comes from the table NAMO_CLASS below, by
+  CAMERA id. CAMERA's method type alone does not give it ("In Vitro" covers
+  cell lines, reconstructed tissues, excised tissue and a recombinant
+  enzyme), so each class was chosen by reading CAMERA's description of the
+  method and its cell line. A record has no type when NAMO has no class for
+  it: a defined approach (monarch-initiative/namo#70) and a method on
+  excised animal tissue. A method CAMERA adds later has none until it is
+  added to the table; the run reports the records without a type.
 - ``synonyms``: CAMERA's short name, e.g. DPRA.
 - ``species``: the species CAMERA gives for the cells, named as the
   registry's term cache names it (CAMERA calls NCBITaxon:9986 "Lepus
@@ -110,6 +116,36 @@ DEFINED_APPROACH = "Defined Approach"
 
 METHOD_QUERY = "getTestMethodByCamid"
 
+# The NAMO class of each CAMERA method, by CAMERA id, chosen from CAMERA's
+# description of the method (testMethodTypeDetails) and its cell line. An id
+# not listed here gets no type.
+NAMO_CLASS = {
+    # A synthetic peptide or amino acid derivative, no cells: DPRA, ADRA.
+    **dict.fromkeys(["1", "2"], "PeptideReactivityAssay"),
+    # Structural alerts and structure-activity relationships: the OECD QSAR
+    # Toolbox, Derek Nexus.
+    **dict.fromkeys(["7", "8"], "QSARModel"),
+    # Reconstructed human epidermis or cornea-like epithelium: EpiSensA,
+    # LabCyte CORNEA-MODEL, EpiOcular, SkinEthic HCE (liquids, solids),
+    # KeraSkin, LabCyte EPI-MODEL24 (irritation, corrosion), EpiDerm, EpiSkin.
+    **dict.fromkeys(
+        ["3", "13", "15", "16", "21", "22", "23", "24", "27", "28"],
+        "ThreeDCellCulture",
+    ),
+    # An immortalised cell line: h-CLAT (THP-1), KeratinoSens and LuSens
+    # (HaCaT), STE (SIRC), IL-8 Luc (THP-G8), U-SENS (U937), GARDskin
+    # (SenzaCell), ER-STTA (hERa-HeLa-9903), H295R.
+    **dict.fromkeys(
+        ["4", "5", "6", "14", "29", "30", "31", "66", "67"], "CellLineModel"
+    ),
+    # Corrositex: a reconstituted collagen matrix, no cells.
+    "26": "CellFreeSystem",
+    # Microsomes carrying recombinant human aromatase, no cells.
+    "65": "BiochemicalAssay",
+    # No class: BCOP (12, excised bovine cornea) and the TER test (25,
+    # excised rat skin) are ex vivo, and NAMO has none for that.
+}
+
 # Words too common in method names to suggest two records are the same NAM.
 GENERIC_WORDS = {
     "a", "an", "and", "approach", "approaches", "assay", "defined", "for",
@@ -121,7 +157,7 @@ GENERIC_WORDS = {
 # has been curated, and the script leaves it alone.
 RECORD_KEYS = {"model", "synonyms", "species", "limitations", "source_resources"}
 LIMITATION_KEYS = {"description", "source_urls"}
-MODEL_KEYS = {"id", "name", "description", "description_scope"}
+MODEL_KEYS = {"id", "type", "name", "description", "description_scope"}
 SOURCE_KEYS = {
     "resource",
     "source_urls",
@@ -308,6 +344,9 @@ def build_record(methods, accessed_on, names, catalogue, report):
         linked = union(e for m in methods for e in split(m["measuredEffect"]))
 
     model = {"id": None, "name": name}  # the caller sets the id
+    namo_class = None if defined_approach else NAMO_CLASS.get(first["camid"])
+    if namo_class:
+        model = {"id": None, "type": namo_class, "name": name}
     overviews = union(clean(m["testMethodOverview"]) for m in methods)
     if len(overviews) == 1:
         model["description"] = overviews[0]
@@ -597,6 +636,7 @@ def main(argv=None):
         "removed": len(removed),
         "dry_run": args.dry_run,
         "entries_merged_into_one_record": merged,
+        "without_type": [r["model"]["id"] for r in records if "type" not in r["model"]],
         "without_description": [
             r["model"]["id"] for r in records if "description" not in r["model"]
         ],
