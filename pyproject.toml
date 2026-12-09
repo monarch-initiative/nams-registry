@@ -132,7 +132,11 @@ skip = [
   # EPA's CTX annotations, verbatim: OT is an assay source, and EPA's own
   # misspellings stay as EPA wrote them.
   "tests/data/toxcast/*",
-  # A provider's rendering of a report: generated, and never edited.
+  # A provider's report and its rendering of it: generated, and never edited,
+  # so a journal abbreviation such as "Commun" cannot be fixed at the source.
+  # One line per provider, not a wildcard, so that the hand-written
+  # *.errata.md beside a report is still checked.
+  "research/*-deep-research-openscientist.md",
   "research/*_artifacts/*",
 ]
 
