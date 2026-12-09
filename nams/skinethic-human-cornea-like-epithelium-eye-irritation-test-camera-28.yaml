@@ -1,5 +1,6 @@
 model:
   id: skinethic-human-cornea-like-epithelium-eye-irritation-test-camera-28
+  type: ThreeDCellCulture
   name: SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Solids
   description: The SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Solids (HCE
     EITS), one of the reconstructed human cornea-like epithelium (RhCE) test methods under

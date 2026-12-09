@@ -1,5 +1,6 @@
 model:
   id: skinethic-human-cornea-like-epithelium-eye-irritation-test
+  type: ThreeDCellCulture
   name: SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Liquids
   description: The SkinEthic Human Cornea-like Epithelium Eye Irritation Test for Liquids
     (HCE EITL), one of the reconstructed human cornea-like epithelium (RhCE) test methods

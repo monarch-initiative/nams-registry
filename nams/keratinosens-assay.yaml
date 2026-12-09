@@ -1,5 +1,6 @@
 model:
   id: keratinosens-assay
+  type: CellLineModel
   name: KeratinoSens Assay
   description: The KeratinoSens™ assay (OECD TG 442D) uses a stably transfected human keratinocyte
     cell line derived from HaCaT cells, engineered to carry a luciferase reporter gene linked

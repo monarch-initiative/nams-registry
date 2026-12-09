@@ -1,5 +1,6 @@
 model:
   id: labcyte-epi-model24-skin-irritation-test-camera-22
+  type: ThreeDCellCulture
   name: LabCyte EPI-MODEL24 Skin Irritation Test
   description: The LabCyte EPI-MODEL24 Skin Irritation Test, one of several reconstructed
     human epidermis (RhE) methods included in OECD TG 439, uses normal human epidermal keratinocytes

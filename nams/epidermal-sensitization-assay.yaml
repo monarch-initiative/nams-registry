@@ -1,5 +1,6 @@
 model:
   id: epidermal-sensitization-assay
+  type: ThreeDCellCulture
   name: Epidermal Sensitization Assay
   description: The Epidermal Sensitization Assay (EpiSensA, OECD TG 442D) uses a three-dimensional
     reconstructed human epidermis (RhE) model built from human-derived keratinocytes and directly

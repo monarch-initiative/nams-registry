@@ -1,5 +1,6 @@
 model:
   id: human-recombinant-microsomal-aromatase-assay
+  type: BiochemicalAssay
   name: Human Recombinant Microsomal Aromatase Assay
   description: 'The Human Recombinant Microsomal Aromatase Assay directly measures the catalytic
     activity of aromatase (CYP19), a cytochrome P450 enzyme, by quantifying the rate of tritiated

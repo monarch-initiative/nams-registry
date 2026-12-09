@@ -1,5 +1,6 @@
 model:
   id: corrositex-continuous-time-monitor-assay
+  type: CellFreeSystem
   name: Corrositex Continuous Time Monitor Assay
   description: The Corrositex Continuous Time Monitor Assay, under OECD TG 435, uses no cells
     or biological tissue at all — instead, it relies on a proprietary, artificial bio barrier

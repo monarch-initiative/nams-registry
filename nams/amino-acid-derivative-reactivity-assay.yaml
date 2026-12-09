@@ -1,5 +1,6 @@
 model:
   id: amino-acid-derivative-reactivity-assay
+  type: PeptideReactivityAssay
   name: Amino acid Derivative Reactivity Assay
   description: The Amino acid Derivative Reactivity Assay (ADRA, OECD TG 442C) is an in chemico
     method that directly measures the depletion of two synthetic nucleophilic reagents, N-(2-(1-naphthyl)acetyl)-L-cysteine

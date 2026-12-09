@@ -1,5 +1,6 @@
 model:
   id: labcyte-cornea-model-24-eye-irritation-test-camera-13
+  type: ThreeDCellCulture
   name: LabCyte CORNEA-MODEL 24 Eye Irritation Test
   description: The LabCyte CORNEA-MODEL24 Eye Irritation Test (EIT), one of several reconstructed
     human cornea-like epithelium (RhCE) test methods included in OECD TG 492, uses primary

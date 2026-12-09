@@ -1,5 +1,6 @@
 model:
   id: interleukin-8-luciferase-assay
+  type: CellLineModel
   name: Interleukin-8 Luciferase Assay
   description: 'The Interleukin-8 Luciferase Assay (IL-8 Luc assay), one of the four in vitro
     methods included in OECD TG 442E, uses THP-G8 cells — a stable reporter cell line derived

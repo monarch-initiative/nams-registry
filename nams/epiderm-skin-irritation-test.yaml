@@ -1,5 +1,6 @@
 model:
   id: epiderm-skin-irritation-test
+  type: ThreeDCellCulture
   name: EpiDerm Skin Irritation Test
   description: The EpiDerm Skin Irritation Test (also referred to as the EPI-200-SIT), one
     of the original validated reconstructed human epidermis (RhE) methods included in OECD

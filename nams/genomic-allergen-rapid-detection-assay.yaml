@@ -1,5 +1,6 @@
 model:
   id: genomic-allergen-rapid-detection-assay
+  type: CellLineModel
   name: Genomic Allergen Rapid Detection Assay
   description: The Genomic Allergen Rapid Detection assay for skin sensitizers (GARDskin),
     one of the four in vitro methods included in OECD TG 442E, uses SenzaCell — a human myeloid

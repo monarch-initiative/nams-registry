@@ -1,5 +1,6 @@
 model:
   id: lusens-assay
+  type: CellLineModel
   name: LuSens Assay
   description: The LuSens assay (OECD TG 442D) uses a transgenic HaCaT-derived human keratinocyte
     cell line stably transfected with a luciferase reporter gene under the control of an antioxidant

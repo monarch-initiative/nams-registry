@@ -1,5 +1,6 @@
 model:
   id: labcyte-epi-model24-skin-corrosion-test-camera-27
+  type: ThreeDCellCulture
   name: LabCyte EPI-MODEL24 Skin Corrosion Test
   description: The LabCyte EPI-MODEL24 Skin Corrosion Test (SCT), one of several reconstructed
     human epidermis (RhE) methods included in OECD TG 431, uses non-transformed, human-derived

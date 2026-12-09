@@ -1,5 +1,6 @@
 model:
   id: human-cell-line-activation-test
+  type: CellLineModel
   name: Human Cell Line Activation Test
   description: 'The Human Cell Line Activation Test (h-CLAT, OECD TG 442E) uses the THP-1
     cell line — a human monocytic leukemia cell line that serves as a surrogate for dendritic

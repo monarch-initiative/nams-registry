@@ -1,5 +1,6 @@
 model:
   id: h295r-cell-based-assay-for-steroidogenesis
+  type: CellLineModel
   name: H295R Cell-Based Assay for Steroidogenesis
   description: The H295R Steroidogenesis Assay directly measures changes in the amount of
     17β-estradiol (E2) and testosterone (T) released into the culture medium (typically by

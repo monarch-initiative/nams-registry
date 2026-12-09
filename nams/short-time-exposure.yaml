@@ -1,5 +1,6 @@
 model:
   id: short-time-exposure
+  type: CellLineModel
   name: Short Time Exposure
   description: The Short Time Exposure (STE) test, under OECD TG 491, uses a confluent monolayer
     of Statens Seruminstitut Rabbit Cornea (SIRC) cells — a rabbit corneal cell line — cultured

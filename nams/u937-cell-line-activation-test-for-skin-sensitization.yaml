@@ -1,5 +1,6 @@
 model:
   id: u937-cell-line-activation-test-for-skin-sensitization
+  type: CellLineModel
   name: U937 Cell Line Activation Test for Skin Sensitization
   description: The U937 Cell Line Activation Test (U-SENS), one of the four in vitro methods
     included in OECD TG 442E, uses U937 cells — a human histiocytic lymphoma cell line serving

@@ -1,5 +1,6 @@
 model:
   id: direct-peptide-reactivity-assay
+  type: PeptideReactivityAssay
   name: Direct Peptide Reactivity Assay
   description: The Direct Peptide Reactivity Assay (DPRA, OECD TG 442C) is an in chemico method
     that measures the reactivity of a test chemical against synthetic cysteine- and lysine-containing

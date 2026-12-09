@@ -1,5 +1,6 @@
 model:
   id: episkin-skin-irritation-test-camera-24
+  type: ThreeDCellCulture
   name: EpiSkin Skin Irritation Test
   description: The EpiSkin Skin Irritation Test — the Validated Reference Method (VRM) for
     OECD TG 439, developed by L'Oréal — uses normal, non-transformed human-derived keratinocytes

@@ -1,5 +1,6 @@
 model:
   id: derek-nexus-v6-1-0-skin-sensitization
+  type: QSARModel
   name: Derek Nexus v6.1.0 Skin Sensitization
   description: Derek Nexus is an expert knowledge-based tool which provides predictions of
     skin sensitization potential uDerek Nexus, as used within OECD TG 497 (Defined Approaches

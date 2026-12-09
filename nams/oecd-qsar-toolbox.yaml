@@ -1,5 +1,6 @@
 model:
   id: oecd-qsar-toolbox
+  type: QSARModel
   name: OECD QSAR Toolbox
   description: The OECD QSAR Toolbox, as used within OECD TG 497 (Defined Approaches on Skin
     Sensitisation), is an in silico computational tool. Rather than directly measuring a biological
