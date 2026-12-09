@@ -15,8 +15,9 @@
 # model are not itemised.
 model:
   id: cell-painting-high-throughput-phenotypic-profiling-htpp
-  # No type: NAMO has no class for a cell-based profiling assay. See the base
-  # record.
+  # Typed as the registry types an assay that runs on cell lines; see the base
+  # record for why the fit is loose (monarch-initiative/namo#77).
+  type: CellLineModel
   name: High-throughput phenotypic profiling (HTPP) with Cell Painting, for chemical
     bioactivity screening
   description: >-
@@ -60,6 +61,18 @@ model:
     - J Nyffeler
     - C Willis
     - FR Harris
+    - MJ Foster
+    - B Chambers
+    - M Culbreth
+    - RE Brockway
+    - S Davidson-Fritz
+    - D Dawson
+    - I Shah
+    - KP Friedman
+    - D Chang
+    - LJ Everett
+    - JF Wambaugh
+    - G Patlewicz
     - JA Harrill
     journal: Toxicology and Applied Pharmacology
     year: 2023
@@ -69,6 +82,12 @@ model:
     authors:
     - E Sherer
     - W Chen
+    - D Aberasturi
+    - K Sagar
+    - Y Li
+    - Z Sutake
+    - J Xu
+    - FR Harris
     - JA Harrill
     - J LaRocca
     journal: Toxicological Sciences
@@ -77,18 +96,50 @@ model:
   - id: pmid:35295155
     title: Optimization of Human Neural Progenitor Cells for an Imaging-Based High-Throughput
       Phenotypic Profiling Assay for Developmental Neurotoxicity Screening
+    authors:
+    - M Culbreth
+    - J Nyffeler
+    - C Willis
+    - JA Harrill
     journal: Frontiers in Toxicology
     year: 2021
     url: https://doi.org/10.3389/ftox.2021.803987
   - id: pmid:39937625
     title: A combination of high-throughput in vitro and in silico new approach
       methods for ecotoxicology hazard assessment for fish
+    authors:
+    - J Nyffeler
+    - FR Harris
+    - C Willis
+    - G Byrd
+    - B Blackwell
+    - BI Escher
+    - A Kasparek
+    - J Nichols
+    - JT Haselman
+    - G Patlewicz
+    - DL Villeneuve
+    - JA Harrill
     journal: Environmental Toxicology and Chemistry
     year: 2025
     url: https://doi.org/10.1093/etojnl/vgae083
   - id: pmid:39842856
     title: Bioactivity of the ubiquitous tire preservative 6PPD and degradant, 6PPD-quinone
       in fish- and mammalian-based assays
+    authors:
+    - MD Jankowski
+    - AF Carpenter
+    - JA Harrill
+    - FR Harris
+    - B Hill
+    - R Labiosa
+    - SS Makarov
+    - D Martinović-Weigelt
+    - J Nyffeler
+    - S Padilla
+    - TJ Shafer
+    - MG Smeltz
+    - DL Villeneuve
     journal: Toxicological Sciences
     year: 2025
     url: https://doi.org/10.1093/toxsci/kfaf008
@@ -195,6 +246,7 @@ applications:
     the PACs were protective for 73%.
   source_urls:
   - https://doi.org/10.1093/etojnl/vgae083
+  - https://doi.org/10.1093/toxsci/kfaf008
   supporting_references:
   - pmid:39937625
   - pmid:39842856

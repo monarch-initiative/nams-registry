@@ -13,9 +13,13 @@
 # are in those full texts and are not itemised here.
 model:
   id: cell-painting-morphological-profiling-assay
-  # No type: NAMO has no class for a cell-based profiling assay. The record
-  # describes a staining and imaging readout, not a cell system, so
-  # TwoDCellCulture and CellLineModel would misdescribe it.
+  # Typed as the registry types an assay that runs on cell lines, e.g.
+  # keratinosens-assay and the other CAMERA cell line assays, so that a query
+  # by type finds them together. The fit is loose: this record describes a
+  # staining and imaging method that is not tied to one cell line, and NAMO
+  # does not yet separate a method from the system it measures
+  # (monarch-initiative/namo#77).
+  type: CellLineModel
   name: Cell Painting morphological profiling assay
   description: >-
     An image-based profiling assay in which cultured cells are perturbed,
@@ -61,6 +65,37 @@ model:
     - BA Cimini
     - SN Chandrasekaran
     - M Kost-Alimova
+    - L Miller
+    - A Goodale
+    - B Fritchman
+    - P Byrne
+    - S Garg
+    - N Jamali
+    - DJ Logan
+    - JB Concannon
+    - CH Lardeau
+    - E Mouchet
+    - S Singh
+    - H Shafqat Abbasi
+    - P Aspesi Jr
+    - JD Boyd
+    - T Gilbert
+    - D Gnutt
+    - S Hariharan
+    - D Hernandez
+    - G Hormel
+    - K Juhani
+    - M Melanson
+    - LH Mervin
+    - T Monteverde
+    - JE Pilling
+    - A Skepner
+    - SE Swalley
+    - A Vrcic
+    - E Weisbart
+    - G Williams
+    - S Yu
+    - B Zapiec
     - AE Carpenter
     journal: Nature Protocols
     year: 2023
@@ -71,7 +106,16 @@ model:
     - SM Gustafsdottir
     - V Ljosa
     - KL Sokolnicki
+    - J Anthony Wilson
+    - D Walpita
+    - MM Kemp
+    - K Petri Seiler
+    - HA Carrel
+    - TR Golub
+    - SL Schreiber
+    - PA Clemons
     - AE Carpenter
+    - AF Shamji
     journal: PLoS One
     year: 2013
     url: https://doi.org/10.1371/journal.pone.0080999

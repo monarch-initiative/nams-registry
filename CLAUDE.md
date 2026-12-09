@@ -18,7 +18,12 @@ For example, a paper describing an organoid, a lesioned mouse and the chimera
 made by grafting one into the other yields three records. The assays, stains,
 reporter lines and behavioural batteries associated with those models are not
 model records: they are readouts on a model record, or entries in
-`applications`. If a variant of a protocol differs enough that it looks like
+`applications`. That rule is about the readouts one paper uses on its models.
+A named method that is itself the NAM, run across many cell systems and
+studies, does get a record: Cell Painting, or a ToxCast or CAMERA assay. It
+takes the NAMO type of the kind of system it runs on, as the CAMERA cell line
+assays do, until NAMO separates a method from the system it measures
+(monarch-initiative/namo#77). If a variant of a protocol differs enough that it looks like
 its own system, say so rather than deciding silently — the granularity rule is
 meant to be revisited with a case in hand.
 
