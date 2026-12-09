@@ -4,6 +4,11 @@
 # list is the most-cited work there with "cell painting" in the title or
 # abstract, plus the 2013 paper the 2016 protocol builds on and the 3D paper
 # already specified for per-paper mining (templates/nam_mining_registry/).
+#
+# The report of 2026-12-02 was run before variant_dimensions,
+# improvement_measures, example_uses and data_and_software were moved out of
+# the template into this spec, and before the JUMP seed carried its PMID. Its
+# frontmatter records the variables it was given.
 
 # Report file stem: research/<stem>-deep-research-<provider>.md
 stem: cell-painting-method-survey
@@ -81,7 +86,8 @@ seed_papers: |-
     image-based profiling. Nature Protocols 2023. PMID:37344608,
     doi:10.1038/s41596-023-00840-9. The updated protocol.
   - Chandrasekaran SN, et al. JUMP Cell Painting chemical dataset: morphological
-    map of 115,796 compounds in human cells. bioRxiv 2023.
+    map of 115,796 compounds in human cells. bioRxiv, first posted 2023 and
+    revised since; PubMed indexes it under 2026. PMID:43060252,
     doi:10.1101/2023.03.23.534023. A preprint.
   - Nyffeler J, ... Harrill J. Application of Cell Painting for chemical hazard
     evaluation in support of screening-level chemical assessments. Toxicology
@@ -96,6 +102,13 @@ seed_papers: |-
     Painting in 3D spheroids. Nature Communications 2026. PMID:42907469,
     doi:10.1038/s41467-026-78596-5.
 
+variant_dimensions: |-
+  - the stains and the number of imaging channels;
+  - the cell system;
+  - sample preparation and imaging;
+  - segmentation and feature extraction;
+  - how single-cell measurements are aggregated into a profile.
+
 known_variants: |-
   - The 2013 multiplex cytological profiling assay, and the 2016 protocol that
     named it Cell Painting.
@@ -109,9 +122,28 @@ known_variants: |-
     perturbations.
   - Prediction of Cell Painting images or profiles from label-free (brightfield)
     images.
+
   Look in particular for variants not on this list: live-cell versions, panels
   with more or different dyes, and use in primary cells, iPSC-derived cells,
   co-cultures and organoids.
+
+improvement_measures: |-
+  - throughput and cost;
+  - the number of features measured;
+  - reproducibility between sites or batches;
+  - the cell systems supported;
+  - agreement with a reference method.
+
+example_uses: |-
+  - compound mechanism-of-action profiling;
+  - chemical hazard screening;
+  - functional genomics;
+  - disease modelling.
+
+data_and_software: |-
+  - the public image datasets and profile datasets;
+  - the software used for segmentation, for feature extraction and for profile
+    analysis.
 
 questions: |-
   - Which uses of Cell Painting in toxicology and chemical safety have produced

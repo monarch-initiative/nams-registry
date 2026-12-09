@@ -45,9 +45,10 @@ before depth in one of them.
 ## 1. Variants and versions
 
 List every distinct variant of the method you find. For each: what it changes
-relative to the original protocol (stains, channels, cell system, imaging,
-segmentation, feature extraction, profile aggregation), the paper that introduced
-it, and who uses it.
+relative to the original protocol, the paper that introduced it, and who uses it.
+The things a variant of this method can change:
+
+{variant_dimensions}
 
 A starting list, which is incomplete and may be wrong in places. Correct it and
 extend it:
@@ -64,10 +65,12 @@ Give a dated sequence from the first publication to the most recent work. For ea
 step:
 
 1. what changed, and in which paper;
-2. what it improved, with the paper's own words and numbers (throughput, cost,
-   number of features, reproducibility between sites or batches, cell systems
-   supported, agreement with a reference method);
+2. what it improved, with the paper's own words and numbers;
 3. which limitation stated in earlier papers it removed.
+
+The measures an improvement to this method is usually reported in:
+
+{improvement_measures}
 
 Then list the limitations that the most recent papers still state as unsolved.
 
@@ -81,21 +84,24 @@ papers read in order.
 
 ## 4. What it is used for
 
-For each context of use you find (for example compound mechanism-of-action
-profiling, chemical hazard screening, functional genomics, disease modelling):
+For each context of use you find:
 
 - the question the method is asked to answer;
-- the cell systems and perturbations used;
+- the test systems and inputs used;
 - the evidence that it answers the question, with a quote;
 - whether any regulatory agency, guideline body or validation organisation has
   used, evaluated or cited the method for that purpose, and in what document.
 
 Keep "has been proposed for" apart from "has been shown to".
 
+Contexts of use to look for, among others:
+
+{example_uses}
+
 ## 5. What it has established
 
 The biological findings that rest on this method. For each: the finding in the
-paper's own words, the variant and cell system that produced it, and whether an
+paper's own words, the variant and test system that produced it, and whether an
 orthogonal method confirmed it in the same paper or a later one.
 
 Where several papers together support a chain of events from a perturbation to a
@@ -110,16 +116,17 @@ revise a chain to make it fit an existing one.
 ## 6. Limits, reproducibility and validation
 
 What the method cannot show; known sources of batch and site variation and how
-they are handled; how profiles are compared across laboratories; what reference
-compound sets or benchmarks exist; and any ring trial, inter-laboratory study or
+they are handled; how results are compared across laboratories; what reference
+sets or benchmarks exist; and any ring trial, inter-laboratory study or
 formal validation. A limitation the authors state themselves is the most citable
 kind; list those first.
 
 ## 7. Data and software
 
-The public image and profile datasets, their size and where they are held, and the
-software used for segmentation, feature extraction and profile analysis, with the
-paper for each.
+The public datasets, their size and where they are held, and the software the
+method depends on, with the paper for each. For this method:
+
+{data_and_software}
 
 ## 8. Specific questions
 
@@ -136,10 +143,10 @@ open access. These are candidates for the registry's per-paper mining.
 
 A structured report with one section for each numbered heading above, and:
 
-1. a table of variants: name, what it changes, introducing paper, cell systems,
+1. a table of variants: name, what it changes, introducing paper, test systems,
    main users, own system or not;
 2. a timeline table: year, paper, change, what it improved, evidence;
-3. a table of contexts of use: use, variant, cell system, evidence, regulatory or
+3. a table of contexts of use: use, variant, test system, evidence, regulatory or
    validation document;
 4. the table of papers worth reading one at a time;
 5. corrections to the working definition at the top;

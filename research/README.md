@@ -115,11 +115,18 @@ a new pathway.
 - [templates/nam_method_survey.md](../templates/nam_method_survey.md) is the
   template, and `templates/nam_method_surveys/<slug>.yaml` is the spec for one
   method: a working definition, the scope, seed papers with their identifiers, a
-  starting list of variants, and the specific questions.
+  starting list of variants, and the specific questions. The spec also holds what
+  is particular to the method's kind, so that the template fits an assay, an in
+  silico model or an organ-on-chip alike: what a variant can change, the measures
+  an improvement is reported in, the contexts of use to look for, and the kinds of
+  data and software.
 - Every variable is hand-written; nothing is generated from the schema, because a
   survey fills no record.
 - The run uses the same recipe as `just nam-mining-registry`, so it also refuses to
   start from uncommitted files or to overwrite a report.
+- Both kinds share their spec loading and command line, in
+  `src/nams_registry/templated_research.py`. A spec field must be text: a list is
+  written as a `|-` block, and a native YAML list is refused.
 - A survey report is a lead like any other. Its table of papers is a list of
   candidates for per-paper specs, not a set of facts for records.
 
