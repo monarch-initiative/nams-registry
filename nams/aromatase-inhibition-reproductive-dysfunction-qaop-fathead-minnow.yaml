@@ -112,9 +112,11 @@ limitations:
   - pmid:40359424
 - description: >-
     The applicability domain is bounded by the zebrafish work it was extended
-    from: two triazole fungicides, propiconazole and tebuconazole, sharing one
-    molecular initiating event. Nothing in this study bounds its behaviour for
-    aromatase inhibitors of other chemical classes.
+    from, which was quantified with propiconazole -- a prototypical aromatase
+    inhibitor, so a stressor that engages the pathway's initiating event
+    squarely -- and tested against one further chemical. Nothing in this study
+    bounds the model's behaviour beyond those two exposures, and the abstract
+    does not characterise the second chemical's mechanism.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:
