@@ -36,14 +36,14 @@ model:
     model that is explicit about the other models it pulls its data from. Here it
     was quantified from newly generated zebrafish laboratory data for the
     prototypical aromatase inhibitor propiconazole and then challenged with a
-    second triazole, tebuconazole, as an independent test of its performance and
-    applicability; the events it spans are aromatase CYP19, vitellogenin,
-    steroidogenesis and reproduction. The paper reports that female and male
-    zebrafish differ in how the AOP is established after propiconazole exposure,
-    so sex is a parameter of the quantification. Recorded from the abstract
-    alone: the form of each quantified relationship, the software used, the
-    fitted parameters and the estimated points of departure are not stated
-    there.
+    second chemical as an independent test of its performance and applicability;
+    the events it spans are aromatase CYP19, vitellogenin, steroidogenesis and
+    reproduction. The paper reports that female and male zebrafish differ in how
+    the AOP is established after propiconazole exposure, so the quantification
+    may need sex-specific parameters; the abstract does not say whether the
+    model has them. Recorded from the abstract alone: the form of each
+    quantified relationship, the software used, the fitted parameters and the
+    estimated points of departure are not stated there.
   description_scope: METHOD
   references:
   - id: pmid:40359424
@@ -112,20 +112,25 @@ applications:
     reference: pmid:40359424
 limitations:
 - description: >-
-    The model's applicability domain is narrow in what this study establishes:
-    two triazole fungicides sharing one molecular initiating event. Propiconazole
-    supplied the training data and tebuconazole the challenge, so the model is
-    not shown to hold for aromatase inhibitors of other chemical classes, nor
-    for reproductive toxicants that act through a different initiating event.
+    The model's applicability domain is narrow in what this study establishes.
+    It was quantified from data generated with propiconazole, which the authors
+    call a prototypical aromatase inhibitor -- so the stressor it was built on
+    engages the pathway's molecular initiating event squarely, which is what
+    makes the model's concordance with AOP 25 assessable at all -- and was then
+    tested against one further chemical. Its performance is therefore
+    demonstrated over two exposures and no more, and how far it generalises is
+    not bounded by this study. The abstract does not characterise the second
+    chemical's mechanism, so whether that test exercised the same initiating
+    event or a different route into the pathway is not recorded here.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:
   - pmid:40359424
 - description: >-
-    It is not sex-neutral. The paper reports that female and male zebrafish
-    differ in how the AOP is established after propiconazole exposure, so a
-    prediction made with the wrong sex's parameters is not supported by this
-    study.
+    It may not be sex-neutral. The paper reports that female and male zebrafish
+    differ in how the AOP is established after propiconazole exposure, so the
+    quantification may need sex-specific parameters. Whether it has them, and
+    whether a prediction holds across sexes, is not stated in the abstract.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:

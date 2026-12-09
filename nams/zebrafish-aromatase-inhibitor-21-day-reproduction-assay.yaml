@@ -23,7 +23,7 @@ model:
     leading to reproductive dysfunction): aromatase CYP19, vitellogenin,
     steroidogenesis and the fish's reproduction. Exposures were run at
     environmentally relevant concentrations of the prototypical aromatase
-    inhibitor propiconazole (PRO) and of a second triazole, tebuconazole (TEB).
+    inhibitor propiconazole (PRO) and of a second chemical, tebuconazole (TEB).
     The data this system generates are what the paper's quantitative AOP model
     is fitted to and then challenged with: PRO supplied the model-building data
     set and TEB the independent chemical used to test the model's performance
@@ -86,6 +86,11 @@ applications:
       challenged by another chemical tebuconazole (TEB) to evaluate the model's
       performance and applicability.
     reference: pmid:40359424
+    note: >-
+      The quote establishes that this system generated the data the qAOP was
+      built on and challenged with. The dose- and time-resolved framing comes
+      from the general definition of a qAOP, not from this abstract, which
+      reports neither a dose series nor a time series of its own.
 - description: >-
     Testing whether the response to an aromatase inhibitor differs between the
     sexes: the paper reports that female and male zebrafish differ in how the
@@ -101,22 +106,24 @@ applications:
     reference: pmid:40359424
 limitations:
 - description: >-
-    It is an in vivo animal test, not a replacement for one: whole adult
-    zebrafish of both sexes are exposed for 21 days and reproduction is the
-    terminal readout. Its value as a NAM is in what it feeds -- the quantitative
-    AOP that is meant to let early key events stand in for the reproductive
-    outcome in later assessments -- not in reduced animal use within the study
-    itself.
+    It is an in vivo animal test, not a replacement for one: whole zebrafish
+    are exposed for 21 days and reproduction is the terminal readout. The
+    abstract does not state the fish's age or life stage, nor whether both
+    sexes were exposed in this experiment; it reports only that the sexes
+    differ in how the AOP is established. Its value as a NAM is in what it
+    feeds -- the quantitative AOP that is meant to let early key events stand
+    in for the reproductive outcome in later assessments -- not in reduced
+    animal use within the study itself.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:
   - pmid:40359424
 - description: >-
-    Only two chemicals were tested, both triazole fungicides acting through the
-    same molecular initiating event. Propiconazole built the data set and
-    tebuconazole challenged it, so nothing in this study bounds the system's
-    behaviour for aromatase inhibitors of other chemical classes or for
-    reproductive toxicants with a different initiating event.
+    The system was exercised with two chemicals only. Propiconazole, which the
+    authors call a prototypical aromatase inhibitor, built the data set, and a
+    second chemical challenged it. The abstract does not characterise that
+    second chemical's mechanism, so this study does not establish over how wide
+    a range of stressors the system behaves as AOP 25 describes.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:
