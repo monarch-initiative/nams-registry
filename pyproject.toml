@@ -11,7 +11,7 @@ authors = [
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dynamic = ["version"]
 
 dependencies = [
@@ -42,8 +42,9 @@ lint = [
 #
 # DisMech is pinned to a commit here and resolved in uv.lock. Bump it with
 # `uv lock --upgrade-package dismech` after editing the rev. DisMech requires
-# Python >=3.12, which is this project's floor; it adds 18 packages to the
-# lockfile (matplotlib, seaborn, koza, duckdb and their dependencies).
+# Python >=3.12, and this project's floor is 3.13, its default version. It
+# adds 18 packages to the lockfile (matplotlib, seaborn, koza, duckdb and
+# their dependencies).
 #
 # DisMech main at f153783 (2026-12-01). Keep this in step with
 # `checked_against` in conf/dismech_model_crosswalk.yaml, which is the commit
@@ -116,7 +117,7 @@ exclude = [
 # Apply the excludes to files pre-commit passes by name, too.
 force-exclude = true
 # Set oldest supported Python version
-target-version = "py312"
+target-version = "py313"
 
 # Ref.: https://github.com/codespell-project/codespell
 [tool.codespell]

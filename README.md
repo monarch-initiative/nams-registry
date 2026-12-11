@@ -151,7 +151,8 @@ commit and resolved in `uv.lock`. It is a group rather than a project
 dependency because only these two recipes need it, so `uv sync` does not
 install it by default; the recipes pass `--group research`. Bump the pin by
 editing the rev and running `uv lock --upgrade-package dismech`. DisMech
-requires Python >=3.12, which is why this project's floor is >=3.12.
+requires Python >=3.12. This project's floor is 3.13, the version in
+`.python-version`, so that it matches NAMO.
 
 The research client itself is the third-party `deep-research-client`, in the
 same group; DisMech does not implement one either. DisMech's own
