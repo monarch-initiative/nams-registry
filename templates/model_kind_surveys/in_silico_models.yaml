@@ -20,9 +20,9 @@ scope: >-
   finite element models, ecology for agent-based models), give the founding
   paper from that field, but the defining source should be one that uses the
   term in biomedicine or toxicology. A model is a kind of representation, not a
-  piece of software: a simulator, library or platform (COPASI, PhysiCell, a PBK
-  software suite) implements models and is not itself a kind. Name such tools
-  only where they help show what a kind is.
+  piece of software: a simulator, library or platform that implements models
+  (COPASI, PhysiCell, a PBK software suite) is not itself a kind. Name such
+  tools only where they help show what a kind is.
 
 kind_notes: |-
   - `PBPKModel`: regulatory documents often say physiologically based kinetic
