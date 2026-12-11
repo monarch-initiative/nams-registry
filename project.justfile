@@ -122,6 +122,22 @@ nam-method-survey-prompt slug:
 [group('research')]
 nam-method-survey provider slug *args="": (_templated-research "NAM method survey" "templates/nam_method_survey.md" "templates/nam_method_surveys" "scripts/nam_method_survey_vars.py" provider slug args)
 
+# Print the prompt `just model-kind-survey` would send, and stop. Read it before paying for a run.
+[group('research')]
+model-kind-survey-prompt slug:
+  uv run --group research python scripts/model_kind_survey_vars.py {{slug}} --format prompt
+
+# For each kind of model under one NAMO class: the primary sources that define
+# it in a quotable sentence, its founding paper, its boundaries with
+# neighbouring kinds, and the kinds NAMO lacks. The spec is
+# templates/model_kind_surveys/<slug>.yaml; the kinds themselves are generated
+# from the pinned NAMO. Same wrapper, same refusals and same output location as
+# `just nam-mining-registry`.
+#
+# Survey the definitions of NAMO's model kinds, e.g. `just model-kind-survey openscientist in_silico_models`
+[group('research')]
+model-kind-survey provider slug *args="": (_templated-research "Model-kind survey" "templates/model_kind_survey.md" "templates/model_kind_surveys" "scripts/model_kind_survey_vars.py" provider slug args)
+
 # The run shared by the templated research recipes above. `script` must accept
 # `<slug> --format stem` and `<slug> --format null`, which it does by calling
 # nams_registry.templated_research.run.

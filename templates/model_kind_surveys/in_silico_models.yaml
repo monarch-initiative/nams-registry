@@ -1,0 +1,139 @@
+# One survey for templates/model_kind_survey.md: the kinds of NAMO's
+# InSilicoModel. Proposed in monarch-initiative/namo#87; the run lives in
+# nams-registry because the deep-research setup is here.
+#
+# The list of kinds is not written here. scripts/model_kind_survey_vars.py
+# generates it from the NAMO the registry pins, as every concrete descendant of
+# parent_class, so a class NAMO adds or rewords reaches the prompt unaided.
+# Class names written in backticks below must be NAMO classes; the tests check.
+
+# Report file stem: research/<stem>-deep-research-<provider>.md
+stem: in-silico-model-kinds-survey
+
+parent_class: InSilicoModel
+
+scope: >-
+  In silico models used as new approach methodologies: computational models used
+  in biomedical research, drug development and chemical safety assessment, in
+  place of or alongside animal studies. Definitions from those communities come
+  first. Where a kind came from another field (engineering for digital twins and
+  finite element models, ecology for agent-based models), give the founding
+  paper from that field, but the defining source should be one that uses the
+  term in biomedicine or toxicology. A model is a kind of representation, not a
+  piece of software: a simulator, library or platform (COPASI, PhysiCell, a PBK
+  software suite) implements models and is not itself a kind. Name such tools
+  only where they help show what a kind is.
+
+kind_notes: |-
+  - `PBPKModel`: regulatory documents often say physiologically based kinetic
+    (PBK) or physiologically based toxicokinetic (PBTK) model. Treat these as
+    names for the same kind unless a source distinguishes them, and say so if
+    one does.
+  - `KineticModel`: the same models are also called ODE models, dynamical
+    models, mechanistic models or reaction network models. Say which of these
+    names means the same thing as "kinetic model" and which is broader. Earlier
+    reading found that the SBML Level 3 paper (doi:10.15252/msb.20199110) never
+    defines a kinetic model, so it is not a defining source for this kind.
+  - `LogicalModel`: earlier reading found that the SBML-qual paper
+    (doi:10.1186/1752-0509-7-135) describes logical models. Say whether its
+    wording is an explicit definition, and whether a more recent review defines
+    them better.
+  - `AgentBasedModel`: earlier reading found that the ODD protocol update
+    (doi:10.18564/jasss.4259) uses "ABMs" without defining them, so it is not a
+    defining source unless you find a definition there that was missed.
+    Agent-based models are also called individual-based models; say whether the
+    two names mean the same thing.
+  - `BiomechanicalModel`: earlier reading found that Erdemir et al. 2012
+    (doi:10.1016/j.jbiomech.2011.11.038) define what they mean by a finite
+    element model. NAMO's class name is broader than finite element models; say
+    whether "biomechanical model" is used for models solved by other methods
+    (rigid-body musculoskeletal models, for example), and whether those belong
+    in this class.
+  - `MetabolicModel`: NAMO's description is unfinished, and its one example,
+    the Virtual Physiological Human, is an initiative rather than a model. The
+    sources should settle what the kind covers: genome-scale constraint-based
+    models, kinetic models of metabolism, whole-body metabolic models, or all
+    of these.
+  - `DigitalTwin`: the term came from engineering, and its use in medicine is
+    recent and contested. Find the definitions used in medicine and
+    toxicology, and say what each requires of a model before it counts as a
+    digital twin.
+  - `MLModel`: NAMO's class covers machine learning and other AI models. Say
+    whether the literature treats these as one kind or several.
+  - `QSARModel`: the regulatory community (OECD, ECHA, EFSA) and the
+    cheminformatics community both define QSAR models; give both if they
+    differ. Say whether (Q)SAR, QSPR and SAR models are one kind or several.
+  - `MolecularModel`: NAMO's class groups homology modelling, molecular docking
+    and molecular dynamics as structure-based models of a biomolecule. Say
+    whether the literature has one term for this group, and if so what it is.
+
+boundaries: |-
+  - `KineticModel` and `PBPKModel`: is a PBPK model a kind of kinetic model,
+    or a kind in its own right? Quote how pharmacology, toxicology and
+    systems-biology sources place it.
+  - `KineticModel` and `MetabolicModel`: a kinetic model of a metabolic pathway
+    could be either. Is the line drawn by what is modelled (metabolism) or by
+    how (rate equations versus constraints)?
+  - `KineticModel` and `LogicalModel`: continuous versus discrete states, and
+    the hybrid models that combine them.
+  - `KineticModel` and `AgentBasedModel`: population-level equations versus
+    individual agents, and the multiscale models that combine them.
+  - `QSARModel` and `MLModel`: many QSAR models are built with machine
+    learning. Is a QSAR model defined by what it predicts from (chemical
+    structure), so that machine learning is one way to build one, or are they
+    two kinds?
+  - `QSARModel` and `MolecularModel`: descriptor-based versus structure-based,
+    including 3D-QSAR, which uses three-dimensional structures.
+  - `MLModel` and the mechanistic kinds: data-driven versus mechanistic, and
+    the hybrid or physics-informed models that are both.
+  - `DigitalTwin` and the mechanistic kinds: when does a personalised
+    mechanistic model (a patient-specific PBPK or cardiac model, for example)
+    become a digital twin?
+
+adjacent_kinds: |-
+  - Quantitative systems pharmacology (QSP) and quantitative systems
+    toxicology (QST) models.
+  - Pharmacokinetic–pharmacodynamic (PK/PD) and toxicokinetic–toxicodynamic
+    (TK–TD) models, and classical compartmental pharmacokinetic models.
+  - In vitro to in vivo extrapolation (IVIVE), which may be a method that uses
+    PBPK models rather than a kind of model.
+  - Quantitative adverse outcome pathway (qAOP) models, which build a model of
+    an adverse outcome pathway from data produced by other models.
+  - Rule-based models of biochemical networks (BioNetGen, Kappa), which are not
+    the same thing as rule-based expert systems.
+  - Rule-based expert systems and structural alerts used in toxicology, and the
+    Cramer classification scheme.
+  - Read-across.
+  - Defined approaches and integrated approaches to testing and assessment
+    (IATA), which may be workflows that combine models rather than models.
+  - Genome-scale or constraint-based metabolic models, if they turn out not to
+    be what `MetabolicModel` means.
+  - Multiscale and hybrid models.
+  - Computational fluid dynamics models of physiology, such as blood flow or
+    airway deposition.
+  - Dose–response models, including benchmark dose models.
+  - Bayesian network and other probabilistic network models used for causal or
+    weight-of-evidence reasoning.
+  - Foundation models and large language models trained on biological or
+    chemical data, if the literature treats them as a kind distinct from other
+    machine learning models.
+
+questions: |-
+  1. Is a PBPK model a kind of kinetic model? Give the strongest evidence on
+     each side, with quotes, and say which reading current regulatory guidance
+     on PBK models takes.
+  2. Are defined approaches, IATA, rule-based expert systems and the Cramer
+     classification scheme kinds of in silico model, or something else (a
+     workflow, a decision rule, a classification)? Quote how OECD guidance
+     describes each.
+  3. Is a quantitative AOP model a kind of model in its own right, or a use of
+     an existing kind (kinetic, Bayesian network, or regression)? Quote how the
+     papers that build qAOPs describe what they built.
+  4. The kinds above are not all defined along one axis. Some are defined by
+     what is modelled (metabolism, mechanics, a molecule), some by the
+     formalism (rate equations, logical rules, agents), some by how the model
+     is built (learned from data) and some by how it is used (a digital twin).
+     For each kind, say which axis its defining sources use, and say whether
+     the literature offers a classification of in silico models along one
+     axis that NAMO could follow. Quote it if so.
+  5. Which kinds have no open-access source that defines them explicitly?
