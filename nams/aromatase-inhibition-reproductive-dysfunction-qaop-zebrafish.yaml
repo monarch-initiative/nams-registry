@@ -1,0 +1,205 @@
+# A NAM from Yao et al. 2025 (PMID:40359424): the zebrafish quantitative AOP
+# model the paper developed for AOPWiki AOP 25, aromatase inhibition leading to
+# reproductive dysfunction.
+#
+# Sources: the abstract and the paper's Supporting Information, which carries
+# the fitted response-response equations (Table S6), the aromatase inhibition
+# EC50s (Table S7), the cross-species errors (Tables S8 and S9) and the
+# normalisation base values (Table S10). The article itself is
+# subscription-only and was not read, so whatever only it states -- the
+# software used, how the sexes were handled in the fitting, the points of
+# departure, the unnamed in vitro component -- is still missing.
+#
+# `model.type` is still absent, but the reason has narrowed. A qAOP is an in
+# silico model that is explicit about the other models it pulls data from, and
+# the classes for it are now written: monarch-initiative/namo#100 adds
+# QuantitativeAOPModel and QuantitativeKERModel, with this paper as one of its
+# worked examples. The type can be set here once that merges and
+# pyproject.toml pins a NAMO that includes it.
+#
+# The in vivo exposure that produced the data this model is fitted to is its
+# own record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
+# cross-species arm is
+# aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow.
+model:
+  id: aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish
+  name: >-
+    Zebrafish quantitative AOP for aromatase inhibition leading to reproductive
+    dysfunction (AOP 25)
+  description: >-
+    A quantitative adverse outcome pathway (qAOP) in zebrafish for the
+    OECD-endorsed AOP linking aromatase inhibition to reproductive dysfunction,
+    AOPWiki AOP no. 25. A qAOP puts dose- and time-resolved quantitative
+    relationships on the links of an AOP, which lets points of departure be
+    estimated at each toxicological event along the cascade and the final
+    adverse outcome be predicted from early key events rather than measured.
+    Those relationships are quantified from data measured at several endpoints
+    in real test systems, one per key event, which makes a qAOP an in silico
+    model that is explicit about the other models it pulls its data from. Here it
+    was quantified from newly generated zebrafish laboratory data for the
+    prototypical aromatase inhibitor propiconazole and then challenged with a
+    second chemical as an independent test of its performance and applicability;
+    the events it spans are aromatase CYP19, vitellogenin, steroidogenesis and
+    reproduction. The paper reports that female and male zebrafish differ in how
+    the AOP is established after propiconazole exposure, so the quantification
+    may need sex-specific parameters, and the relationships fitted in the
+    Supporting Information are female endpoints. Table S6 gives seven fitted
+    response-response equations. Those that carry the pathway are a power
+    function from aromatase inhibition to plasma 17beta-estradiol, a Hill
+    function from plasma 17beta-estradiol to plasma vitellogenin, a linear
+    function from plasma vitellogenin to the proportion of mature oocytes and
+    a Hill function from mature oocytes to fertility; two further linear
+    equations relate mature oocytes to the gonadosomatic index and to K, and
+    the table does not identify the input variable of the seventh. Values are
+    normalised against the base values in Table S10, which for zebrafish are
+    plasma 17beta-estradiol 419.51 pmol/L, plasma vitellogenin 1177.38 ug/L
+    and fecundity 55.73 eggs per female per day. Aromatase inhibition EC50s
+    in zebrafish are 301.84 ug/L for propiconazole and 661.22 ug/L for
+    tebuconazole (Table S7). The software used for the fitting, and the
+    points of departure the model estimates, are stated only in the article,
+    which was not read.
+  description_scope: METHOD
+  references:
+  - id: pmid:40359424
+    title: >-
+      Development and Cross-Validation of a Zebrafish Quantitative Adverse
+      Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive
+      Dysfunction
+    authors:
+    - W Yao
+    - X Liu
+    - H Liu
+    - Y Song
+    journal: Environmental Science & Technology
+    year: 2025
+    url: https://doi.org/10.1021/acs.est.4c12090
+synonyms:
+- zebrafish qAOP for AOP 25
+- zebrafish quantitative adverse outcome pathway model of aromatase inhibition
+species:
+- id: NCBITaxon:7955
+  name: Danio rerio
+applications:
+- description: >-
+    Estimating points of departure along the aromatase-inhibition cascade and
+    predicting the reproductive adverse outcome from early key events, so that a
+    molecular or biochemical measurement can support prioritisation,
+    classification and hazard assessment in place of a reproduction study.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      Quantitative AOPs (qAOPs) further allow estimation of points of departure
+      (PODs) along a cascade of toxicological events and prediction of final
+      adverse outcome(s) based on early key events.
+    reference: pmid:40359424
+    note: >-
+      The authors' statement of what a qAOP is for in general, which this model
+      is an instance of; the abstract gives no points of departure of its own.
+- description: >-
+    Putting a quantitative zebrafish model on an AOP that already carries OECD
+    endorsement, AOPWiki AOP no. 25.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      The present study developed a zebrafish-based qAOP model for an
+      OECD-endorsed AOP linking aromatase inhibition to reproductive
+      dysfunction (AOPWiki, AOP no. 25).
+    reference: pmid:40359424
+- description: >-
+    Testing a fitted qAOP against a chemical it was not built on: the model was
+    challenged with tebuconazole after being built on propiconazole data, as an
+    evaluation of its performance and applicability.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      further challenged by another chemical tebuconazole (TEB) to evaluate the
+      model's performance and applicability
+    reference: pmid:40359424
+limitations:
+- description: >-
+    The model's applicability domain is narrow in what this study establishes.
+    It was quantified from data generated with propiconazole, which the authors
+    call a prototypical aromatase inhibitor -- so the stressor it was built on
+    engages the pathway's molecular initiating event squarely, which is what
+    makes the model's concordance with AOP 25 assessable at all -- and was then
+    tested against one further chemical. Its performance is therefore
+    demonstrated over two exposures and no more, and how far it generalises is
+    not bounded by this study. The abstract does not characterise the second
+    chemical's mechanism, so whether that test exercised the same initiating
+    event or a different route into the pathway is not recorded here.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    It may not be sex-neutral. The paper reports that female and male zebrafish
+    differ in how the AOP is established after propiconazole exposure, so the
+    quantification may need sex-specific parameters. Whether it has them, and
+    whether a prediction holds across sexes, is not stated in the abstract.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      We found that female and male zebrafish have different effects to
+      establish AOP after exposure to PRO
+    reference: pmid:40359424
+- description: >-
+    The model rests on an in vivo 21-day zebrafish exposure for its data
+    (zebrafish-aromatase-inhibitor-21-day-reproduction-assay). It reduces animal
+    use only in assessments that use the model afterwards, and re-parameterising
+    it for a new chemical class would mean generating such data again.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The article was not read, only its abstract and Supporting Information.
+    The fitted equations, the EC50s and the normalisation base values are
+    therefore recorded, while the software used to fit them, the criteria by
+    which the tebuconazole challenge was judged to pass, the points of
+    departure the model estimates and how the two sexes were handled in the
+    fitting are not. The abstract says the qAOP was "further linked with in
+    vitro" without naming the in vitro system, and the Supporting Information
+    does not name it either, so that link is still unrecorded. Seek the
+    article and revisit.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The registry still cannot hold this NAM for what it is, though the schema
+    work is now done rather than open. A qAOP is an in silico model explicit
+    about the other models it pulls data from, assembled from quantitative key
+    event relationships, and monarch-initiative/namo#100 adds
+    QuantitativeAOPModel and QuantitativeKERModel for exactly that, with this
+    paper as one of its worked examples. Until that merges and pyproject.toml
+    pins a NAMO containing it, this record carries no `model.type`, the key
+    events it spans cannot be named as such, the fitted relationship on each
+    link has no field of its own, and queries that filter NAM records by type
+    will not return it. The schema question is monarch-initiative/namo#82.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+compared_with:
+- nam: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
+  reference: pmid:40359424
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1021/acs.est.4c12090
+    text: SUPPORTING_INFORMATION
+creation_date: '2026-12-01'
+last_modified_date: '2026-12-11'

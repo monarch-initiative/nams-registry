@@ -1,0 +1,182 @@
+# A NAM from Yao et al. 2025 (PMID:40359424), the in vivo zebrafish exposure
+# that generated the laboratory data behind this paper's quantitative AOP. The
+# article is subscription-only (ACS) and was not read; `just fetch-reference`
+# cached the abstract alone. The paper's Supporting Information was read, and
+# supplies the tebuconazole exposure design, the analytical and ELISA methods
+# and the endpoints below. The propiconazole exposure design sits in the
+# article's Section 2.2, which the Supporting Information refers to without
+# repeating, so its concentrations and sample sizes are still not captured.
+#
+# NAM-adjacent: an animal model, which this registry collects alongside
+# non-animal methods. The assays named in the abstract -- aromatase CYP19,
+# vitellogenin, steroidogenesis and reproductive output -- are readouts on this
+# one system, not records of their own.
+#
+# Two further records come from the same paper: the qAOP model built on these
+# data (aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish) and its
+# cross-species extension
+# (aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow).
+model:
+  id: zebrafish-aromatase-inhibitor-21-day-reproduction-assay
+  type: AnimalModel
+  name: Zebrafish 21-day aromatase-inhibitor reproduction assay
+  description: >-
+    A 21-day in vivo exposure of female and male zebrafish to an aromatase
+    inhibitor, read out along the cascade of AOP 25 (aromatase inhibition
+    leading to reproductive dysfunction): aromatase CYP19, vitellogenin,
+    steroidogenesis and the fish's reproduction. Exposures were run at
+    environmentally relevant concentrations of the prototypical aromatase
+    inhibitor propiconazole (PRO) and of a second chemical, tebuconazole (TEB).
+    The data this system generates are what the paper's quantitative AOP model
+    is fitted to and then challenged with: PRO supplied the model-building data
+    set and TEB the independent chemical used to test the model's performance
+    and applicability. The abstract reports that the two sexes differ in how
+    they establish the AOP, so sex is a variable of the system rather than a
+    separate model. The Supporting Information gives the tebuconazole arm in
+    full: a 21-day exposure at 50, 100, 200, 500 and 1,000 ug/L, following the
+    same procedure as the propiconazole experiment, with aromatase CYP19, sex
+    steroid hormones and vitellogenin measured in the plasma of female
+    zebrafish at the end of exposure and cumulative spawning counted over five
+    days, three pairs of fish per replicate and three replicates. Plasma
+    aromatase CYP19, 17beta-estradiol, testosterone, 11-ketotestosterone and
+    vitellogenin were determined by ELISA; exposure solutions were verified by
+    UPLC-QTOF for propiconazole and by HPLC with high-resolution mass
+    spectrometry for tebuconazole. Beyond the four cascade readouts the study
+    also measured HPG-axis gene expression, ovarian development, the
+    gonadosomatic index, growth and development parameters, and the mortality
+    and hatching rate of F1 embryos reared in clean water. The propiconazole
+    exposure design, the water chemistry and the fish's age are in the article,
+    which was not read.
+  species:
+    id: NCBITaxon:7955
+    name: Danio rerio
+  description_scope: USE
+  references:
+  - id: pmid:40359424
+    title: >-
+      Development and Cross-Validation of a Zebrafish Quantitative Adverse
+      Outcome Pathway Model on Aromatase Inhibition Leading to Reproductive
+      Dysfunction
+    authors:
+    - W Yao
+    - X Liu
+    - H Liu
+    - Y Song
+    journal: Environmental Science & Technology
+    year: 2025
+    url: https://doi.org/10.1021/acs.est.4c12090
+synonyms:
+- zebrafish 21-day propiconazole reproduction exposure
+- zebrafish aromatase inhibition reproductive dysfunction exposure study
+applications:
+- description: >-
+    Measuring, in one animal, several key events of AOP 25 at once -- aromatase
+    CYP19, vitellogenin, steroidogenesis -- together with the adverse outcome
+    those key events are supposed to lead to, reproductive output. Over 21 days
+    at environmentally relevant concentrations of propiconazole and
+    tebuconazole, all three key-event readouts were significantly affected and
+    reproduction significantly decreased.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      During the environmentally relevant concentrations of PRO and TEB for 21
+      days, aromatase CYP19, vitellogenin, and steroidogenesis were affected
+      significantly, and the reproduction of zebrafish significantly decreased.
+    reference: pmid:40359424
+- description: >-
+    Generating the dose- and time-resolved data a quantitative AOP needs, so
+    that points of departure can be estimated along the cascade and the adverse
+    outcome predicted from early key events rather than measured directly.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      The model was built based on newly generated laboratory data from a
+      prototypical aromatase inhibitor propiconazole (PRO) and further
+      challenged by another chemical tebuconazole (TEB) to evaluate the model's
+      performance and applicability.
+    reference: pmid:40359424
+    note: >-
+      The quote establishes that this system generated the data the qAOP was
+      built on and challenged with. The dose- and time-resolved framing comes
+      from the general definition of a qAOP, not from this abstract, which
+      reports neither a dose series nor a time series of its own.
+- description: >-
+    Testing whether the response to an aromatase inhibitor differs between the
+    sexes: the paper reports that female and male zebrafish differ in how the
+    AOP is established after propiconazole exposure.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      We found that female and male zebrafish have different effects to
+      establish AOP after exposure to PRO
+    reference: pmid:40359424
+limitations:
+- description: >-
+    It is an in vivo animal test, not a replacement for one: whole zebrafish
+    are exposed for 21 days and reproduction is the terminal readout. The
+    abstract does not state the fish's age or life stage, nor whether both
+    sexes were exposed in this experiment; it reports only that the sexes
+    differ in how the AOP is established. Its value as a NAM is in what it
+    feeds -- the quantitative AOP that is meant to let early key events stand
+    in for the reproductive outcome in later assessments -- not in reduced
+    animal use within the study itself.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+- description: >-
+    The system was exercised with two chemicals only. Propiconazole, which the
+    authors call a prototypical aromatase inhibitor, built the data set, and a
+    second chemical challenged it. The abstract does not characterise that
+    second chemical's mechanism, so this study does not establish over how wide
+    a range of stressors the system behaves as AOP 25 describes.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      a prototypical aromatase inhibitor propiconazole (PRO) and further
+      challenged by another chemical tebuconazole (TEB)
+    reference: pmid:40359424
+- description: >-
+    The article was not read, only its abstract and Supporting Information.
+    The tebuconazole exposure concentrations, the measurement methods and the
+    endpoints counted are therefore recorded, while the propiconazole exposure
+    concentrations, the water chemistry and the fish's age are not: the
+    Supporting Information refers to the article's Section 2.2 for the
+    exposure design rather than repeating it. The abstract also states the
+    study "further linked with in vitro" without naming the in vitro system,
+    and the Supporting Information does not name it either, so whatever in
+    vitro method accompanied this exposure still has no record. Seek the
+    article and revisit.
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  supporting_references:
+  - pmid:40359424
+  quotes:
+  - snippet: >-
+      assembled quantitative AOP in zebrafish and further linked with in vitro
+    reference: pmid:40359424
+    note: >-
+      Quoted to show how little the abstract says about the in vitro component:
+      this clause is the whole of it.
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1021/acs.est.4c12090
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1021/acs.est.4c12090
+    text: SUPPORTING_INFORMATION
+creation_date: '2026-12-01'
+last_modified_date: '2026-12-11'
