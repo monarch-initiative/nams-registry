@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://monarch-initiative.github.io/nams-registry/importing-models-from-dismech/" rel="canonical"/>
+<link href="../nam-records/" rel="prev"/>
+<link href="../reports/complement-arie-landscape-publication-years-2026-11-13/" rel="next"/>
+<link href="../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>Importing models from DisMech - nams-registry</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<script src="../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
+<script src="../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../css/ansi-colours.css" rel="stylesheet"/>
+<link href="../css/jupyter-cells.css" rel="stylesheet"/>
+<link href="../css/pandas-dataframe.css" rel="stylesheet"/>
+<link href="../assets/pymdownx-extras/extra-c6ab11540a.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#importing-models-from-dismech">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="header.title" class="md-header__inner md-grid">
+<a aria-label="nams-registry" class="md-header__button md-logo" href="https://monarch-initiative.github.io/nams-registry/" title="nams-registry">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            nams-registry
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Importing models from DisMech
+            
+          </span>
+</div>
+</div>
+</div>
+<div class="md-header__options">
+<div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+<a class="light-mode" href="javascript:toggleScheme();" title="Light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</a>
+<a class="dark-mode" href="javascript:toggleScheme();" title="Dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</a>
+<a class="system-mode" href="javascript:toggleScheme();" title="System preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"></path></svg>
+</a>
+<a class="unknown-mode" href="javascript:toggleScheme();" title="Unknown scheme">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"></path></svg>
+</a>
+</div>
+</div>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/monarch-initiative/nams-registry" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="nams-registry" class="md-nav__button md-logo" data-md-component="logo" href=".." title="nams-registry">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"></path></svg>
+</a>
+    nams-registry
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/monarch-initiative/nams-registry" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../resources/">
+<span class="md-ellipsis">
+    
+  
+    Browse records
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Schemas
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elements/">
+<span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nam-records/">
+<span class="md-ellipsis">
+    
+  
+    NAM records and NAMO
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Collecting NAMs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Collecting NAMs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Importing models from DisMech
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Importing models from DisMech
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#where-models-come-from">
+<span class="md-ellipsis">
+      
+        Where models come from
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-three-passes">
+<span class="md-ellipsis">
+      
+        The three passes
+      
+    </span>
+</a>
+<nav aria-label="The three passes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-1-harvest">
+<span class="md-ellipsis">
+      
+        Pass 1 — harvest
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-2-group-instances-into-candidates">
+<span class="md-ellipsis">
+      
+        Pass 2 — group instances into candidates
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-only-the-whole-name">
+<span class="md-ellipsis">
+      
+        Why only the whole name
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-3-compare-each-candidate-with-the-registry">
+<span class="md-ellipsis">
+      
+        Pass 3 — compare each candidate with the registry
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-questions-the-inventory-raises">
+<span class="md-ellipsis">
+      
+        The questions the inventory raises
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#running-it">
+<span class="md-ellipsis">
+      
+        Running it
+      
+    </span>
+</a>
+<nav aria-label="Running it" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-dismech-is-read">
+<span class="md-ellipsis">
+      
+        Which DisMech is read
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#then-what">
+<span class="md-ellipsis">
+      
+        Then what
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Reports
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reports/complement-arie-landscape-publication-years-2026-11-13/">
+<span class="md-ellipsis">
+    
+  
+    Complement-ARIE Landscape Analysis publication years
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../about/">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#where-models-come-from">
+<span class="md-ellipsis">
+      
+        Where models come from
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-three-passes">
+<span class="md-ellipsis">
+      
+        The three passes
+      
+    </span>
+</a>
+<nav aria-label="The three passes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-1-harvest">
+<span class="md-ellipsis">
+      
+        Pass 1 — harvest
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-2-group-instances-into-candidates">
+<span class="md-ellipsis">
+      
+        Pass 2 — group instances into candidates
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#why-only-the-whole-name">
+<span class="md-ellipsis">
+      
+        Why only the whole name
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pass-3-compare-each-candidate-with-the-registry">
+<span class="md-ellipsis">
+      
+        Pass 3 — compare each candidate with the registry
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-questions-the-inventory-raises">
+<span class="md-ellipsis">
+      
+        The questions the inventory raises
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#running-it">
+<span class="md-ellipsis">
+      
+        Running it
+      
+    </span>
+</a>
+<nav aria-label="Running it" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#which-dismech-is-read">
+<span class="md-ellipsis">
+      
+        Which DisMech is read
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#then-what">
+<span class="md-ellipsis">
+      
+        Then what
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="importing-models-from-dismech">Importing models from DisMech</h1>
+<p><a href="https://monarch-initiative.github.io/dismech/">DisMech</a> curates disease
+mechanisms, and along the way it curates the models a paper used to establish
+something about one. That makes it the largest single supply of candidate NAM
+records available to this registry, and a secondary source: a model is in
+DisMech because a disease needed it, not because anyone set out to inventory
+methods.</p>
+<p><code>just dismech-model-inventory &lt;entry&gt;</code> reads what is there and reports it as
+candidate NAMs. It is <strong>read-only</strong>: it writes nothing to <code>nams/</code>, and the
+decisions it surfaces belong to a curator. This page is the logic it follows,
+so that a candidate list can be read knowing what was decided mechanically and
+what was deliberately left open.</p>
+<p>The mapping itself — which DisMech type becomes which NAMO class, which field
+feeds which — is <code>conf/dismech_model_crosswalk.yaml</code>, and changing it is a
+change to that file rather than to a script.</p>
+<p>Every count on this page was measured at DisMech <code>f153783</code>, the commit
+<code>pyproject.toml</code> pins, on 2 December 2026. They will drift as DisMech is
+curated: re-run the inventory rather than trusting them.</p>
+<h2 id="where-models-come-from">Where models come from</h2>
+<p>Models are <strong>not</strong> read from the pathograph. They are read from three
+top-level list slots on a DisMech entry:</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>experimental_models</code></td>
+<td>non-animal experimental systems: in vitro, ex vivo, cell-free</td>
+</tr>
+<tr>
+<td><code>computational_models</code></td>
+<td>in silico models and defined approaches</td>
+</tr>
+<tr>
+<td><code>animal_models</code></td>
+<td>whole-animal models, both regulatory test methods and disease-mechanism models</td>
+</tr>
+</tbody>
+</table>
+<p>The pathograph is a separate structure. The link between the two runs the
+other way: a DisMech model may carry <code>modeled_mechanisms</code>, a
+<code>ModelMechanismLink</code> pointing at the mechanism nodes it is held to model, with
+fidelity, model scale and typed divergences. This registry has no slot for any
+of that yet (<a href="https://github.com/monarch-initiative/nams-registry/issues/110">#110</a>),
+so a candidate carrying one is flagged rather than quietly flattened.</p>
+<p>Both disease entries and mechanism modules are read:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Files</th>
+<th>Model instances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kb/disorders</code></td>
+<td>4,253</td>
+<td>5,299 — 3,652 animal, 1,521 experimental, 126 computational</td>
+</tr>
+<tr>
+<td><code>kb/modules</code></td>
+<td>244</td>
+<td>89 — 29 experimental, 36 computational, 24 animal</td>
+</tr>
+</tbody>
+</table>
+<p>Modules are 1.7% of the supply but a fifth of the computational models, so they
+are worth reading even though the disease entries dominate.</p>
+<h2 id="the-three-passes">The three passes</h2>
+<p>Collection is not disease-at-a-time. Nothing is compared while DisMech is being
+read; the comparisons happen afterwards, over everything at once.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Pass 1: harvest&lt;br/&gt;one file at a time] --&gt; B[5,388 model instances&lt;br/&gt;flat list, nothing grouped]
+    B --&gt; C[Pass 2: group&lt;br/&gt;all instances at once]
+    C --&gt; D[5,320 candidate NAMs]
+    D --&gt; E[Pass 3: compare&lt;br/&gt;one candidate at a time]
+    E --&gt; F[44 matched a record&lt;br/&gt;5,276 not in the registry]</code></pre>
+<h3 id="pass-1-harvest">Pass 1 — harvest</h3>
+<p>For each file in <code>kb/disorders/</code> and <code>kb/modules/</code>, for each of the three slots
+the crosswalk marks <code>in_scope</code>, for each model in that slot: record the entry,
+the slot, the position, the name, the DisMech type, the publication, whether it
+carries evidence, whether it carries a <code>ModelMechanismLink</code>, and the
+description.</p>
+<p>A field present on a model and absent from the crosswalk's <code>fields</code> is reported
+as unmapped rather than dropped silently, so a new DisMech slot surfaces as a
+question instead of disappearing.</p>
+<h3 id="pass-2-group-instances-into-candidates">Pass 2 — group instances into candidates</h3>
+<p>DisMech curates a model once per disease that uses it, so the same model appears
+in several entries. An instance is therefore not yet a NAM, and grouping comes
+before anything else.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[a model instance] --&gt; B{does DisMech&lt;br/&gt;give it a name?}
+    B -- no --&gt; C["its own candidate, keyed&lt;br/&gt;entry:slot:index"]
+    B -- yes --&gt; D["its key is the whole name,&lt;br/&gt;normalised"]
+    D --&gt; E{does that key reach&lt;br/&gt;an existing candidate?}
+    E -- "one" --&gt; F[join it]
+    E -- "two" --&gt; G[join the first&lt;br/&gt;and merge the second into it]
+    E -- none --&gt; H[start a new candidate]</code></pre>
+<p>Grouping is decided on <strong>the whole name alone</strong>. The DisMech type, the slot,
+the publication and the description play no part in it; where they disagree
+inside a candidate, that becomes a question.</p>
+<p>Where an instance's key reaches two candidates they are merged, so grouping
+does not depend on the order instances arrive in.</p>
+<h3 id="why-only-the-whole-name">Why only the whole name</h3>
+<p>Two weaker keys are derived from a name and used for matching and for
+questions, but never for grouping: the name with its parentheses stripped, and
+each parenthesised fragment that could be a name.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Human Cell Line Activation Test (h-CLAT)"] --&gt; B["the whole name&lt;br/&gt;groups, and matches firmly"]
+    A --&gt; C["variants&lt;br/&gt;never group"]
+    B --&gt; D["humancelllineactivationtesthclat"]
+    C --&gt; E["brackets stripped:&lt;br/&gt;humancelllineactivationtest"]
+    C --&gt; F{"a fragment that is&lt;br/&gt;certainly not a name?&lt;br/&gt;species, guideline,&lt;br/&gt;bare number"}
+    F -- yes --&gt; G[discarded]
+    F -- no --&gt; H["hclat"]
+    E --&gt; I["matches the registry as a check,&lt;br/&gt;and raises a question where shared"]
+    H --&gt; I</code></pre>
+<p>Both variants merged real models when they were grouping keys, in mirror-image
+ways.</p>
+<p><strong>A shared fragment merged models that share a qualifier.</strong>
+<code>(Nothobranchius furzeri)</code> alone made <strong>nine distinct killifish models</strong> into
+one candidate — an aging epigenome, a kidney marrow, a stab-wound injury, an
+APRT heterozygote — and <code>(CRISPR/Cas9)</code> merged five more. Across DisMech no
+fragment key equals any instance's whole name, so grouping on fragments never
+once joined two namings of one model.</p>
+<p><strong>Stripping the brackets merged models the bracket was the only thing between.</strong>
+"Cbg knockout mouse (Petersen 2006)" with "(Richard 2010)"; "Cdh11 null mouse
+(calvaria)" with "(cardiac valves)"; two Alpk3 knockout lines distinguished by
+strain and laboratory. That key alone joined <strong>45 of the 87 multi-instance
+candidates it produced, every one of them wrongly.</strong></p>
+<p>Nor can the text be judged. "IL-8 Luc assay" is a genuine second name, three
+words with a capital and a digit; so is "2D monolayer culture", which is a
+qualifier. Requiring a single capitalised word lost the real IL-8 Luc match and
+still admitted <code>(iPSC-derived)</code>. So the filter removes only what is certainly
+not a name, and the guarantee is structural: a variant cannot merge two models,
+and a match made through one is a check.</p>
+<p>What grouping has left is exact names, which is what DisMech produces when it
+curates the same model for a second disease — 47 candidates hold more than one
+instance on that basis. Where one candidate's variant is another's variant or
+whole name, both are asked about it: 141 candidates. A bare name against its
+own bracketed form — "Patient skin fibroblasts" against "Patient skin
+fibroblasts (GEMIN5 compound heterozygous with p.Arg1016Cys)" — is the pair
+most likely to be one model named twice, and 15 of the 141 are that shape.</p>
+<p>Normalising a name drops case, punctuation, accents and trademark marks, and
+spells out Greek letters, so <code>α-Sens®</code> and <code>alpha-sens</code> are one key. Keys are
+compared only for equality, never as substrings: searching for "SARA" inside
+other names finds a tumour organoid, and "lymph node" finds a hyaluronan
+organoid, so substring matching invents duplicates.</p>
+<p><strong>A nameless model stands alone.</strong> With no name there is nothing to group or
+match on, so each is its own candidate and carries a question asking for a name
+from its description. There are 420 of them.</p>
+<h3 id="pass-3-compare-each-candidate-with-the-registry">Pass 3 — compare each candidate with the registry</h3>
+<p>The records in <code>nams/</code> are indexed once, and split the same way as the DisMech
+side and for the same reason: each record's id, whole name and synonyms give
+<em>whole-name</em> keys, while their names with the parentheses stripped and the
+fragments inside those parentheses give <em>variant</em> keys. Each name's
+distinguishing words give a token set, and every reference CURIE maps to the
+records citing it, which catches a NAM the registry holds under a quite
+different name.</p>
+<p>The split has to hold on this side too. One record is named "U937 cell line
+activation (U-SENS) Test" where DisMech writes "U-SENS"; another is "Primary
+keratinocytes" where DisMech writes "Primary keratinocytes (mouse)". Both are
+worth reporting, and neither is what a whole name matching a whole name would
+be.</p>
+<p>Each candidate is then tested in order of firmness, stopping at the first hit:</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Test</th>
+<th>Reported as</th>
+<th>Firm?</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>whole name ↔ a registry record's whole name</td>
+<td><code>name</code></td>
+<td>yes</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>whole name ↔ a record's variant</td>
+<td><code>matches name variant</code></td>
+<td>no</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>a variant ↔ a record's whole name</td>
+<td><code>matches name variant</code></td>
+<td>no</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a variant ↔ a record's variant</td>
+<td><code>matches name variant</code></td>
+<td>no</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>the token sets are equal</td>
+<td><code>name</code></td>
+<td>yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>one token set contains the other</td>
+<td><code>partial name match</code></td>
+<td>no</td>
+<td>32</td>
+</tr>
+<tr>
+<td>7</td>
+<td>a cited publication matches a record's reference</td>
+<td><code>same publication only</code></td>
+<td>no</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>nothing matched</td>
+<td>—</td>
+<td>—</td>
+<td>5,276</td>
+</tr>
+</tbody>
+</table>
+<p>Rows 2 to 4 are reported alike, as <code>matches name variant</code>: which side the
+variant is on is not something a curator needs to read off the report. A firm
+match is shown as the record alone; any note beside a record means the match
+is for a curator to confirm.</p>
+<p>Only a whole name on both sides, or equal distinguishing words, is treated as
+settled — <strong>2 of 5,320 candidates</strong>, and at <code>f153783</code> both of those are row 5
+rather than row 1: no DisMech name matches a registry name outright.
+Everything else is reported for a curator
+to confirm, because the two ways of being wrong do not cost the same: a missed
+match duplicates a record, which a reviewer sees, while a wrong match hides a
+NAM that should have been imported, which nobody sees.</p>
+<p>Contact Dermatitis shows the spread: of its 7 matches, KeratinoSens and LuSens
+are firm, GARDskin and IL-8 Luc meet records named more fully than DisMech
+names them, h-CLAT and U-SENS meet through parentheses on both sides, and the
+decision-tree defined approach is a containment of <code>derek-nexus.yaml</code>, which it
+uses rather than is.</p>
+<p>Word-level matching exists because whole-string keys miss real overlaps — the
+registry's "KeratinoSens test method" is DisMech's "KeratinoSens" — so a
+name's distinguishing words are compared with the kind-of-thing words (<code>test</code>,
+<code>method</code>, <code>assay</code>, <code>model</code>, <code>system</code>, <code>in vitro</code>) dropped. Dropping them is
+what carries both of the firm matches — DisMech's "KeratinoSens" against the
+record "KeratinoSens test method", and LuSens likewise — and it is also the
+row's one weakness: "X assay" and "X model" leave the same distinguishing
+words, so they would be reported as firm. Neither firm match at <code>f153783</code> is
+that shape, but a later one could be.</p>
+<h2 id="the-questions-the-inventory-raises">The questions the inventory raises</h2>
+<p>Each of these is attached to the candidate, in the <code>to_decide</code> column of the
+TSV and as a list in the markdown report. The inventory decides none of them,
+and it records no answers: a curator answers by what they write in the record.</p>
+<ul>
+<li><strong>Instances citing different papers</strong>: they may be different models sharing a
+  name, or one model with several papers. 62 candidates span more than one
+  DisMech entry and 20 of those cite more than one paper.</li>
+<li><strong>No publication on any instance.</strong></li>
+<li><strong>No name</strong>, so the candidate was not grouped with anything.</li>
+<li><strong>A name variant shared with another candidate</strong> — the same name without its
+  brackets, or the same bracketed fragment, held by the other candidate as a
+  variant or as its whole name — which may be one model named two ways or two
+  models a bracket apart. 141 candidates.</li>
+<li><strong>One name, instances in two slots</strong>: either DisMech types the same model two
+  ways or they are two models sharing a name. None at <code>f153783</code>; there were two
+  a day later.</li>
+<li><strong>A plural name</strong>, which may be a group of models rather than one NAM.</li>
+<li><strong>An <code>animal_models</code> instance</strong>, because the slot holds regulatory test
+  methods, which this registry collects as NAM-adjacent, alongside
+  disease-mechanism models, and the two cannot be told apart from the data.</li>
+<li><strong>The NAMO class</strong>, where the crosswalk cannot derive one. DisMech's
+  <code>namo_type</code>, where populated, states the class directly and wins. Otherwise
+  the type enums are mapped through the crosswalk, and a type with no rule —
+  or one NAMO has no class for, such as an ex vivo tissue — is never guessed:
+  the inventory reports no class, and a record drafted from it would carry no
+  <code>model.type</code>, which the schema permits.</li>
+<li><strong>Instances disagreeing on the DisMech type</strong>, or declaring more than one
+  <code>namo_type</code>.</li>
+</ul>
+<p>What a curator should know but has nothing to decide about goes in the <code>notes</code>
+column instead, and the markdown report counts it once rather than repeating it
+under each candidate. There is one such note so far: the candidate carries a
+<code>ModelMechanismLink</code>, which no registry slot holds
+(<a href="https://github.com/monarch-initiative/nams-registry/issues/110">#110</a>).</p>
+<p><code>animal_models</code> is deliberately exempt from the class questions. Its type field
+is <code>category</code>, which is free text rather than an enum: 3,331 of 3,652 animal
+instances leave it empty and the rest spell it as they please — <code>Knockout</code>,
+<code>KNOCKOUT</code>, <code>Genetic</code>, <code>Transgenic</code>. Looking it up would have asked a curator
+to write a crosswalk rule against each of some 3,600 candidates, for rules
+nobody intends to write. The class does not depend on the category, so the slot
+states it instead: <code>namo_type: AnimalModel</code> on the slot types all 3,648 animal
+candidates, reported as <code>crosswalk slot default</code>. A candidate whose instances
+also sit in another slot does not take it — that disagreement is a question.</p>
+<p>Two things a curator has to do that the inventory does not ask about, because
+they belong to drafting rather than to collection: re-verify every DisMech
+evidence snippet against <code>references_cache/</code> before it enters a record, which
+<code>just check-snippets --strict</code> then enforces, and decide the granularity of a
+candidate that looks like a protocol variant rather than its own system.</p>
+<h2 id="running-it">Running it</h2>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>Contact_Dermatitis<span class="w">          </span><span class="c1"># one entry</span>
+just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>Contact_Dermatitis<span class="w"> </span>Psoriasis
+just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--all<span class="w"> </span>--format<span class="w"> </span>tsv<span class="w"> </span>--out<span class="w"> </span>candidates.tsv
+</code></pre></div>
+<p>Without <code>--out</code> the report goes to standard output and is not saved. The
+markdown report carries the candidate table, the questions, the notes and any
+unmapped DisMech fields; the TSV carries one row per candidate with the slots
+it was grouped from, its DisMech type and NAMO class, any existing record and
+how it matched, then its entries, publications and whether its instances carry
+evidence, and last what there is to decide and the notes.</p>
+<h3 id="which-dismech-is-read">Which DisMech is read</h3>
+<p>Never a copy inside this registry. In order:</p>
+<ol>
+<li><code>DISMECH_DIR</code>, if set — a checkout, read in place, nothing cached.</li>
+<li><code>dismech</code> beside this repository — the same, and the usual case, needing
+   no configuration at all.</li>
+<li>GitHub, only when neither exists, at the commit <code>pyproject.toml</code> pins or at
+   <code>DISMECH_REF</code>.</li>
+</ol>
+<p>On the third path a named entry is fetched as the single file it is, a few
+hundred kilobytes. The repository tarball — some 300 MB — is downloaded for
+<code>--all</code>, and also when a named entry cannot be fetched directly: a name that is
+not a plain filename stem, or one GitHub answers with 404. A misspelled entry
+name on a machine with no checkout therefore costs a large download before the
+name is reported as missing. Either way the result is cached under
+<code>cache/dismech/&lt;commit&gt;/</code>, which is not committed.</p>
+<p>The inventory warns when the DisMech it reads is not the commit the crosswalk
+was checked against, because an entry curated since then may hold enum values
+the crosswalk has not seen. They show up as unmapped types rather than as wrong
+classes.</p>
+<h2 id="then-what">Then what</h2>
+<p>Import per entry, with a curator approving the candidate list before any record
+is written, never in bulk. The procedure and the first case are in
+<a href="https://github.com/monarch-initiative/nams-registry/issues/150">#150</a>; two
+earlier imports were done by hand, in
+<a href="https://github.com/monarch-initiative/nams-registry/issues/119">#119</a> and
+<a href="https://github.com/monarch-initiative/nams-registry/issues/122">#122</a>, and</p>
+<h1 id="119-is-worth-reading-for-what-close-attention-to-a-candidate-list-is-worth-it">119 is worth reading for what close attention to a candidate list is worth: it</h1>
+<p>reduced 18 DisMech listings to 8 models.</p>
+</article>
+</div>
+<script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<nav aria-label="footer.title" class="md-footer__inner md-grid">
+<a class="md-footer__link md-footer__link--prev" href="../nam-records/" rel="prev">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<div class="md-ellipsis">
+<span class="md-footer__direction">
+                Previous
+              </span>
+              NAM records and NAMO
+            </div>
+</div>
+</a>
+<a class="md-footer__link md-footer__link--next" href="../reports/complement-arie-landscape-publication-years-2026-11-13/" rel="next">
+<div class="md-footer__title">
+<div class="md-ellipsis">
+<span class="md-footer__direction">
+                Next
+              </span>
+              Complement-ARIE Landscape Analysis publication years
+            </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" rel="noopener" target="_blank">
+          Twemoji
+        </a>
+</div>
+<div class="md-social">
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<div class="md-progress" data-md-component="progress" role="progressbar"></div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "header.autohide", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../assets/pymdownx-extras/extra-loader-B5CKpNQx.js"></script>
+</body>
+</html>
