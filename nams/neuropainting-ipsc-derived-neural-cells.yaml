@@ -1,0 +1,247 @@
+# NeuroPainting: Cell Painting for human iPSC-derived neural cell types.
+#
+# A granularity call for a reviewer. The survey in
+# research/cell-painting-method-survey-deep-research-openscientist.md classed
+# NeuroPainting as its own system because the panel was optimised for neural
+# cells. The paper says otherwise about the stains: it uses "the six original
+# dyes of the Cell Painting assay". What it changes is the cell system
+# (iPSC-derived cells from many donors), the plating density and fixation time
+# for each cell type, and the analysis pipeline. On the staining-chemistry
+# rule this is Cell Painting relocated, not a new system. It has a record
+# because it is a named method on a cell system the base record does not
+# describe, and one whose NAMO type differs from the base record's.
+#
+# Written from the full text of Tegtmeyer et al. 2025 (open access, cached).
+# The differentiation protocols are cited to earlier papers and not itemised.
+model:
+  id: neuropainting-ipsc-derived-neural-cells
+  # Typed by the cell system: a monolayer of stem-cell-derived cells, not an
+  # immortalised line. NAMO does not yet separate a method from the system it
+  # measures (monarch-initiative/namo#77), and has no slot for the stains or
+  # features (monarch-initiative/namo#59); those are in the description and in
+  # measured_targets. cell_source is free text in NAMO at the pinned commit
+  # (monarch-initiative/namo#24).
+  type: TwoDCellCulture
+  name: NeuroPainting morphological profiling of iPSC-derived neural cells
+  description: >-
+    A high-content morphological profiling assay based on Cell Painting and
+    optimised for human stem cell-derived neural cell types: induced
+    pluripotent stem cells, neural progenitor cells, neurons and astrocytes.
+    It uses the six original Cell Painting dyes. Each cell type is plated in
+    384-well plates at its own density and fixed at its own time point (stem
+    cells and progenitors 24 h after plating, astrocytes 48 h, neurons 25
+    days), with cell lines placed in randomised positions to spread genotypes
+    across the plate. Living cells are treated with MitoTracker for 30 min,
+    fixed, then permeabilised and stained in one step, and imaged at 20x on a
+    high-content confocal system. A CellProfiler pipeline written for neural
+    cell types extracts 4,104 features per cell, grouped by compartment
+    (cells, nuclei, cytoplasm) and by seven measurement categories; after
+    preprocessing, 723 features are used. Hand-engineered features were chosen
+    over deep learning so that phenotypes can be interpreted. Developed with
+    44 iPSC lines, 22 carrying the 22q11.2 deletion and 22 matched controls,
+    and combined with RNA sequencing of astrocytes from a subset of the lines.
+  description_scope: METHOD
+  models:
+  - biological_system_modeled: UBERON:0000955
+  biological_organization_level: SUBCELLULAR
+  cell_types:
+  - id: CL:0002248
+    name: pluripotent stem cell
+  - id: CL:0011020
+    name: neural progenitor cell
+  - id: CL:0000540
+    name: neuron
+  - id: CL:0000127
+    name: astrocyte
+  cell_source: pluripotent stem cells
+  differentiation_method: >-
+    Directed differentiation of human iPSCs to neural progenitor cells, neurons
+    and astrocytes by the authors' previously published protocols, with all
+    lines of a cell type differentiated together in one batch.
+  culture_conditions: >-
+    iPSCs maintained on Geltrex-coated plates. For imaging, cells are detached,
+    counted and plated on Geltrex-coated 384-well plates, each line in eight
+    wells: iPSCs at 10,000 cells per well, progenitors at 15,000, astrocytes at
+    3,000 and neurons at 2,500.
+  references:
+  - id: pmid:40634302
+    title: Combining phenomics with transcriptomics reveals cell-type-specific
+      morphological and molecular signatures of the 22q11.2 deletion
+    authors:
+    - M Tegtmeyer
+    - D Liyanage
+    - Y Han
+    - KB Hebert
+    - R Pei
+    - GP Way
+    - PV Ryder
+    - D Hawes
+    - C Tromans-Coia
+    - BA Cimini
+    - AE Carpenter
+    - S Singh
+    - R Nehme
+    journal: Nature Communications
+    year: 2025
+    url: https://doi.org/10.1038/s41467-025-61547-x
+synonyms:
+- NeuroPainting
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+applications:
+- description: >-
+    Morphological profiling of iPSC-derived neural cells from many donors at
+    once, as a basis for genetic and chemical screening in neuropsychiatric
+    research.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      NeuroPainting is a high-content morphological profiling assay based on
+      Cell Painting and optimized for human stem cell-derived neural cell
+      types, including neurons, progenitors, and astrocytes
+    reference: pmid:40634302
+  - snippet: >-
+      NeuroPainting facilitates the implementation of scalable genetic and
+      chemical screening assays
+    reference: pmid:40634302
+    note: >-
+      The authors' statement of purpose. The paper reports no chemical or
+      genetic screen.
+- description: >-
+    Telling neural cell types apart by morphology. A random forest classifier
+    trained on the 723 features distinguished the four cell types.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      We trained a Random Forest classifier to distinguish among the four cell
+      types based on 723 features
+    reference: pmid:40634302
+- description: >-
+    Finding morphological phenotypes of a disease-associated genetic variant
+    in patient-derived cells. In cells from carriers of the 22q11.2 deletion,
+    a strong genetic risk factor for schizophrenia, the assay found
+    cell-type-specific changes, most pronounced in stem cells and astrocytes;
+    in astrocytes these involved mitochondria, endoplasmic reticulum
+    organisation and the cytoskeleton.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      we observe cell-type-specific effects, particularly in astrocytes,
+      including mitochondrial disruption, altered endoplasmic reticulum
+      organization, and cytoskeletal changes
+    reference: pmid:40634302
+  - snippet: >-
+      the deletion’s effects were most pronounced in stem cells and
+      astrocytes
+    reference: pmid:40634302
+- description: >-
+    Pairing morphology with gene expression from the same lines. RNA
+    sequencing showed reduced expression of cell adhesion genes in deletion
+    astrocytes, and integrating the two data types suggested a link between
+    adhesion gene dysregulation and mitochondrial abnormalities. The paper
+    presents this as a suggested link, not a demonstrated cause.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      Integration of RNA and morphology data suggests a link between adhesion
+      gene dysregulation and mitochondrial abnormalities
+    reference: pmid:40634302
+limitations:
+- description: >-
+    Neurons were the hardest cell type to profile. Control and deletion
+    neurons were not significantly separated, which the authors attribute to
+    the complex morphology of neurons and noisier data, or to subtler effects
+    of the deletion in neurons.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      While we reliably identified morphological signatures in stem cells,
+      progenitors, and astrocytes, we encountered greater difficulty with
+      neurons
+    reference: pmid:40634302
+    note: The authors' own caveat.
+- description: >-
+    The panel does not capture phenotypes that neuroscience commonly
+    measures, such as synapses.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      it does not include specific phenotypes commonly analyzed in
+      neuroscience, such as synaptic phenotypes
+    reference: pmid:40634302
+    note: The authors' own caveat.
+- description: >-
+    Whether the astrocyte adhesion findings are intrinsic to deletion cells is
+    not settled. The cell village approach used, in which cells from different
+    donors are cultured together, may introduce effects of neighbouring cells.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: >-
+      the use of the cell village approach may introduce cell non-autonomous
+      effects, such as differential adhesion dynamics between control and
+      deletion astrocytes
+    reference: pmid:40634302
+    note: The authors' own caveat.
+- description: >-
+    Each cell type was imaged as one batch, and each needs its own plating
+    density and fixation time, set by pilot experiments and visual
+    assessment.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  supporting_references:
+  - pmid:40634302
+  quotes:
+  - snippet: We imaged one batch for each cell type
+    reference: pmid:40634302
+  - snippet: >-
+      The ideal seeding densities were determined through pilot experiments
+      and evaluated based on visual assessment of the cells
+    reference: pmid:40634302
+# The paper names the six dyes. Which compartment each one labels is the Cell
+# Painting protocol's assignment; this paper names the channels in its feature
+# names (ER, Mito, AGP).
+measured_targets:
+- name: DNA (nucleus)
+  measurement: Hoechst 33342 staining
+- name: nucleoli and cytoplasmic RNA
+  measurement: SYTO 14 staining
+- name: F-actin
+  measurement: Alexa Fluor 568 phalloidin staining
+- name: endoplasmic reticulum
+  measurement: concanavalin A Alexa Fluor 488 conjugate staining
+- name: Golgi apparatus and plasma membrane
+  measurement: wheat germ agglutinin Alexa Fluor 555 conjugate staining
+- name: mitochondria
+  measurement: MitoTracker Deep Red staining of living cells, before fixation
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-61547-x
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/s41467-025-61547-x
+    text: FULL_TEXT
+creation_date: '2026-12-11'
+last_modified_date: '2026-12-11'

@@ -220,6 +220,12 @@ limitations:
   supporting_references:
   - pmid:27560178
   - pmid:37344608
+# Each of these papers ran this assay beside its own variant, head to head.
+compared_with:
+- nam: cell-painting-cleared-3d-spheroid-cell-line
+  reference: pmid:42907469
+- nam: cell-painting-plus-iterative-staining-elution
+  reference: pmid:40274798
 source_resources:
 - resource: scientific-literature
   source_urls:
@@ -238,4 +244,4 @@ source_resources:
   - source_url: https://doi.org/10.1177/2472555220928004
     text: ABSTRACT_ONLY
 creation_date: '2026-12-02'
-last_modified_date: '2026-12-02'
+last_modified_date: '2026-12-11'

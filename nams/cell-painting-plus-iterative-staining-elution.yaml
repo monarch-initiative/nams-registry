@@ -1,0 +1,235 @@
+# Cell Painting PLUS (CPP). Its own record, separate from
+# cell-painting-morphological-profiling-assay, because the staining chemistry
+# differs: at least seven dyes in two staining cycles with an elution step
+# between them, a lysosome dye added, and every dye imaged in its own channel.
+#
+# Written from the full text of von Coburg et al. 2025 (open access, cached).
+# Dye concentrations, elution buffer variants and imaging settings are in the
+# paper's Supplementary Data 1, which is not cached and not itemised here.
+model:
+  id: cell-painting-plus-iterative-staining-elution
+  # Typed as the registry types an assay that runs on cell lines, e.g.
+  # keratinosens-assay. The fit is loose: the record describes a staining and
+  # imaging method shown in four cell lines, not one cell system, and NAMO
+  # does not yet separate a method from the system it measures
+  # (monarch-initiative/namo#77). NAMO also has no slot for the stains,
+  # staining cycles, channels or features (monarch-initiative/namo#59); those
+  # are in the description and in measured_targets.
+  type: CellLineModel
+  name: Cell Painting PLUS (CPP) iterative staining-elution profiling assay
+  description: >-
+    An image-based phenotypic profiling assay that extends Cell Painting with
+    an iterative staining-elution cycle. Cells are stained and imaged, the
+    dyes are removed with an elution buffer (0.5 M L-glycine, 1% SDS, pH 2.5)
+    that preserves subcellular morphology, and the same cells are stained and
+    imaged again. This multiplexes at least seven fluorescent dyes labelling
+    nine subcellular compartments: plasma membrane, actin cytoskeleton,
+    cytoplasmic RNA, nucleoli, lysosomes, nuclear DNA, endoplasmic reticulum,
+    mitochondria and Golgi apparatus. Each dye is imaged sequentially in its
+    own channel, where Cell Painting commonly merges RNA with endoplasmic
+    reticulum and actin with Golgi. The mitochondrial dye is not eluted and is
+    used to register the images of the two cycles. Lysosomes are stained in
+    live cells before fixation. Imaging is done within 24 h of staining on a
+    confocal high-content system, and features are extracted with Harmony
+    (894 features, against 558 for Cell Painting in the same setup) or with
+    CellProfiler (3,648 features). The dye set can be changed, and antibodies
+    added, to suit a research question. Developed in the
+    hormone-responsive MCF-7/vBOS breast cancer line and applied without changes to the staining protocol to U2OS,
+    HepG2 and RPTEC-TERT1 cells; compared with Cell Painting on 15 reference
+    compounds at eight concentrations.
+  description_scope: METHOD
+  biological_organization_level: SUBCELLULAR
+  cell_source: cell line
+  culture_conditions: >-
+    Four human cell lines in multiwell plates: MCF-7/vBOS and RPTEC-TERT1
+    imaged at full confluency, U2OS and HepG2 at about 80% confluency. Compound
+    exposure for 48 h. Lines authenticated and used for at most 10 passages.
+  references:
+  - id: pmid:40274798
+    title: 'Cell Painting PLUS: expanding the multiplexing capacity of Cell Painting-based
+      phenotypic profiling using iterative staining-elution cycles'
+    authors:
+    - E von Coburg
+    - M Wedler
+    - JM Muino
+    - C Wolff
+    - N Körber
+    - S Dunst
+    - S Liu
+    journal: Nature Communications
+    year: 2025
+    url: https://doi.org/10.1038/s41467-025-58765-8
+synonyms:
+- Cell Painting PLUS
+- CPP
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+applications:
+- description: >-
+    Phenotypic profiling where organelle-specific information matters for a
+    mode-of-action question. Imaging each dye in its own channel separates
+    signals that Cell Painting merges, and a lysosome channel is added.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      improves the organelle-specificity and diversity of the phenotypic
+      profiles due to the separate imaging and analysis of single dyes in
+      individual channels
+    reference: pmid:40274798
+- description: >-
+    A customisable panel. The elution step lets a laboratory choose and
+    combine dyes, or antibodies, for its own question.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      it can be adapted to individual needs (e.g., using set of dyes or even
+      antibodies specific to a certain research question)
+    reference: pmid:40274798
+- description: >-
+    Use across cell lines standing in for different target organs, including
+    cells imaged at full confluency. The assay moved from MCF-7 to U2OS, HepG2
+    and RPTEC-TERT1 cells without changes to staining or analysis.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      The adaptation of CPP to different cell lines did not need any further
+      modifications to the staining protocol or the image/data analysis
+      pipelines
+    reference: pmid:40274798
+- description: >-
+    Getting more information from each cell in models that are costly or
+    scarce, such as iPSC-derived, primary or patient-derived cells. The
+    authors propose this; the paper does not show it.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      can be very relevant for research projects using cellular models that
+      are more expensive and laborious than the cancer cell lines commonly
+      used in HTPP
+    reference: pmid:40274798
+    note: Proposed, not shown.
+limitations:
+- description: >-
+    Lower throughput and higher cost, time and resources than Cell Painting.
+    The authors accepted this in exchange for organelle specificity.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      accepting the trade-off that this optimization reduces the HTPP capacity
+      of CPP in direct comparison with CP
+    reference: pmid:40274798
+    note: The authors' own caveat.
+- description: >-
+    Staining is stable for one day only, so plates must be imaged within 24 h.
+    The lysosome and endoplasmic reticulum signals drift from day 2.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      the staining intensities of all dyes remained sufficiently stable only
+      until day 1
+    reference: pmid:40274798
+  - snippet: >-
+      imaging was conducted in the CPP assay within 24 h after staining to
+      ensure robustness of phenotypic profiling data
+    reference: pmid:40274798
+- description: >-
+    The lysosome dye works only in live cells, so it must be applied before
+    fixation, and it accounts for most of the added reagent cost.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      accumulates in lysosomes due to their acidic pH (~4.5–5.0) and is
+      therefore being applied to live cells
+    reference: pmid:40274798
+- description: >-
+    Dye behaviour constrains the panel. The RNA dye bleeds into and is
+    cross-excited in other channels, the mitochondrial dye used here also
+    stains nuclear structures to some extent, and phalloidin-based actin dyes
+    do not bind again after the elution step.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      the MitoTracker Orange dye used in CPP also stained nuclear structures
+      (probably nucleoli) to some extent
+    reference: pmid:40274798
+  - snippet: >-
+      the CPP elution step might generally inhibit the binding of
+      Phalloidin-based dyes to actin fibers rather than disrupting the actin
+      cytoskeleton
+    reference: pmid:40274798
+- description: >-
+    A proof of concept on 15 reference compounds. The authors describe the
+    biological insight as very limited, and say the multi-concentration design
+    was not meant for large-scale screening.
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  supporting_references:
+  - pmid:40274798
+  quotes:
+  - snippet: >-
+      the biological insights provided in this study are still very limited
+    reference: pmid:40274798
+    note: The authors' own caveat.
+  - snippet: >-
+      it was not intended to be transferred to large-scale HTPP of hundreds of
+      thousands of compounds
+    reference: pmid:40274798
+    note: The authors' own caveat.
+# Named as the paper names its channels. The dye is given where the cached
+# text states which compartment it labels in CPP.
+measured_targets:
+- name: nuclear DNA
+  measurement: Hoechst 33342 staining
+- name: cytoplasmic RNA
+  measurement: SYTO 14 staining
+- name: nucleoli
+  measurement: spot-like structures detected in the RNA channel
+- name: actin cytoskeleton
+  measurement: phalloidin staining, in its own channel
+- name: Golgi apparatus
+  measurement: its own channel, separate from actin
+- name: plasma membrane
+- name: endoplasmic reticulum
+  measurement: concanavalin A conjugate staining
+- name: mitochondria
+  measurement: MitoTracker Orange staining; not eluted, used to register the two cycles
+- name: lysosomes
+  measurement: LysoTracker staining of live cells, before fixation
+compared_with:
+- nam: cell-painting-morphological-profiling-assay
+  reference: pmid:40274798
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/s41467-025-58765-8
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/s41467-025-58765-8
+    text: FULL_TEXT
+creation_date: '2026-12-11'
+last_modified_date: '2026-12-11'

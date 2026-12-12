@@ -1,0 +1,263 @@
+# PERISCOPE. Its own record, separate from
+# cell-painting-morphological-profiling-assay, because it is a different
+# system in three ways: the perturbation is a pooled CRISPR library, not one
+# treatment per well; the staining panel is changed so that it can be removed;
+# and the same cells are then read by in situ sequencing to find which guide
+# each one carries.
+#
+# Written from the full text of Ramezani et al. 2025 (open access, cached).
+# Probe dilutions are in the paper's Supplementary Table 4, which is not
+# cached and not itemised here.
+model:
+  id: periscope-pooled-optical-crispr-cell-painting
+  # Typed as the registry types an assay that runs on cell lines, e.g.
+  # keratinosens-assay. The fit is loose: NAMO does not yet separate a method
+  # from the system it measures (monarch-initiative/namo#77), and has no slot
+  # for the stains or features, or for a perturbation library that is part of
+  # the method (monarch-initiative/namo#59); those are in the description and
+  # in measured_targets.
+  type: CellLineModel
+  name: PERISCOPE pooled optical CRISPR screening with a destainable Cell Painting
+    panel
+  description: >-
+    Perturbation effect readout in situ with single-cell optical phenotyping
+    (PERISCOPE): an optical pooled screening platform that maps gene knockouts
+    to image-based morphological profiles. Cells expressing Cas9 are
+    transduced with a pooled genome-wide guide RNA library (20,393 genes,
+    about four guides per gene) and grown as a mixed population. They are
+    stained with a five-colour panel adapted from Cell Painting: phalloidin
+    (actin), an anti-TOMM20 antibody (mitochondria), wheat germ agglutinin
+    (Golgi and cell membrane), concanavalin A (endoplasmic reticulum) and DAPI
+    (nucleus). The mitochondrial and endoplasmic reticulum probes carry their
+    fluorophores on a disulfide linker, so that after phenotypic imaging a
+    reducing agent (TCEP) cleaves the fluorophores off and frees those
+    channels. Twelve cycles of four-colour in situ sequencing by synthesis
+    then read each cell's guide RNA barcode. Phenotypic images are taken at
+    20x and sequencing images at 10x on a widefield epifluorescence
+    microscope. An open-source pipeline built on CellProfiler and Pycytominer
+    aligns the two image sets, segments cells, calls barcodes and extracts
+    3,973 features per cell. Genes are called as whole-cell hits or as hits in
+    a single compartment at a 1% false discovery rate. Run as three
+    genome-wide screens: HeLa cells in DMEM, HeLa
+    cells in human plasma-like medium, and A549 cells, more than 30 million
+    cells in all.
+  description_scope: METHOD
+  biological_organization_level: SUBCELLULAR
+  cell_types:
+  - id: CL:0001064
+    name: malignant cell
+  cell_source: cell line
+  differentiation_method: >-
+    None. HeLa and A549 cancer cell lines engineered to express Cas9 under
+    tetracycline control (HeLa-TetR-Cas9, A549-TetR-Cas9), transduced with a
+    lentiviral guide RNA library.
+  culture_conditions: >-
+    Pooled, transduced cells grown and processed in six-well plates: 30 wells
+    for the HeLa screen in DMEM, 24 for the HeLa screen in human plasma-like
+    medium and 54 for the A549 screen.
+  references:
+  - id: pmid:39870862
+    title: A genome-wide atlas of human cell morphology
+    authors:
+    - M Ramezani
+    - E Weisbart
+    - J Bauman
+    - A Singh
+    - J Yong
+    - M Lozada
+    - GP Way
+    - SL Kavari
+    - C Diaz
+    - E Leardini
+    - G Jetley
+    - J Pagnotta
+    - M Haghighi
+    - TM Batista
+    - J Pérez-Schindler
+    - M Claussnitzer
+    - S Singh
+    - BA Cimini
+    - PC Blainey
+    - AE Carpenter
+    - CH Jan
+    - JT Neal
+    journal: Nature Methods
+    year: 2025
+    url: https://doi.org/10.1038/s41592-024-02537-7
+synonyms:
+- PERISCOPE
+- perturbation effect readout in situ with single-cell optical phenotyping
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+applications:
+- description: >-
+    Genome-scale mapping of gene knockouts to morphological phenotypes at
+    single-cell resolution, with no physical selection of cells and no
+    phenotype defined in advance.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      combines a destainable high-dimensional phenotyping panel (based on Cell
+      Painting) with optical sequencing of molecular barcodes and a scalable
+      open-source analysis pipeline to facilitate massively parallel screening
+      of pooled perturbation libraries
+    reference: pmid:39870862
+  - snippet: >-
+      have no requirement for physical selection or predefinition of phenotypes
+    reference: pmid:39870862
+- description: >-
+    Grouping genes by function. Profiles had enough resolution to cluster
+    thousands of genes and to reconstruct known pathways and protein-protein
+    interaction networks.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      sufficient resolution to cluster thousands of human genes, reconstruct
+      known pathways and protein-protein interaction networks, interrogate
+      subcellular processes and identify culture media-specific responses
+    reference: pmid:39870862
+- description: >-
+    Mapping gene-by-environment interactions, by running the same genome-wide
+    screen in HeLa cells in a traditional medium and in a physiologic one.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      profiling the effects of >20,000 single gene knockouts (KOs) in unbiased
+      fashion and mapping genome-wide gene-by-environment interactions
+    reference: pmid:39870862
+- description: >-
+    Assigning a function to an uncharacterised gene from the similarity of its
+    profile to those of known genes. TMEM251 (LYSET) clustered with lysosomal
+    acidification genes, and follow-up experiments in HT1080 cells, reported
+    in the same paper, placed the protein in the Golgi and showed it is needed
+    for mannose-6-phosphate-dependent trafficking of lysosomal enzymes.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      we identify the poorly characterized disease-associated TMEM251/LYSET as
+      a Golgi-resident transmembrane protein essential for
+      mannose-6-phosphate-dependent trafficking of lysosomal enzymes
+    reference: pmid:39870862
+  - snippet: >-
+      TMEM251 localized primarily to the Golgi, with negligible localization
+      to lysosomes
+    reference: pmid:39870862
+limitations:
+- description: >-
+    Signal depends on how many cells carry each guide, and the screens
+    reported have not reached saturation. The A549 screen gave noticeably
+    lower signal than the HeLa screens because Cas9 editing was less efficient
+    in that line.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      our screens have not reached signal saturation and that increasing cell
+      coverage could enhance our ability to detect perturbation phenotypes
+    reference: pmid:39870862
+    note: The authors' own caveat.
+  - snippet: >-
+      our current cell coverage somewhat limits the biology that can be
+      extracted from our proof-of-principle datasets
+    reference: pmid:39870862
+    note: The authors' own caveat.
+- description: >-
+    Labour and time. A genome-wide A549 screen took two scientists with two
+    microscopes about four weeks of wet work, and image analysis at least two
+    more. Larger cells need more plates.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      The enzymatic, staining and imaging steps take around 4 weeks for two
+      scientists with access to two microscopes to complete a nine-plate A549
+      whole-genome screen
+    reference: pmid:39870862
+- description: >-
+    Hit calling depends on the choice of negative controls and on expression
+    data. Guides against genes taken to be non-expressed set the background,
+    but genes with very low expression can still give a phenotype, and the
+    false discovery rate threshold is the authors' choice.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      it relies on the accuracy of underlying expression data
+    reference: pmid:39870862
+    note: The authors' own caveat.
+- description: >-
+    Many of the 3,973 features are redundant, and some are hard to interpret.
+    Images were downsampled before the granularity measurements.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      Despite considerable redundancy, particularly among texture and
+      granularity metrics
+    reference: pmid:39870862
+  - snippet: >-
+      making our granularity features not very human interpretable
+    reference: pmid:39870862
+- description: >-
+    The panel differs from Cell Painting's, so profiles are not directly
+    comparable with Cell Painting datasets: mitochondria are labelled with an
+    antibody to TOMM20, not a membrane-potential dye, and there is no RNA
+    stain. Knocking out TOMM20 itself changes the mitochondrial features, as
+    expected of a stain's own target.
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  supporting_references:
+  - pmid:39870862
+  quotes:
+  - snippet: >-
+      perturbation of TOMM20, the direct target of the antibody stain for
+      mitochondria, impacted the expected mitochondrial features
+    reference: pmid:39870862
+    note: >-
+      That the panels are not directly comparable is the curator's reading of
+      the two stain lists; the paper says only that alignment methods are
+      being developed by other laboratories.
+measured_targets:
+- name: actin
+  measurement: phalloidin staining
+- name: mitochondria
+  measurement: anti-TOMM20 antibody staining, with a cleavable fluorophore on the secondary antibody
+- name: Golgi and cell membrane
+  measurement: wheat germ agglutinin staining
+- name: endoplasmic reticulum
+  measurement: concanavalin A staining, with a cleavable fluorophore
+- name: nucleus
+  measurement: DAPI staining
+- name: sgRNA barcode
+  measurement: twelve cycles of four-colour in situ sequencing by synthesis, to assign a gene knockout to each cell
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/s41592-024-02537-7
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/s41592-024-02537-7
+    text: FULL_TEXT
+creation_date: '2026-12-11'
+last_modified_date: '2026-12-11'

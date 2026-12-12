@@ -1,0 +1,257 @@
+# Cell Painting carried into intact 3D spheroids. Its own record, separate
+# from cell-painting-morphological-profiling-assay, because the cell system is
+# a spheroid and the sample preparation changes what the dyes and the light
+# reach: longer fixation, permeabilisation and staining, and a tissue-clearing
+# step. The dye panel itself is Cell Painting's.
+#
+# Written from the full text of Ringers et al. 2026 (open access, cached).
+# Exposure times, filter settings and dye concentrations are in the paper's
+# Supplementary Data 3, which is not cached and not itemised here.
+model:
+  id: cell-painting-cleared-3d-spheroid-cell-line
+  # Typed by the cell system the method runs on, as the registry's other
+  # assay records are. NAMO does not yet separate a method from the system it
+  # measures (monarch-initiative/namo#77), and has no slot for the stains,
+  # imaging or features (monarch-initiative/namo#59); those are in the
+  # description and in measured_targets.
+  type: ThreeDCellCulture
+  name: Cell Painting in tissue-cleared 3D spheroids
+  description: >-
+    An adaptation of the Cell Painting assay that profiles single cells inside
+    intact 3D spheroids. Cells are seeded in 384-well ultra-low attachment
+    plates and form one spheroid per well. After treatment the spheroids are
+    fixed (1 h), permeabilised (1 h), stained with the Cell Painting dyes
+    overnight (18 h) and optically cleared for 72 h in a fructose-glycerol
+    solution, then imaged on a spinning-disk confocal microscope. A focusing
+    routine finds each spheroid on the fly, and each is imaged in twelve
+    optical sections 5 µm apart. Cells and nuclei are segmented on each
+    section with Cellpose and more than 2,000 features are extracted with
+    CellProfiler; because signal falls with depth, each section is normalised
+    against negative controls imaged at the same depth before the per-cell
+    measurements are aggregated into a well profile. The paper compares this
+    single-cell aggregated profile with a profile from a maximum-intensity
+    projection of the same spheroid and with 2D Cell Painting of the same
+    cell lines. Developed at Uppsala University with HCT116 and HT29
+    colorectal cancer spheroids and a 52-drug library, and reproduced at a
+    second site on a different microscope.
+  description_scope: METHOD
+  models:
+  - biological_system_modeled: UBERON:0001155
+  biological_organization_level: CELLULAR_NEIGHBORHOOD
+  spatial_context: >-
+    A compact, solid spheroid of one colorectal cancer cell line, about 150 µm
+    across, with no lumen, matrix or second cell type. Cells are resolved
+    individually on optical sections through the spheroid's depth.
+  complexity_level: MODERATE
+  cell_types:
+  - id: CL:0001064
+    name: malignant cell
+  cell_source: cell line
+  differentiation_method: >-
+    None. Established colorectal cancer cell lines, HCT116 (RRID:CVCL_0291) and
+    HT29 (RRID:CVCL_0320), authenticated by short tandem repeat profiling and
+    used within 10 passages of thawing.
+  culture_conditions: >-
+    RPMI 1640 with 10% FBS, penicillin-streptomycin and GlutaMax, 37 °C, 5%
+    CO2. 270 (HCT116) or 300 (HT29) cells per well in 30 µl in 384-well
+    ultra-low attachment spheroid microplates, centrifuged and incubated 24 h
+    to aggregate, then exposed to compound for 48 h.
+  three_d_architecture: SPHEROID
+  matrix_composition: None. Scaffold-free spheroids formed by liquid overlay.
+  size_range: About 150 µm spheroid diameter; roughly 330 to 400 cells per spheroid.
+  references:
+  - id: pmid:42907469
+    title: High-content morphological profiling by Cell Painting in 3D spheroids
+    authors:
+    - C Ringers
+    - D Holmberg
+    - A Larsson
+    - B Jung
+    - M Jarvius
+    - A Luchniak
+    - D Rosén
+    - M Johansson
+    - P Georgiev
+    - B Seashore-Ludlow
+    - T Visnes
+    - Å Flobak
+    - J Carreras-Puigvert
+    - O Spjuth
+    journal: Nature Communications
+    year: 2026
+    url: https://doi.org/10.1038/s41467-026-78596-5
+synonyms:
+- 3D Cell Painting
+species:
+- id: NCBITaxon:9606
+  name: Homo sapiens
+applications:
+- description: >-
+    Morphological profiling of drug effects at single-cell level inside intact
+    spheroids, at screening scale and on a standard high-content spinning-disk
+    confocal microscope in 384-well format.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      tissue-clearing, a technique that makes spheroids transparent, combined
+      with a focusing routine that locates spheroids on the fly, enables Cell
+      Painting at single-cell level inside intact spheroids
+    reference: pmid:42907469
+- description: >-
+    Grouping drugs by biological pathway. Across 52 clinically relevant drugs,
+    profiles aggregated from single cells clustered by pathway and resolved
+    drug effects more robustly than profiles from a flattened projection of
+    the whole spheroid.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      single-cell fingerprints clustered by biological pathway and resolved
+      drug effects more robustly than those of flattened spheroid-wide views
+    reference: pmid:42907469
+- description: >-
+    Detecting drug responses that depend on culture format. 5-fluorouracil and
+    olaparib gave similar profiles in 2D monolayers and distinct ones in
+    spheroids; the difference was followed up with EdU, gamma-H2AX and bulk
+    RNA-seq in the same paper. Both drugs gave clear morphological responses
+    where metabolic activity assays had reported no cytotoxicity.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      the effect of two drugs, 5-fluorouracil and olaparib, nearly
+      indistinguishable in 2D monolayers, diverged in spheroids. This finding
+      was then corroborated by DNA-damage, cell-cycle, and gene-expression
+      assays
+    reference: pmid:42907469
+  - snippet: Morphological profiling, therefore, captured drug effects beyond viability
+    reference: pmid:42907469
+- description: >-
+    Use at a second laboratory and on a different microscope. The workflow was
+    run at AstraZeneca, Gothenburg, on a Yokogawa system with six reference
+    compounds at ten concentrations.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      The workflow therefore transferred across sites and microscopes and was
+      robust to most protocol variations tested
+    reference: pmid:42907469
+limitations:
+- description: >-
+    Comparisons of effect size between 2D and 3D are sensitive to technical
+    factors. Attenuation of signal with depth and variable segmentation across
+    sections can each lower a score independently of biology.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      depth-dependent attenuation and segmentation variability across sections
+      could both lower grit scores independently of biology
+    reference: pmid:42907469
+    note: The authors' own caveat.
+- description: >-
+    The per-section normalisation that corrects for depth collapses single-cell
+    information and assumes little biological variation with depth. A compound
+    that changes the spheroid's optics, by necrosis or vacuolisation, may
+    attenuate light differently from the controls it is normalised against.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      Our per-section normalization mitigates attenuation but collapses
+      single-cell information and assumes minimal biological variation with
+      depth
+    reference: pmid:42907469
+    note: The authors' own caveat.
+  - snippet: >-
+      may also attenuate light differently from the controls they are
+      normalized against, leaving possible residual bias
+    reference: pmid:42907469
+    note: The authors' own caveat.
+- description: >-
+    Cells are segmented on each optical section separately, not in 3D, so one
+    cell is detected on three to four sections. Counts are of 2D objects, not
+    of unique cells.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      each cell was detected three- to fourfold, yielding 2D instances rather
+      than a unique cell count
+    reference: pmid:42907469
+- description: >-
+    Shown for compact, solid spheroids of two colorectal cancer cell lines.
+    The authors propose liver models, organoids and immune co-cultures as
+    future uses, and advise against over-large spheroids and 40x
+    magnification.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      Our approach is particularly suited to compact, solid 3D models lacking
+      a lumen
+    reference: pmid:42907469
+  - snippet: >-
+      3D Cell Painting could extend morphological profiling to culture models
+      that are difficult to capture in 2D
+    reference: pmid:42907469
+    note: Proposed, not shown.
+- description: >-
+    The paper's mechanistic reading of the 5-fluorouracil and olaparib
+    difference rests on that one drug pair.
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  supporting_references:
+  - pmid:42907469
+  quotes:
+  - snippet: >-
+      the dissociation of p53 response from DNA-damage burden rests on a
+      single drug pair
+    reference: pmid:42907469
+    note: The authors' own caveat.
+# The paper names the six dyes. Which compartment each one labels is the Cell
+# Painting protocol's assignment, not restated in this paper.
+measured_targets:
+- name: DNA (nucleus)
+  measurement: Hoechst 33342 staining
+- name: nucleoli and cytoplasmic RNA
+  measurement: SYTO 14 staining
+- name: F-actin
+  measurement: phalloidin staining
+- name: endoplasmic reticulum
+  measurement: concanavalin A conjugate staining
+- name: Golgi apparatus and plasma membrane
+  measurement: wheat germ agglutinin conjugate staining
+- name: mitochondria
+  measurement: MitoTracker Deep Red staining
+compared_with:
+- nam: cell-painting-morphological-profiling-assay
+  reference: pmid:42907469
+source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/s41467-026-78596-5
+    text: FULL_TEXT
+creation_date: '2026-12-11'
+last_modified_date: '2026-12-11'
