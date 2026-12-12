@@ -33,12 +33,14 @@ model:
     confocal high-content system, and features are extracted with Harmony
     (894 features, against 558 for Cell Painting in the same setup) or with
     CellProfiler (3,648 features). The dye set can be changed, and antibodies
-    added, to suit a research question. Developed in the
-    hormone-responsive MCF-7/vBOS breast cancer line and applied without changes to the staining protocol to U2OS,
-    HepG2 and RPTEC-TERT1 cells; compared with Cell Painting on 15 reference
-    compounds at eight concentrations.
+    added, to suit a research question. Developed in the hormone-responsive
+    MCF-7/vBOS breast cancer line and applied without changes to the staining
+    protocol to U2OS, HepG2 and RPTEC-TERT1 cells; compared with Cell Painting
+    on 15 reference compounds at eight concentrations.
   description_scope: METHOD
-  biological_organization_level: SUBCELLULAR
+  # The level of the cell system, as on the registry's other monolayer records,
+  # not the level the readout resolves (which is subcellular).
+  biological_organization_level: CELLULAR
   cell_source: cell line
   culture_conditions: >-
     Four human cell lines in multiwell plates: MCF-7/vBOS and RPTEC-TERT1
@@ -46,8 +48,10 @@ model:
     exposure for 48 h. Lines authenticated and used for at most 10 passages.
   references:
   - id: pmid:40274798
-    title: 'Cell Painting PLUS: expanding the multiplexing capacity of Cell Painting-based
-      phenotypic profiling using iterative staining-elution cycles'
+    title: >-
+      Cell Painting PLUS: expanding the multiplexing capacity of Cell
+      Painting-based phenotypic profiling using iterative staining-elution
+      cycles
     authors:
     - E von Coburg
     - M Wedler
@@ -163,6 +167,10 @@ limitations:
       accumulates in lysosomes due to their acidic pH (~4.5–5.0) and is
       therefore being applied to live cells
     reference: pmid:40274798
+  - snippet: >-
+      the additional reagent costs of the CPP assay are mainly due to the
+      inclusion of the Lyso dye
+    reference: pmid:40274798
 - description: >-
     Dye behaviour constrains the panel. The RNA dye bleeds into and is
     cross-excited in other channels, the mitochondrial dye used here also
@@ -217,7 +225,8 @@ measured_targets:
 - name: endoplasmic reticulum
   measurement: concanavalin A conjugate staining
 - name: mitochondria
-  measurement: MitoTracker Orange staining; not eluted, used to register the two cycles
+  measurement: >-
+    MitoTracker Orange staining; not eluted, used to register the two cycles
 - name: lysosomes
   measurement: LysoTracker staining of live cells, before fixation
 compared_with:

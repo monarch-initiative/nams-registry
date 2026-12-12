@@ -37,11 +37,12 @@ model:
   description_scope: METHOD
   models:
   - biological_system_modeled: UBERON:0001155
+  # The level of the cell system, not the level the readout resolves.
   biological_organization_level: CELLULAR_NEIGHBORHOOD
   spatial_context: >-
-    A compact, solid spheroid of one colorectal cancer cell line, about 150 µm
-    across, with no lumen, matrix or second cell type. Cells are resolved
-    individually on optical sections through the spheroid's depth.
+    A compact, solid spheroid of one colorectal cancer cell line, with no
+    lumen and no second cell type. Cells are resolved individually on optical
+    sections through the spheroid's depth.
   complexity_level: MODERATE
   cell_types:
   - id: CL:0001064
@@ -57,8 +58,13 @@ model:
     ultra-low attachment spheroid microplates, centrifuged and incubated 24 h
     to aggregate, then exposed to compound for 48 h.
   three_d_architecture: SPHEROID
-  matrix_composition: None. Scaffold-free spheroids formed by liquid overlay.
-  size_range: About 150 µm spheroid diameter; roughly 330 to 400 cells per spheroid.
+  matrix_composition: >-
+    None named. Cells aggregate in ultra-low attachment plates after
+    centrifugation (120 x g, 2 min); the paper describes no added matrix.
+  size_range: >-
+    About 400 (HCT116) and 330 (HT29) cells per spheroid, estimated from
+    segmentation counts. No measured diameter is given in the main text; the
+    authors recommend seeding for a spheroid diameter of about 150 µm.
   references:
   - id: pmid:42907469
     title: High-content morphological profiling by Cell Painting in 3D spheroids
@@ -227,19 +233,22 @@ limitations:
       single drug pair
     reference: pmid:42907469
     note: The authors' own caveat.
-# The paper names the six dyes. Which compartment each one labels is the Cell
-# Painting protocol's assignment, not restated in this paper.
+# Named as the paper's Fig. 2 legend names its five channels: "Hoechst (nuclei),
+# concanavalin A (endoplasmic reticulum), SYTO 14 (cytoplasm and RNA),
+# phalloidin and WGA (cytoskeleton, plasma membrane, and Golgi), and
+# MitoTracker (mitochondria)". Phalloidin and wheat germ agglutinin share a
+# channel, so the paper does not assign a compartment to each separately.
 measured_targets:
-- name: DNA (nucleus)
+- name: nuclei
   measurement: Hoechst 33342 staining
-- name: nucleoli and cytoplasmic RNA
+- name: cytoplasm and RNA
   measurement: SYTO 14 staining
-- name: F-actin
-  measurement: phalloidin staining
+- name: cytoskeleton, plasma membrane and Golgi
+  measurement: >-
+    phalloidin and wheat germ agglutinin conjugate staining, shown as one
+    channel
 - name: endoplasmic reticulum
   measurement: concanavalin A conjugate staining
-- name: Golgi apparatus and plasma membrane
-  measurement: wheat germ agglutinin conjugate staining
 - name: mitochondria
   measurement: MitoTracker Deep Red staining
 compared_with:

@@ -33,17 +33,20 @@ model:
     days), with cell lines placed in randomised positions to spread genotypes
     across the plate. Living cells are treated with MitoTracker for 30 min,
     fixed, then permeabilised and stained in one step, and imaged at 20x on a
-    high-content confocal system. A CellProfiler pipeline written for neural
-    cell types extracts 4,104 features per cell, grouped by compartment
-    (cells, nuclei, cytoplasm) and by seven measurement categories; after
-    preprocessing, 723 features are used. Hand-engineered features were chosen
-    over deep learning so that phenotypes can be interpreted. Developed with
-    44 iPSC lines, 22 carrying the 22q11.2 deletion and 22 matched controls,
-    and combined with RNA sequencing of astrocytes from a subset of the lines.
+    Perkin Elmer Phenix high-content imaging system. A CellProfiler pipeline
+    written for neural cell types extracts 4,104 features per cell, grouped by
+    compartment (cells, nuclei, cytoplasm) and by seven measurement
+    categories; after preprocessing, 723 features are used. Hand-engineered
+    features were chosen over deep learning so that phenotypes can be
+    interpreted. Developed with 44 iPSC lines, 22 carrying the 22q11.2
+    deletion and 22 matched controls, and combined with RNA sequencing of
+    astrocytes from a subset of the lines.
   description_scope: METHOD
   models:
   - biological_system_modeled: UBERON:0000955
-  biological_organization_level: SUBCELLULAR
+  # The level of the cell system, as on the registry's other monolayer records,
+  # not the level the readout resolves (which is subcellular).
+  biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0002248
     name: pluripotent stem cell

@@ -6,7 +6,10 @@
 # research/cell-painting-method-survey-deep-research-openscientist.md; every
 # statement here was written from the cached abstracts, not from that report.
 #
-# All four papers were read as abstracts only. Bray 2016 and Cimini 2023 are
+# The four papers that describe this assay were read as abstracts only. The
+# two variant papers cited under compared_with (Ringers 2026, von Coburg 2025)
+# were read in full, for the head-to-head comparisons only; nothing else in
+# this record is drawn from them. Bray 2016 and Cimini 2023 are
 # free to read as author manuscripts in PMC (PMC5223290, PMC10536784), which
 # are not open-access licensed, so their full text is not cached. The dye
 # list, cell lines, plate format and the protocol's own Limitations section
@@ -39,7 +42,8 @@ model:
     U-2 OS cell line, and the same staining protocol has been applied unchanged
     to other human cell lines. The assay is untargeted: it needs no hypothesis
     about mechanism, and detects effects of compounds whose targets are not
-    stained directly. Recorded from the abstracts of the four papers below.
+    stained directly. Recorded from the abstracts of the first four papers
+    below.
   description_scope: METHOD
   references:
   - id: pmid:27560178
@@ -129,6 +133,43 @@ model:
     journal: SLAS Discovery
     year: 2020
     url: https://doi.org/10.1177/2472555220928004
+  # The next two are cited for compared_with only.
+  - id: pmid:42907469
+    title: High-content morphological profiling by Cell Painting in 3D spheroids
+    authors:
+    - C Ringers
+    - D Holmberg
+    - A Larsson
+    - B Jung
+    - M Jarvius
+    - A Luchniak
+    - D Rosén
+    - M Johansson
+    - P Georgiev
+    - B Seashore-Ludlow
+    - T Visnes
+    - Å Flobak
+    - J Carreras-Puigvert
+    - O Spjuth
+    journal: Nature Communications
+    year: 2026
+    url: https://doi.org/10.1038/s41467-026-78596-5
+  - id: pmid:40274798
+    title: >-
+      Cell Painting PLUS: expanding the multiplexing capacity of Cell
+      Painting-based phenotypic profiling using iterative staining-elution
+      cycles
+    authors:
+    - E von Coburg
+    - M Wedler
+    - JM Muino
+    - C Wolff
+    - N Körber
+    - S Dunst
+    - S Liu
+    journal: Nature Communications
+    year: 2025
+    url: https://doi.org/10.1038/s41467-025-58765-8
 synonyms:
 - Cell Painting
 - Cell Painting assay
@@ -243,5 +284,15 @@ source_resources:
     text: ABSTRACT_ONLY
   - source_url: https://doi.org/10.1177/2472555220928004
     text: ABSTRACT_ONLY
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1038/s41467-026-78596-5
+  - https://doi.org/10.1038/s41467-025-58765-8
+  accessed_on: '2026-12-11'
+  text_consulted:
+  - source_url: https://doi.org/10.1038/s41467-026-78596-5
+    text: FULL_TEXT
+  - source_url: https://doi.org/10.1038/s41467-025-58765-8
+    text: FULL_TEXT
 creation_date: '2026-12-02'
 last_modified_date: '2026-12-11'

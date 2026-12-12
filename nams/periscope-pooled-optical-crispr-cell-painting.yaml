@@ -38,11 +38,12 @@ model:
     aligns the two image sets, segments cells, calls barcodes and extracts
     3,973 features per cell. Genes are called as whole-cell hits or as hits in
     a single compartment at a 1% false discovery rate. Run as three
-    genome-wide screens: HeLa cells in DMEM, HeLa
-    cells in human plasma-like medium, and A549 cells, more than 30 million
-    cells in all.
+    genome-wide screens: HeLa cells in DMEM, HeLa cells in human plasma-like
+    medium, and A549 cells, more than 30 million cells in all.
   description_scope: METHOD
-  biological_organization_level: SUBCELLULAR
+  # The level of the cell system, as on the registry's other monolayer records,
+  # not the level the readout resolves (which is subcellular).
+  biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0001064
     name: malignant cell
@@ -192,14 +193,22 @@ limitations:
     reference: pmid:39870862
 - description: >-
     Hit calling depends on the choice of negative controls and on expression
-    data. Guides against genes taken to be non-expressed set the background,
-    but genes with very low expression can still give a phenotype, and the
-    false discovery rate threshold is the authors' choice.
+    data. Hits are found against nontargeting guides; guides against genes
+    taken to be non-expressed (zero TPM in DepMap) are then used for a
+    further, stricter false discovery rate correction of the hit list. That
+    second step relies on the accuracy of the expression data.
   source_urls:
   - https://doi.org/10.1038/s41592-024-02537-7
   supporting_references:
   - pmid:39870862
   quotes:
+  - snippet: >-
+      we use nontargeting sgRNAs to identify gene-targeting sgRNAs that
+      produce significant morphological signal
+    reference: pmid:39870862
+  - snippet: >-
+      take the further step of using all sgRNAs targeting nonexpressed genes
+    reference: pmid:39870862
   - snippet: >-
       it relies on the accuracy of underlying expression data
     reference: pmid:39870862
@@ -242,7 +251,9 @@ measured_targets:
 - name: actin
   measurement: phalloidin staining
 - name: mitochondria
-  measurement: anti-TOMM20 antibody staining, with a cleavable fluorophore on the secondary antibody
+  measurement: >-
+    anti-TOMM20 antibody staining, with a cleavable fluorophore on the
+    secondary antibody
 - name: Golgi and cell membrane
   measurement: wheat germ agglutinin staining
 - name: endoplasmic reticulum
@@ -250,7 +261,9 @@ measured_targets:
 - name: nucleus
   measurement: DAPI staining
 - name: sgRNA barcode
-  measurement: twelve cycles of four-colour in situ sequencing by synthesis, to assign a gene knockout to each cell
+  measurement: >-
+    twelve cycles of four-colour in situ sequencing by synthesis, to assign a
+    gene knockout to each cell
 source_resources:
 - resource: scientific-literature
   source_urls:
