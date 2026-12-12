@@ -100,7 +100,29 @@ fallback-version = "0.0.0"
 # It also includes namo#79 (for namo#55), which adds CellFreeSystem and its
 # subclasses BiochemicalAssay, PeptideReactivityAssay, SimulatedFluidSystem and
 # PhysicochemicalAssay, for in chemico and other cell-free methods.
-ref = "292eb6afe7b46775881b33a5e7543aa7c521ffa5"
+#
+# NAMO main at fe2ee69, which adds namo#85 (for namo#39): Organoid.organ_modeled
+# and OrganOnChip.organ_modeled bind AnatomicalStructureEnum instead of
+# OrganEnum, so an organoid may model a tissue or a vessel and not only an
+# organ, as both slots' descriptions always said. This is what lets
+# blood-vessel-organoid-pluripotent-stem-cell.yaml keep UBERON:8410081 (blood
+# microvessel), which has no organ ancestor at all; its NAMO_BINDING_GAPS xfail
+# in tests/test_terms_and_references.py is removed in the same commit as this
+# bump.
+#
+# fe2ee69 is the earliest main commit carrying namo#85, so this bump also takes
+# the eight commits before it. The ones that reach the registry are namo#81,
+# which adds the KineticModel, LogicalModel, AgentBasedModel and
+# BiomechanicalModel in silico classes; the removal of the ISO, MIACA, MISpheroID,
+# GIVReST, ARRIVE and OECD exact_mappings that did not resolve or did not match,
+# replaced by comments; and OBI:0000094 giving way to COB:0000110 as an enum
+# source node. No record in nams/ used any of those mappings.
+#
+# Deliberately NOT the current main tip: the commits after fe2ee69 give
+# cell_source a CellSourceEnum range, and the records in nams/ carry free-text
+# cell_source values such as "adult tissue". That change needs its own pass over
+# those records, so it is left for a later bump.
+ref = "fe2ee69e4d12bd600bcf2703a66d282244b88ec5"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
