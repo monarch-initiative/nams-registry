@@ -2,22 +2,24 @@
 # model the paper developed for AOPWiki AOP 25, aromatase inhibition leading to
 # reproductive dysfunction.
 #
-# `model.type` is deliberately absent. A qAOP is an in silico model, but one of
-# a particular kind: it is explicit about the other models it pulls data from.
-# What it quantifies is the relationships between the key events an AOP defines,
-# and those relationships are quantified from data measured at several endpoints
-# in real test systems -- here the 21-day zebrafish exposure recorded in
-# zebrafish-aromatase-inhibitor-21-day-reproduction-assay. So the class NAMO
-# needs sits under InSilicoModel, and what distinguishes it from QSARModel or
-# MLModel is that each quantified link names the model whose data stand behind
-# it. NAMO has neither the class nor that per-link provenance, and no
-# representation of the quantified unit below the pathway, the quantitative key
-# event relationship. Raised with NAMO as monarch-initiative/namo#82, where this
-# paper is one of the two worked examples; the type can be set once that lands.
+# Sources: the abstract and the paper's Supporting Information, which carries
+# the fitted response-response equations (Table S6), the aromatase inhibition
+# EC50s (Table S7), the cross-species errors (Tables S8 and S9) and the
+# normalisation base values (Table S10). The article itself is
+# subscription-only and was not read, so whatever only it states -- the
+# software used, how the sexes were handled in the fitting, the points of
+# departure, the unnamed in vitro component -- is still missing.
 #
-# The in vivo exposure that produced the data this model is fitted to is its own
-# record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
-# cross-species extension is
+# `model.type` is still absent, but the reason has narrowed. A qAOP is an in
+# silico model that is explicit about the other models it pulls data from, and
+# the classes for it are now written: monarch-initiative/namo#100 adds
+# QuantitativeAOPModel and QuantitativeKERModel, with this paper as one of its
+# worked examples. The type can be set here once that merges and
+# pyproject.toml pins a NAMO that includes it.
+#
+# The in vivo exposure that produced the data this model is fitted to is its
+# own record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
+# cross-species arm is
 # aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow.
 model:
   id: aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish
@@ -40,10 +42,22 @@ model:
     the events it spans are aromatase CYP19, vitellogenin, steroidogenesis and
     reproduction. The paper reports that female and male zebrafish differ in how
     the AOP is established after propiconazole exposure, so the quantification
-    may need sex-specific parameters; the abstract does not say whether the
-    model has them. Recorded from the abstract alone: the form of each
-    quantified relationship, the software used, the fitted parameters and the
-    estimated points of departure are not stated there.
+    may need sex-specific parameters, and the relationships fitted in the
+    Supporting Information are female endpoints. Table S6 gives seven fitted
+    response-response equations. Those that carry the pathway are a power
+    function from aromatase inhibition to plasma 17beta-estradiol, a Hill
+    function from plasma 17beta-estradiol to plasma vitellogenin, a linear
+    function from plasma vitellogenin to the proportion of mature oocytes and
+    a Hill function from mature oocytes to fertility; two further linear
+    equations relate mature oocytes to the gonadosomatic index and to K, and
+    the table does not identify the input variable of the seventh. Values are
+    normalised against the base values in Table S10, which for zebrafish are
+    plasma 17beta-estradiol 419.51 pmol/L, plasma vitellogenin 1177.38 ug/L
+    and fecundity 55.73 eggs per female per day. Aromatase inhibition EC50s
+    in zebrafish are 301.84 ug/L for propiconazole and 661.22 ug/L for
+    tebuconazole (Table S7). The software used for the fitting, and the
+    points of departure the model estimates, are stated only in the article,
+    which was not read.
   description_scope: METHOD
   references:
   - id: pmid:40359424
@@ -150,31 +164,30 @@ limitations:
   supporting_references:
   - pmid:40359424
 - description: >-
-    Abstract-only record. The full text of Yao et al. 2025 is subscription-only
-    and was not available to the curator, so the model's mathematical form, the
-    response-response functions on each key event relationship, the software,
-    the fitted parameters, the estimated points of departure and the criteria by
-    which the tebuconazole challenge was judged to pass are not captured here.
-    The abstract says the qAOP was "further linked with in vitro" without naming
-    the in vitro system, so that link is unrecorded. Seek the full text and
-    revisit.
+    The article was not read, only its abstract and Supporting Information.
+    The fitted equations, the EC50s and the normalisation base values are
+    therefore recorded, while the software used to fit them, the criteria by
+    which the tebuconazole challenge was judged to pass, the points of
+    departure the model estimates and how the two sexes were handled in the
+    fitting are not. The abstract says the qAOP was "further linked with in
+    vitro" without naming the in vitro system, and the Supporting Information
+    does not name it either, so that link is still unrecorded. Seek the
+    article and revisit.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
   supporting_references:
   - pmid:40359424
 - description: >-
-    The registry cannot yet hold this NAM for what it is. A qAOP is an in silico
-    model that is explicit about the other models it pulls data from: each link
-    it quantifies stands on data measured at a particular endpoint in a
-    particular real test system. NAMO has no class for one and, more generally,
-    no in silico model in NAMO declares the models its data came from --
-    `validation_datasets` on InSilicoModel is free text, and QSAR and ML models
-    carry only a training-set size. So this record carries no `model.type`, the
-    four key events it spans cannot be named as such, the relationship
-    quantified on each link and the model behind it cannot be recorded, and
-    queries that filter NAM records by type will not return it. The record is
-    kept, rather than deferred, because the NAM is real and the paper is cited;
-    the schema question is open at monarch-initiative/namo#82.
+    The registry still cannot hold this NAM for what it is, though the schema
+    work is now done rather than open. A qAOP is an in silico model explicit
+    about the other models it pulls data from, assembled from quantitative key
+    event relationships, and monarch-initiative/namo#100 adds
+    QuantitativeAOPModel and QuantitativeKERModel for exactly that, with this
+    paper as one of its worked examples. Until that merges and pyproject.toml
+    pins a NAMO containing it, this record carries no `model.type`, the key
+    events it spans cannot be named as such, the fitted relationship on each
+    link has no field of its own, and queries that filter NAM records by type
+    will not return it. The schema question is monarch-initiative/namo#82.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
 compared_with:
@@ -184,9 +197,9 @@ source_resources:
 - resource: scientific-literature
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
-  accessed_on: '2026-12-01'
+  accessed_on: '2026-12-11'
   text_consulted:
   - source_url: https://doi.org/10.1021/acs.est.4c12090
-    text: ABSTRACT_ONLY
+    text: SUPPORTING_INFORMATION
 creation_date: '2026-12-01'
-last_modified_date: '2026-12-01'
+last_modified_date: '2026-12-11'
