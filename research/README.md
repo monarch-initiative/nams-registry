@@ -130,6 +130,38 @@ a new pathway.
 - A survey report is a lead like any other. Its table of papers is a list of
   candidates for per-paper specs, not a set of facts for records.
 
+## Surveying the definitions of NAMO's model kinds
+
+`just model-kind-survey` asks a provider, for each kind of model under one NAMO
+class, for the primary sources that define it in a sentence that can be quoted
+exactly, the paper that founded it, its boundaries with the neighbouring kinds, and
+the kinds NAMO does not have. It was set up for
+[monarch-initiative/namo#87](https://github.com/monarch-initiative/namo/issues/87),
+which surveys the subclasses of `InSilicoModel`, so that each NAMO class can cite
+where its definition comes from.
+
+```bash
+just model-kind-survey-prompt <slug>            # print the prompt; costs nothing
+just model-kind-survey openscientist <slug>     # run it; spends credit
+```
+
+- [templates/model_kind_survey.md](../templates/model_kind_survey.md) is the
+  template. It holds the rules for choosing a defining source, which are the same
+  for every kind: an explicit, quotable definition; current usage in biomedicine or
+  toxicology; open access. `templates/model_kind_surveys/<slug>.yaml` is the spec:
+  the NAMO `parent_class`, the scope, notes on particular kinds (including what
+  earlier reading already found), the boundaries to examine, candidate adjacent
+  kinds, and the specific questions.
+- The kinds are not listed in the spec. They are generated, with NAMO's current
+  wording and links, from the NAMO that `pyproject.toml` pins, as every concrete
+  descendant of `parent_class`. Check the pin before a run: a kind NAMO added after
+  it is not surveyed.
+- The run uses the same recipe as `just nam-mining-registry`, so it also refuses to
+  start from uncommitted files or to overwrite a report.
+- The report is a list of leads. Every quote it proposes is checked word for word
+  against the paper's full text before it is recorded in NAMO, as `source` or
+  `alt_descriptions` on the class, following NAMO's CONTRIBUTING.md.
+
 ## Rules
 
 - **Reports are committed.** They are provenance, and a provider run costs real money
@@ -171,3 +203,4 @@ they do not settle.
 |---|---|---|
 | `cable2025-nam-systemic-toxicity-toolbox-deep-research-openscientist.md` | Cable et al. 2025, *Advancing systemic toxicity risk assessment: evaluation of a NAM-based toolbox approach*, Toxicol Sci 204(1):79-95 ([10.1093/toxsci/kfae159](https://doi.org/10.1093/toxsci/kfae159), PMID:39693112) | four NAM records and four resources, in [#101](https://github.com/monarch-initiative/nams-registry/pull/101). Checked by [`cable2025-ipp-panel/`](cable2025-ipp-panel/README.md) |
 | `cell-painting-method-survey-deep-research-openscientist.md` | Cell Painting and its variants, surveyed as a method from the spec `templates/nam_method_surveys/cell_painting.yaml`. About 290 abstracts screened and nine papers read in full; one reference and three quotes did not validate, listed at the end of the report | the choice of which Cell Painting variants get their own NAM record, and which papers are mined one at a time (its Table 4). Records are written from the papers, not from this report |
+| `in-silico-model-kinds-survey-deep-research-openscientist.md` | The ten subclasses of NAMO's `InSilicoModel` and adjacent kinds, surveyed for defining sources from the spec `templates/model_kind_surveys/in_silico_models.yaml` ([monarch-initiative/namo#87](https://github.com/monarch-initiative/namo/issues/87)). 133 references, all resolved; no quotes machine-checked, see the errata | the `source` or `alt_descriptions` of NAMO's in silico classes, after each quote is checked against its source |

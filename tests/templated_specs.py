@@ -1,7 +1,7 @@
 """Shared helpers for the tests of the templated deep-research prompts.
 
-Each kind of prompt (per-paper mining, method survey) has a template, a
-directory of specs and a vars script. The checks every kind must pass are in
+Each kind of prompt (per-paper mining, method survey, model-kind survey) has
+a template, a directory of specs and a vars script. The checks every kind must pass are in
 tests/test_templated_research_specs.py; what is specific to one kind stays in
 that kind's own test file.
 """
@@ -48,4 +48,5 @@ class Kind:
 
 MINING = Kind("nam_mining_registry", ("access", "systems", "dismech_handoff"))
 SURVEY = Kind("nam_method_survey", ("definition", "seed_papers", "questions"))
-KINDS = (MINING, SURVEY)
+MODEL_KINDS = Kind("model_kind_survey", ("scope", "boundaries", "questions"))
+KINDS = (MINING, SURVEY, MODEL_KINDS)
