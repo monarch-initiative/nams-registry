@@ -437,3 +437,11 @@ enums:
           to the curator (e.g. subscription-only, not in PMC). The record is
           bounded to what the abstract states, and the full text should be
           sought so the record can be completed or corrected.
+      SUPPORTING_INFORMATION:
+        description: >-
+          The abstract and the paper's supporting information were read, but
+          not the article itself, which was not available to the curator.
+          Supporting information often carries the methods, the fitted
+          equations and the parameter tables, so such a record can be
+          specific about those while still missing whatever only the article
+          states. The article should be sought and the record revisited.
