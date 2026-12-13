@@ -246,5 +246,11 @@ source_resources:
   text_consulted:
   - source_url: https://doi.org/10.1038/s41467-025-61547-x
     text: FULL_TEXT
+dismech_status:
+  processed_through_dismech: true
+  present_in_dismech: true
+  dismech_issue_id: 21221
+  dismech_pr_id: 21225
+  assessed_on: '2026-12-13'
 creation_date: '2026-12-11'
-last_modified_date: '2026-12-11'
+last_modified_date: '2026-12-13'
