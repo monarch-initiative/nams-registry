@@ -4,8 +4,9 @@
 
 NAMO, the New Approach Methodologies Ontology, classifies models used in
 biomedical research and chemical safety assessment. Its `{parent_class}` class has
-the subclasses listed below. Each subclass's description was written for NAMO; none
-is drawn from the literature, and none cites where its wording comes from.
+the subclasses listed below. Each subclass's description was written for NAMO, not
+drawn from the literature. Where a class links a paper as "see also", the paper is
+related work, not the source of the wording.
 
 This survey looks for the primary sources that define each kind of model, so that
 each NAMO class can cite one. The definitions you find will be checked word for word
