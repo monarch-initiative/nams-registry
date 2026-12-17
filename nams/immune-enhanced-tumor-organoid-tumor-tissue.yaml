@@ -1,7 +1,8 @@
 # Quotes from PMID:31858299 (PMC7474462) are from the body of NIH author
 # manuscripts, which have no open licence. references_cache/ holds their
-# abstracts only, and each statement links the full text in PMC; READ_NOT_CACHED
-# in src/nams_registry/check_snippets.py records why.
+# abstracts only, and each statement links the full text in PMC, with a comment
+# above each quote naming its section; READ_NOT_CACHED in
+# src/nams_registry/check_snippets.py records why.
 model:
   id: immune-enhanced-tumor-organoid-tumor-tissue
   type: CoCulture
@@ -165,6 +166,7 @@ applications:
       iPTO response to immunotherapy was similar to specimen clinical
       response in 85% (6/7) patients.
     reference: pmid:31858299
+  # PMC full text, section: Results > Overall Scientific Design and Workflow
   - snippet: >-
       the PD-1 inhibitors resulted in a clear increase in overall melanoma
       cell death in the node-enhanced organoids but not in the organoids that
@@ -186,6 +188,7 @@ applications:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Discussion
   - snippet: >-
       Two of the patients who experienced recurrence while on treatment had a
       second set of organoids built directly from the recurrences that
@@ -233,6 +236,7 @@ applications:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Results > Organoid Viability and Characterization
   - snippet: >-
       immunofluorescence confirmed the presence of both CD4+ helper T cells
       (Fig. 2h) and CD8+ cytotoxic T cells (Fig. 2i), verifying that iPTOs
@@ -274,6 +278,7 @@ applications:
   supporting_references:
   - pmid:31858299
   quotes:
+  # PMC full text, section: Results > Longitudinal Evolution of Tumor over Time
   - snippet: >-
       Next-generation sequencing (NGS) performed after clinical progression
       on CPIs demonstrated a downstream MEK mutation that was bypassing the
@@ -293,6 +298,7 @@ limitations:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Discussion
   - snippet: The major limitation of this study is the modest number of patients.
     reference: pmid:31858299
     note: The authors' own caveat.
@@ -318,6 +324,7 @@ limitations:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Results > Patient Characteristics and Clinical Correlation
   - snippet: >-
       the patient's iPTO was responsive to nivolumab while the corresponding
       patient progressed at 2.5 months while being treated with nivolumab
@@ -349,6 +356,7 @@ limitations:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Discussion
   - snippet: >-
       In advanced stages of disease, tumors may have developed clonality
       through escape mutations that will not be captured by a single-site
@@ -376,10 +384,13 @@ limitations:
   - pmid:31858299
   - pmid:35974123
   quotes:
+  # PMC full text, section: Discussion
   - snippet: >-
       Currently, both constructs are developed in parallel to study their
       relative efficacy in predicting immune response.
     reference: pmid:31858299
+  # PMC full text, section: Methods > Extracellular Matrix Hydrogel Preparation and
+  # PTO/iPTO Biofabrication
   - snippet: >-
       In these organoids, the lymph node cells were added at 1:1 ratio to the
       tumor cells.
@@ -407,6 +418,7 @@ limitations:
     reference: pmid:35974123
   - snippet: We arbitrarily selected 50% viability reduction as the lowest threshold suggestive of therapy response.
     reference: pmid:35974123
+  # PMC full text, section: Methods > Drug Studies
   - snippet: >-
       Each organoid set's group of drug compounds varied slightly due to the
       PTO and iPTO yield from each particular set of biospecimens.
@@ -422,8 +434,10 @@ limitations:
   supporting_references:
   - pmid:31858299
   quotes:
+  # PMC full text, section: Discussion
   - snippet: These data presented herein require additional exploration with more patients
     reference: pmid:31858299
+  # PMC full text, section: Discussion
   - snippet: It should be noted that this is speculative and requires further research to be validated.
     reference: pmid:31858299
 - description: >-

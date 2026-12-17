@@ -1,6 +1,7 @@
 # Quotes from PMID:25777294 (PMC4573342) are from the body of an NIH author
 # manuscript, which has no open licence. references_cache/ holds its abstract
-# only, and each statement links the full text in PMC; READ_NOT_CACHED in
+# only, and each statement links the full text in PMC, with a comment above each
+# quote naming its section; READ_NOT_CACHED in
 # src/nams_registry/check_snippets.py records why.
 model:
   id: metastasis-on-a-chip-colorectal-cancer-cell-line
@@ -229,6 +230,8 @@ limitations:
   supporting_references:
   - pmid:25777294
   quotes:
+  # PMC full text, section: Results > Liver-Tumor Organoid Formation and Progression of
+  # Metastatic Tumor Foci
   - snippet: >-
       For this particular model, HepG2 hepatoma cells were chosen to act as a
       liver mimetic
