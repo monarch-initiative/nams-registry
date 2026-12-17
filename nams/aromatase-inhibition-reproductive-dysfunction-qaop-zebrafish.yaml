@@ -10,6 +10,12 @@
 # software used, how the sexes were handled in the fitting, the points of
 # departure, the unnamed in vitro component -- is still missing.
 #
+# The Supporting Information is free to download from ACS at
+# https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
+# but is not openly licensed, so it is not in references_cache/ and no quote
+# below cites it. The values taken from it are listed in the limitation on
+# what was read, with the table each came from.
+#
 # `model.type` is still absent, but the reason has narrowed. A qAOP is an in
 # silico model that is explicit about the other models it pulls data from, and
 # the classes for it are now written: monarch-initiative/namo#100 adds
@@ -172,9 +178,17 @@ limitations:
     fitting are not. The abstract says the qAOP was "further linked with in
     vitro" without naming the in vitro system, and the Supporting Information
     does not name it either, so that link is still unrecorded. Seek the
-    article and revisit.
+    article and revisit. The following come from the Supporting Information,
+    which is not in the reference cache, so no snippet backs them and they can
+    be checked only against the supplement itself: that the fitted
+    relationships are female endpoints; the seven response-response equations
+    and their functional forms (Table S6); the zebrafish base values of 419.51
+    pmol/L plasma 17beta-estradiol, 1177.38 ug/L plasma vitellogenin and 55.73
+    eggs per female per day (Table S10); and the aromatase inhibition EC50s of
+    301.84 ug/L for propiconazole and 661.22 ug/L for tebuconazole (Table S7).
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
+  - https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
   supporting_references:
   - pmid:40359424
 - description: >-
@@ -197,9 +211,10 @@ source_resources:
 - resource: scientific-literature
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
+  - https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
   accessed_on: '2026-12-11'
   text_consulted:
   - source_url: https://doi.org/10.1021/acs.est.4c12090
     text: SUPPORTING_INFORMATION
 creation_date: '2026-12-01'
-last_modified_date: '2026-12-11'
+last_modified_date: '2026-12-17'
