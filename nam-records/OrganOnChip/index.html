@@ -334,6 +334,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#see-also">
 <span class="md-ellipsis">
       
@@ -412,7 +421,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-organonchip">Class: OrganOnChip</h1>
-<p><em>A model system that simulates the physiological functions of an organ using a microfluidic device. Examples: Airway-on-chip, ... Aligned with ISO 10991:2023 microfluidics terminology.</em></p>
+<p><em>A model system that simulates the physiological functions of an organ using a microfluidic device. Examples: Airway-on-chip, ...</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/OrganOnChip">nams_registry:OrganOnChip</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -711,6 +720,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>ISO 10991:2023 is the ISO vocabulary for microfluidics. This class has not been checked against it.</li>
+</ul>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://www.iso.org/standard/82146.html">https://www.iso.org/standard/82146.html</a></li>
@@ -737,10 +750,6 @@
 <td>native</td>
 <td>nams_registry:OrganOnChip</td>
 </tr>
-<tr>
-<td>exact</td>
-<td>ISO10991:organ_on_chip</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -749,13 +758,13 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">simulates</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">physiological</span><span class="nv"> </span><span class="s">functions</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">organ</span>
-<span class="w">  </span><span class="s">using</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">microfluidic</span><span class="nv"> </span><span class="s">device.</span><span class="nv"> </span><span class="s">Examples:</span><span class="nv"> </span><span class="s">Airway-on-chip,</span><span class="nv"> </span><span class="s">...</span><span class="nv"> </span><span class="s">Aligned</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">ISO</span><span class="nv"> </span><span class="s">10991:2023</span>
-<span class="w">  </span><span class="s">microfluidics</span><span class="nv"> </span><span class="s">terminology.'</span>
+<span class="w">  </span><span class="s">using</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">microfluidic</span><span class="nv"> </span><span class="s">device.</span><span class="nv"> </span><span class="s">Examples:</span><span class="nv"> </span><span class="s">Airway-on-chip,</span><span class="nv"> </span><span class="s">...'</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO 10991:2023 is the ISO vocabulary for microfluidics. This class has not been</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">checked against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.iso.org/standard/82146.html</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO10991:organ_on_chip</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">organ_modeled</span><span class="p">:</span>
@@ -800,13 +809,13 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">simulates</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">physiological</span><span class="nv"> </span><span class="s">functions</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">organ</span>
-<span class="w">  </span><span class="s">using</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">microfluidic</span><span class="nv"> </span><span class="s">device.</span><span class="nv"> </span><span class="s">Examples:</span><span class="nv"> </span><span class="s">Airway-on-chip,</span><span class="nv"> </span><span class="s">...</span><span class="nv"> </span><span class="s">Aligned</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">ISO</span><span class="nv"> </span><span class="s">10991:2023</span>
-<span class="w">  </span><span class="s">microfluidics</span><span class="nv"> </span><span class="s">terminology.'</span>
+<span class="w">  </span><span class="s">using</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">microfluidic</span><span class="nv"> </span><span class="s">device.</span><span class="nv"> </span><span class="s">Examples:</span><span class="nv"> </span><span class="s">Airway-on-chip,</span><span class="nv"> </span><span class="s">...'</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO 10991:2023 is the ISO vocabulary for microfluidics. This class has not been</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">checked against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.iso.org/standard/82146.html</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO10991:organ_on_chip</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">organ_modeled</span><span class="p">:</span>

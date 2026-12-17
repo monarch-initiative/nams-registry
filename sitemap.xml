@@ -317,6 +317,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/AgentBasedModel/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/AnatomicalStructureEnum/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -338,6 +342,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/BiologicalSystem/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/BiomechanicalModel/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
@@ -545,11 +553,19 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/KineticModel/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/LifeStage/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/LifeStageEnum/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/LogicalModel/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>

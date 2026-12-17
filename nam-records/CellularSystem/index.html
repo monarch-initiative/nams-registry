@@ -334,6 +334,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#see-also">
 <span class="md-ellipsis">
       
@@ -412,7 +421,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-cellularsystem">Class: CellularSystem</h1>
-<p><em>Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures. Conforms to MIACA (Minimal Information About a Cellular Assay) standards.</em></p>
+<p><em>Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures.</em></p>
 <div>
 <ul>
 <li><strong>NOTE</strong>: this is an abstract class and should not be instantiated directly</li>
@@ -665,9 +674,13 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>MIACA (Minimum Information About a Cellular Assay) is a reporting guideline for cellular assays. This class has not been checked against it.</li>
+</ul>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="https://doi.org/10.5966/sctm.2015-0393">https://doi.org/10.5966/sctm.2015-0393</a></li>
+<li><a href="https://miaca.sourceforge.net/">https://miaca.sourceforge.net/</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -691,10 +704,6 @@
 <td>native</td>
 <td>nams_registry:CellularSystem</td>
 </tr>
-<tr>
-<td>exact</td>
-<td>MIACA:cellular_assay</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -703,13 +712,13 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell-based model systems that use living cells to model biological processes.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures. Conforms to MIACA (Minimal Information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">About a Cellular Assay) standards.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA (Minimum Information About a Cellular Assay) is a reporting guideline for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cellular assays. This class has not been checked against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.5966/sctm.2015-0393</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA:cellular_assay</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://miaca.sourceforge.net/</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -757,13 +766,13 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell-based model systems that use living cells to model biological processes.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures. Conforms to MIACA (Minimal Information</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">About a Cellular Assay) standards.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA (Minimum Information About a Cellular Assay) is a reporting guideline for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cellular assays. This class has not been checked against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.5966/sctm.2015-0393</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA:cellular_assay</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://miaca.sourceforge.net/</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>

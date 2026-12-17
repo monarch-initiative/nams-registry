@@ -334,6 +334,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#see-also">
 <span class="md-ellipsis">
       
@@ -412,7 +421,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-microphysiologicalsystem">Class: MicrophysiologicalSystem</h1>
-<p><em>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate tissue-level physiology and dynamics. Conforms to ISO 22916:2022 interoperability requirements for dimensions, connections, and device classification.</em></p>
+<p><em>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and living cells to replicate tissue-level physiology and dynamics.</em></p>
 <div>
 <ul>
 <li><strong>NOTE</strong>: this is an abstract class and should not be instantiated directly</li>
@@ -680,6 +689,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>ISO 22916:2022 sets interoperability requirements for the dimensions, connections and initial classification of microfluidic devices. This class has not been checked against it.</li>
+</ul>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://www.iso.org/standard/74157.html">https://www.iso.org/standard/74157.html</a></li>
@@ -706,10 +719,6 @@
 <td>native</td>
 <td>nams_registry:MicrophysiologicalSystem</td>
 </tr>
-<tr>
-<td>exact</td>
-<td>ISO22916:microfluidic_device</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -718,14 +727,14 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and living cells to replicate tissue-level physiology and dynamics. Conforms to</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ISO 22916:2022 interoperability requirements for dimensions, connections, and device</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classification.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and living cells to replicate tissue-level physiology and dynamics.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO 22916:2022 sets interoperability requirements for the dimensions, connections</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and initial classification of microfluidic devices. This class has not been checked</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.iso.org/standard/74157.html</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO22916:microfluidic_device</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -769,14 +778,14 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and living cells to replicate tissue-level physiology and dynamics. Conforms to</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">ISO 22916:2022 interoperability requirements for dimensions, connections, and device</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">classification.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and living cells to replicate tissue-level physiology and dynamics.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO 22916:2022 sets interoperability requirements for the dimensions, connections</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and initial classification of microfluidic devices. This class has not been checked</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">against it.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.iso.org/standard/74157.html</span>
-<span class="nt">exact_mappings</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ISO22916:microfluidic_device</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
