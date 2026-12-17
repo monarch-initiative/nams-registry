@@ -106,9 +106,21 @@ fallback-version = "0.0.0"
 # InSilicoModel subclass and would miss these four without it.
 # It also includes NAMO 617ee5d, which adds the see_also links on those four
 # classes; the in silico survey's namo_kinds, recorded in its report, were
-# generated with them. The pin stops before NAMO 26e6a17, which makes
-# cell_source a list the records in nams/ do not yet use.
-ref = "9060b1b65b6245acdf354968dbc29f84ff25e393"
+# generated with them.
+# It also includes namo#85 (for namo#39), which binds Organoid.organ_modeled
+# and OrganOnChip.organ_modeled to AnatomicalStructureEnum instead of
+# OrganEnum, so an organoid may model a tissue or a vessel and not only an
+# organ, as both slots' descriptions always said. This is what lets
+# blood-vessel-organoid-pluripotent-stem-cell.yaml keep UBERON:8410081 (blood
+# microvessel), which has no organ ancestor at all; its NAMO_BINDING_GAPS
+# xfail in tests/test_terms_and_references.py is removed in the same commit as
+# this bump. fe2ee69 is one commit past 9060b1b, and that commit is namo#85,
+# so the bump brings nothing else with it.
+# The pin stops before NAMO 26e6a17, which gives cell_source a CellSourceEnum
+# range and makes it a list; the records in nams/ carry free-text cell_source
+# values such as "adult tissue", so that change needs its own pass over those
+# records (nams-registry#164) and is left for a later bump.
+ref = "fe2ee69e4d12bd600bcf2703a66d282244b88ec5"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

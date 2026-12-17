@@ -20,12 +20,10 @@ RESOURCE_FILES = sorted(glob.glob(os.path.join(REPO, "resources", "*.yaml")))
 
 # Records whose terms are right but which a NAMO binding rejects, until NAMO
 # changes. strict: the test fails once the record passes, so this is removed.
-NAMO_BINDING_GAPS = {
-    "blood-vessel-organoid-pluripotent-stem-cell": (
-        "Organoid.organ_modeled binds OrganEnum, and blood microvessel "
-        "(UBERON:8410081) is not under UBERON organ"
-    ),
-}
+# Empty: blood-vessel-organoid-pluripotent-stem-cell was the last entry, and
+# namo#85 (for namo#39) bound organ_modeled to AnatomicalStructureEnum, which
+# admits blood microvessel (UBERON:8410081).
+NAMO_BINDING_GAPS: dict[str, str] = {}
 
 
 def nam_params():
