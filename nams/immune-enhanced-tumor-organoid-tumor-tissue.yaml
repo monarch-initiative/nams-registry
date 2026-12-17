@@ -1,7 +1,7 @@
-# Quotes from PMID:31858299 (PMC7474462) are from the body of NIH author
-# manuscripts, which have no open licence. references_cache/ holds their
-# abstracts only, and each statement links the full text in PMC, with a comment
-# above each quote naming its section; READ_NOT_CACHED in
+# Quotes from PMID:31858299 (PMC7474462) are from the body of an NIH author
+# manuscript, which has no open licence. references_cache/ holds its abstract
+# only, and each statement links the full text in PMC, with a comment above each
+# quote naming its section; READ_NOT_CACHED in
 # src/nams_registry/check_snippets.py records why.
 model:
   id: immune-enhanced-tumor-organoid-tumor-tissue
