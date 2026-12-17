@@ -1,3 +1,8 @@
+# Quotes from PMID:30414038 (PMC7992871), PMID:31723594 (PMC6853614),
+# PMID:32632882 (PMC7674215), PMID:35780216 (PMC9561054) are from the body of
+# NIH author manuscripts, which have no open licence. references_cache/ holds
+# their abstracts only, and each statement links the full text in PMC;
+# READ_NOT_CACHED in src/nams_registry/check_snippets.py records why.
 model:
   id: hyaluronan-collagen-tumor-organoid-tumor-tissue
   type: Organoid
@@ -284,7 +289,9 @@ applications:
     most often effective agent.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   - https://doi.org/10.1557/s43577-023-00559-8
   supporting_references:
   - pmid:30414038
@@ -312,7 +319,9 @@ applications:
     immortalised cells from the same patient lost over passages.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   supporting_references:
   - pmid:30414038
   - pmid:35780216
@@ -331,6 +340,7 @@ applications:
     tumour types, and the benefit of hyperthermia varied between patients.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   supporting_references:
   - pmid:32632882
   quotes:
@@ -352,6 +362,7 @@ applications:
     adenocarcinoma was possibly a metastasis from pancreatic cancer.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31723594/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6853614/
   supporting_references:
   - pmid:31723594
   quotes:
@@ -422,6 +433,7 @@ applications:
   source_urls:
   - https://doi.org/10.1038/s41598-018-21200-8
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   supporting_references:
   - doi:10.1038/s41598-018-21200-8
   - pmid:30414038
@@ -443,9 +455,13 @@ limitations:
     been shown to carry over to bioprinted organoids.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   - https://pubmed.ncbi.nlm.nih.gov/31723594/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6853614/
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   - https://doi.org/10.3390/mi11020208
   - https://doi.org/10.1088/1748-605X/aca05d
   supporting_references:
@@ -488,7 +504,9 @@ limitations:
     practice without sufficiently powered correlative data.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   supporting_references:
   - pmid:30414038
   - pmid:35780216
@@ -505,8 +523,11 @@ limitations:
     as a limitation.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   - https://pubmed.ncbi.nlm.nih.gov/31723594/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC6853614/
   - https://doi.org/10.1038/s41598-018-21200-8
   supporting_references:
   - pmid:30414038
@@ -525,8 +546,11 @@ limitations:
     available.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/30414038/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7992871/
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   supporting_references:
   - pmid:30414038
   - pmid:35780216
@@ -550,7 +574,9 @@ limitations:
     profile.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   supporting_references:
   - pmid:35780216
   - pmid:32632882
@@ -570,7 +596,9 @@ limitations:
     comparable across studies.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/35780216/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC9561054/
   - https://pubmed.ncbi.nlm.nih.gov/32632882/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7674215/
   - https://doi.org/10.1101/2021.09.01.458584
   supporting_references:
   - pmid:35780216

@@ -1,3 +1,7 @@
+# Quotes from PMID:25777294 (PMC4573342) are from the body of an NIH author
+# manuscript, which has no open licence. references_cache/ holds its abstract
+# only, and each statement links the full text in PMC; READ_NOT_CACHED in
+# src/nams_registry/check_snippets.py records why.
 model:
   id: metastasis-on-a-chip-colorectal-cancer-cell-line
   type: OrganOnChip
@@ -181,6 +185,7 @@ applications:
     a model for metastatic tumour growth and drug response.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/25777294/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4573342/
   supporting_references:
   - pmid:25777294
   quotes:
@@ -220,6 +225,7 @@ limitations:
     tissue.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/25777294/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC4573342/
   supporting_references:
   - pmid:25777294
   quotes:

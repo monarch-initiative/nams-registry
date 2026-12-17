@@ -1,3 +1,7 @@
+# Quotes from PMID:31858299 (PMC7474462) are from the body of NIH author
+# manuscripts, which have no open licence. references_cache/ holds their
+# abstracts only, and each statement links the full text in PMC; READ_NOT_CACHED
+# in src/nams_registry/check_snippets.py records why.
 model:
   id: immune-enhanced-tumor-organoid-tumor-tissue
   type: CoCulture
@@ -145,6 +149,7 @@ applications:
     organoids.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   supporting_references:
   - pmid:31858299
   quotes:
@@ -175,6 +180,7 @@ applications:
     the patients' clinical course.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -221,6 +227,7 @@ applications:
     was followed over 24-72 h as a non-lytic measure of cell damage.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -246,6 +253,7 @@ applications:
     days, suggesting T cell-mediated killing.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   supporting_references:
   - pmid:31858299
   quotes:
@@ -262,6 +270,7 @@ applications:
     the BRAF pathway; the patient then responded to trametinib.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   supporting_references:
   - pmid:31858299
   quotes:
@@ -278,6 +287,7 @@ limitations:
     sufficient to apply the organoids in clinical practice.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -302,6 +312,7 @@ limitations:
     predictive value remains to be established.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -332,6 +343,7 @@ limitations:
     organoid response need not represent the patient's overall response.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -358,6 +370,7 @@ limitations:
     to be equivalent.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -384,6 +397,7 @@ limitations:
     drugs tested per patient, varied with specimen size.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - pmid:31858299
@@ -404,6 +418,7 @@ limitations:
     by the authors as speculative.
   source_urls:
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   supporting_references:
   - pmid:31858299
   quotes:
@@ -434,6 +449,7 @@ limitations:
   source_urls:
   - https://doi.org/10.1557/s43577-023-00559-8
   - https://pubmed.ncbi.nlm.nih.gov/31858299/
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC7474462/
   - https://pubmed.ncbi.nlm.nih.gov/35974123/
   supporting_references:
   - doi:10.1557/s43577-023-00559-8
