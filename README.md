@@ -108,9 +108,12 @@ up. `just search-term`, `just term-info` and `just fetch-reference` help find
 and read terms and references.
 
 A reference is cached with its full text where the paper's licence allows it
-(`fetch_full_text` in `.linkml-reference-validator.yaml`). Open access is
-enforced by the fetcher, not by the curator: a PMC author manuscript is free
-to read but not open-access licensed, and is cached as an abstract. The full
+(`fetch_full_text` in `.linkml-reference-validator.yaml`). Only the `epmc`
+and `epmc_preprint` providers may supply it: they take only articles Europe
+PMC marks open access, and record each one's licence in the cache entry. A
+PMC author manuscript is free to read but not open-access licensed, and is
+cached as an abstract. `tests/test_full_text_licences.py` fails on a cached
+full text with no open licence, so one that slips through is caught. The full
 text is kept because a NAM that no mechanism graph can hold today may be
 linked later, and that linkage will need evidence from the paper's methods
 and results rather than its abstract.
@@ -140,6 +143,13 @@ A quote whose reference is cached as an abstract only is reported apart, and
 `--strict` still fails on it: nothing is established either way, because the
 full text may well contain it. The cure is to cache the full text, not to
 pass `--allow-abstract-only`.
+
+When the licence forbids caching the full text, a curator who checked the
+quotes against it in PMC adds the reference to `READ_NOT_CACHED` in
+`src/nams_registry/check_snippets.py`, with the reason and the PMC link, and
+links that PMC page from the record's `source_urls`. `--strict` then reports
+that reference's quotes apart instead of failing on them; every other
+abstract-only quote still fails.
 
 Both recipes **import DisMech rather than copying it** — the snippet audit
 from `dismech.reference_snippet_audit`, and the research provider policy from
