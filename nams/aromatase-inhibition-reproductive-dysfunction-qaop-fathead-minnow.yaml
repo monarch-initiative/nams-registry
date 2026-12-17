@@ -12,6 +12,12 @@
 # S7 the EC50s behind the species-sensitivity conversion, and Table S10 the
 # base values each species is normalised to.
 #
+# The Supporting Information is free to download from ACS at
+# https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
+# but is not openly licensed, so it is not in references_cache/ and no quote
+# below cites it. The values taken from it are listed in the limitation on
+# what was read, with the table each came from.
+#
 # `model.type` is still absent, as on the zebrafish record: a qAOP is an in
 # silico model explicit about the other models it pulls data from, and the
 # classes for it are written but not merged, at
@@ -145,9 +151,20 @@ limitations:
     prediction errors are therefore recorded, while the software, the
     estimated points of departure and the criteria by which the
     cross-validation was judged to pass are not. Seek the article and
-    revisit.
+    revisit. The following come from the Supporting Information, which is not
+    in the reference cache, so no snippet backs them and they can be checked
+    only against the supplement itself: that no relationship was re-fitted
+    to fathead minnow data; the mean absolute errors of 0.06 and 0.17 for the
+    direct route (Table S8) and 0.20, 0.19 and 0.09 for the toxic-equivalence
+    route (Table S9), each over three or four points; the fadrozole
+    aromatase inhibition EC50s of 0.082 uM in fathead minnow and 0.1 uM in
+    zebrafish (Table S7); the fathead minnow base values of 4.4 ng/mL plasma
+    17beta-estradiol, 15 mg/mL plasma vitellogenin and 21 eggs per female per
+    day (Table S10); and that the fathead minnow measurements and base values
+    come from Doering et al. 2019.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
+  - https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
   supporting_references:
   - pmid:40359424
 - description: >-
@@ -169,9 +186,10 @@ source_resources:
 - resource: scientific-literature
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
+  - https://pubs.acs.org/doi/suppl/10.1021/acs.est.4c12090
   accessed_on: '2026-12-11'
   text_consulted:
   - source_url: https://doi.org/10.1021/acs.est.4c12090
     text: SUPPORTING_INFORMATION
 creation_date: '2026-12-01'
-last_modified_date: '2026-12-11'
+last_modified_date: '2026-12-17'
