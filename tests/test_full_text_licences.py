@@ -8,8 +8,11 @@ licence, and is cached as its abstract only.
 
 An entry that fails is either refetched under the configured providers, which
 keeps a non-open article abstract_only, or given the `license` Europe PMC
-shows for it. A full text that is redistributable for some other reason is
-listed in NOT_LICENSED_BUT_KEPT with that reason.
+shows for it. A full text kept under any other terms -- a licence that limits
+reuse, such as a noncommercial one, or none at all -- is listed in
+KEPT_WITHOUT_AN_OPEN_LICENCE with the reason it is kept. The repository is MIT
+licensed and may be reused commercially, so such an entry is a decision, not a
+default.
 """
 
 from pathlib import Path
@@ -19,11 +22,18 @@ import yaml
 
 CACHE = Path(__file__).parent.parent / "references_cache"
 
-#: Licences that allow the text to be redistributed as it is.
+#: Licences that allow the text to be redistributed for any purpose.
 OPEN_LICENCE_PREFIXES = ("cc by", "cc-by", "cc0", "public domain")
 
+#: Licence terms that limit reuse: noncommercial or no-derivatives.
+RESTRICTED_TERMS = ("nc", "nd")  # codespell:ignore nd
+
 #: Full-text entries kept without an open licence, each with the reason.
-NOT_LICENSED_BUT_KEPT = {
+KEPT_WITHOUT_AN_OPEN_LICENCE = {
+    "PMID_40634302": (
+        "CC BY-NC-ND: verbatim copies for noncommercial use only. Kept as the "
+        "evidence base for the neuropainting-ipsc-derived-neural-cells record"
+    ),
     "url_https___commonfund.nih.gov_sites_commonfund_files_"
     "Complement-ARIE-Landscape-Analysis-29-Feb-2024-508.pdf": (
         "NIH Common Fund report, published by NIH and prepared under NIH contract "
@@ -49,19 +59,23 @@ def full_text_entries():
 @pytest.mark.parametrize("path,meta", full_text_entries())
 def test_full_text_has_an_open_licence(path, meta):
     """Each cached full text carries an open licence, or a reason it is kept."""
-    if path.stem in NOT_LICENSED_BUT_KEPT:
+    if path.stem in KEPT_WITHOUT_AN_OPEN_LICENCE:
         return
     licence = str(meta.get("license") or "").strip().lower()
-    assert licence.startswith(OPEN_LICENCE_PREFIXES), (
+    terms = set(licence.replace("-", " ").split())
+    assert licence.startswith(OPEN_LICENCE_PREFIXES) and not terms & set(
+        RESTRICTED_TERMS
+    ), (
         f"{path.name} caches full text with licence {licence or 'none'!r}; "
-        "refetch it as abstract_only or record its open licence"
+        "refetch it as abstract_only, record its open licence, or list it in "
+        "KEPT_WITHOUT_AN_OPEN_LICENCE with the reason it is kept"
     )
 
 
 def test_kept_entries_still_exist():
     """An exemption whose entry is gone is removed, so the list stays true."""
     stems = {path.stem for path in CACHE.glob("*.md")}
-    assert set(NOT_LICENSED_BUT_KEPT) <= stems
+    assert set(KEPT_WITHOUT_AN_OPEN_LICENCE) <= stems
 
 
 def test_read_not_cached_references_are_abstracts():
