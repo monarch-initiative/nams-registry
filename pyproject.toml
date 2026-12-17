@@ -81,7 +81,7 @@ fallback-version = "0.0.0"
 # The NAMO branch, tag or commit downloaded when there is no local NAMO
 # checkout (see scripts/link_namo.py). The NAMO_REF environment variable
 # overrides it.
-# NAMO main at c9c51cd. It includes namo#29, which binds NAMO's ontology enums
+# NAMO main at 9060b1b. It includes namo#29, which binds NAMO's ontology enums
 # with reachable_from; before #29, no enum could be checked against its
 # ontology. It also includes namo#46, which gives PBPKCompartmentEnum its
 # UTERUS and REST_OF_BODY values, and namo#47, which moves
@@ -104,7 +104,11 @@ fallback-version = "0.0.0"
 # AgentBasedModel and BiomechanicalModel in silico classes; the model-kind
 # survey (templates/model_kind_surveys/in_silico_models.yaml) covers every
 # InSilicoModel subclass and would miss these four without it.
-ref = "c9c51cd1cac3be130141415c3ad45b0712c4af5f"
+# It also includes NAMO 617ee5d, which adds the see_also links on those four
+# classes; the in silico survey's namo_kinds, recorded in its report, were
+# generated with them. The pin stops before NAMO 26e6a17, which makes
+# cell_source a list the records in nams/ do not yet use.
+ref = "9060b1b65b6245acdf354968dbc29f84ff25e393"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
