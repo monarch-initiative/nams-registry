@@ -173,6 +173,12 @@ just model-kind-survey openscientist <slug>     # run it; spends credit
   renamed and those paths would otherwise dangle. It changes no claim and no provenance
   fact. Record it in the `.errata.md` with the before and after checksums, so the file
   can still be shown to be the provider's output.
+- **Commit an artifact only if its licence allows redistribution.** A provider may
+  save copies of the papers it read (`provenance_ont_*.html`). Keep one only when the
+  paper is open access (Europe PMC's `isOpenAccess`); a PMC author manuscript or an
+  "all rights reserved" article is free to read but not to republish. Remove the
+  file, leave the report as it is, and list the removal in the `.errata.md` with the
+  file's sha256 and the paper's PMC link.
 - A report informs a resource record; it is never cited by one. Resource `publications`
   cite the paper, not the report.
 
