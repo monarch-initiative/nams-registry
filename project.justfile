@@ -124,7 +124,7 @@ nam-method-survey provider slug *args="": (_templated-research "NAM method surve
 
 # Print the prompt `just model-kind-survey` would send, and stop. Read it before paying for a run.
 [group('research')]
-model-kind-survey-prompt slug:
+model-kind-survey-prompt slug: namo
   uv run --group research python scripts/model_kind_survey_vars.py {{slug}} --format prompt
 
 # For each kind of model under one NAMO class: the primary sources that define
@@ -136,7 +136,7 @@ model-kind-survey-prompt slug:
 #
 # Survey the definitions of NAMO's model kinds, e.g. `just model-kind-survey openscientist in_silico_models`
 [group('research')]
-model-kind-survey provider slug *args="": (_templated-research "Model-kind survey" "templates/model_kind_survey.md" "templates/model_kind_surveys" "scripts/model_kind_survey_vars.py" provider slug args)
+model-kind-survey provider slug *args="": namo (_templated-research "Model-kind survey" "templates/model_kind_survey.md" "templates/model_kind_surveys" "scripts/model_kind_survey_vars.py" provider slug args)
 
 # The run shared by the templated research recipes above. `script` must accept
 # `<slug> --format stem` and `<slug> --format null`, which it does by calling
