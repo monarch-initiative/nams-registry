@@ -25,9 +25,17 @@ validation:
   # cache, a quote from the methods section is merely unverified; against the
   # full text it either matches or it does not.
   #
-  # Open access is enforced upstream, not by a curator: the fetcher's PMC
-  # provider serves only open and publisher-free articles, and records
-  # anything else as no_pmc or pmc_restricted. A PMC *author manuscript* is
-  # free to read but not open-access licensed, and is correctly refused --
-  # PMID:38043774 stays abstract_only for exactly that reason.
+  # Only open-access full text may be committed. A PMC *author manuscript*
+  # is free to read but not open-access licensed, so it stays abstract_only.
   fetch_full_text: true
+  # Which providers may supply that full text. The validator's default chain
+  # starts with `pmc`, which takes any article NCBI will serve, author
+  # manuscripts included, and records no licence; six author manuscripts were
+  # cached through it on 2026-11-19. `epmc` fetches only the articles Europe
+  # PMC marks open access, and records each one's licence in the cache entry,
+  # which tests/test_full_text_licences.py requires. `epmc_preprint` keeps
+  # preprints, whose licence it also records. The others in the default chain
+  # (unpaywall, openalex) accept free-to-read copies with no open licence.
+  full_text_providers:
+  - epmc
+  - epmc_preprint
