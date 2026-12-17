@@ -27,6 +27,11 @@ not a pass, and ``--strict`` fails on it unless ``--allow-abstract-only`` is
 given. The cure is to cache the full text where the paper's licence allows it
 (``fetch_full_text`` in .linkml-reference-validator.yaml), not to relax the
 check.
+
+Where the licence does not allow it, the paper goes in READ_NOT_CACHED: its
+quotes were checked against the full text in PMC, which cannot be committed, so
+``--strict`` does not fail on them for want of it. Every other abstract-only
+quote still fails.
 """
 
 import argparse
@@ -37,6 +42,32 @@ REPO = Path(__file__).resolve().parent.parent.parent
 SCHEMA = REPO / "src/nams_registry/schema/nam_records.yaml"
 CONFIG = REPO / ".linkml-reference-validator.yaml"
 NAMS_DIR = REPO / "nams"
+
+#: References whose quotes were checked against a full text that cannot be
+#: cached, because no open licence allows it to be redistributed. Each is
+#: cached as its abstract; read the full text at the PMC link.
+_AUTHOR_MANUSCRIPT = (
+    "NIH author manuscript {nihms}, not open access; full text read at "
+    "https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+)
+READ_NOT_CACHED = {
+    "pmid:25777294": _AUTHOR_MANUSCRIPT.format(nihms="NIHMS679292", pmcid="PMC4573342"),
+    "pmid:30414038": _AUTHOR_MANUSCRIPT.format(
+        nihms="NIHMS1680363", pmcid="PMC7992871"
+    ),
+    "pmid:31723594": _AUTHOR_MANUSCRIPT.format(
+        nihms="NIHMS1041919", pmcid="PMC6853614"
+    ),
+    "pmid:31858299": _AUTHOR_MANUSCRIPT.format(
+        nihms="NIHMS1621033", pmcid="PMC7474462"
+    ),
+    "pmid:32632882": _AUTHOR_MANUSCRIPT.format(
+        nihms="NIHMS1621040", pmcid="PMC7674215"
+    ),
+    "pmid:35780216": _AUTHOR_MANUSCRIPT.format(
+        nihms="NIHMS1829878", pmcid="PMC9561054"
+    ),
+}
 
 MISSING_DISMECH = """\
 cannot import dismech.reference_snippet_audit.
@@ -103,7 +134,20 @@ def main(argv=None):
 
     failed = list(report.mismatched)
     if not args.allow_abstract_only:
-        failed += list(report.abstract_only_pairs)
+        read_elsewhere = [
+            item
+            for item in report.abstract_only_pairs
+            if item.pair.reference_id.casefold() in READ_NOT_CACHED
+        ]
+        if read_elsewhere:
+            print(
+                f"\n{len(read_elsewhere)} abstract-only quote(s) are from papers whose "
+                "full text was read in PMC but cannot be cached (READ_NOT_CACHED in "
+                "src/nams_registry/check_snippets.py); not counted as failures."
+            )
+        failed += [
+            item for item in report.abstract_only_pairs if item not in read_elsewhere
+        ]
     if failed:
         print(
             f"\n{len(failed)} quote(s) not verified against a cited reference.",

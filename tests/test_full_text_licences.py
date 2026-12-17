@@ -62,3 +62,21 @@ def test_kept_entries_still_exist():
     """An exemption whose entry is gone is removed, so the list stays true."""
     stems = {path.stem for path in CACHE.glob("*.md")}
     assert set(NOT_LICENSED_BUT_KEPT) <= stems
+
+
+def test_read_not_cached_references_are_abstracts():
+    """A reference exempted from the strict quote check is cached as an abstract.
+
+    READ_NOT_CACHED excuses a quote for lacking cached full text. Once a
+    reference's full text is cached it is checked like any other, and its entry
+    in the list is removed.
+    """
+    from nams_registry.check_snippets import READ_NOT_CACHED
+
+    for reference in READ_NOT_CACHED:
+        prefix, number = reference.split(":", 1)
+        path = CACHE / f"{prefix.upper()}_{number}.md"
+        assert path.exists(), f"{reference} is not cached"
+        assert frontmatter(path).get("content_type") == "abstract_only", (
+            f"{reference} has cached full text; remove it from READ_NOT_CACHED"
+        )
