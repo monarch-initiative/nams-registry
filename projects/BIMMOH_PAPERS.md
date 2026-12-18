@@ -88,4 +88,5 @@ paper picked. A paper not in it has not been looked at.
 
 ## Progress
 
-No papers picked yet (2026-12-17).
+No papers picked yet (2026-12-17). The first batch, five papers, is
+[#174](https://github.com/monarch-initiative/nams-registry/issues/174).
