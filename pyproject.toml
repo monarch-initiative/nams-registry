@@ -163,3 +163,12 @@ skip = [
 # Domain words codespell would otherwise flag, one per line.
 ignore-words = ".codespell-ignore-words.txt"
 quiet-level = 3
+
+[tool.nams-registry.bimmoh]
+# The BimmoH files scripts/fetch_bimmoh.py downloads: records on the EC
+# research data repository (InvenioRDM), each pinned to one version.
+# The fetch reports when the repository has a newer version of either.
+# Dataset v1.0.4, published 2026-11-05: BimmoH_dataset_20261019.zip.
+dataset_record = "0c9j5-tx644"
+# Vocabularies v3.0.0, published 2025-12-01: the EURL ECVAM review workbook.
+vocabularies_record = "j4j8m-fb958"
