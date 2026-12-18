@@ -153,5 +153,16 @@ source_resources:
     catalog_number: '05145'
     url: https://www.stemcell.com/products/stemdiff-intestinal-organoid-growth-medium.html
   accessed_on: '2026-11-06'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/21151107
+  - https://bimmoh.eu/detail/24496613
+  - https://bimmoh.eu/detail/32249832
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '21151107'
+  - '24496613'
+  - '32249832'
+  method_type: In vitro
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-07'
+last_modified_date: '2026-12-17'

@@ -156,5 +156,16 @@ source_resources:
     catalog_number: '85850'
     url: https://www.stemcell.com/products/stemdiff-branching-lung-organoid-kit.html
   accessed_on: '2026-11-06'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/25803487
+  - https://bimmoh.eu/detail/26724905
+  - https://bimmoh.eu/detail/27677847
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '25803487'
+  - '26724905'
+  - '27677847'
+  method_type: In vitro
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-06'
+last_modified_date: '2026-12-17'

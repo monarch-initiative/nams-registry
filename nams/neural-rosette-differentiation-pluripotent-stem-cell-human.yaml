@@ -136,6 +136,13 @@ source_resources:
   source_urls:
   - https://doi.org/10.1016/j.tox.2023.153684
   accessed_on: '2026-11-13'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/38029956
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '38029956'
+  method_type: In silico; In vitro
 compared_with:
 - nam: cardiomyocyte-differentiation-pluripotent-stem-cell-human
   reference: doi:10.1016/j.tox.2023.153684
@@ -148,4 +155,4 @@ dismech_status:
   dismech_pr_id: 16911
   assessed_on: '2026-11-13'
 creation_date: '2026-11-13'
-last_modified_date: '2026-11-13'
+last_modified_date: '2026-12-17'

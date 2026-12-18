@@ -167,6 +167,13 @@ source_resources:
   source_urls:
   - https://doi.org/10.7150/thno.80271
   accessed_on: '2026-11-14'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/27476966
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '27476966'
+  method_type: In vitro
 dismech_status:
   processed_through_dismech: true
   present_in_dismech: true
@@ -174,4 +181,4 @@ dismech_status:
   dismech_pr_id: 17536
   assessed_on: '2026-11-19'
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-19'
+last_modified_date: '2026-12-17'
