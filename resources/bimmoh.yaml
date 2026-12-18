@@ -35,6 +35,42 @@ supporting_scripts:
     Downloads the BimmoH dataset and vocabulary workbook from the EC research
     data repository, at the record versions pinned in pyproject.toml, checking
     each file's checksum, and says when a newer version has been published.
+- name: write_bimmoh.py
+  repository: https://github.com/monarch-initiative/nams-registry
+  path: scripts/write_bimmoh.py
+  command: uv run scripts/write_bimmoh.py
+  description: >-
+    Adds a bimmoh entry to the source_resources of each NAM record whose
+    papers BimmoH indexes, with each paper's BimmoH page and PMID, BimmoH's
+    model category and the cell lines it tagged. Choices made in the
+    2026-12-17 run, against dataset v1.0.4 (821,955 articles), each open to
+    change: (1) BimmoH writes no NAM records of its own. Its unit is the
+    article, with separate lists of model-kind, cell-line, anatomy and
+    disease tags that nothing joins into a model, and its 125 model tags are
+    kinds such as "organoid" or "QSAR", close to NAMO's classes rather than
+    NAMs. New records from BimmoH come instead by mining the papers it
+    indexes, one at a time. (2) A record's papers are those in its model's
+    references and its scientific-literature source_urls; a paper cited only
+    for an application or a limitation does not count. 43 of the 165
+    papers so counted are in BimmoH, and 38 records cite them. (3) BimmoH's
+    anatomy, disease and omics tags are not carried: they are text-mined
+    and noisy ("cell" and "membrane" are anatomy terms, "Cytotoxicity" a
+    disease), and SourceRecord has no slot for the model tags. Cell lines
+    are carried as BimmoH names them, unchecked; they are noisy too ("KD"
+    is a cell line, "PC-3" an animal). (4) The script owns only the bimmoh
+    entries it writes, those whose source_urls are all BimmoH article
+    pages.
+priority: medium
+priority_rationale: It indexes far more of the human-biology NAM literature than
+  any other resource here, but as articles, not models, so each NAM record still
+  has to be mined from a paper; its tags help choose which papers.
+extraction_effort: high
+effort_rationale: A free 636 MB download (a 3.5 GB JSON of 821,955 articles), easily
+  read, but every NAM record needs a paper to be read, and the tags are too noisy
+  to select papers without checking them.
+expectations: A list of PubMed articles tagged by model kind, from which papers on
+  specific human-biology models (organ-on-chip, microphysiological systems, assembloids,
+  PBPK models) can be chosen for NAM mining.
 activity_status: active
 license:
   id: https://creativecommons.org/licenses/by/4.0/
