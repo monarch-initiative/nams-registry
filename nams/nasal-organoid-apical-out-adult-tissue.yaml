@@ -121,5 +121,12 @@ source_resources:
     catalog_number: '07010'
     url: https://www.stemcell.com/how-to-generate-apical-out-nasal-organoids.html
   accessed_on: '2026-11-06'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/42437002
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '42437002'
+  method_type: In vitro
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-06'
+last_modified_date: '2026-12-17'

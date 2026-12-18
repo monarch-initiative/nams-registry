@@ -99,6 +99,13 @@ source_resources:
     text: ABSTRACT_ONLY
   - source_url: https://doi.org/10.3390/toxics12020129
     text: FULL_TEXT
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/38393224
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '38393224'
+  method_type: In vitro
 dismech_status:
   processed_through_dismech: true
   present_in_dismech: false
@@ -106,4 +113,4 @@ dismech_status:
   dismech_pr_id: 17316
   assessed_on: '2026-11-13'
 creation_date: '2026-11-13'
-last_modified_date: '2026-11-19'
+last_modified_date: '2026-12-17'

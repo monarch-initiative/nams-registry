@@ -232,5 +232,16 @@ source_resources:
     catalog_number: 100-0419
     url: https://www.stemcell.com/products/hts-transwell-96-0-4-m-pore-polyester-membrane-inserts.html
   accessed_on: '2026-11-06'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/3372447
+  - https://bimmoh.eu/detail/21547740
+  - https://bimmoh.eu/detail/32933106
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '3372447'
+  - '21547740'
+  - '32933106'
+  method_type: In vitro
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-07'
+last_modified_date: '2026-12-17'

@@ -128,5 +128,12 @@ source_resources:
     catalog_number: '75007'
     url: https://www.stemcell.com/co-culture-colorectal-organoids-and-t-cells.html
   accessed_on: '2026-11-06'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/30100188
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '30100188'
+  method_type: In vitro
 creation_date: '2026-11-06'
-last_modified_date: '2026-11-07'
+last_modified_date: '2026-12-17'

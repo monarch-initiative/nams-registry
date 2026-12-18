@@ -495,5 +495,12 @@ source_resources:
   source_urls:
   - https://doi.org/10.1557/s43577-023-00559-8
   accessed_on: '2026-11-19'
+- resource: bimmoh
+  source_urls:
+  - https://bimmoh.eu/detail/31858299
+  accessed_on: '2026-12-17'
+  source_ids:
+  - '31858299'
+  method_type: In vitro
 creation_date: '2026-11-19'
-last_modified_date: '2026-11-19'
+last_modified_date: '2026-12-17'
