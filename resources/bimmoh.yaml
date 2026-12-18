@@ -20,9 +20,12 @@ resource_type: DataSource
 domain_areas:
 - biomedical
 holds_nams: primary
-relevance_note: Its records are articles, indexed by the human-biology-based models
-  they use; the models are the content it is built to find, though it holds no record
-  per model.
+relevance_note: BimmoH's records are papers, not isolated models. Each is a PubMed
+  article tagged with the kinds of human-biology model it uses, in separate lists of
+  model-kind, cell-line, anatomy and disease tags that nothing joins into one system.
+  The models are what it is built to find, so it holds NAMs as its primary content,
+  but each model still has to be isolated from its paper before it can be a NAM record.
+  That is the next step, in projects/BIMMOH_PAPERS.md.
 curation_model:
 - automated
 - maintainers
@@ -71,6 +74,7 @@ effort_rationale: A free 636 MB download (a 3.5 GB JSON of 821,955 articles), ea
 expectations: A list of PubMed articles tagged by model kind, from which papers on
   specific human-biology models (organ-on-chip, microphysiological systems, assembloids,
   PBPK models) can be chosen for NAM mining.
+discussion_issue: https://github.com/monarch-initiative/nams-registry/issues/172
 activity_status: active
 license:
   id: https://creativecommons.org/licenses/by/4.0/
