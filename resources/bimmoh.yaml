@@ -1,0 +1,43 @@
+id: bimmoh
+name: BimmoH (Biomedical Models Hub)
+description: BimmoH is a database of PubMed articles that use human-biology-based
+  models, such as organ-on-chip systems, 3D cell cultures and computational models,
+  maintained by the European Commission's Joint Research Centre (EURL ECVAM). Articles
+  are selected and tagged by machine learning, with expert validation, for the models
+  they use (in vitro, in silico, in chemico), the human cell lines, anatomy, disease
+  and omics techniques involved, and the animals, if any. It covers peer-reviewed
+  journal and review articles, not preprints, and is updated quarterly. It was funded
+  as a European Parliament Pilot Project and built for the JRC by a consortium of
+  FRESCI, TenWise/EcoMole, Ready2Use and ALTERTOX. It has no public API; the full
+  dataset (JSON) and EURL ECVAM's workbook of manually reviewed articles in ten
+  biomedical areas are published through the JRC Data Catalogue.
+synonyms:
+- BimmoH
+- Biomedical Models Hub
+- BioMedModelHub
+homepage_url: https://bimmoh.eu/
+resource_type: DataSource
+domain_areas:
+- biomedical
+holds_nams: primary
+relevance_note: Its records are articles, indexed by the human-biology-based models
+  they use; the models are the content it is built to find, though it holds no record
+  per model.
+curation_model:
+- automated
+- maintainers
+supporting_scripts:
+- name: fetch_bimmoh.py
+  repository: https://github.com/monarch-initiative/nams-registry
+  path: scripts/fetch_bimmoh.py
+  command: uv run python scripts/fetch_bimmoh.py
+  description: >-
+    Downloads the BimmoH dataset and vocabulary workbook from the EC research
+    data repository, at the record versions pinned in pyproject.toml, checking
+    each file's checksum, and says when a newer version has been published.
+activity_status: active
+license:
+  id: https://creativecommons.org/licenses/by/4.0/
+  label: CC BY 4.0
+creation_date: '2026-12-17'
+last_modified_date: '2026-12-17'
