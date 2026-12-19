@@ -14,6 +14,23 @@ disease mechanism, so the same model is curated again in every entry that uses
 it: a model instance is not yet a NAM, and grouping instances is the first thing
 that has to happen. See
 https://github.com/monarch-initiative/nams-registry/issues/150.
+
+Terms, as docs/importing-models-from-dismech.md defines them:
+
+- A *model instance* is one item in one of a DisMech entry's model lists
+  (experimental_models, computational_models or animal_models), in a disease
+  entry or a mechanism module. It is a model as curated in one place,
+  identified as entry:slot:index. A model curated under three diseases is three
+  instances.
+- A *candidate NAM*, or *candidate*, is the instances this module judges to be
+  one model. It is what would become one NAM record in nams/, and a proposal
+  rather than a confirmed NAM: what could not be settled about it is raised as
+  questions.
+
+Two instances are one model only when their whole names are equal under
+normalise(); a model with no name is a candidate on its own. group() makes
+that judgement. Weaker resemblances are never merged; variant_overlaps() finds
+them and questions_for() raises them for a curator.
 """
 
 import os
@@ -537,6 +554,10 @@ def cited_references(model):
 def select(candidates, mechanism=None, classification=None):
     """Return the candidates a mechanism or classification pattern selects.
 
+    The pattern is tested against each model instance in a candidate, because
+    mechanism links and the entry's classification belong to one curation of
+    the model, not to the candidate as a whole.
+
     ``mechanism`` is a regular expression matched, ignoring case, against the
     targets of a model's mechanism links: the names of the mechanism nodes it
     is held to model. ``classification`` is matched against the classification
@@ -569,7 +590,13 @@ def select(candidates, mechanism=None, classification=None):
 
 
 def harvest(files, crosswalk):
-    """Return (instances, unmapped_fields) read from the DisMech files."""
+    """Return (instances, unmapped_fields) read from the DisMech files.
+
+    Each instance is one model instance: one item in one model slot of one
+    entry, identified by its entry, slot and index. Nothing is grouped here, so
+    a model curated in three entries comes back three times; group() turns
+    instances into candidates.
+    """
     slots = crosswalk["slots"]
     mapped_fields = set(crosswalk["fields"])
     instances, unmapped = [], defaultdict(set)
@@ -620,6 +647,12 @@ def harvest(files, crosswalk):
 
 def group(instances):
     """Group model instances into candidate NAMs, one per distinct model.
+
+    This is where instances are judged to be the same model. Two instances are
+    one candidate only when their whole names are equal under normalise(),
+    which drops case, punctuation, accents and trademark marks and spells out
+    Greek letters; nothing else about them is compared. A model with no name is
+    a candidate on its own.
 
     Instances are grouped on the whole name they share. Grouping by name alone
     can be wrong in both directions, so each candidate records the publications
