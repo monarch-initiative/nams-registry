@@ -72,7 +72,9 @@ types:
   # `cell_source` on a type is the CellSourceEnum value the type implies. NAMO
   # types a cellular model by its culture format and records how the cells
   # were obtained in cell_source (namo#24, namo#84), so these three DisMech
-  # types fix the cell source but not, or not surely, the class.
+  # types fix the cell source but not, or not surely, the class. No script
+  # reads it yet: it is for the record drafts, which write_dismech_models.py
+  # will write when it exists.
   CELL_LINE:
     namo_type: TwoDCellCulture
     cell_source: IMMORTALIZED_CELL_LINE

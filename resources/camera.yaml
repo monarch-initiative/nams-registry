@@ -69,7 +69,9 @@ supporting_scripts:
     excised tissue and a recombinant enzyme). 25 of the 32 records have a
     type: PeptideReactivityAssay (DPRA, ADRA), QSARModel (Derek Nexus, OECD
     QSAR Toolbox), ThreeDCellCulture (the 10 reconstructed human epidermis
-    and cornea tests), CellLineModel (the 9 cell line assays),
+    and cornea tests), TwoDCellCulture with cell_source
+    IMMORTALIZED_CELL_LINE (the 9 cell line assays; four of them grow in
+    suspension, which NAMO has no class for, monarch-initiative/namo#138),
     CellFreeSystem (Corrositex) and BiochemicalAssay (the recombinant
     aromatase assay). Seven have none, because NAMO has no class for them:
     the 5 defined approaches (monarch-initiative/namo#70) and the 2 methods
