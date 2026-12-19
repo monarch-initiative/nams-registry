@@ -1,6 +1,6 @@
 model:
   id: cell-stress-panel-hepg2
-  type: CellLineModel
+  type: TwoDCellCulture
   name: Cell stress panel in HepG2 cells
   description: >-
     A panel of cellular stress-response biomarkers read in HepG2 hepatocellular
@@ -20,6 +20,8 @@ model:
   cell_types:
   - id: CL:0000182
     name: hepatocyte
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - CSP
 - cell stress panel

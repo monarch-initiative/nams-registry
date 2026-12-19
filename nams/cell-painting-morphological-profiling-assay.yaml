@@ -22,7 +22,7 @@ model:
   # staining and imaging method that is not tied to one cell line, and NAMO
   # does not yet separate a method from the system it measures
   # (monarch-initiative/namo#77).
-  type: CellLineModel
+  type: TwoDCellCulture
   name: Cell Painting morphological profiling assay
   description: >-
     An image-based profiling assay in which cultured cells are perturbed,
@@ -44,6 +44,8 @@ model:
     about mechanism, and detects effects of compounds whose targets are not
     stained directly. Recorded from the abstracts of the first four papers
     below.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   references:
   - id: pmid:27560178
     title: Cell Painting, a high-content image-based assay for morphological profiling

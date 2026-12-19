@@ -1,6 +1,6 @@
 model:
   id: stably-transfected-human-estrogen-receptor-transactivation
-  type: CellLineModel
+  type: TwoDCellCulture
   name: Stably Transfected Human Estrogen Receptor-α Transactivation Assay
   description: 'The Stably Transfected Transactivation (STTA) Assay, under OECD TG 455, is
     a performance-based guideline encompassing several mechanistically similar cell lines
@@ -21,6 +21,8 @@ model:
     assays such as the rodent uterotrophic assay (OECD TG 440), though it is generally used
     for screening purposes within a broader endocrine disruptor testing strategy rather than
     as a complete standalone replacement.'
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - ER-STTA
 species:

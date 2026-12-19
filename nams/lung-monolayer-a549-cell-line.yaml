@@ -1,6 +1,6 @@
 model:
   id: lung-monolayer-a549-cell-line
-  type: CellLineModel
+  type: TwoDCellCulture
   name: A549 human lung adenocarcinoma monolayer
   description: >-
     A conventional two-dimensional monolayer of A549 human lung adenocarcinoma
@@ -19,7 +19,9 @@ model:
   cell_types:
   - id: CL:0000082
     name: epithelial cell of lung
-  cell_source: >-
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
     The A549 immortalised human lung adenocarcinoma cell line, a type II
     alveolar-epithelial-derived line used here as a lung-epithelial model.
   culture_conditions: >-

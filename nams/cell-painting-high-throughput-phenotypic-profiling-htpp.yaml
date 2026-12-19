@@ -17,7 +17,7 @@ model:
   id: cell-painting-high-throughput-phenotypic-profiling-htpp
   # Typed as the registry types an assay that runs on cell lines; see the base
   # record for why the fit is loose (monarch-initiative/namo#77).
-  type: CellLineModel
+  type: TwoDCellCulture
   name: High-throughput phenotypic profiling (HTPP) with Cell Painting, for chemical
     bioactivity screening
   description: >-
@@ -39,6 +39,8 @@ model:
     assessment. The staining method is described in the record
     cell-painting-morphological-profiling-assay. Recorded from the abstracts of
     the six papers below.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   references:
   - id: pmid:31899216
     title: Bioactivity screening of environmental chemicals using imaging-based

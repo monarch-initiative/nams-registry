@@ -1,6 +1,6 @@
 model:
   id: high-throughput-transcriptomics-temposeq
-  type: CellLineModel
+  type: TwoDCellCulture
   name: High-throughput transcriptomics by TempO-Seq in HepG2, HepaRG and MCF7
     cells
   description: >-
@@ -33,6 +33,8 @@ model:
     name: hepatocyte
   - id: CL:0002327
     name: mammary gland epithelial cell
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - HTTr
 - high-throughput transcriptomics

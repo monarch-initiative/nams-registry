@@ -1,6 +1,6 @@
 model:
   id: keratinosens-assay
-  type: CellLineModel
+  type: TwoDCellCulture
   name: KeratinoSens Assay
   description: The KeratinoSens™ assay (OECD TG 442D) uses a stably transfected human keratinocyte
     cell line derived from HaCaT cells, engineered to carry a luciferase reporter gene linked
@@ -19,6 +19,8 @@ model:
     and guinea pig methods (Buehler test, Guinea Pig Maximization Test). As with the other
     key-event assays, a negative KeratinoSens result alone is not sufficient to classify a
     chemical as a non-sensitizer.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - KeratinoSens
 species:
