@@ -45,6 +45,11 @@ model:
     The SH-SY5Y immortalised human cell line, ATCC HTB-11, a thrice-subcloned
     derivative of the SK-N-SH neuroblastoma line, differentiated to a neuronal
     phenotype in culture.
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005072
+    name: neuroblastoma
   three_d_architecture: SPHEROID
   matrix_composition: >-
     None. The spheroid is scaffold-free and self-aggregated; there is no

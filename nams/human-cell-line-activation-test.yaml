@@ -20,6 +20,11 @@ model:
     result alone is not considered sufficient for a full sensitization determination.'
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0007896
+    name: acute monocytic leukemia
 synonyms:
 - h-CLAT
 species:

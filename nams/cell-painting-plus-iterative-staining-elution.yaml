@@ -42,6 +42,15 @@ model:
   biological_organization_level: CELLULAR
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0004953
+    name: invasive ductal breast carcinoma
+  - id: MONDO:0009807
+    name: osteosarcoma
+  - id: MONDO:0018666
+    name: hepatoblastoma
   culture_conditions: >-
     Four human cell lines in multiwell plates: MCF-7/vBOS and RPTEC-TERT1
     imaged at full confluency, U2OS and HepG2 at about 80% confluency. Compound

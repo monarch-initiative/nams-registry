@@ -31,6 +31,11 @@ model:
     chemical data are only shown for the most current protocol.'
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0007896
+    name: acute monocytic leukemia
 synonyms:
 - IL-8 Luc
 species:

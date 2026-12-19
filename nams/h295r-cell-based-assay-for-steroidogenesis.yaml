@@ -22,6 +22,11 @@ model:
     confirm the exact replacement claim against the full text of the guideline for your purposes.
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0006639
+    name: adrenal cortex carcinoma
 synonyms:
 - H295R Steroidogenesis Assay
 species:

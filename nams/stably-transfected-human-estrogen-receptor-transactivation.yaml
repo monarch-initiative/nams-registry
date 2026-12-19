@@ -23,6 +23,13 @@ model:
     as a complete standalone replacement.'
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0000554
+    name: endocervical adenocarcinoma
+  - id: MONDO:0004953
+    name: invasive ductal breast carcinoma
 synonyms:
 - ER-STTA
 species:

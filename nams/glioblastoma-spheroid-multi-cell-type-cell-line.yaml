@@ -43,6 +43,8 @@ model:
   donor_disease:
   - id: MONDO:0018177
     name: glioblastoma
+  - id: MONDO:0019781
+    name: astrocytoma (excluding glioblastoma)
   cell_populations:
   - cell_type:
       id: CL:0001064
@@ -50,13 +52,16 @@ model:
     cell_source:
     - IMMORTALIZED_CELL_LINE
     cell_source_description: >-
-      Established glioblastoma cell lines: U-87 MG, U-87 EGFRvIII, U-373 MG and
-      A172.
+      Established glioma cell lines: U-87 MG, U-87 EGFRvIII, U-373 MG and A172.
+      The authors call all four glioblastoma lines; Cellosaurus gives U-373 MG
+      (ATCC) as an astrocytoma, so both diseases are listed.
     donor_tissue_state:
     - DISEASED
     donor_disease:
     - id: MONDO:0018177
       name: glioblastoma
+    - id: MONDO:0019781
+      name: astrocytoma (excluding glioblastoma)
   - cell_type:
       id: CL:0000127
       name: astrocyte
