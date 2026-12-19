@@ -491,6 +491,75 @@ def entry_files(root, selectors, want_all):
     return chosen
 
 
+def classification_values(entry):
+    """Return the classification values a DisMech entry is filed under.
+
+    DisMech's ``classifications`` block holds one slot per scheme
+    (``harrisons_chapter``, ``mechanistic_category`` and so on), each one
+    assignment or a list of them, with the value in ``classification_value``.
+    Only the values are returned: notes and evidence under an assignment are
+    not a classification, and matching them would select an entry for a word
+    in a curator's note.
+    """
+    values = set()
+    for assigned in (entry.get("classifications") or {}).values():
+        for item in assigned if isinstance(assigned, list) else [assigned]:
+            if isinstance(item, dict) and item.get("classification_value"):
+                values.add(str(item["classification_value"]))
+    return sorted(values)
+
+
+def cited_references(model):
+    """Return the references a DisMech model's evidence cites, at any depth.
+
+    Evidence sits on the model, on each of its mechanism links and on each
+    link's readouts, as items carrying a ``reference``. A model that names no
+    ``publication`` often cites its paper only here.
+    """
+    found = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key == "reference" and isinstance(item, str):
+                    found.add(item)
+                else:
+                    walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(model.get("evidence"))
+    walk(model.get("modeled_mechanisms"))
+    return sorted(found)
+
+
+def select(instances, mechanism=None, classification=None):
+    """Return the instances a mechanism or classification pattern selects.
+
+    ``mechanism`` is a regular expression matched, ignoring case, against the
+    targets of a model's mechanism links: the names of the mechanism nodes it
+    is held to model. ``classification`` is matched against the classification
+    values of the entry the model is curated in. A model is kept when it
+    matches either pattern given; with neither, every instance is kept.
+
+    Both read what the model and its entry record. A model with no mechanism
+    link is never selected by ``mechanism``, and a disease node that conforms
+    to a module node is matched by its own name, not the module node's.
+    """
+    if not mechanism and not classification:
+        return list(instances)
+    mech = re.compile(mechanism, re.IGNORECASE) if mechanism else None
+    cls = re.compile(classification, re.IGNORECASE) if classification else None
+    kept = []
+    for instance in instances:
+        if (mech and any(mech.search(t) for t in instance["mechanism_targets"])) or (
+            cls and any(cls.search(v) for v in instance["classifications"])
+        ):
+            kept.append(instance)
+    return kept
+
+
 def harvest(files, crosswalk):
     """Return (instances, unmapped_fields) read from the DisMech files."""
     slots = crosswalk["slots"]
@@ -504,6 +573,7 @@ def harvest(files, crosswalk):
             continue
         if not isinstance(entry, dict):
             continue
+        classes = classification_values(entry)
         for slot, config in slots.items():
             if not config.get("in_scope"):
                 continue
@@ -527,6 +597,13 @@ def harvest(files, crosswalk):
                         "publication": model.get("publication"),
                         "has_evidence": bool(model.get("evidence")),
                         "has_mechanism_link": bool(model.get("modeled_mechanisms")),
+                        "mechanism_targets": [
+                            str(link["target"])
+                            for link in model.get("modeled_mechanisms") or []
+                            if isinstance(link, dict) and link.get("target")
+                        ],
+                        "classifications": classes,
+                        "cited_references": cited_references(model),
                         "description": (model.get("description") or "").strip(),
                     }
                 )
@@ -581,6 +658,7 @@ def group(instances):
                 "tokens": set(),
                 "instances": [],
                 "publications": set(),
+                "cited_references": set(),
                 "slots": set(),
             }
             candidates.append(found)
@@ -591,6 +669,7 @@ def group(instances):
                 "variants",
                 "tokens",
                 "publications",
+                "cited_references",
                 "slots",
             ):
                 found[field] |= other[field]
@@ -604,6 +683,7 @@ def group(instances):
         found["slots"].add(instance["slot"])
         if instance["publication"]:
             found["publications"].add(str(instance["publication"]))
+        found["cited_references"] |= set(instance.get("cited_references") or [])
         for key in found["whole"]:
             by_key[key] = found
     return candidates
@@ -838,7 +918,15 @@ def questions_for(candidate, crosswalk, overlaps_by_name=None):
             "with several papers."
         )
     if not candidate["publications"]:
-        questions.append("No DisMech instance names a publication.")
+        cited = sorted(candidate.get("cited_references") or [])
+        if cited:
+            questions.append(
+                "No DisMech instance names a publication; its evidence cites "
+                + ", ".join(cited)
+                + ". Check which of these is the paper the model comes from."
+            )
+        else:
+            questions.append("No DisMech instance names a publication.")
     if not all(i["named"] for i in candidate["instances"]):
         questions.append(
             "DisMech records no name for this model, so it stands on its own "

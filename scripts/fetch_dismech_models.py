@@ -32,7 +32,14 @@ What the crosswalk cannot decide, the inventory reports rather than guesses: an
 unmapped model type, a DisMech field with nowhere to go, two instances that may
 or may not be one NAM. Every such case becomes a question in the output.
 
+Models can also be selected by what they model rather than where they are
+curated: ``--mechanism`` matches the mechanism nodes a model is linked to, and
+``--classification`` the classification values of its entry. With either and
+no entries named, the whole knowledge base is read.
+
     just dismech-model-inventory Contact_Dermatitis
+    just dismech-model-inventory --mechanism 'insulin|beta[- ]cell' --format tsv
+    just dismech-model-inventory --classification ENDOCRINOLOGY_METABOLISM
     uv run python scripts/fetch_dismech_models.py --entry Contact_Dermatitis
     uv run python scripts/fetch_dismech_models.py --all --format md
     DISMECH_DIR=~/src/dismech uv run python scripts/fetch_dismech_models.py --entry Psoriasis
@@ -51,6 +58,7 @@ from nams_registry.dismech_models import (
     notes_for,
     questions_for,
     registry_index,
+    select,
     variant_overlaps,
     yaml,
 )
@@ -83,6 +91,10 @@ def rows(candidates, crosswalk, index):
                 "namo_type": namo_type,
                 "namo_type_source": source,
                 "publications": sorted(candidate["publications"]),
+                "cited_references": sorted(candidate["cited_references"]),
+                "mechanism_targets": sorted(
+                    {t for i in candidate["instances"] for t in i["mechanism_targets"]}
+                ),
                 "evidence": sum(1 for i in candidate["instances"] if i["has_evidence"]),
                 "existing_record": record,
                 "matched_by": how,
@@ -105,6 +117,8 @@ def write_tsv(rows_, out):
         "instances",
         "entries",
         "publications",
+        "cited_references",
+        "mechanism_targets",
         "evidence",
         "to_decide",
         "notes",
@@ -128,10 +142,12 @@ def cell(value):
     return str(value or "").replace("|", r"\|")
 
 
-def write_md(rows_, out, provenance, unmapped):
+def write_md(rows_, out, provenance, unmapped, selection=""):
     new = [r for r in rows_ if not r["existing_record"]]
     held = [r for r in rows_ if r["existing_record"]]
     print(f"# DisMech model inventory\n\nRead from {provenance}.\n", file=out)
+    if selection:
+        print(f"Selected: {selection}.\n", file=out)
     print(
         f"{len(rows_)} candidate NAMs from "
         f"{sum(r['instances'] for r in rows_)} model instances: "
@@ -208,16 +224,44 @@ def main():
         help="The same, named explicitly. Repeatable.",
     )
     parser.add_argument("--all", action="store_true", help="Every entry and module.")
+    parser.add_argument(
+        "--mechanism",
+        metavar="REGEX",
+        help="Keep models linked to a mechanism node whose name matches, "
+        "ignoring case. Reads every entry unless entries are named.",
+    )
+    parser.add_argument(
+        "--classification",
+        metavar="REGEX",
+        help="Keep models curated in an entry with a classification value "
+        "that matches, e.g. ENDOCRINOLOGY_METABOLISM. With --mechanism, a "
+        "model matching either is kept.",
+    )
     parser.add_argument("--format", choices=("tsv", "md"), default="md")
     parser.add_argument("--out", type=Path, help="Write here instead of stdout.")
     args = parser.parse_args()
     entries = args.entries + args.entry
-    if not entries and not args.all:
-        parser.error("name an entry, e.g. Contact_Dermatitis, or pass --all")
+    selecting = bool(args.mechanism or args.classification)
+    if not entries and not args.all and not selecting:
+        parser.error(
+            "name an entry, e.g. Contact_Dermatitis, pass --all, or select "
+            "with --mechanism or --classification"
+        )
 
     crosswalk = yaml.safe_load(CROSSWALK.read_text())
-    files, provenance = dismech_files(crosswalk, entries, args.all)
-    instances, unmapped = harvest(files, crosswalk)
+    files, provenance = dismech_files(crosswalk, entries, args.all or not entries)
+    harvested, unmapped = harvest(files, crosswalk)
+    instances = select(harvested, args.mechanism, args.classification)
+    selection = " or ".join(
+        part
+        for part in (
+            args.mechanism
+            and f"models linked to a mechanism node matching /{args.mechanism}/",
+            args.classification
+            and f"models in entries classified /{args.classification}/",
+        )
+        if part
+    )
     candidates = group(instances)
     inventory = rows(candidates, crosswalk, registry_index())
 
@@ -226,9 +270,15 @@ def main():
         if args.format == "tsv":
             write_tsv(inventory, out)
         else:
-            write_md(inventory, out, provenance, unmapped)
+            write_md(inventory, out, provenance, unmapped, selection)
     if args.out:
         print(f"DisMech: wrote {args.out}", file=sys.stderr)
+    if selecting:
+        print(
+            f"DisMech: selected {len(instances)} of {len(harvested)} model "
+            f"instance(s): {selection}",
+            file=sys.stderr,
+        )
     print(
         f"DisMech: {len(files)} file(s), {len(instances)} model instance(s), "
         f"{len(candidates)} candidate NAM(s), "
