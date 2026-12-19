@@ -5,7 +5,6 @@ model:
     uses extracted gene-proteins in a cell-free assay. Measurements were taken 1.5 hour after
     chemical dosing in a 96-well plate. See Cav1.2 (L-type) Rat Calcium Ion Channel Binding
     (Dihydropyridine Site) Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

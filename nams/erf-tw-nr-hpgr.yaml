@@ -5,7 +5,6 @@ model:
     from human endogenous T47D cells in a cell-free assay. Measurements were taken 20 hour
     after chemical dosing in a 96-well plate. See PR Human Progesterone NHR Binding Agonist
     Radioligand LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

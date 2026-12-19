@@ -4,7 +4,6 @@ model:
   description: NVS_ENZ_rabI2C is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rabbit brain membranes in a tissue-based cell-free assay. Measurements were taken
     1.5 hours after chemical dosing in a 48-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9986
   name: Oryctolagus cuniculus

@@ -3,7 +3,6 @@ model:
   name: Tanguay_ZF_120hpf
   description: Tanguay_ZF_120hpf is a whole embryo, multiplexed endpoint assay using zebrafish
     larvae exposed for 120 hours post fertilization on a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:7955
   name: Danio rerio

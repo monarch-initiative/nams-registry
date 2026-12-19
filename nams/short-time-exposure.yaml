@@ -17,7 +17,6 @@ model:
     of several in vitro alternatives to the in vivo Draize rabbit eye test (OECD TG 405),
     typically used within a tiered/bottom-up testing strategy alongside other assays like
     BCOP.
-  description_scope: METHOD
 synonyms:
 - STE
 species:

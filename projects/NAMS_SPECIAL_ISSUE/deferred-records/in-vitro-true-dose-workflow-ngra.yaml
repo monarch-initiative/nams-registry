@@ -46,7 +46,6 @@ model:
     propose approaches for refinement by characterising the actual effect
     concentration. Recorded in the registry from the primary paper, Nicol et
     al. 2024 (doi:10.1016/j.tox.2024.153826).
-  description_scope: METHOD
   references:
   - id: pmid:38719068
     title: >-

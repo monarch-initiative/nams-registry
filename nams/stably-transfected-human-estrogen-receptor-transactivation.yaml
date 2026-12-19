@@ -21,7 +21,6 @@ model:
     assays such as the rodent uterotrophic assay (OECD TG 440), though it is generally used
     for screening purposes within a broader endocrine disruptor testing strategy rather than
     as a complete standalone replacement.'
-  description_scope: METHOD
 synonyms:
 - ER-STTA
 species:

@@ -9,7 +9,6 @@ model:
     cells are exposed to chemicals for 24 hr and neurite area is evaluated as a marker of
     neurite outgrowth using high-content imaging of cells stained with calcein AM. Cell viability
     is assessed using stain Hoechst H-33342.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

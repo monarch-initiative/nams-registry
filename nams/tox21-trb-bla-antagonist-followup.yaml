@@ -8,7 +8,6 @@ model:
     b-lactamase, is under the transcriptional control of a UAS that binds the GAL4 DNA-binding
     domain. A cell viability assay was run in parallel for these cells as well using the CellTiter-Glo
     viability assay kit.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

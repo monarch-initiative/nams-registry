@@ -37,7 +37,6 @@ model:
     The assays were developed using in vitro natalizumab arm exchange together
     with peptide mimotope and anti-idiotype surface capture chemistry.
     Recorded from Page et al. 2023 (doi:10.1097/FTD.0000000000001038).
-  description_scope: METHOD
   references:
   - id: pmid:36201847
     title: >-

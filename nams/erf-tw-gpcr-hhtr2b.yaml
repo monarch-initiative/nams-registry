@@ -5,7 +5,6 @@ model:
     gene-proteins from human recombinant CHO-K1 cells in a cell-free assay. Measurements were
     taken 1 hour after chemical dosing in a 96-well plate. See 5-HT2B Human Serotonin GPCR
     [3H]- LSD Binding Agonist Radioligand LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -10,7 +10,6 @@ model:
     arises or is induced in the horse, which joints or life stages are used, or
     what is read out. NAM-adjacent: an animal model, which the registry collects
     alongside non-animal methods.
-  description_scope: METHOD
   species:
     id: NCBITaxon:9796
     name: Equus caballus

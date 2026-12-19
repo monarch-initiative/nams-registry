@@ -4,7 +4,6 @@ model:
   description: TOX21_SHH_3T3_GLI3_LUC_Agonist is a cell-based, single-readout assay that uses
     NIH/3T3, a mouse embryo cell line, with measurements taken at 24 hours after chemical
     dosing in a 1536 well. See tox21-shh-3t3-gli3-agonist-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10090
   name: Mus musculus

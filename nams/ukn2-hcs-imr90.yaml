@@ -9,7 +9,6 @@ model:
     migration. 24 hr after cell seeding, cell migration was initiated and proceeded for 24
     hr. Then, chemical was applied, and after 24 hr of exposure migration and viability were
     assessed using high-content imaging of cells stained with calcein-AM and Hoechst H-33342.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

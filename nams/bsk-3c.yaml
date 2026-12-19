@@ -4,7 +4,6 @@ model:
   description: BSK_3C is a cell-based, multiplexed-readout assay that uses umbilical vein
     endothelium, a human vascular primary cell, with measurements taken at 24 hours after
     chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

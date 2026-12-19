@@ -4,7 +4,6 @@ model:
   description: This is a cell-based assay that evaluates cell viability and cell growth using
     high content imaging to count the number of Hoechst-labeled nuclei that are present in
     an assay well in 384-well format.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -5,7 +5,6 @@ model:
   description: CCTE_Simmons_AUR_rTPO is a biochemical, single-readout assay that uses microsomes
     from rat thyroid gland in a tissue-based cell-free assay. Measurements were taken 0.5
     hour after chemical dosing in a 384-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

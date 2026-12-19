@@ -6,7 +6,6 @@ model:
     a total of 72 minutes: pre-injection (pre-treatment), basal (following test compound injection),
     maximal (following FCCP uncoupler injection), and inhibited (following rotenone/antimycin
     A injection)'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

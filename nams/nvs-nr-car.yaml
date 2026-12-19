@@ -4,7 +4,6 @@ model:
   description: NVS_NR_cAR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Sf9/Sf21 in a cell-free assay. Measurements were taken 72 hours after chemical dosing
     in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9598
   name: Pan troglodytes

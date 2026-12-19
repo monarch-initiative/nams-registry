@@ -17,7 +17,6 @@ model:
     under UN GHS), the test helps predict whether a chemical will cause eye irritation in
     humans, and it is one of several validated alternatives to the in vivo Draize rabbit eye
     test (OECD TG 405) used to identify chemicals that do not require eye-hazard classification.
-  description_scope: METHOD
 synonyms:
 - LabCyte24 EIT
 species:

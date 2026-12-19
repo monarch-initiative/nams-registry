@@ -9,7 +9,6 @@ model:
     was used to screen Tox21 10K compound library. The cytotoxicity of the Tox21 compound
     library against the PR-bla cell line was tested in parallel by measuring the cell viability
     using CellTiter-Glo assay in the same wells. See tox21-pr-bla-antagonist-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

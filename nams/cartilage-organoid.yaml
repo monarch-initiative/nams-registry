@@ -11,7 +11,6 @@ model:
     induced, and it may group several distinct 3D cartilage systems under one
     heading. Whether they are one NAM or several is left to be settled against
     the full text.
-  description_scope: METHOD
   biological_organization_level: TISSUE
   spatial_context: Cartilage.
   three_d_architecture: ORGANOID

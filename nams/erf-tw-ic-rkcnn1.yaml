@@ -5,7 +5,6 @@ model:
     gene-proteins from rat cerebral cortices in a tissue-based cell-free assay. Measurements
     were taken 1 hour after chemical dosing in a 96-well plate. See KV (Non-Selective) Rat
     Potassium Ion Channel [125I] alpha-Dendrotoxin Binding LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

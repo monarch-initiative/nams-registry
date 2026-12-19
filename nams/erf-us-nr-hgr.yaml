@@ -4,7 +4,6 @@ model:
   description: ERF_US_NR_hGR is a biochemical, single-readout assay that uses extracted gene-proteins
     in a cell-free assay. Measurements were taken 5 hours after chemical dosing in a 384-well
     plate. See GR Human Glucocorticoid NHR Binding (Agonist Radioligand) Assay, DiscoverX.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

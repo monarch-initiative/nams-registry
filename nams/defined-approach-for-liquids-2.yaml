@@ -13,7 +13,6 @@ model:
     eye damage" (GHS Category 1), eye irritation (Category 2), or does not require classification,
     in humans, and DAL-2 serves as a full replacement for the in vivo Draize rabbit eye test
     (OECD TG 405) for these substances.'
-  description_scope: METHOD
 synonyms:
 - DAL-2
 species:

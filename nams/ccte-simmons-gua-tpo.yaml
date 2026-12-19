@@ -5,7 +5,6 @@ model:
   description: CCTE_Simmons_GUA_TPO is a biochemical, single-readout assay that uses microsomes
     from porcine thyroid gland in a tissue-based cell-free assay. Measurements were taken
     0.5 hour after chemical dosing in a 384-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9823
   name: Sus scrofa

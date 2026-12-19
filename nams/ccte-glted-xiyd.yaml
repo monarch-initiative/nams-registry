@@ -8,7 +8,6 @@ model:
     assay plates run in triplicate (n=3) with measurements taken at 3 hours after chemical
     dosing. Platewise-normalization was used based on positive control (3-Nitro-L-tyrosine,
     MNT) and negative/solvent controls (DMSO, NaOH).
-  description_scope: METHOD
 species:
 - id: NCBITaxon:8355
   name: Xenopus laevis

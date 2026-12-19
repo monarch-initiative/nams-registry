@@ -21,7 +21,6 @@ model:
     identifying GHS 1A sensitizers. It reads the same molecular initiating
     event as the DPRA (AOP 40, Key Event 396) and is one of the in chemico
     methods of OECD Test Guideline 442C, alongside DPRA and ADRA.
-  description_scope: METHOD
   references:
   - id: pmid:32521036
     title: >-

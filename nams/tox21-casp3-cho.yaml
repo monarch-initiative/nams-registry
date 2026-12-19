@@ -8,7 +8,6 @@ model:
     used to screen Tox21 libraries for identifying caspase-3/7 activity inducers. Cytotoxicity
     of the compounds was tested in parallel by measuring the cell viability using CellTiter-Fluor
     assay system in the same wells. See tox21-casp3-cho-p1.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10029
   name: Cricetulus griseus

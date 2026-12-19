@@ -15,7 +15,6 @@ model:
     UN GHS Category 1) versus being non-corrosive in humans (though it cannot distinguish
     corrosive sub-categories 1A/1B/1C), and it serves as a validated replacement for the in
     vivo Draize skin corrosion/irritation test in rabbits (OECD TG 404).
-  description_scope: METHOD
 synonyms:
 - TER Test
 species:

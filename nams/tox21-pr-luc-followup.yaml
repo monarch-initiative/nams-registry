@@ -4,7 +4,6 @@ model:
   description: TOX21_PR_LUC_Followup is a secondary assay for specificity for the TOX21_PR_BLA_Agonist
     assay. To differentiate true PR agonists from cytotoxic substances, this follow up assay
     is multiplexed with a cell viability assay.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -4,7 +4,6 @@ model:
   description: NVS_ENZ_rAChE is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat brain membranes in a tissue-based cell-free assay. Measurements were taken 0.33
     hour after chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

@@ -40,7 +40,6 @@ model:
     a single compartment at a 1% false discovery rate. Run as three
     genome-wide screens: HeLa cells in DMEM, HeLa cells in human plasma-like
     medium, and A549 cells, more than 30 million cells in all.
-  description_scope: METHOD
   # The level of the cell system, as on the registry's other monolayer records,
   # not the level the readout resolves (which is subcellular).
   biological_organization_level: CELLULAR

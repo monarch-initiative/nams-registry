@@ -5,7 +5,6 @@ model:
     gene-proteins from human recombinant cells in a cell-free assay. Measurements were taken
     1.5 hour after chemical dosing in a 96-well plate. See 5-HT1B Human Serotonin GPCR Binding
     Antagonist Radioligand LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

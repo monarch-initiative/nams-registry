@@ -8,7 +8,6 @@ model:
     activity using MDA-kb2 cells against Tox21 10K library compounds is a confirmation study
     on agonist mode screening in the presence of AR-antagonist compound (Nilutamide) at 3.0uM
     final concentration. See tox21-ar-mda-kb2-luc-agonist-p3.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

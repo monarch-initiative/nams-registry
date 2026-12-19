@@ -19,7 +19,6 @@ model:
     and guinea pig methods (Buehler test, Guinea Pig Maximization Test). As with the other
     key-event assays, a negative KeratinoSens result alone is not sufficient to classify a
     chemical as a non-sensitizer.
-  description_scope: METHOD
 synonyms:
 - KeratinoSens
 species:

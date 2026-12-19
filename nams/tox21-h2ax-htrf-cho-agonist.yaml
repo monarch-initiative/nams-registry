@@ -4,7 +4,6 @@ model:
   description: TOX21_H2AX_HTRF_CHO_Agonist is a cell-based, single-readout assay that uses
     CHO-K1, a chinese hamster ovary cell line, with measurements taken at 24 hours after chemical
     dosing in a 1536-well plate. See tox21-h2ax-cho-p2.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10029
   name: Cricetulus griseus

@@ -4,7 +4,6 @@ model:
   description: APR_HepG2_72hr is a cell-based, multiplexed-readout assay that uses HepG2,
     a human liver cell line, with measurements taken at 72 hours after chemical dosing in
     a 384-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

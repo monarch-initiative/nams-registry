@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 0.66 hour after chemical dosing
     in a 96-well plate. See AMPKalpha1 Human CAMK Kinase Enzymatic Radiometric Assay [10 uM
     ATP], KinaseProfiler.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

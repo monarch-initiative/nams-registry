@@ -4,7 +4,6 @@ model:
   description: TOX21_p450_CYP2C19_Antagonist is a cell-free assay that uses recombinant human
     p450 CYP2C19 as a source for enzyme to measure test chemical effects on enzymatic activity
     against a fluorescent substrate, P450-Glo CYP2c19. See tox21-p450-2c19-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

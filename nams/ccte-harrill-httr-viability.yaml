@@ -4,7 +4,6 @@ model:
   description: This is a cell-based assay that evaluates cell viability using high content
     imaging to evaluate membrane integrity using propidium iodide dye exclusion in a 384 well
     format.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

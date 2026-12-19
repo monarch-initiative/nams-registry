@@ -4,7 +4,6 @@ model:
   description: GeneBLAzer RXRa-UAS-bla HEK293T assay (RXRa-bla) (ThermoFisherScientific Catalog
     No. K1697) was run in qHTS 1536 well format as a secondary assay for specificity of response
     in the TOX21_TR_GH3_LUC_Agonist assay.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

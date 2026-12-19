@@ -18,7 +18,6 @@ model:
     not sufficient to classify a chemical as a non-sensitizer, so it is generally used alongside
     assays addressing later AOP key events, such as keratinocyte- or dendritic cell-based
     methods.
-  description_scope: METHOD
 synonyms:
 - ADRA
 limitations:

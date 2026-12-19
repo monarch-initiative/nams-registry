@@ -4,7 +4,6 @@ model:
   description: NVS_IC_rCaChN is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat cortical membranes in a tissue-based cell-free assay. Measurements were taken
     1 hour after chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

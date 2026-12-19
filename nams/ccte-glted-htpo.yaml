@@ -6,7 +6,6 @@ model:
     activity of chemicals toward human thyroperoxidase (TPO) protein. Uninhibited enzyme converts
     Amplex UltraRed to a fluorescent product. Measurements were taken 0.5 hour after chemical
     dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

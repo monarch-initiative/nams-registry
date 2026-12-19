@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 0.5 hour after chemical dosing
     in a 96-well plate. See Neutrophil Elastase Human Chymotrypsin Serine Peptidase Enzymatic
     Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -17,7 +17,6 @@ model:
     Guinea Pig Maximization Test). Because the QSAR Toolbox is only one information source
     feeding into the broader Defined Approach, it is never used as a standalone replacement
     for animal testing on its own.
-  description_scope: METHOD
 synonyms:
 - QSAR TB
 limitations:

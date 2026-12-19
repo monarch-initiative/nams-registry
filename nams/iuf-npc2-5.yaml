@@ -12,7 +12,6 @@ model:
     contrast imaging and automated fluorescence imaging in combination with high content image
     analysis. In parallel, the cell viability is assessed using an alamar blue viability assay
     and the cytotoxicity using a lactate dehydrogenase dependent membrane integrity assay.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

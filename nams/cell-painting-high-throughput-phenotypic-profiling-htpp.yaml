@@ -39,7 +39,6 @@ model:
     assessment. The staining method is described in the record
     cell-painting-morphological-profiling-assay. Recorded from the abstracts of
     the six papers below.
-  description_scope: METHOD
   references:
   - id: pmid:31899216
     title: Bioactivity screening of environmental chemicals using imaging-based

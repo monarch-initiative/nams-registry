@@ -20,7 +20,6 @@ model:
     three, because the paper runs and reports them as one platform; if a later
     record needs them apart, this is the case to revisit the granularity rule
     on.
-  description_scope: METHOD
   cell_types:
   # Three lines, and CL carries what two of them are: HepG2 is hepatocyte-like
   # and MCF7 is a mammary epithelial line. The parent mammary term is used

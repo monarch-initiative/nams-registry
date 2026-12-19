@@ -17,7 +17,6 @@ model:
     biomarkers, so the record does not either. The aryl hydrocarbon receptor is
     the one endpoint it names, which matters because the AhR assay was dropped
     from the pharmacological profiling panel that runs beside it.
-  description_scope: METHOD
   cell_types:
   - id: CL:0000182
     name: hepatocyte

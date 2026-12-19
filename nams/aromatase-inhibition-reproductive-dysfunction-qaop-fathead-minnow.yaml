@@ -50,7 +50,6 @@ model:
     plasma vitellogenin 15 mg/mL and fecundity 21 eggs per female per day
     (Table S10). The fathead minnow measurements and base values come from
     Doering et al. 2019, not from an experiment in this study.
-  description_scope: METHOD
   references:
   - id: pmid:40359424
     title: >-

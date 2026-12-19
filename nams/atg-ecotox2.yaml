@@ -7,7 +7,6 @@ model:
     trout (Oncorhynchus mykiss), japanese medaka (Oryzias latipes), and zebrafish (Danio rerio).
     The ECOTOX2-FACTORIAL format uses HepG2, a human liver cell line, with measurements taken
     at 24 hours after chemical dosing in a 24-well plate.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

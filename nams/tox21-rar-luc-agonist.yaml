@@ -4,7 +4,6 @@ model:
   description: TOX21_RAR_LUC_Agonist is a cell-based, single-readout assay that uses C3H10T1/2,
     a mouse sarcoma cell line, with measurements taken at 6 hours after chemical dosing in
     a 1536-well plate. See tox21-rar-agonist-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10090
   name: Mus musculus

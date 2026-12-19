@@ -19,7 +19,6 @@ model:
     not; the assay as later standardised uses the cysteine
     and lysine peptides. It is one of the in chemico methods of OECD Test
     Guideline 442C, alongside ADRA and kDPRA.
-  description_scope: METHOD
   references:
   - id: pmid:15254333
     title: Development of a peptide reactivity assay for screening contact allergens.

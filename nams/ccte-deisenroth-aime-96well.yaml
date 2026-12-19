@@ -4,7 +4,6 @@ model:
   description: CCTE_Deisenroth_AIME_96WELL (AIME metabolism assay) is a cell-based, single-readout
     assay that uses VM7Luc4E2, a human mammary gland/breast cell line, with measurements taken
     at 24 hour after chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -17,7 +17,6 @@ model:
     for eye irritation or serious eye damage under UN GHS for solids), the test helps predict
     whether a solid chemical will cause eye irritation in humans, and it serves as one of
     several validated in vitro alternatives to the Draize rabbit eye test (OECD TG 405).
-  description_scope: METHOD
 synonyms:
 - SkinEthic HCE EITS
 species:

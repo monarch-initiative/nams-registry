@@ -4,7 +4,6 @@ model:
   description: NVS_LGIC_bGABARa1 is a biochemical, single-readout assay that uses extracted
     gene-proteins from Bovine cortical membranes in a tissue-based cell-free assay. Measurements
     were taken 0.75 hour after chemical dosing in a 48-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9913
   name: Bos taurus

@@ -5,7 +5,6 @@ model:
     gene-proteins from rat whole brains (except cerebellum) in a tissue-based cell-free assay.
     Measurements were taken 1 hour after chemical dosing in a 96-well plate. See GABAA (Non-Selective)
     Rat Ion Channel [3H]- Flunitrazepam Binding Agonist Radioligand LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

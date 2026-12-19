@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing
     in a 96-well plate. See M4 Human Acetylcholine (Muscarinic) GPCR Binding (Antagonist Radioligand)
     Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -18,7 +18,6 @@ model:
     epidermis model validated for this purpose (in 2007), it served as a full replacement
     for the in vivo Draize acute skin irritation test in rabbits, later formalized as OECD
     TG 439 in 2009.
-  description_scope: METHOD
 synonyms:
 - EpiSkin SIT
 species:

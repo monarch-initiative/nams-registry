@@ -19,7 +19,6 @@ model:
     feeding into the broader Defined Approach, it is never used as a standalone replacement
     for animal testing on its own.sing structural alerts. The model contains 133 alerts for
     skin sensitization, together with reasoning rules encoding physicochemical descriptors.
-  description_scope: METHOD
 synonyms:
 - Derek
 limitations:

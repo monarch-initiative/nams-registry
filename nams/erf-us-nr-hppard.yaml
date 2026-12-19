@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-line assay. Measurements were taken 5 hours after chemical dosing
     in a 384-well plate. See PPARdelta Human NHR Cell Based Agonist Protein-Protein Interaction
     Assay, DiscoverX.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

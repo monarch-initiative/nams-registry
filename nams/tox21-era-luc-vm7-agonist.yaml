@@ -4,7 +4,6 @@ model:
   description: TOX21_ERa_LUC_VM7_Agonist is a cell-based, single-readout assay that uses VM7,
     a human breast tissue cell line, with measurements taken at 22 hours after chemical dosing
     in a 1536-well plate. See tox21-er-luc-bg1-4e2-agonist-p2.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

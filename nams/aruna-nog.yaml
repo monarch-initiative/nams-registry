@@ -4,7 +4,6 @@ model:
   description: ArunA_NOG (Neurite Outgrowth) is a cell-based, image-based assay that uses
     human H9-derived embryonic differentiated neurons (hNN). Measurements were taken 48 hours
     after chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

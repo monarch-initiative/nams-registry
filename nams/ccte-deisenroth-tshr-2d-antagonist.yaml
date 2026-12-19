@@ -4,7 +4,6 @@ model:
   description: CCTE_Deisenroth_TSHR_2D_Antagonist is a cell-based, single-readout assay that
     uses human primary thyrocytes. Measurements were taken 96 hours after repeated chemical
     dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
