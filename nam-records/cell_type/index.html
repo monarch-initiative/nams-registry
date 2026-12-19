@@ -692,6 +692,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Identifier and Mapping Information">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -738,6 +755,7 @@
 
 
 <h1 id="slot-cell_type">Slot: cell_type</h1>
+<p><em>One cell type, as a Cell Ontology term: the cell type a ratio, a proportion or a cell population is about.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/cell_type">nams_registry:cell_type</a></p>
 <!-- no inheritance hierarchy -->
@@ -751,6 +769,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../CellPopulation/">CellPopulation</a></td>
+<td>The cells of one cell type in a model system, with where they came from: how ...</td>
+<td>yes</td>
+</tr>
 <tr>
 <td><a href="../CellRatio/">CellRatio</a></td>
 <td>Ratio specification for different cell types in co-culture systems</td>
@@ -775,15 +798,29 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../Cell/">Cell</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../CellRatio/">CellRatio</a>, <a href="../CellTypeProportion/">CellTypeProportion</a></td>
+<td><a href="../CellPopulation/">CellPopulation</a>, <a href="../CellRatio/">CellRatio</a>, <a href="../CellTypeProportion/">CellTypeProportion</a></td>
 </tr>
 </tbody>
 </table>
+<details>
+<summary>Advanced Properties</summary>
+**Term Bindings:**
+- EnumBinding({
+  'range': 'CellTypeEnum',
+  'obligation_level': ObligationLevelEnum(text='REQUIRED', description='The metadata element is required to be present in the model'),
+  'binds_value_of': 'id'
+})
+
+</details>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/monarch-initiative/nams-registry/nam_records">https://w3id.org/monarch-initiative/nams-registry/nam_records</a></li>
+</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -806,10 +843,20 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_type</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'One</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">Cell</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">term:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">ratio,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">proportion</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">population</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">about.'</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellRatio</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellTypeProportion</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell</span>
+<span class="nt">bindings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellTypeEnum</span>
+<span class="w">  </span><span class="nt">obligation_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRED</span>
+<span class="w">  </span><span class="nt">binds_value_of</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

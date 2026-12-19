@@ -791,12 +791,12 @@
 </tr>
 <tr>
 <td><a href="../Study/">Study</a></td>
-<td>A study is a structured investigation or analysis, often involving the collec...</td>
+<td>An experiment or set of experiments, planned and reported together, in which ...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
-<td></td>
+<td>A biological, chemical, physical or computational system used in place of a n...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -832,11 +832,6 @@
 <tr>
 <td><a href="../Organoid/">Organoid</a></td>
 <td>A 3D cell culture system that self-organizes to recapitulate key structural a...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -896,12 +891,12 @@
 </tr>
 <tr>
 <td><a href="../PBPKModel/">PBPKModel</a></td>
-<td>Physiologically Based Pharmacokinetic models that simulate drug absorption, d...</td>
+<td>A physiologically based pharmacokinetic model: a model, usually a system of o...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../DigitalTwin/">DigitalTwin</a></td>
-<td>Computational replicas of biological systems for real-time prediction and per...</td>
+<td>A computational model of one individual, such as one patient or one patient's...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -926,12 +921,72 @@
 </tr>
 <tr>
 <td><a href="../BiomechanicalModel/">BiomechanicalModel</a></td>
-<td>A continuum-mechanics model of how a tissue, organ or body region deforms or ...</td>
+<td>A model of the mechanical behaviour of a tissue, organ, body region or whole ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../RuleBasedModel/">RuleBasedModel</a></td>
+<td>A kinetic model of a biochemical reaction network written as rules rather tha...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../BayesianNetworkModel/">BayesianNetworkModel</a></td>
+<td>A probabilistic model whose nodes are random variables and whose directed edg...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ComputationalFluidDynamicsModel/">ComputationalFluidDynamicsModel</a></td>
+<td>A model of fluid flow in or through part of the body, such as blood flow in t...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CompartmentalPKModel/">CompartmentalPKModel</a></td>
+<td>A pharmacokinetic or toxicokinetic model that represents an organism as one o...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../MetabolicModel/">MetabolicModel</a></td>
-<td>A model that simulates the metabolic processes of an organism or system</td>
+<td>A constraint-based model of the metabolism of a cell, tissue, organism or mic...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../QuantitativeKERModel/">QuantitativeKERModel</a></td>
+<td>The quantified relationship between one pair of key events of an adverse outc...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../QuantitativeAOPModel/">QuantitativeAOPModel</a></td>
+<td>A quantitative adverse outcome pathway (qAOP): an assembly of quantitative ke...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Protocol/">Protocol</a></td>
+<td>A step-by-step description of how to carry out a method, in enough detail tha...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ProtocolStep/">ProtocolStep</a></td>
+<td>One step of a protocol: something done at a point in the sequence, with its o...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ProtocolReagent/">ProtocolReagent</a></td>
+<td>A reagent used in a protocol step, with the concentration it is used at</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../DerivationProtocol/">DerivationProtocol</a></td>
+<td>A protocol whose objective is to produce a model system's cells or structure ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TestMethodProtocol/">TestMethodProtocol</a></td>
+<td>A protocol for carrying out a test method: how the test substance is applied ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KeyEventReference/">KeyEventReference</a></td>
+<td>A key event of an adverse outcome pathway, as a source names it, with its AOP...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -950,8 +1005,13 @@
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../Endpoint/">Endpoint</a></td>
+<td>A biological or chemical process, response or effect that a test method asses...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../BiologicalSystem/">BiologicalSystem</a></td>
-<td></td>
+<td>A native biological system that a model system stands in for: the organism, o...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -996,7 +1056,7 @@
 </tr>
 <tr>
 <td><a href="../FunctionalAssay/">FunctionalAssay</a></td>
-<td>A functional assay used to assess biological capabilities</td>
+<td>A functional assay used to assess biological capabilities: a process that pro...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1012,6 +1072,11 @@
 <tr>
 <td><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a></td>
 <td>An anatomical structure that has more than one cell as a part</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Disease/">Disease</a></td>
+<td>Introduced to track the disease of the tissue a model's cells came from (dono...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1047,7 +1112,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MeasuredTarget/">MeasuredTarget</a>, <a href="../Product/">Product</a>, <a href="../NamedThing/">NamedThing</a>, <a href="../BiolinkEntity/">BiolinkEntity</a></td>
+<td><a href="../MeasuredTarget/">MeasuredTarget</a>, <a href="../Product/">Product</a>, <a href="../NamedThing/">NamedThing</a>, <a href="../KeyEventReference/">KeyEventReference</a>, <a href="../BiolinkEntity/">BiolinkEntity</a></td>
 </tr>
 <tr>
 <td>Slot URI</td>
@@ -1090,6 +1155,7 @@
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MeasuredTarget</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </code></pre></div>

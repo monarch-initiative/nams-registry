@@ -692,6 +692,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Identifier and Mapping Information">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -738,6 +755,7 @@
 
 
 <h1 id="slot-cell_source">Slot: cell_source</h1>
+<p><em>How the cells were obtained: taken from tissue as primary cells, grown from adult stem cells, differentiated from pluripotent stem cells, converted directly from another cell type, or taken from an immortalized line. On a model system it covers all of the model's cells; on a CellPopulation, that population's. Give more than one value when a model combines cells obtained in different ways, such as a cell line co-cultured with primary cells, and list cell_populations to say which cells were obtained which way. This says nothing about the donor or the state of the tissue: whether it was healthy or diseased goes in donor_tissue_state and donor_disease, and any other detail in cell_source_description. A model built on a cell line is its culture format's class with IMMORTALIZED_CELL_LINE here; there is no separate cell line class. IPSC_DERIVED and ESC_DERIVED are children of PSC_DERIVED, and PRIMARY and ADULT_STEM_CELL_DERIVED are children of SOMATIC_TISSUE_DERIVED, so a query for pluripotent-derived or somatic-derived models asks for the parent and its descendants. (namo#24, namo#123)</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/cell_source">nams_registry:cell_source</a></p>
 <!-- no inheritance hierarchy -->
@@ -754,6 +772,16 @@
 <tr>
 <td><a href="../CellularSystem/">CellularSystem</a></td>
 <td>Cell-based model systems that use living cells to model biological processes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+<td>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CellPopulation/">CellPopulation</a></td>
+<td>The cells of one cell type in a model system, with where they came from: how ...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -777,13 +805,13 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
+<td><a href="../OrganOnChip/">OrganOnChip</a></td>
+<td>A model system that simulates the physiological functions of an organ using a...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../OrganOnChip/">OrganOnChip</a></td>
-<td>A model system that simulates the physiological functions of an organ using a...</td>
+<td><a href="../TissueOnChip/">TissueOnChip</a></td>
+<td>Tissue-level microphysiological systems that model specific tissue functions ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -800,15 +828,37 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../CellSourceEnum/">CellSourceEnum</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../OrganOnChip/">OrganOnChip</a></td>
+<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a>, <a href="../CellPopulation/">CellPopulation</a></td>
+</tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/monarch-initiative/nams-registry/nam_records">https://w3id.org/monarch-initiative/nams-registry/nam_records</a></li>
+</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -831,10 +881,28 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_source</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">obtained:</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">tissue</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">primary</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">grown</span>
+<span class="w">  </span><span class="s">from</span><span class="nv"> </span><span class="s">adult</span><span class="nv"> </span><span class="s">stem</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">differentiated</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">pluripotent</span><span class="nv"> </span><span class="s">stem</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">converted</span><span class="nv"> </span><span class="s">directly</span>
+<span class="w">  </span><span class="s">from</span><span class="nv"> </span><span class="s">another</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">immortalized</span><span class="nv"> </span><span class="s">line.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">it</span>
+<span class="w">  </span><span class="s">covers</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">cells;</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">CellPopulation,</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">population</span><span class="se">''</span><span class="s">s.</span><span class="nv"> </span><span class="s">Give</span>
+<span class="w">  </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">combines</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">obtained</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">ways,</span><span class="nv"> </span><span class="s">such</span>
+<span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">co-cultured</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">primary</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">cell_populations</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">say</span>
+<span class="w">  </span><span class="s">which</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">obtained</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">way.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">donor</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">state</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">tissue:</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">diseased</span><span class="nv"> </span><span class="s">goes</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">donor_tissue_state</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">  </span><span class="s">donor_disease,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">detail</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">cell_source_description.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">on</span>
+<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">culture</span><span class="nv"> </span><span class="s">format</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">IMMORTALIZED_CELL_LINE</span><span class="nv"> </span><span class="s">here;</span><span class="nv"> </span><span class="s">there</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">separate</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">class.</span><span class="nv"> </span><span class="s">IPSC_DERIVED</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ESC_DERIVED</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">children</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">PSC_DERIVED,</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">PRIMARY</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ADULT_STEM_CELL_DERIVED</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">children</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">SOMATIC_TISSUE_DERIVED,</span>
+<span class="w">  </span><span class="s">so</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">pluripotent-derived</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">somatic-derived</span><span class="nv"> </span><span class="s">models</span><span class="nv"> </span><span class="s">asks</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">parent</span>
+<span class="w">  </span><span class="s">and</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">descendants.</span><span class="nv"> </span><span class="s">(namo#24,</span><span class="nv"> </span><span class="s">namo#123)'</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellSourceEnum</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

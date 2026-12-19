@@ -412,10 +412,7 @@
       CellularSystem &lt;|-- TwoDCellCulture
         click CellularSystem href "../CellularSystem/"
 
-
-      TwoDCellCulture &lt;|-- CellLineModel
-        click CellLineModel href "../CellLineModel/"
-
+      TwoDCellCulture : authentication_method
 
       TwoDCellCulture : biological_organization_level
 
@@ -428,7 +425,29 @@
 
 
 
+      TwoDCellCulture : cell_populations
+
+
+
+
+
+        TwoDCellCulture --&gt; "*" CellPopulation : cell_populations
+        click CellPopulation href "../CellPopulation/"
+
+
+
       TwoDCellCulture : cell_source
+
+
+
+
+
+        TwoDCellCulture --&gt; "*" CellSourceEnum : cell_source
+        click CellSourceEnum href "../CellSourceEnum/"
+
+
+
+      TwoDCellCulture : cell_source_description
 
       TwoDCellCulture : cell_types
 
@@ -458,31 +477,31 @@
 
       TwoDCellCulture : description
 
-      TwoDCellCulture : description_scope
-
-
-
-
-
-        TwoDCellCulture --&gt; "0..1" DescriptionScopeEnum : description_scope
-        click DescriptionScopeEnum href "../DescriptionScopeEnum/"
-
-
-
       TwoDCellCulture : differentiation_method
 
+      TwoDCellCulture : donor_disease
+
+
+
+
+
+        TwoDCellCulture --&gt; "*" Disease : donor_disease
+        click Disease href "../Disease/"
+
+
+
+      TwoDCellCulture : donor_tissue_state
+
+
+
+
+
+        TwoDCellCulture --&gt; "*" DonorTissueStateEnum : donor_tissue_state
+        click DonorTissueStateEnum href "../DonorTissueStateEnum/"
+
+
+
       TwoDCellCulture : id
-
-      TwoDCellCulture : method
-
-
-
-
-
-        TwoDCellCulture --&gt; "0..1" ModelSystem : method
-        click ModelSystem href "../ModelSystem/"
-
-
 
       TwoDCellCulture : models
 
@@ -498,6 +517,19 @@
       TwoDCellCulture : name
 
       TwoDCellCulture : passage_protocol
+
+      TwoDCellCulture : passage_range
+
+      TwoDCellCulture : protocols
+
+
+
+
+
+        TwoDCellCulture --&gt; "*" Protocol : protocols
+        click Protocol href "../Protocol/"
+
+
 
       TwoDCellCulture : references
 
@@ -534,10 +566,7 @@
 <li><a href="../ModelSystem/">ModelSystem</a><ul>
 <li><a href="../NAMModel/">NAMModel</a><ul>
 <li><a href="../CellularSystem/">CellularSystem</a><ul>
-<li><strong>TwoDCellCulture</strong><ul>
-<li><a href="../CellLineModel/">CellLineModel</a></li>
-</ul>
-</li>
+<li><strong>TwoDCellCulture</strong></li>
 </ul>
 </li>
 </ul>
@@ -579,13 +608,49 @@
 <tr>
 <td><a href="../cell_types/">cell_types</a></td>
 <td>* <br/> <a href="../Cell/">Cell</a></td>
-<td>Cell types present in the cellular system</td>
+<td>The cell types present in the model system, as Cell Ontology terms</td>
 <td><a href="../CellularSystem/">CellularSystem</a></td>
 </tr>
 <tr>
 <td><a href="../cell_source/">cell_source</a></td>
+<td>* <br/> <a href="../CellSourceEnum/">CellSourceEnum</a></td>
+<td>How the cells were obtained: taken from tissue as primary cells, grown from a...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../cell_source_description/">cell_source_description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Source of cells (e</td>
+<td>Free-text detail on where the cells came from that cell_source, donor_tissue_...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../donor_tissue_state/">donor_tissue_state</a></td>
+<td>* <br/> <a href="../DonorTissueStateEnum/">DonorTissueStateEnum</a></td>
+<td>Whether the tissue the cells came from was healthy or diseased</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../donor_disease/">donor_disease</a></td>
+<td>* <br/> <a href="../Disease/">Disease</a></td>
+<td>The disease of the tissue the cells came from, as a MONDO term, when donor_ti...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../cell_populations/">cell_populations</a></td>
+<td>* <br/> <a href="../CellPopulation/">CellPopulation</a></td>
+<td>The model's cells grouped by cell type and origin: one population for each ce...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../passage_range/">passage_range</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Recommended passage number range for experimental use</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+</tr>
+<tr>
+<td><a href="../authentication_method/">authentication_method</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Method used to authenticate the cells (e</td>
 <td><a href="../CellularSystem/">CellularSystem</a></td>
 </tr>
 <tr>
@@ -625,21 +690,15 @@
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
-<td><a href="../description_scope/">description_scope</a></td>
-<td>0..1 <br/> <a href="../DescriptionScopeEnum/">DescriptionScopeEnum</a></td>
-<td>Whether this record describes a method in general or one study's use of a met...</td>
-<td><a href="../ModelSystem/">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../method/">method</a></td>
-<td>0..1 <br/> <a href="../ModelSystem/">ModelSystem</a></td>
-<td>For a record of one study's use, the id of the record that describes the meth...</td>
+<td><a href="../protocols/">protocols</a></td>
+<td>* <br/> <a href="../Protocol/">Protocol</a></td>
+<td>The ids of the protocols this model system is made or run by</td>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
 <td><a href="../studies/">studies</a></td>
 <td>* <br/> <a href="../Study/">Study</a></td>
-<td>For a record of one study's use, the ids of the studies it comes from</td>
+<td>The ids of the studies that used this model system</td>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
@@ -769,13 +828,18 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">cell_types</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_types</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell types present in the cellular system</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">types</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">Cell</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">terms.</span>
+<span class="w">      </span><span class="s">Always</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">here,</span><span class="nv"> </span><span class="s">whatever</span><span class="nv"> </span><span class="s">else</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">holds:</span><span class="nv"> </span><span class="s">cell_types</span>
+<span class="w">      </span><span class="s">says</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">has,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">reads.</span><span class="nv"> </span><span class="s">cell_populations</span>
+<span class="w">      </span><span class="s">is</span><span class="nv"> </span><span class="s">added</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">those</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissue,</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">      </span><span class="s">says</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">where;</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">repeats</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">origin</span><span class="nv"> </span><span class="s">rather</span>
+<span class="w">      </span><span class="s">than</span><span class="nv"> </span><span class="s">replacing</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">list.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell</span>
 <span class="w">    </span><span class="nt">bindings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellTypeEnum</span>
@@ -786,13 +850,125 @@
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">cell_source</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_source</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Source of cells (e.g., primary, iPSC-derived, immortalized cell lines)</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">obtained:</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">tissue</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">primary</span><span class="nv"> </span><span class="s">cells,</span>
+<span class="w">      </span><span class="s">grown</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">adult</span><span class="nv"> </span><span class="s">stem</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">differentiated</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">pluripotent</span><span class="nv"> </span><span class="s">stem</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">converted</span>
+<span class="w">      </span><span class="s">directly</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">another</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">immortalized</span><span class="nv"> </span><span class="s">line.</span><span class="nv"> </span><span class="s">On</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span>
+<span class="w">      </span><span class="s">system</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">covers</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">cells;</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">CellPopulation,</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">population</span><span class="se">''</span><span class="s">s.</span>
+<span class="w">      </span><span class="s">Give</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">value</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">combines</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">obtained</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">different</span><span class="nv"> </span><span class="s">ways,</span>
+<span class="w">      </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">co-cultured</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">primary</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">cell_populations</span>
+<span class="w">      </span><span class="s">to</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">were</span><span class="nv"> </span><span class="s">obtained</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">way.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">says</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">donor</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">tissue:</span><span class="nv"> </span><span class="s">whether</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">diseased</span><span class="nv"> </span><span class="s">goes</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">donor_tissue_state</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">donor_disease,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">detail</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">cell_source_description.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">model</span>
+<span class="w">      </span><span class="s">built</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">culture</span><span class="nv"> </span><span class="s">format</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">class</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">IMMORTALIZED_CELL_LINE</span>
+<span class="w">      </span><span class="s">here;</span><span class="nv"> </span><span class="s">there</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">separate</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">class.</span><span class="nv"> </span><span class="s">IPSC_DERIVED</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ESC_DERIVED</span><span class="nv"> </span><span class="s">are</span>
+<span class="w">      </span><span class="s">children</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">PSC_DERIVED,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">PRIMARY</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ADULT_STEM_CELL_DERIVED</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">children</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">SOMATIC_TISSUE_DERIVED,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">pluripotent-derived</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">somatic-derived</span>
+<span class="w">      </span><span class="s">models</span><span class="nv"> </span><span class="s">asks</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">parent</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">descendants.</span><span class="nv"> </span><span class="s">(namo#24,</span><span class="nv"> </span><span class="s">namo#123)'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellSourceEnum</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">cell_source_description</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_source_description</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Free-text</span><span class="nv"> </span><span class="s">detail</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">cell_source,</span>
+<span class="w">      </span><span class="s">donor_tissue_state</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">donor_disease</span><span class="nv"> </span><span class="s">do</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">hold:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">donor</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">patient,</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">tissue,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">supplier,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">genotype.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">donor_tissue_state</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">donor_tissue_state</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">tissue</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">diseased.</span>
+<span class="w">      </span><span class="s">Give</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">values</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">combines</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">diseased</span><span class="nv"> </span><span class="s">tissue,</span>
+<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">cell_populations</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">which.</span><span class="nv"> </span><span class="s">Leave</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">unset</span>
+<span class="w">      </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">say.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">about</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cells</span><span class="se">''</span><span class="nv"> </span><span class="s">origin,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">about</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">for:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">donor</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">still</span>
+<span class="w">      </span><span class="s">model</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">disease,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">disease</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">recorded</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">ModelsRelationship.</span>
+<span class="w">      </span><span class="s">(namo#124)'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DonorTissueStateEnum</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">donor_disease</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">donor_disease</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The disease of the tissue the cells came from, as a MONDO term, when</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">donor_tissue_state is DISEASED. On a model system it covers all of the model's</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">cells, so it says only that some of them came from tissue with that disease;</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">where the cells came from more than one tissue, list cell_populations to say</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which. Bound to MONDO, so a query for tumour-derived models asks for MONDO:0005070</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">(neoplasm) and its descendants. A cell line from a tumour takes the tumour's</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">disease here. (namo#124)</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disease</span>
+<span class="w">    </span><span class="nt">bindings</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DiseaseEnum</span>
+<span class="w">      </span><span class="nt">obligation_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRED</span>
+<span class="w">      </span><span class="nt">binds_value_of</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">cell_populations</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_populations</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">grouped</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">origin:</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">population</span>
+<span class="w">      </span><span class="s">for</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissue,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">healthy</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">diseased</span>
+<span class="w">      </span><span class="s">fibroblasts</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">patient</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">populations.</span><span class="nv"> </span><span class="s">Give</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span>
+<span class="w">      </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissue</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">say</span><span class="nv"> </span><span class="s">which</span>
+<span class="w">      </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">where:</span><span class="nv"> </span><span class="s">tumour</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">tumour</span><span class="nv"> </span><span class="s">tissue</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">T</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">blood,</span><span class="nv"> </span><span class="s">say.</span>
+<span class="w">      </span><span class="s">When</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">given,</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">cell_types</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">population.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">whose</span>
+<span class="w">      </span><span class="s">cells</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">(namo#24)'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellPopulation</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">passage_range</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passage_range</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Recommended</span><span class="nv"> </span><span class="s">passage</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">range</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">experimental</span><span class="nv"> </span><span class="s">use.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">about</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">whatever</span><span class="nv"> </span><span class="s">format</span><span class="nv"> </span><span class="s">they</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">grown</span><span class="nv"> </span><span class="s">in:</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">applies</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">monolayer,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">spheroid,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">co-culture</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">chip.</span><span class="nv"> </span><span class="s">(namo#32)'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">authentication_method</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">authentication_method</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method used to authenticate the cells (e.g., STR profiling, mycoplasma</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">testing). Like passage_range, it applies in any culture format. (namo#32)</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">differentiation_method</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">differentiation_method</span>
@@ -850,36 +1026,22 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">description_scope</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description_scope</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">general</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
-<span class="w">      </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">comes</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">settle</span><span class="nv"> </span><span class="s">this:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">can</span>
-<span class="w">      </span><span class="s">describe</span><span class="nv"> </span><span class="s">methods,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">paper</span><span class="nv"> </span><span class="s">comparing</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">rather</span>
-<span class="w">      </span><span class="s">than</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them.'</span>
+<span class="w">  </span><span class="nt">protocols</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocols</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ids of the protocols this model system is made or run by. Each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">protocol record stands on its own; see Protocol.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DescriptionScopeEnum</span>
-<span class="w">  </span><span class="nt">method</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a record of one study's use, the id of the record that describes</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the method it is a use of. The method record stands on its own; the use record</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">holds what is specific to the use, such as the cell line, the differentiation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">day or the treatment. Leave it empty if no record describes the method yet.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">studies</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">studies</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">comes</span>
-<span class="w">      </span><span class="s">from.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">for:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span>
-<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -893,10 +1055,11 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Literature references that describe, validate, or support this model</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TwoDCellCulture</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -926,6 +1089,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MeasuredTarget</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>

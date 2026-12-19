@@ -329,6 +329,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/BayesianNetworkModel/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/BiochemicalAssay/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -365,11 +369,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/CellLineModel/</loc>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/CellPopulation/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/CellRatio/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/CellSourceEnum/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -409,7 +417,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/CompartmentalPKModel/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ComplexityLevelEnum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ComputationalFluidDynamicsModel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -426,6 +442,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/Curie/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DataSourceRoleEnum/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -449,7 +469,7 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DescriptionScopeEnum/</loc>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DerivationProtocol/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -465,7 +485,19 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/Disease/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DiseaseEnum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DismechStatus/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DonorTissueStateEnum/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -478,6 +510,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/DrugProperties/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/Endpoint/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -553,6 +589,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/KeyEventReference/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/KineticModel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -606,6 +646,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/MicrophysiologicalSystem/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ModelDataSource/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -725,11 +769,39 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/Protocol/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ProtocolReagent/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ProtocolStep/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QAOPCoverageEnum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QAOPTypeEnum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QSARModel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QualityControlMetric/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QuantitativeAOPModel/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/QuantitativeKERModel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -750,6 +822,14 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ReproducibilityAssessment/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/ResponseRelationshipTypeEnum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/RuleBasedModel/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -797,6 +877,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/TestMethodProtocol/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/TextConsulted/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -833,6 +917,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/acceptance_criteria/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/accessed_on/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -862,6 +950,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/anatomical_structure_modeled/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/aop/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -905,6 +997,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/based_on/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/batch_to_batch_variation/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -941,11 +1037,19 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/cell_populations/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/cell_ratios/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/cell_source/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/cell_source_description/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1005,6 +1109,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/component_models/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/compound_tested/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -1013,7 +1121,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/concentration/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/concordance/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/conditions/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1042,6 +1158,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/correlation_coefficient/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/coverage/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1085,11 +1205,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/description/</loc>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/data_sources/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
-         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/description_scope/</loc>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/derivation_efficiency/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/description/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1121,11 +1245,27 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/donor_disease/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/donor_tissue_state/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/dose_response_similarity/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/downstream_key_event/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/drug_properties/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/duration/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1142,6 +1282,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/endpoints/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/endpoints_measured/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1229,7 +1373,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/identity_markers/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/impaired_functions/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/implemented_by/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1250,6 +1402,14 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/journal/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/key_event/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/key_event_relationship/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1318,10 +1478,6 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/metabolic_activation_system/</loc>
-         <lastmod>2026-12-19</lastmod>
-    </url>
-    <url>
-         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/method/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1433,6 +1589,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/objective/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/organ_modeled/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -1517,7 +1677,15 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/population_stratum/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/prediction_scope/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/prediction_species/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1545,11 +1713,23 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/protocols/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/q_value/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/qaop_type/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/quality_control_metrics/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/quantitative_kers/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1574,6 +1754,14 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/readout_method/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/reagent_role/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/reagents/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1617,7 +1805,23 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/response_relationship/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/response_relationship_type/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/resulting_state/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/rmse/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/role/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1673,6 +1877,14 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/source_model/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/source_name/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/source_resources/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -1705,11 +1917,23 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/starting_cell_type/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/statistical_significance/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/statistical_test/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/step_number/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/steps/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1733,11 +1957,23 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/substance/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/substances/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/substances_tested/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/substrate_type/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/supplier/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1750,6 +1986,14 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/synonyms/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/target_cell_types/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/target_structure/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
@@ -1781,6 +2025,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/total_duration/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/training_data_size/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -1802,6 +2050,10 @@
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/nams-registry/nam-records/update_frequency/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/nams-registry/nam-records/upstream_key_event/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>

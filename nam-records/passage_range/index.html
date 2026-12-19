@@ -755,7 +755,7 @@
 
 
 <h1 id="slot-passage_range">Slot: passage_range</h1>
-<p><em>Recommended passage number range for experimental use</em></p>
+<p><em>Recommended passage number range for experimental use. A fact about the cells, whatever format they are grown in: it applies to a cell line in a monolayer, a spheroid, a co-culture or on a chip. (namo#32)</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/passage_range">nams_registry:passage_range</a></p>
 <!-- no inheritance hierarchy -->
@@ -770,8 +770,43 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+<td>Cell-based model systems that use living cells to model biological processes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+<td>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TwoDCellCulture/">TwoDCellCulture</a></td>
+<td>Conventional monolayer cell cultures grown on flat surfaces</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ThreeDCellCulture/">ThreeDCellCulture</a></td>
+<td>Three-dimensional cell culture systems including spheroids and organoids</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CoCulture/">CoCulture</a></td>
+<td>Co-culture systems combining multiple cell types to mimic microenvironments a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Organoid/">Organoid</a></td>
+<td>A 3D cell culture system that self-organizes to recapitulate key structural a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OrganOnChip/">OrganOnChip</a></td>
+<td>A model system that simulates the physiological functions of an organ using a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TissueOnChip/">TissueOnChip</a></td>
+<td>Tissue-level microphysiological systems that model specific tissue functions ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -792,25 +827,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-</tr>
-<tr>
-<td>### Slot Characteristics</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
+<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
 </tr>
 </tbody>
 </table>
@@ -841,12 +858,14 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">passage_range</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recommended passage number range for experimental use</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Recommended</span><span class="nv"> </span><span class="s">passage</span><span class="nv"> </span><span class="s">number</span><span class="nv"> </span><span class="s">range</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">experimental</span><span class="nv"> </span><span class="s">use.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">fact</span><span class="nv"> </span><span class="s">about</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">whatever</span><span class="nv"> </span><span class="s">format</span><span class="nv"> </span><span class="s">they</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">grown</span><span class="nv"> </span><span class="s">in:</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">applies</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">monolayer,</span>
+<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">spheroid,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">co-culture</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">chip.</span><span class="nv"> </span><span class="s">(namo#32)'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellLineModel</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellLineModel</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </code></pre></div>
 </details>

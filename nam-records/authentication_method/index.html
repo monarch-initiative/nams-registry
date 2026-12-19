@@ -755,7 +755,7 @@
 
 
 <h1 id="slot-authentication_method">Slot: authentication_method</h1>
-<p><em>Method used for cell line authentication (e.g., STR profiling, mycoplasma testing)</em></p>
+<p><em>Method used to authenticate the cells (e.g., STR profiling, mycoplasma testing). Like passage_range, it applies in any culture format. (namo#32)</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/authentication_method">nams_registry:authentication_method</a></p>
 <!-- no inheritance hierarchy -->
@@ -770,8 +770,43 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
+<td><a href="../CellularSystem/">CellularSystem</a></td>
+<td>Cell-based model systems that use living cells to model biological processes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+<td>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TwoDCellCulture/">TwoDCellCulture</a></td>
+<td>Conventional monolayer cell cultures grown on flat surfaces</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ThreeDCellCulture/">ThreeDCellCulture</a></td>
+<td>Three-dimensional cell culture systems including spheroids and organoids</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CoCulture/">CoCulture</a></td>
+<td>Co-culture systems combining multiple cell types to mimic microenvironments a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Organoid/">Organoid</a></td>
+<td>A 3D cell culture system that self-organizes to recapitulate key structural a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OrganOnChip/">OrganOnChip</a></td>
+<td>A model system that simulates the physiological functions of an organ using a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TissueOnChip/">TissueOnChip</a></td>
+<td>Tissue-level microphysiological systems that model specific tissue functions ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -792,25 +827,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-</tr>
-<tr>
-<td>### Slot Characteristics</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
+<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
 </tr>
 </tbody>
 </table>
@@ -841,13 +858,13 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">authentication_method</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method used for cell line authentication (e.g., STR profiling, mycoplasma</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">testing)</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Method used to authenticate the cells (e.g., STR profiling, mycoplasma</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">testing). Like passage_range, it applies in any culture format. (namo#32)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellLineModel</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellLineModel</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </code></pre></div>
 </details>

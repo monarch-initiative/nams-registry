@@ -343,10 +343,28 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#see-also">
 <span class="md-ellipsis">
       
         See Also
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alternative-descriptions">
+<span class="md-ellipsis">
+      
+        Alternative Descriptions
       
     </span>
 </a>
@@ -421,7 +439,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-study">Class: Study</h1>
-<p><em>A study is a structured investigation or analysis, often involving the collection and interpretation of data, to answer specific research questions or test hypotheses.</em></p>
+<p><em>An experiment or set of experiments, planned and reported together, in which one or more model systems are used to obtain data that answer the study's questions. A study holds what was particular to it: its objectives, the treatments it applied, what it measured and the publications that report it.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/Study">nams_registry:Study</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -446,6 +464,17 @@
 
       Study : plan_comparators
 
+      Study : references
+
+
+
+
+
+        Study --&gt; "*" Reference : references
+        click Reference href "../Reference/"
+
+
+
       Study : type
 
 </code></pre>
@@ -468,6 +497,12 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../references/">references</a></td>
+<td>* <br/> <a href="../Reference/">Reference</a></td>
+<td>The publications that report this study</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../context_of_use/">context_of_use</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>What decision will this inform? Care? Policy? Drug approval?</td>
@@ -488,13 +523,13 @@
 <tr>
 <td><a href="../endpoints/">endpoints</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>phenotypes, function (TEER/leak, beating rate), and multi-omics</td>
+<td>The endpoints this study assessed or predicted, as the study names them</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../plan_comparators/">plan_comparators</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>human data, gold-standard assays, or high-quality animal references</td>
+<td>What the study compares its results against</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -584,12 +619,6 @@
 </tr>
 <tr>
 <td><a href="../Organoid/">Organoid</a></td>
-<td><a href="../studies/">studies</a></td>
-<td>range</td>
-<td><a href="./">Study</a></td>
-</tr>
-<tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
 <td><a href="../studies/">studies</a></td>
 <td>range</td>
 <td><a href="./">Study</a></td>
@@ -703,17 +732,63 @@
 <td><a href="./">Study</a></td>
 </tr>
 <tr>
+<td><a href="../RuleBasedModel/">RuleBasedModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../BayesianNetworkModel/">BayesianNetworkModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../ComputationalFluidDynamicsModel/">ComputationalFluidDynamicsModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../CompartmentalPKModel/">CompartmentalPKModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
 <td><a href="../MetabolicModel/">MetabolicModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../QuantitativeKERModel/">QuantitativeKERModel</a></td>
+<td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../QuantitativeAOPModel/">QuantitativeAOPModel</a></td>
 <td><a href="../studies/">studies</a></td>
 <td>range</td>
 <td><a href="./">Study</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>A study is where one study's use of a model system lives: the model system names the study in <code>studies</code>, and the study holds what was specific to that use. The relation runs both ways in practice. One model system can be used by several studies, each with its own treatments and measurements, and one study can use several model systems, each naming it.</li>
+<li>The sources are OBI's investigation (OBI:0000066) and the OECD GLP Principles, both quoted below. GLP's study is narrower: a study of a test item intended for submission to regulatory authorities. NAMO's includes the academic and drug discovery studies most model systems are reported in. OBI's investigation is broader than NAMO's study: an investigation need not use a model system, and a NAMO study is one that does.</li>
+</ul>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html">https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html</a></li>
 <li><a href="https://doi.org/10.1371/journal.pbio.3000410">https://doi.org/10.1371/journal.pbio.3000410</a></li>
+</ul>
+<h2 id="alternative-descriptions">Alternative Descriptions</h2>
+<ul>
+<li><strong><a href="http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl">http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl</a></strong>: a planned process that consists of parts: planning, study design execution, documentation and which produce conclusion(s).</li>
+<li><strong><a href="https://doi.org/10.1787/9789264078536-en">https://doi.org/10.1787/9789264078536-en</a></strong>: 1. Non-clinical health and environmental safety study, henceforth referred to simply as "study", means an experiment or set of experiments in which a test item is examined under laboratory conditions or in the environment to obtain data on its properties and/or its safety, intended for submission to appropriate regulatory authorities. ... 3. Study plan means a document which defines the objectives and experimental design for the conduct of the study, and includes any amendments.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -737,6 +812,10 @@
 <td>native</td>
 <td>nams_registry:Study</td>
 </tr>
+<tr>
+<td>broad</td>
+<td>OBI:0000066</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -744,15 +823,57 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A study is a structured investigation or analysis, often involving the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">collection and interpretation of data, to answer specific research questions or</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">test hypotheses.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">experiments,</span><span class="nv"> </span><span class="s">planned</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reported</span><span class="nv"> </span><span class="s">together,</span>
+<span class="w">  </span><span class="s">in</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">obtain</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">answer</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
+<span class="w">  </span><span class="s">questions.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">objectives,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">treatments</span>
+<span class="w">  </span><span class="s">it</span><span class="nv"> </span><span class="s">applied,</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">publications</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">report</span><span class="nv"> </span><span class="s">it.'</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'a</span><span class="nv"> </span><span class="s">planned</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">consists</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">parts:</span><span class="nv"> </span><span class="s">planning,</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">      </span><span class="s">execution,</span><span class="nv"> </span><span class="s">documentation</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">produce</span><span class="nv"> </span><span class="s">conclusion(s).'</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/9789264078536-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1. Non-clinical health and environmental safety study, henceforth</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">referred to simply as "study", means an experiment or set of experiments in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which a test item is examined under laboratory conditions or in the environment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to obtain data on its properties and/or its safety, intended for submission</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to appropriate regulatory authorities. ... 3. Study plan means a document which</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">defines the objectives and experimental design for the conduct of the study,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and includes any amendments.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">lives:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">names</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`studies`,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">use.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">relation</span>
+<span class="w">  </span><span class="s">runs</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">ways</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">practice.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">studies,</span><span class="nv"> </span><span class="s">each</span>
+<span class="w">  </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">treatments</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">measurements,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems,</span>
+<span class="w">  </span><span class="s">each</span><span class="nv"> </span><span class="s">naming</span><span class="nv"> </span><span class="s">it.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">sources</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">OBI</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">(OBI:0000066)</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">OECD</span><span class="nv"> </span><span class="s">GLP</span><span class="nv"> </span><span class="s">Principles,</span>
+<span class="w">  </span><span class="s">both</span><span class="nv"> </span><span class="s">quoted</span><span class="nv"> </span><span class="s">below.</span><span class="nv"> </span><span class="s">GLP</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">narrower:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">item</span><span class="nv"> </span><span class="s">intended</span><span class="nv"> </span><span class="s">for</span>
+<span class="w">  </span><span class="s">submission</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">regulatory</span><span class="nv"> </span><span class="s">authorities.</span><span class="nv"> </span><span class="s">NAMO</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">includes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">academic</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">drug</span><span class="nv"> </span><span class="s">discovery</span>
+<span class="w">  </span><span class="s">studies</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">reported</span><span class="nv"> </span><span class="s">in.</span><span class="nv"> </span><span class="s">OBI</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">broader</span><span class="nv"> </span><span class="s">than</span>
+<span class="w">  </span><span class="s">NAMO</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">study:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">NAMO</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">one</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">does.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1371/journal.pbio.3000410</span>
+<span class="nt">broad_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000066</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="nt">attributes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">references</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">references</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The publications that report this study. A model system's own references</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">describe the system; a study's report what was done with it.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">context_of_use</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">context_of_use</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What decision will this inform? Care? Policy? Drug approval?</span>
@@ -777,14 +898,21 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">endpoints</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">phenotypes, function (TEER/leak, beating rate), and multi-omics</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The endpoints this study assessed or predicted, as the study names</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">them.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SourceRecord</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">  </span><span class="nt">plan_comparators</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan_comparators</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human data, gold-standard assays, or high-quality animal references</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What the study compares its results against. A comparator may be</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one of the study's own arms, such as untreated, control-treated, unedited or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gene-corrected cells, or a healthy donor's line; or a reference from outside</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the study, such as human data, another model system, or, where one exists, a</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gold-standard assay or a high-quality reference system. A study often needs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">several comparators, especially in a field where no reference is yet accepted</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as standard.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -794,15 +922,59 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A study is a structured investigation or analysis, often involving the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">collection and interpretation of data, to answer specific research questions or</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">test hypotheses.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'An</span><span class="nv"> </span><span class="s">experiment</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">experiments,</span><span class="nv"> </span><span class="s">planned</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">reported</span><span class="nv"> </span><span class="s">together,</span>
+<span class="w">  </span><span class="s">in</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">obtain</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">answer</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
+<span class="w">  </span><span class="s">questions.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">particular</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">objectives,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">treatments</span>
+<span class="w">  </span><span class="s">it</span><span class="nv"> </span><span class="s">applied,</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">publications</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">report</span><span class="nv"> </span><span class="s">it.'</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://purl.obolibrary.org/obo/obi/2026-11-03/obi.owl</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'a</span><span class="nv"> </span><span class="s">planned</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">consists</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">parts:</span><span class="nv"> </span><span class="s">planning,</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">design</span>
+<span class="w">      </span><span class="s">execution,</span><span class="nv"> </span><span class="s">documentation</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">produce</span><span class="nv"> </span><span class="s">conclusion(s).'</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/9789264078536-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1. Non-clinical health and environmental safety study, henceforth</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">referred to simply as "study", means an experiment or set of experiments in</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">which a test item is examined under laboratory conditions or in the environment</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to obtain data on its properties and/or its safety, intended for submission</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">to appropriate regulatory authorities. ... 3. Study plan means a document which</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">defines the objectives and experimental design for the conduct of the study,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">and includes any amendments.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">lives:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">names</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`studies`,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">use.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">relation</span>
+<span class="w">  </span><span class="s">runs</span><span class="nv"> </span><span class="s">both</span><span class="nv"> </span><span class="s">ways</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">practice.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">studies,</span><span class="nv"> </span><span class="s">each</span>
+<span class="w">  </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">treatments</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">measurements,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems,</span>
+<span class="w">  </span><span class="s">each</span><span class="nv"> </span><span class="s">naming</span><span class="nv"> </span><span class="s">it.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">sources</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">OBI</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">(OBI:0000066)</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">OECD</span><span class="nv"> </span><span class="s">GLP</span><span class="nv"> </span><span class="s">Principles,</span>
+<span class="w">  </span><span class="s">both</span><span class="nv"> </span><span class="s">quoted</span><span class="nv"> </span><span class="s">below.</span><span class="nv"> </span><span class="s">GLP</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">narrower:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">item</span><span class="nv"> </span><span class="s">intended</span><span class="nv"> </span><span class="s">for</span>
+<span class="w">  </span><span class="s">submission</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">regulatory</span><span class="nv"> </span><span class="s">authorities.</span><span class="nv"> </span><span class="s">NAMO</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">includes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">academic</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">drug</span><span class="nv"> </span><span class="s">discovery</span>
+<span class="w">  </span><span class="s">studies</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">reported</span><span class="nv"> </span><span class="s">in.</span><span class="nv"> </span><span class="s">OBI</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">broader</span><span class="nv"> </span><span class="s">than</span>
+<span class="w">  </span><span class="s">NAMO</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">study:</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">investigation</span><span class="nv"> </span><span class="s">need</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">NAMO</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">is</span>
+<span class="w">  </span><span class="s">one</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">does.'</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">see_also</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://www.oecd.org/en/topics/sub-issues/testing-of-chemicals/test-guidelines.html</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1371/journal.pbio.3000410</span>
+<span class="nt">broad_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OBI:0000066</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="nt">attributes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">references</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">references</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The publications that report this study. A model system's own references</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">describe the system; a study's report what was done with it.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">context_of_use</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">context_of_use</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What decision will this inform? Care? Policy? Drug approval?</span>
@@ -833,7 +1005,8 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">endpoints</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">phenotypes, function (TEER/leak, beating rate), and multi-omics</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The endpoints this study assessed or predicted, as the study names</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">them.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -842,7 +1015,13 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">plan_comparators</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan_comparators</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">human data, gold-standard assays, or high-quality animal references</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What the study compares its results against. A comparator may be</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">one of the study's own arms, such as untreated, control-treated, unedited or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gene-corrected cells, or a healthy donor's line; or a reference from outside</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the study, such as human data, another model system, or, where one exists, a</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">gold-standard assay or a high-quality reference system. A study often needs</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">several comparators, especially in a field where no reference is yet accepted</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">as standard.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
@@ -874,6 +1053,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MeasuredTarget</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>

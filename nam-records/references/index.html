@@ -678,17 +678,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#slot-characteristics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Slot Characteristics
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -702,23 +691,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schema Source
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -766,7 +738,6 @@
 
 
 <h1 id="slot-references">Slot: references</h1>
-<p><em>Literature references that describe, validate, or support this model system</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/references">nams_registry:references</a></p>
 <!-- no inheritance hierarchy -->
@@ -781,8 +752,13 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../Study/">Study</a></td>
+<td>An experiment or set of experiments, planned and reported together, in which ...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
-<td></td>
+<td>A biological, chemical, physical or computational system used in place of a n...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -818,11 +794,6 @@
 <tr>
 <td><a href="../Organoid/">Organoid</a></td>
 <td>A 3D cell culture system that self-organizes to recapitulate key structural a...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -882,12 +853,12 @@
 </tr>
 <tr>
 <td><a href="../PBPKModel/">PBPKModel</a></td>
-<td>Physiologically Based Pharmacokinetic models that simulate drug absorption, d...</td>
+<td>A physiologically based pharmacokinetic model: a model, usually a system of o...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../DigitalTwin/">DigitalTwin</a></td>
-<td>Computational replicas of biological systems for real-time prediction and per...</td>
+<td>A computational model of one individual, such as one patient or one patient's...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -912,12 +883,57 @@
 </tr>
 <tr>
 <td><a href="../BiomechanicalModel/">BiomechanicalModel</a></td>
-<td>A continuum-mechanics model of how a tissue, organ or body region deforms or ...</td>
+<td>A model of the mechanical behaviour of a tissue, organ, body region or whole ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../RuleBasedModel/">RuleBasedModel</a></td>
+<td>A kinetic model of a biochemical reaction network written as rules rather tha...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../BayesianNetworkModel/">BayesianNetworkModel</a></td>
+<td>A probabilistic model whose nodes are random variables and whose directed edg...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ComputationalFluidDynamicsModel/">ComputationalFluidDynamicsModel</a></td>
+<td>A model of fluid flow in or through part of the body, such as blood flow in t...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CompartmentalPKModel/">CompartmentalPKModel</a></td>
+<td>A pharmacokinetic or toxicokinetic model that represents an organism as one o...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../MetabolicModel/">MetabolicModel</a></td>
-<td>A model that simulates the metabolic processes of an organism or system</td>
+<td>A constraint-based model of the metabolism of a cell, tissue, organism or mic...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../QuantitativeKERModel/">QuantitativeKERModel</a></td>
+<td>The quantified relationship between one pair of key events of an adverse outc...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../QuantitativeAOPModel/">QuantitativeAOPModel</a></td>
+<td>A quantitative adverse outcome pathway (qAOP): an assembly of quantitative ke...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Protocol/">Protocol</a></td>
+<td>A step-by-step description of how to carry out a method, in enough detail tha...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../DerivationProtocol/">DerivationProtocol</a></td>
+<td>A protocol whose objective is to produce a model system's cells or structure ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TestMethodProtocol/">TestMethodProtocol</a></td>
+<td>A protocol for carrying out a test method: how the test substance is applied ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -934,52 +950,15 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../Reference/">Reference</a></td>
+<td><a href="../String/">String</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../ModelSystem/">ModelSystem</a></td>
-</tr>
-<tr>
-<td>### Cardinality and Requirements</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Multivalued</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
-<h3 id="slot-characteristics">Slot Characteristics</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../ModelSystem/">ModelSystem</a></td>
+<td><a href="../Study/">Study</a>, <a href="../ModelSystem/">ModelSystem</a>, <a href="../Protocol/">Protocol</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: <a href="https://w3id.org/monarch-initiative/nams-registry/nam_records">https://w3id.org/monarch-initiative/nams-registry/nam_records</a></li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1002,17 +981,11 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">references</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Literature references that describe, validate, or support this model</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">system</span>
-<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
-<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="nt">domain_of</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
-<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </code></pre></div>
 </details>
 </div>

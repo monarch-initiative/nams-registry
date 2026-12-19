@@ -692,6 +692,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Identifier and Mapping Information">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -738,6 +755,7 @@
 
 
 <h1 id="slot-cell_types">Slot: cell_types</h1>
+<p><em>The cell types present in the model system, as Cell Ontology terms. Always list every cell type here, whatever else the record holds: cell_types says what cells the model has, and is what a query by cell type reads. cell_populations is added only when those cells came from more than one source or tissue, and says which came from where; it repeats each cell type with its origin rather than replacing this list.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/cell_types">nams_registry:cell_types</a></p>
 <!-- no inheritance hierarchy -->
@@ -754,6 +772,11 @@
 <tr>
 <td><a href="../CellularSystem/">CellularSystem</a></td>
 <td>Cell-based model systems that use living cells to model biological processes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+<td>Organ-/tissue-on-chip systems that integrate microfluidics, biomaterials, and...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -777,13 +800,13 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
+<td><a href="../OrganOnChip/">OrganOnChip</a></td>
+<td>A model system that simulates the physiological functions of an organ using a...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../OrganOnChip/">OrganOnChip</a></td>
-<td>A model system that simulates the physiological functions of an organ using a...</td>
+<td><a href="../TissueOnChip/">TissueOnChip</a></td>
+<td>Tissue-level microphysiological systems that model specific tissue functions ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -800,15 +823,47 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../String/">String</a></td>
+<td><a href="../Cell/">Cell</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../OrganOnChip/">OrganOnChip</a></td>
+<td><a href="../CellularSystem/">CellularSystem</a>, <a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+</tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Advanced Properties</summary>
+**Term Bindings:**
+- EnumBinding({
+  'range': 'CellTypeEnum',
+  'obligation_level': ObligationLevelEnum(text='REQUIRED', description='The metadata element is required to be present in the model'),
+  'binds_value_of': 'id'
+})
+
+</details>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/monarch-initiative/nams-registry/nam_records">https://w3id.org/monarch-initiative/nams-registry/nam_records</a></li>
+</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -831,10 +886,25 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cell_types</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">types</span><span class="nv"> </span><span class="s">present</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">Cell</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">terms.</span>
+<span class="w">  </span><span class="s">Always</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">here,</span><span class="nv"> </span><span class="s">whatever</span><span class="nv"> </span><span class="s">else</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">holds:</span><span class="nv"> </span><span class="s">cell_types</span><span class="nv"> </span><span class="s">says</span>
+<span class="w">  </span><span class="s">what</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">has,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">query</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">reads.</span><span class="nv"> </span><span class="s">cell_populations</span>
+<span class="w">  </span><span class="s">is</span><span class="nv"> </span><span class="s">added</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">those</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissue,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">says</span>
+<span class="w">  </span><span class="s">which</span><span class="nv"> </span><span class="s">came</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">where;</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">repeats</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">origin</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">replacing</span>
+<span class="w">  </span><span class="s">this</span><span class="nv"> </span><span class="s">list.'</span>
+<span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OrganOnChip</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell</span>
+<span class="nt">bindings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellTypeEnum</span>
+<span class="w">  </span><span class="nt">obligation_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRED</span>
+<span class="w">  </span><span class="nt">binds_value_of</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

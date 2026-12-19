@@ -343,6 +343,24 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alternative-descriptions">
+<span class="md-ellipsis">
+      
+        Alternative Descriptions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
 <span class="md-ellipsis">
       
@@ -412,6 +430,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-modelsystem">Class: ModelSystem</h1>
+<p><em>A biological, chemical, physical or computational system used in place of a native biological system of interest, to obtain information about that system. What it stands in for, and how well, is recorded in <code>models</code>; a system used for its own sake, and not as a stand-in for another, is not a model system.</em></p>
 <div>
 <ul>
 <li><strong>NOTE</strong>: this is an abstract class and should not be instantiated directly</li>
@@ -432,29 +451,7 @@
 
       ModelSystem : description
 
-      ModelSystem : description_scope
-
-
-
-
-
-        ModelSystem --&gt; "0..1" DescriptionScopeEnum : description_scope
-        click DescriptionScopeEnum href "../DescriptionScopeEnum/"
-
-
-
       ModelSystem : id
-
-      ModelSystem : method
-
-
-
-
-
-        ModelSystem --&gt; "0..1" ModelSystem : method
-        click ModelSystem href "../ModelSystem/"
-
-
 
       ModelSystem : models
 
@@ -468,6 +465,17 @@
 
 
       ModelSystem : name
+
+      ModelSystem : protocols
+
+
+
+
+
+        ModelSystem --&gt; "*" Protocol : protocols
+        click Protocol href "../Protocol/"
+
+
 
       ModelSystem : references
 
@@ -523,21 +531,15 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../description_scope/">description_scope</a></td>
-<td>0..1 <br/> <a href="../DescriptionScopeEnum/">DescriptionScopeEnum</a></td>
-<td>Whether this record describes a method in general or one study's use of a met...</td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../method/">method</a></td>
-<td>0..1 <br/> <a href="./">ModelSystem</a></td>
-<td>For a record of one study's use, the id of the record that describes the meth...</td>
+<td><a href="../protocols/">protocols</a></td>
+<td>* <br/> <a href="../Protocol/">Protocol</a></td>
+<td>The ids of the protocols this model system is made or run by</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../studies/">studies</a></td>
 <td>* <br/> <a href="../Study/">Study</a></td>
-<td>For a record of one study's use, the ids of the studies it comes from</td>
+<td>The ids of the studies that used this model system</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -596,175 +598,27 @@
 <td><a href="./">ModelSystem</a></td>
 </tr>
 <tr>
-<td><a href="./">ModelSystem</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../AnimalModel/">AnimalModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../NAMModel/">NAMModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../CellularSystem/">CellularSystem</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../TwoDCellCulture/">TwoDCellCulture</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../ThreeDCellCulture/">ThreeDCellCulture</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../CoCulture/">CoCulture</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../Organoid/">Organoid</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../OrganOnChip/">OrganOnChip</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../TissueOnChip/">TissueOnChip</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../CellFreeSystem/">CellFreeSystem</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../BiochemicalAssay/">BiochemicalAssay</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../PeptideReactivityAssay/">PeptideReactivityAssay</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../SimulatedFluidSystem/">SimulatedFluidSystem</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../PhysicochemicalAssay/">PhysicochemicalAssay</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../InSilicoModel/">InSilicoModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../QSARModel/">QSARModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../MolecularModel/">MolecularModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../PBPKModel/">PBPKModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../DigitalTwin/">DigitalTwin</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../MLModel/">MLModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../KineticModel/">KineticModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../LogicalModel/">LogicalModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../AgentBasedModel/">AgentBasedModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../BiomechanicalModel/">BiomechanicalModel</a></td>
-<td><a href="../method/">method</a></td>
-<td>range</td>
-<td><a href="./">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../MetabolicModel/">MetabolicModel</a></td>
-<td><a href="../method/">method</a></td>
+<td><a href="../ModelDataSource/">ModelDataSource</a></td>
+<td><a href="../source_model/">source_model</a></td>
 <td>range</td>
 <td><a href="./">ModelSystem</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>This definition is broader than the OECD's test system, quoted below, in two ways. It covers computational systems, because an in silico model has no biological, chemical or physical system and is a model system nonetheless; and it requires standing in for another system, because that is what makes a test system a model.</li>
+<li>"Native" marks the other side of the relation: the system the model stands in for, as it occurs rather than as it is built to be represented. It is the only adjective in the definition, and it sits on the target rather than on the model, because no adjective holds across every kind of model system NAMO describes. "Constructed" or "engineered" would exclude an animal model that is a wild-type strain, and "surrogate" or "proxy" would only repeat "used in place of". The term is defined in BiologicalSystem.</li>
+<li>A commercial assay kit, including a proprietary one, is a model system, following GIVIMP's second edition, which counts a test kit as a test system.</li>
+<li>Where the two quoted definitions sit in their sources. The first is the OECD Principles of Good Laboratory Practice (as revised in 1997), ENV/MC/CHEM(98)17, OECD Series on Principles of Good Laboratory Practice and Compliance Monitoring No. 1, section 2.3 "Terms Concerning the Non-Clinical Health and Environmental Safety Study", item 6. The second is the Guidance Document on Good In Vitro Method Practices (GIVIMP), Second Edition, OECD Series on Testing and Assessment No. 421 (2025), Glossary; No. 286 is the first edition, of 2018. GIVIMP carries the GLP sentence forward unchanged and adds that an in vitro test system is mainly biological and may have "some attributes of physical-chemical test systems".</li>
+<li>A model system is not the method that uses it. A test method is the model system together with the readout taken from it and, where there is one, the prediction model that turns that readout into a result; the protocol for a test method is a TestMethodProtocol. Where the readout sits differs by kind of model: separate from the system for cellular and animal models, part of it for cell-free systems, and absent for in silico models, which predict an endpoint rather than measure one.</li>
+<li>One study's use of a model system is the model system together with the Study it is used in, reached through <code>studies</code>. A record describes a model system, and what one study did with it belongs to that study. Two records that follow the same method say so by naming the same Protocol, which is what a shared method is.</li>
+</ul>
+<h2 id="alternative-descriptions">Alternative Descriptions</h2>
+<ul>
+<li><strong><a href="https://doi.org/10.1787/9789264078536-en">https://doi.org/10.1787/9789264078536-en</a></strong>: Test system means any biological, chemical or physical system or a combination thereof used in a study.</li>
+<li><strong><a href="https://doi.org/10.1787/5ba6777b-en">https://doi.org/10.1787/5ba6777b-en</a></strong>: Test system: Any biological, chemical or physical system or a combination thereof used in a study. In vitro test systems are mainly biological systems (e.g., cells or tissues), although some of the more recent developments in alternatives to conventional in vivo testing (e.g., gene arrays for toxicogenomics) may also exhibit some attributes of physical-chemical test systems. Test kits, including proprietary test kits, should also be considered as test systems.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -794,7 +648,57 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A biological, chemical, physical or computational system used in place</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a native biological system of interest, to obtain information about that system.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">What it stands in for, and how well, is recorded in `models`; a system used for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its own sake, and not as a stand-in for another, is not a model system.</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/9789264078536-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Test system means any biological, chemical or physical system or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a combination thereof used in a study.</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/5ba6777b-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/5ba6777b-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Test</span><span class="nv"> </span><span class="s">system:</span><span class="nv"> </span><span class="s">Any</span><span class="nv"> </span><span class="s">biological,</span><span class="nv"> </span><span class="s">chemical</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">physical</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">combination</span>
+<span class="w">      </span><span class="s">thereof</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">study.</span><span class="nv"> </span><span class="s">In</span><span class="nv"> </span><span class="s">vitro</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">mainly</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">systems</span>
+<span class="w">      </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissues),</span><span class="nv"> </span><span class="s">although</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">recent</span><span class="nv"> </span><span class="s">developments</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">alternatives</span>
+<span class="w">      </span><span class="s">to</span><span class="nv"> </span><span class="s">conventional</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">vivo</span><span class="nv"> </span><span class="s">testing</span><span class="nv"> </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">gene</span><span class="nv"> </span><span class="s">arrays</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">toxicogenomics)</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">also</span>
+<span class="w">      </span><span class="s">exhibit</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">attributes</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">physical-chemical</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems.</span><span class="nv"> </span><span class="s">Test</span><span class="nv"> </span><span class="s">kits,</span><span class="nv"> </span><span class="s">including</span>
+<span class="w">      </span><span class="s">proprietary</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">kits,</span><span class="nv"> </span><span class="s">should</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">considered</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems.'</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This definition is broader than the OECD's test system, quoted below, in two ways.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">It covers computational systems, because an in silico model has no biological, chemical</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or physical system and is a model system nonetheless; and it requires standing in</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for another system, because that is what makes a test system a model.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'"Native"</span><span class="nv"> </span><span class="s">marks</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">side</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">relation:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for,</span>
+<span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">occurs</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">represented.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">adjective</span>
+<span class="w">  </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">definition,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">sits</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">target</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">no</span>
+<span class="w">  </span><span class="s">adjective</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">NAMO</span><span class="nv"> </span><span class="s">describes.</span><span class="nv"> </span><span class="s">"Constructed"</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">"engineered"</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">exclude</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">wild-type</span><span class="nv"> </span><span class="s">strain,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">"surrogate"</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">"proxy"</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">repeat</span><span class="nv"> </span><span class="s">"used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">of".</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">defined</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">BiologicalSystem.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A commercial assay kit, including a proprietary one, is a model system, following</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">GIVIMP's second edition, which counts a test kit as a test system.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where the two quoted definitions sit in their sources. The first is the OECD Principles</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of Good Laboratory Practice (as revised in 1997), ENV/MC/CHEM(98)17, OECD Series</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on Principles of Good Laboratory Practice and Compliance Monitoring No. 1, section</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">2.3 "Terms Concerning the Non-Clinical Health and Environmental Safety Study", item</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">6. The second is the Guidance Document on Good In Vitro Method Practices (GIVIMP),</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Second Edition, OECD Series on Testing and Assessment No. 421 (2025), Glossary;</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">No. 286 is the first edition, of 2018. GIVIMP carries the GLP sentence forward unchanged</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and adds that an in vitro test system is mainly biological and may have "some attributes</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of physical-chemical test systems".</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span>
+<span class="w">  </span><span class="s">together</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">and,</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">there</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">one,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">prediction</span>
+<span class="w">  </span><span class="s">model</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">turns</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">result;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">protocol</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">  </span><span class="s">TestMethodProtocol.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">sits</span><span class="nv"> </span><span class="s">differs</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">separate</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">cellular</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">models,</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">cell-free</span><span class="nv"> </span><span class="s">systems,</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">  </span><span class="s">absent</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">silico</span><span class="nv"> </span><span class="s">models,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">predict</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">endpoint</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">measure</span><span class="nv"> </span><span class="s">one.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One study's use of a model system is the model system together with the Study it</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is used in, reached through `studies`. A record describes a model system, and what</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">one study did with it belongs to that study. Two records that follow the same method</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">say so by naming the same Protocol, which is what a shared method is.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -806,34 +710,21 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">description_scope</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description_scope</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">general</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
-<span class="w">      </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">comes</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">settle</span><span class="nv"> </span><span class="s">this:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">can</span>
-<span class="w">      </span><span class="s">describe</span><span class="nv"> </span><span class="s">methods,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">paper</span><span class="nv"> </span><span class="s">comparing</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">rather</span>
-<span class="w">      </span><span class="s">than</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them.'</span>
+<span class="w">  </span><span class="nt">protocols</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocols</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ids of the protocols this model system is made or run by. Each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">protocol record stands on its own; see Protocol.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DescriptionScopeEnum</span>
-<span class="w">  </span><span class="nt">method</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a record of one study's use, the id of the record that describes</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the method it is a use of. The method record stands on its own; the use record</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">holds what is specific to the use, such as the cell line, the differentiation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">day or the treatment. Leave it empty if no record describes the method yet.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">studies</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">studies</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">comes</span>
-<span class="w">      </span><span class="s">from.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">for:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span>
-<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
@@ -846,9 +737,10 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Literature references that describe, validate, or support this model</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -857,7 +749,57 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A biological, chemical, physical or computational system used in place</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of a native biological system of interest, to obtain information about that system.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">What it stands in for, and how well, is recorded in `models`; a system used for</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">its own sake, and not as a stand-in for another, is not a model system.</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/9789264078536-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Test system means any biological, chemical or physical system or</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a combination thereof used in a study.</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/5ba6777b-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/5ba6777b-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Test</span><span class="nv"> </span><span class="s">system:</span><span class="nv"> </span><span class="s">Any</span><span class="nv"> </span><span class="s">biological,</span><span class="nv"> </span><span class="s">chemical</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">physical</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">combination</span>
+<span class="w">      </span><span class="s">thereof</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">study.</span><span class="nv"> </span><span class="s">In</span><span class="nv"> </span><span class="s">vitro</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">mainly</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">systems</span>
+<span class="w">      </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissues),</span><span class="nv"> </span><span class="s">although</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">recent</span><span class="nv"> </span><span class="s">developments</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">alternatives</span>
+<span class="w">      </span><span class="s">to</span><span class="nv"> </span><span class="s">conventional</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">vivo</span><span class="nv"> </span><span class="s">testing</span><span class="nv"> </span><span class="s">(e.g.,</span><span class="nv"> </span><span class="s">gene</span><span class="nv"> </span><span class="s">arrays</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">toxicogenomics)</span><span class="nv"> </span><span class="s">may</span><span class="nv"> </span><span class="s">also</span>
+<span class="w">      </span><span class="s">exhibit</span><span class="nv"> </span><span class="s">some</span><span class="nv"> </span><span class="s">attributes</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">physical-chemical</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems.</span><span class="nv"> </span><span class="s">Test</span><span class="nv"> </span><span class="s">kits,</span><span class="nv"> </span><span class="s">including</span>
+<span class="w">      </span><span class="s">proprietary</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">kits,</span><span class="nv"> </span><span class="s">should</span><span class="nv"> </span><span class="s">also</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">considered</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">systems.'</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">This definition is broader than the OECD's test system, quoted below, in two ways.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">It covers computational systems, because an in silico model has no biological, chemical</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or physical system and is a model system nonetheless; and it requires standing in</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">for another system, because that is what makes a test system a model.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'"Native"</span><span class="nv"> </span><span class="s">marks</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">side</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">relation:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for,</span>
+<span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">occurs</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">represented.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">adjective</span>
+<span class="w">  </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">definition,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">sits</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">target</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">because</span><span class="nv"> </span><span class="s">no</span>
+<span class="w">  </span><span class="s">adjective</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">every</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">NAMO</span><span class="nv"> </span><span class="s">describes.</span><span class="nv"> </span><span class="s">"Constructed"</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">"engineered"</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">exclude</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">wild-type</span><span class="nv"> </span><span class="s">strain,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">"surrogate"</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">"proxy"</span><span class="nv"> </span><span class="s">would</span><span class="nv"> </span><span class="s">only</span><span class="nv"> </span><span class="s">repeat</span><span class="nv"> </span><span class="s">"used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">place</span><span class="nv"> </span><span class="s">of".</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">term</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">defined</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">BiologicalSystem.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A commercial assay kit, including a proprietary one, is a model system, following</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">GIVIMP's second edition, which counts a test kit as a test system.</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Where the two quoted definitions sit in their sources. The first is the OECD Principles</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of Good Laboratory Practice (as revised in 1997), ENV/MC/CHEM(98)17, OECD Series</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">on Principles of Good Laboratory Practice and Compliance Monitoring No. 1, section</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">2.3 "Terms Concerning the Non-Clinical Health and Environmental Safety Study", item</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">6. The second is the Guidance Document on Good In Vitro Method Practices (GIVIMP),</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Second Edition, OECD Series on Testing and Assessment No. 421 (2025), Glossary;</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">No. 286 is the first edition, of 2018. GIVIMP carries the GLP sentence forward unchanged</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">and adds that an in vitro test system is mainly biological and may have "some attributes</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of physical-chemical test systems".</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span>
+<span class="w">  </span><span class="s">together</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">taken</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">and,</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">there</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">one,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">prediction</span>
+<span class="w">  </span><span class="s">model</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">turns</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">result;</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">protocol</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">test</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">  </span><span class="s">TestMethodProtocol.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">readout</span><span class="nv"> </span><span class="s">sits</span><span class="nv"> </span><span class="s">differs</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">kind</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">separate</span><span class="nv"> </span><span class="s">from</span>
+<span class="w">  </span><span class="s">the</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">cellular</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">models,</span><span class="nv"> </span><span class="s">part</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">cell-free</span><span class="nv"> </span><span class="s">systems,</span><span class="nv"> </span><span class="s">and</span>
+<span class="w">  </span><span class="s">absent</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">silico</span><span class="nv"> </span><span class="s">models,</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">predict</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">endpoint</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">measure</span><span class="nv"> </span><span class="s">one.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">One study's use of a model system is the model system together with the Study it</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is used in, reached through `studies`. A record describes a model system, and what</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">one study did with it belongs to that study. Two records that follow the same method</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">say so by naming the same Protocol, which is what a shared method is.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/9789264078536-en</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">attributes</span><span class="p">:</span>
@@ -870,36 +812,22 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">description_scope</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description_scope</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">general</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
-<span class="w">      </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">comes</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">settle</span><span class="nv"> </span><span class="s">this:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">can</span>
-<span class="w">      </span><span class="s">describe</span><span class="nv"> </span><span class="s">methods,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">paper</span><span class="nv"> </span><span class="s">comparing</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">rather</span>
-<span class="w">      </span><span class="s">than</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them.'</span>
+<span class="w">  </span><span class="nt">protocols</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocols</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ids of the protocols this model system is made or run by. Each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">protocol record stands on its own; see Protocol.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DescriptionScopeEnum</span>
-<span class="w">  </span><span class="nt">method</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a record of one study's use, the id of the record that describes</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the method it is a use of. The method record stands on its own; the use record</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">holds what is specific to the use, such as the cell line, the differentiation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">day or the treatment. Leave it empty if no record describes the method yet.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">studies</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">studies</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">comes</span>
-<span class="w">      </span><span class="s">from.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">for:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span>
-<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -913,10 +841,11 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Literature references that describe, validate, or support this model</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -946,6 +875,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MeasuredTarget</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>

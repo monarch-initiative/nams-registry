@@ -334,6 +334,24 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alternative-descriptions">
+<span class="md-ellipsis">
+      
+        Alternative Descriptions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
 <span class="md-ellipsis">
       
@@ -403,7 +421,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-pbpkmodel">Class: PBPKModel</h1>
-<p><em>Physiologically Based Pharmacokinetic models that simulate drug absorption, distribution, metabolism, and excretion.</em></p>
+<p><em>A physiologically based pharmacokinetic model: a model, usually a system of ordinary differential equations, whose compartments correspond to organs or tissues of the body and whose parameters come from known physiology, used to simulate the absorption, distribution, metabolism and excretion of a substance. The substance may be a drug or any other chemical, such as an industrial chemical, pesticide or cosmetic ingredient.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/PBPKModel">nams_registry:PBPKModel</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -447,18 +465,18 @@
 
       PBPKModel : computational_method
 
+      PBPKModel : data_sources
+
+
+
+
+
+        PBPKModel --&gt; "*" ModelDataSource : data_sources
+        click ModelDataSource href "../ModelDataSource/"
+
+
+
       PBPKModel : description
-
-      PBPKModel : description_scope
-
-
-
-
-
-        PBPKModel --&gt; "0..1" DescriptionScopeEnum : description_scope
-        click DescriptionScopeEnum href "../DescriptionScopeEnum/"
-
-
 
       PBPKModel : drug_properties
 
@@ -475,17 +493,6 @@
 
       PBPKModel : id
 
-      PBPKModel : method
-
-
-
-
-
-        PBPKModel --&gt; "0..1" ModelSystem : method
-        click ModelSystem href "../ModelSystem/"
-
-
-
       PBPKModel : models
 
 
@@ -500,6 +507,17 @@
       PBPKModel : name
 
       PBPKModel : prediction_scope
+
+      PBPKModel : protocols
+
+
+
+
+
+        PBPKModel --&gt; "*" Protocol : protocols
+        click Protocol href "../Protocol/"
+
+
 
       PBPKModel : references
 
@@ -613,6 +631,12 @@
 <td><a href="../InSilicoModel/">InSilicoModel</a></td>
 </tr>
 <tr>
+<td><a href="../data_sources/">data_sources</a></td>
+<td>* <br/> <a href="../ModelDataSource/">ModelDataSource</a></td>
+<td>The model systems whose data this model is built on, evaluated against or tak...</td>
+<td><a href="../InSilicoModel/">InSilicoModel</a></td>
+</tr>
+<tr>
 <td><a href="../prediction_scope/">prediction_scope</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Scope and limitations of model predictions</td>
@@ -643,21 +667,15 @@
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
-<td><a href="../description_scope/">description_scope</a></td>
-<td>0..1 <br/> <a href="../DescriptionScopeEnum/">DescriptionScopeEnum</a></td>
-<td>Whether this record describes a method in general or one study's use of a met...</td>
-<td><a href="../ModelSystem/">ModelSystem</a></td>
-</tr>
-<tr>
-<td><a href="../method/">method</a></td>
-<td>0..1 <br/> <a href="../ModelSystem/">ModelSystem</a></td>
-<td>For a record of one study's use, the id of the record that describes the meth...</td>
+<td><a href="../protocols/">protocols</a></td>
+<td>* <br/> <a href="../Protocol/">Protocol</a></td>
+<td>The ids of the protocols this model system is made or run by</td>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
 <td><a href="../studies/">studies</a></td>
 <td>* <br/> <a href="../Study/">Study</a></td>
-<td>For a record of one study's use, the ids of the studies it comes from</td>
+<td>The ids of the studies that used this model system</td>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
@@ -692,6 +710,15 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>A model whose compartments are not anatomical, chosen to fit a concentration time course, is a CompartmentalPKModel. Whether both are kinds of KineticModel is monarch-initiative/namo#69.</li>
+</ul>
+<h2 id="alternative-descriptions">Alternative Descriptions</h2>
+<ul>
+<li><strong><a href="https://doi.org/10.1787/d0de241f-en">https://doi.org/10.1787/d0de241f-en</a></strong>: PBK models are a mathematical representation (based on ordinary differential equations) of biological processes in the body.</li>
+<li><strong><a href="https://doi.org/10.1038/psp.2013.41">https://doi.org/10.1038/psp.2013.41</a></strong>: PBPK models are constructed using a series of differential equations that are parameterized with known physiological variables and represent a quantitative mechanistic framework by which the absorption, distribution, metabolism, and excretion (ADME) of new drugs can be described.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -721,9 +748,49 @@
 <h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physiologically Based Pharmacokinetic models that simulate drug absorption,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distribution, metabolism, and excretion.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">physiologically</span><span class="nv"> </span><span class="s">based</span><span class="nv"> </span><span class="s">pharmacokinetic</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">usually</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">system</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">ordinary</span><span class="nv"> </span><span class="s">differential</span><span class="nv"> </span><span class="s">equations,</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">compartments</span><span class="nv"> </span><span class="s">correspond</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">organs</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissues</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">body</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">parameters</span><span class="nv"> </span><span class="s">come</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">physiology,</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">simulate</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">absorption,</span><span class="nv"> </span><span class="s">distribution,</span><span class="nv"> </span><span class="s">metabolism</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">excretion</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">substance.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">substance</span>
+<span class="w">  </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">drug</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">chemical,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">industrial</span><span class="nv"> </span><span class="s">chemical,</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">or</span>
+<span class="w">  </span><span class="s">cosmetic</span><span class="nv"> </span><span class="s">ingredient.'</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/d0de241f-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBK models are a mathematical representation (based on ordinary differential</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">equations) of biological processes in the body.</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1038/psp.2013.41</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1038/psp.2013.41</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPK models are constructed using a series of differential equations</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that are parameterized with known physiological variables and represent a quantitative</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">mechanistic framework by which the absorption, distribution, metabolism, and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">excretion (ADME) of new drugs can be described.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A model whose compartments are not anatomical, chosen to fit a concentration time</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">course, is a CompartmentalPKModel. Whether both are kinds of KineticModel is monarch-initiative/namo#69.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based kinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based toxicokinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBTK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based biokinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBBK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">digital twin</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RELATED_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.3389/fphar.2025.1528748</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">compartments</span><span class="p">:</span>
@@ -767,9 +834,49 @@
 <h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Physiologically Based Pharmacokinetic models that simulate drug absorption,</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">distribution, metabolism, and excretion.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">physiologically</span><span class="nv"> </span><span class="s">based</span><span class="nv"> </span><span class="s">pharmacokinetic</span><span class="nv"> </span><span class="s">model:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">usually</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">system</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">ordinary</span><span class="nv"> </span><span class="s">differential</span><span class="nv"> </span><span class="s">equations,</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">compartments</span><span class="nv"> </span><span class="s">correspond</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">organs</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">tissues</span>
+<span class="w">  </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">body</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">parameters</span><span class="nv"> </span><span class="s">come</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">known</span><span class="nv"> </span><span class="s">physiology,</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">simulate</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">  </span><span class="s">absorption,</span><span class="nv"> </span><span class="s">distribution,</span><span class="nv"> </span><span class="s">metabolism</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">excretion</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">substance.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">substance</span>
+<span class="w">  </span><span class="s">may</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">drug</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">other</span><span class="nv"> </span><span class="s">chemical,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">industrial</span><span class="nv"> </span><span class="s">chemical,</span><span class="nv"> </span><span class="s">pesticide</span><span class="nv"> </span><span class="s">or</span>
+<span class="w">  </span><span class="s">cosmetic</span><span class="nv"> </span><span class="s">ingredient.'</span>
+<span class="nt">alt_descriptions</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1787/d0de241f-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBK models are a mathematical representation (based on ordinary differential</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">equations) of biological processes in the body.</span>
+<span class="w">  </span><span class="nt">https://doi.org/10.1038/psp.2013.41</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1038/psp.2013.41</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPK models are constructed using a series of differential equations</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">that are parameterized with known physiological variables and represent a quantitative</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">mechanistic framework by which the absorption, distribution, metabolism, and</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">excretion (ADME) of new drugs can be described.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A model whose compartments are not anatomical, chosen to fit a concentration time</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">course, is a CompartmentalPKModel. Whether both are kinds of KineticModel is monarch-initiative/namo#69.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">structured_aliases</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based kinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based toxicokinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBTK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">physiologically based biokinetic model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBBK model</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXACT_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.1787/d0de241f-en</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">literal_form</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">digital twin</span>
+<span class="w">  </span><span class="nt">predicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RELATED_SYNONYM</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://doi.org/10.3389/fphar.2025.1528748</span>
 <span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">compartments</span><span class="p">:</span>
@@ -842,6 +949,23 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">data_sources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data_sources</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">systems</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">data</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">built</span><span class="nv"> </span><span class="s">on,</span><span class="nv"> </span><span class="s">evaluated</span><span class="nv"> </span><span class="s">against</span>
+<span class="w">      </span><span class="s">or</span><span class="nv"> </span><span class="s">takes</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">input,</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">entry</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">role.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">validation_datasets</span>
+<span class="w">      </span><span class="s">names</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">dataset</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">free</span><span class="nv"> </span><span class="s">text,</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">produced</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">data,</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">record,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">it.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">InSilicoModel</span>
+<span class="w">      </span><span class="s">because</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">question</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">general:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">PBPK</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">parameters,</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">QSAR</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span>
+<span class="w">      </span><span class="s">training</span><span class="nv"> </span><span class="s">set</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">quantitative</span><span class="nv"> </span><span class="s">AOP</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">measurements</span><span class="nv"> </span><span class="s">all</span><span class="nv"> </span><span class="s">come</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">named</span><span class="nv"> </span><span class="s">systems.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelDataSource</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">prediction_scope</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prediction_scope</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Scope and limitations of model predictions</span>
@@ -888,36 +1012,22 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">description_scope</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">description_scope</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Whether</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">general</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span>
-<span class="w">      </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">method.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">comes</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">settle</span><span class="nv"> </span><span class="s">this:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">review</span><span class="nv"> </span><span class="s">can</span>
-<span class="w">      </span><span class="s">describe</span><span class="nv"> </span><span class="s">methods,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">paper</span><span class="nv"> </span><span class="s">comparing</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">assays</span><span class="nv"> </span><span class="s">rather</span>
-<span class="w">      </span><span class="s">than</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">them.'</span>
+<span class="w">  </span><span class="nt">protocols</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">protocols</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The ids of the protocols this model system is made or run by. Each</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">protocol record stands on its own; see Protocol.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dataset</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DescriptionScopeEnum</span>
-<span class="w">  </span><span class="nt">method</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">method</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For a record of one study's use, the id of the record that describes</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">the method it is a use of. The method record stands on its own; the use record</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">holds what is specific to the use, such as the cell line, the differentiation</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">day or the treatment. Leave it empty if no record describes the method yet.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">  </span><span class="nt">studies</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">studies</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">record</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">study</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">comes</span>
-<span class="w">      </span><span class="s">from.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">for:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span>
-<span class="w">      </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">studies</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system.</span><span class="nv"> </span><span class="s">Each</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">holds</span>
+<span class="w">      </span><span class="s">what</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">specific</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">use</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">context</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">use,</span><span class="nv"> </span><span class="s">perturbations</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">endpoints.'</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -931,10 +1041,11 @@
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Literature references that describe, validate, or support this model</span>
 <span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBPKModel</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Study</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Protocol</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -964,6 +1075,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MeasuredTarget</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>

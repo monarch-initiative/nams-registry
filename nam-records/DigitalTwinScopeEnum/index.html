@@ -736,33 +736,39 @@
 <th>Value</th>
 <th>Meaning</th>
 <th>Description</th>
+<th>Additional Info</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ORGAN</td>
 <td>None</td>
-<td>Digital twin of a specific organ</td>
+<td>Digital twin of one organ of one individual</td>
+<td></td>
 </tr>
 <tr>
 <td>PATIENT</td>
 <td>None</td>
-<td>Digital twin of an individual patient</td>
+<td>Digital twin of one individual patient as a whole</td>
+<td></td>
 </tr>
 <tr>
 <td>POPULATION</td>
 <td>None</td>
 <td>Digital twin representing a population</td>
+<td><strong>DEPRECATED</strong></td>
 </tr>
 <tr>
 <td>PATHWAY</td>
 <td>None</td>
-<td>Digital twin of biological pathways</td>
+<td>Digital twin of a biological pathway in one individual</td>
+<td></td>
 </tr>
 <tr>
 <td>DISEASE</td>
 <td>None</td>
-<td>Digital twin of disease progression</td>
+<td>Digital twin of disease progression in one individual</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -777,7 +783,7 @@
 <tbody>
 <tr>
 <td><a href="../twin_scope/">twin_scope</a></td>
-<td>Scope of digital twin (organ, patient, population)</td>
+<td>What part or aspect of one individual the digital twin represents (one organ,...</td>
 </tr>
 </tbody>
 </table>
@@ -794,19 +800,21 @@
 <span class="nt">permissible_values</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ORGAN</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ORGAN</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of a specific organ</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of one organ of one individual</span>
 <span class="w">  </span><span class="nt">PATIENT</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PATIENT</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of an individual patient</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of one individual patient as a whole</span>
 <span class="w">  </span><span class="nt">POPULATION</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POPULATION</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin representing a population</span>
+<span class="w">    </span><span class="nt">deprecated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A DigitalTwin is a model of one individual, so a model representing</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">a population is not one. Record it as the kind of model it is, such as a PBPKModel.</span>
 <span class="w">  </span><span class="nt">PATHWAY</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PATHWAY</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of biological pathways</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of a biological pathway in one individual</span>
 <span class="w">  </span><span class="nt">DISEASE</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DISEASE</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of disease progression</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Digital twin of disease progression in one individual</span>
 </code></pre></div>
 </details>
 </div>

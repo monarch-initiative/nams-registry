@@ -459,7 +459,7 @@
 <tr>
 <td><a href="../biological_system_modeled/">biological_system_modeled</a></td>
 <td>0..1 <br/> <a href="../BiologicalSystem/">BiologicalSystem</a></td>
-<td></td>
+<td>The native biological system this model system stands in for</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -537,12 +537,6 @@
 </tr>
 <tr>
 <td><a href="../Organoid/">Organoid</a></td>
-<td><a href="../models/">models</a></td>
-<td>range</td>
-<td><a href="./">ModelsRelationship</a></td>
-</tr>
-<tr>
-<td><a href="../CellLineModel/">CellLineModel</a></td>
 <td><a href="../models/">models</a></td>
 <td>range</td>
 <td><a href="./">ModelsRelationship</a></td>
@@ -656,7 +650,43 @@
 <td><a href="./">ModelsRelationship</a></td>
 </tr>
 <tr>
+<td><a href="../RuleBasedModel/">RuleBasedModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../BayesianNetworkModel/">BayesianNetworkModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../ComputationalFluidDynamicsModel/">ComputationalFluidDynamicsModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../CompartmentalPKModel/">CompartmentalPKModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
 <td><a href="../MetabolicModel/">MetabolicModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../QuantitativeKERModel/">QuantitativeKERModel</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../QuantitativeAOPModel/">QuantitativeAOPModel</a></td>
 <td><a href="../models/">models</a></td>
 <td>range</td>
 <td><a href="./">ModelsRelationship</a></td>
@@ -696,6 +726,8 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">biological_system_modeled</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biological_system_modeled</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native biological system this model system stands in for. See</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">BiologicalSystem.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
@@ -738,6 +770,8 @@
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">biological_system_modeled</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biological_system_modeled</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The native biological system this model system stands in for. See</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">BiologicalSystem.</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>

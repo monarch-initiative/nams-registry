@@ -852,6 +852,10 @@ limitations.</p>
 <td>The basic structural and functional unit of all organisms</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Disease/">Disease</a></td>
+<td>Introduced to track the disease of the tissue a model's cells came from (dono...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="EnvironmentalExposure/">EnvironmentalExposure</a></td>
 <td>A discrete event type where an organism is exposed to an environmental condit...</td>
 </tr>
@@ -870,6 +874,10 @@ limitations.</p>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PhenotypicFeature/">PhenotypicFeature</a></td>
 <td>A combination of entity and quality that makes up a phenotyping statement</td>
+</tr>
+<tr>
+<td><a href="CellPopulation/">CellPopulation</a></td>
+<td>The cells of one cell type in a model system, with where they came from: how ...</td>
 </tr>
 <tr>
 <td><a href="CellRatio/">CellRatio</a></td>
@@ -920,8 +928,16 @@ limitations.</p>
 <td>One verbatim quote and the single reference it comes from</td>
 </tr>
 <tr>
+<td><a href="KeyEventReference/">KeyEventReference</a></td>
+<td>A key event of an adverse outcome pathway, as a source names it, with its AOP...</td>
+</tr>
+<tr>
 <td><a href="MeasuredTarget/">MeasuredTarget</a></td>
 <td>One biological entity a NAM measures or acts on, as the NAM's own panel names...</td>
+</tr>
+<tr>
+<td><a href="ModelDataSource/">ModelDataSource</a></td>
+<td>One source of the data behind an in silico model: a model system, what was me...</td>
 </tr>
 <tr>
 <td><a href="ModelPerformance/">ModelPerformance</a></td>
@@ -937,15 +953,19 @@ limitations.</p>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BiologicalSystem/">BiologicalSystem</a></td>
-<td></td>
+<td>A native biological system that a model system stands in for: the organism, o...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CellTypeCoverage/">CellTypeCoverage</a></td>
 <td>Assessment of cell type representation and cellular diversity between systems</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Endpoint/">Endpoint</a></td>
+<td>A biological or chemical process, response or effect that a test method asses...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FunctionalAssay/">FunctionalAssay</a></td>
-<td>A functional assay used to assess biological capabilities</td>
+<td>A functional assay used to assess biological capabilities: a process that pro...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FunctionalParity/">FunctionalParity</a></td>
@@ -965,7 +985,7 @@ limitations.</p>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ModelSystem/">ModelSystem</a></td>
-<td></td>
+<td>A biological, chemical, physical or computational system used in place of a n...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnimalModel/">AnimalModel</a></td>
@@ -1016,10 +1036,6 @@ limitations.</p>
 <td>Conventional monolayer cell cultures grown on flat surfaces</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CellLineModel/">CellLineModel</a></td>
-<td>A model system based on immortalized cell lines that can be maintained in cul...</td>
-</tr>
-<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="InSilicoModel/">InSilicoModel</a></td>
 <td>Computational models that simulate biological processes without physical biol...</td>
 </tr>
@@ -1028,16 +1044,32 @@ limitations.</p>
 <td>A model that simulates individual agents, usually cells, each following its o...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BayesianNetworkModel/">BayesianNetworkModel</a></td>
+<td>A probabilistic model whose nodes are random variables and whose directed edg...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BiomechanicalModel/">BiomechanicalModel</a></td>
-<td>A continuum-mechanics model of how a tissue, organ or body region deforms or ...</td>
+<td>A model of the mechanical behaviour of a tissue, organ, body region or whole ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CompartmentalPKModel/">CompartmentalPKModel</a></td>
+<td>A pharmacokinetic or toxicokinetic model that represents an organism as one o...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ComputationalFluidDynamicsModel/">ComputationalFluidDynamicsModel</a></td>
+<td>A model of fluid flow in or through part of the body, such as blood flow in t...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DigitalTwin/">DigitalTwin</a></td>
-<td>Computational replicas of biological systems for real-time prediction and per...</td>
+<td>A computational model of one individual, such as one patient or one patient's...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="KineticModel/">KineticModel</a></td>
 <td>A mechanistic model whose state variables, such as concentrations, cell count...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="RuleBasedModel/">RuleBasedModel</a></td>
+<td>A kinetic model of a biochemical reaction network written as rules rather tha...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LogicalModel/">LogicalModel</a></td>
@@ -1045,7 +1077,7 @@ limitations.</p>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MetabolicModel/">MetabolicModel</a></td>
-<td>A model that simulates the metabolic processes of an organism or system</td>
+<td>A constraint-based model of the metabolism of a cell, tissue, organism or mic...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MLModel/">MLModel</a></td>
@@ -1057,11 +1089,19 @@ limitations.</p>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PBPKModel/">PBPKModel</a></td>
-<td>Physiologically Based Pharmacokinetic models that simulate drug absorption, d...</td>
+<td>A physiologically based pharmacokinetic model: a model, usually a system of o...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="QSARModel/">QSARModel</a></td>
 <td>Quantitative Structure-Activity Relationship models that predict chemical/bio...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="QuantitativeAOPModel/">QuantitativeAOPModel</a></td>
+<td>A quantitative adverse outcome pathway (qAOP): an assembly of quantitative ke...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="QuantitativeKERModel/">QuantitativeKERModel</a></td>
+<td>The quantified relationship between one pair of key events of an adverse outc...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
@@ -1096,12 +1136,32 @@ limitations.</p>
 <td>Comparison of phenotypic manifestations between model and biological systems</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Protocol/">Protocol</a></td>
+<td>A step-by-step description of how to carry out a method, in enough detail tha...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="DerivationProtocol/">DerivationProtocol</a></td>
+<td>A protocol whose objective is to produce a model system's cells or structure ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TestMethodProtocol/">TestMethodProtocol</a></td>
+<td>A protocol for carrying out a test method: how the test substance is applied ...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProtocolReagent/">ProtocolReagent</a></td>
+<td>A reagent used in a protocol step, with the concentration it is used at</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ProtocolStep/">ProtocolStep</a></td>
+<td>One step of a protocol: something done at a point in the sequence, with its o...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ReproducibilityAssessment/">ReproducibilityAssessment</a></td>
 <td>Assessment of experimental reproducibility and consistency of the model syste...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Study/">Study</a></td>
-<td>A study is a structured investigation or analysis, often involving the collec...</td>
+<td>An experiment or set of experiments, planned and reported together, in which ...</td>
 </tr>
 <tr>
 <td><a href="NAMRecord/">NAMRecord</a></td>
@@ -1155,6 +1215,10 @@ limitations.</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="acceptance_criteria/">acceptance_criteria</a></td>
+<td>How to judge whether the protocol worked, such as a marker that must be expre...</td>
+</tr>
+<tr>
 <td><a href="accessed_on/">accessed_on</a></td>
 <td></td>
 </tr>
@@ -1187,6 +1251,10 @@ limitations.</p>
 <td>The anatomical structure being modeled — a tissue, organ, or other multicellu...</td>
 </tr>
 <tr>
+<td><a href="aop/">aop</a></td>
+<td>The adverse outcome pathway the model quantifies, as an AOP-Wiki id, e</td>
+</tr>
+<tr>
 <td><a href="aops/">aops</a></td>
 <td>AOP-Wiki AOPs the resource links to the NAM, e</td>
 </tr>
@@ -1216,7 +1284,7 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="authentication_method/">authentication_method</a></td>
-<td>Method used for cell line authentication (e</td>
+<td>Method used to authenticate the cells (e</td>
 </tr>
 <tr>
 <td><a href="authors/">authors</a></td>
@@ -1225,6 +1293,10 @@ limitations.</p>
 <tr>
 <td><a href="barrier_functions/">barrier_functions</a></td>
 <td>Tissue barrier functions modeled (epithelial, endothelial, etc</td>
+</tr>
+<tr>
+<td><a href="based_on/">based_on</a></td>
+<td>The id of the protocol this one is a modification of, when it was derived fro...</td>
 </tr>
 <tr>
 <td><a href="batch_to_batch_variation/">batch_to_batch_variation</a></td>
@@ -1248,7 +1320,7 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="biological_system_modeled/">biological_system_modeled</a></td>
-<td></td>
+<td>The native biological system this model system stands in for</td>
 </tr>
 <tr>
 <td><a href="blood_flow/">blood_flow</a></td>
@@ -1263,16 +1335,24 @@ limitations.</p>
 <td>The cells the resource names, as it names them, e</td>
 </tr>
 <tr>
+<td><a href="cell_populations/">cell_populations</a></td>
+<td>The model's cells grouped by cell type and origin: one population for each ce...</td>
+</tr>
+<tr>
 <td><a href="cell_ratios/">cell_ratios</a></td>
 <td>Ratios of different cell types in the co-culture</td>
 </tr>
 <tr>
 <td><a href="cell_source/">cell_source</a></td>
-<td>Source of cells (e</td>
+<td>How the cells were obtained: taken from tissue as primary cells, grown from a...</td>
+</tr>
+<tr>
+<td><a href="cell_source_description/">cell_source_description</a></td>
+<td>Free-text detail on where the cells came from that cell_source, donor_tissue_...</td>
 </tr>
 <tr>
 <td><a href="cell_type/">cell_type</a></td>
-<td>The cell type for which the ratio is specified</td>
+<td>One cell type, as a Cell Ontology term: the cell type a ratio, a proportion o...</td>
 </tr>
 <tr>
 <td><a href="cell_type_coverage/">cell_type_coverage</a></td>
@@ -1284,7 +1364,7 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="cell_types/">cell_types</a></td>
-<td>Cell types present in the cellular system</td>
+<td>The cell types present in the model system, as Cell Ontology terms</td>
 </tr>
 <tr>
 <td><a href="channel_configuration/">channel_configuration</a></td>
@@ -1327,6 +1407,10 @@ limitations.</p>
 <td>Level of biological complexity represented (subcellular, cellular, tissue, or...</td>
 </tr>
 <tr>
+<td><a href="component_models/">component_models</a></td>
+<td>The ids of models the quantitative AOP assembles that are not tied to a singl...</td>
+</tr>
+<tr>
 <td><a href="compound_tested/">compound_tested</a></td>
 <td>Name of compound used in dose-response testing</td>
 </tr>
@@ -1335,8 +1419,16 @@ limitations.</p>
 <td>Primary computational method or algorithm used</td>
 </tr>
 <tr>
+<td><a href="concentration/">concentration</a></td>
+<td>The concentration the reagent is used at, as a value with a unit, such as 100...</td>
+</tr>
+<tr>
 <td><a href="concordance/">concordance</a></td>
 <td>Metrics used to assess the concordance between the model system and the biolo...</td>
+</tr>
+<tr>
+<td><a href="conditions/">conditions</a></td>
+<td>The physical conditions of this step, such as temperature, CO2, oxygen tensio...</td>
 </tr>
 <tr>
 <td><a href="confidence_interval_lower/">confidence_interval_lower</a></td>
@@ -1365,6 +1457,10 @@ limitations.</p>
 <tr>
 <td><a href="correlation_coefficient/">correlation_coefficient</a></td>
 <td>Pearson correlation coefficient for expression profiles</td>
+</tr>
+<tr>
+<td><a href="coverage/">coverage</a></td>
+<td>How much of the pathway the model quantifies</td>
 </tr>
 <tr>
 <td><a href="coverage_percentage/">coverage_percentage</a></td>
@@ -1407,12 +1503,16 @@ limitations.</p>
 <td>Source of molecular data (e</td>
 </tr>
 <tr>
-<td><a href="description/">description</a></td>
-<td>A human-readable description for a thing</td>
+<td><a href="data_sources/">data_sources</a></td>
+<td>The model systems whose data this model is built on, evaluated against or tak...</td>
 </tr>
 <tr>
-<td><a href="description_scope/">description_scope</a></td>
-<td>Whether this record describes a method in general or one study's use of a met...</td>
+<td><a href="derivation_efficiency/">derivation_efficiency</a></td>
+<td>The percentage of cells that reach the target state when the protocol is foll...</td>
+</tr>
+<tr>
+<td><a href="description/">description</a></td>
+<td>A human-readable description for a thing</td>
 </tr>
 <tr>
 <td><a href="development_status/">development_status</a></td>
@@ -1443,12 +1543,28 @@ limitations.</p>
 <td>List of pathways that show different activity patterns</td>
 </tr>
 <tr>
+<td><a href="donor_disease/">donor_disease</a></td>
+<td>The disease of the tissue the cells came from, as a MONDO term, when donor_ti...</td>
+</tr>
+<tr>
+<td><a href="donor_tissue_state/">donor_tissue_state</a></td>
+<td>Whether the tissue the cells came from was healthy or diseased</td>
+</tr>
+<tr>
 <td><a href="dose_response_similarity/">dose_response_similarity</a></td>
 <td>Comparison of dose-response relationships for therapeutic compounds</td>
 </tr>
 <tr>
+<td><a href="downstream_key_event/">downstream_key_event</a></td>
+<td>The key event whose state the function predicts</td>
+</tr>
+<tr>
 <td><a href="drug_properties/">drug_properties</a></td>
 <td>Physicochemical and pharmacological properties modeled</td>
+</tr>
+<tr>
+<td><a href="duration/">duration</a></td>
+<td>How long this step takes, as a value with a unit, such as 24 hours</td>
 </tr>
 <tr>
 <td><a href="duration_minutes/">duration_minutes</a></td>
@@ -1465,6 +1581,10 @@ limitations.</p>
 <tr>
 <td><a href="endpoints/">endpoints</a></td>
 <td>The regulatory endpoints the resource lists the NAM for</td>
+</tr>
+<tr>
+<td><a href="endpoints_measured/">endpoints_measured</a></td>
+<td>The endpoints measured in the source that the in silico model uses, as the so...</td>
 </tr>
 <tr>
 <td><a href="enrichment_score/">enrichment_score</a></td>
@@ -1551,8 +1671,16 @@ limitations.</p>
 <td>A unique identifier for a thing</td>
 </tr>
 <tr>
+<td><a href="identity_markers/">identity_markers</a></td>
+<td>The markers read to confirm that the cells reached the target state, such as ...</td>
+</tr>
+<tr>
 <td><a href="impaired_functions/">impaired_functions</a></td>
 <td>List of functions that are impaired or absent in the model system</td>
+</tr>
+<tr>
+<td><a href="implemented_by/">implemented_by</a></td>
+<td>The id of the model that carries the mathematics of this link, where it is a ...</td>
 </tr>
 <tr>
 <td><a href="inter_laboratory_consistency/">inter_laboratory_consistency</a></td>
@@ -1573,6 +1701,14 @@ limitations.</p>
 <tr>
 <td><a href="journal/">journal</a></td>
 <td>Journal or publication venue</td>
+</tr>
+<tr>
+<td><a href="key_event/">key_event</a></td>
+<td>The AOP-Wiki key event, e</td>
+</tr>
+<tr>
+<td><a href="key_event_relationship/">key_event_relationship</a></td>
+<td>The AOP-Wiki key event relationship this model quantifies, e</td>
 </tr>
 <tr>
 <td><a href="key_events/">key_events</a></td>
@@ -1641,10 +1777,6 @@ limitations.</p>
 <tr>
 <td><a href="metabolic_activation_system/">metabolic_activation_system</a></td>
 <td>Exogenous metabolic activation added to the system, such as liver S9 fraction...</td>
-</tr>
-<tr>
-<td><a href="method/">method</a></td>
-<td>For a record of one study's use, the id of the record that describes the meth...</td>
 </tr>
 <tr>
 <td><a href="method_type/">method_type</a></td>
@@ -1751,6 +1883,10 @@ limitations.</p>
 <td>Total number of channels in the device</td>
 </tr>
 <tr>
+<td><a href="objective/">objective</a></td>
+<td>What following this protocol is meant to achieve, such as producing macrophag...</td>
+</tr>
+<tr>
 <td><a href="organ_modeled/">organ_modeled</a></td>
 <td>The organ or tissue being modeled</td>
 </tr>
@@ -1832,11 +1968,19 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="plan_comparators/">plan_comparators</a></td>
-<td>human data, gold-standard assays, or high-quality animal references</td>
+<td>What the study compares its results against</td>
+</tr>
+<tr>
+<td><a href="population_stratum/">population_stratum</a></td>
+<td>The part of the population the data were measured in, where the in silico mod...</td>
 </tr>
 <tr>
 <td><a href="prediction_scope/">prediction_scope</a></td>
 <td>Scope and limitations of model predictions</td>
+</tr>
+<tr>
+<td><a href="prediction_species/">prediction_species</a></td>
+<td>The species the model makes predictions for</td>
 </tr>
 <tr>
 <td><a href="present_in_dismech/">present_in_dismech</a></td>
@@ -1863,12 +2007,24 @@ limitations.</p>
 <td>Fraction bound to plasma proteins (0</td>
 </tr>
 <tr>
+<td><a href="protocols/">protocols</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="q_value/">q_value</a></td>
 <td>False discovery rate corrected p-value</td>
 </tr>
 <tr>
+<td><a href="qaop_type/">qaop_type</a></td>
+<td>Which of the three published kinds of quantitative AOP this is</td>
+</tr>
+<tr>
 <td><a href="quality_control_metrics/">quality_control_metrics</a></td>
 <td>List of quality control measures and their values</td>
+</tr>
+<tr>
+<td><a href="quantitative_kers/">quantitative_kers</a></td>
+<td>The ids of the quantitative key event relationships the model is assembled fr...</td>
 </tr>
 <tr>
 <td><a href="quotes/">quotes</a></td>
@@ -1895,6 +2051,14 @@ limitations.</p>
 <td>How the result is measured, e</td>
 </tr>
 <tr>
+<td><a href="reagent_role/">reagent_role</a></td>
+<td>What the reagent does in this step, such as driving differentiation, inhibiti...</td>
+</tr>
+<tr>
+<td><a href="reagents/">reagents</a></td>
+<td>The reagents this step adds, each with its concentration</td>
+</tr>
+<tr>
 <td><a href="real_time_data_sources/">real_time_data_sources</a></td>
 <td>Sources of real-time data for model updating</td>
 </tr>
@@ -1908,7 +2072,7 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="references/">references</a></td>
-<td>Literature references that describe, validate, or support this model system</td>
+<td>The publications that report this study</td>
 </tr>
 <tr>
 <td><a href="regulations/">regulations</a></td>
@@ -1935,8 +2099,24 @@ limitations.</p>
 <td>The id of the resource in resources/, e</td>
 </tr>
 <tr>
+<td><a href="response_relationship/">response_relationship</a></td>
+<td>The relationship itself, as the source gives it: the equation, fitted paramet...</td>
+</tr>
+<tr>
+<td><a href="response_relationship_type/">response_relationship_type</a></td>
+<td>The form of the relationship</td>
+</tr>
+<tr>
+<td><a href="resulting_state/">resulting_state</a></td>
+<td>The cell type or state the cells have reached by the end of this step, where ...</td>
+</tr>
+<tr>
 <td><a href="rmse/">rmse</a></td>
 <td>Root mean square error</td>
+</tr>
+<tr>
+<td><a href="role/">role</a></td>
+<td>What the in silico model used the data for</td>
 </tr>
 <tr>
 <td><a href="sensitivity/">sensitivity</a></td>
@@ -1991,6 +2171,14 @@ limitations.</p>
 <td>The resource's own ids for the NAM</td>
 </tr>
 <tr>
+<td><a href="source_model/">source_model</a></td>
+<td>The id of the record that describes the model system the data came from</td>
+</tr>
+<tr>
+<td><a href="source_name/">source_name</a></td>
+<td>The source as the in silico model's authors name it</td>
+</tr>
+<tr>
 <td><a href="source_resources/">source_resources</a></td>
 <td></td>
 </tr>
@@ -2023,12 +2211,24 @@ limitations.</p>
 <td>Specificity of the model (0</td>
 </tr>
 <tr>
+<td><a href="starting_cell_type/">starting_cell_type</a></td>
+<td>The cell type the protocol starts from, such as a pluripotent stem cell or a ...</td>
+</tr>
+<tr>
 <td><a href="statistical_significance/">statistical_significance</a></td>
 <td>Statistical measures of significance for the molecular similarity</td>
 </tr>
 <tr>
 <td><a href="statistical_test/">statistical_test</a></td>
 <td>Name of statistical test used</td>
+</tr>
+<tr>
+<td><a href="step_number/">step_number</a></td>
+<td>Where this step falls in the sequence, counting from 1</td>
+</tr>
+<tr>
+<td><a href="steps/">steps</a></td>
+<td>The protocol's steps, in order</td>
 </tr>
 <tr>
 <td><a href="stimulation_type/">stimulation_type</a></td>
@@ -2051,12 +2251,24 @@ limitations.</p>
 <td></td>
 </tr>
 <tr>
+<td><a href="substance/">substance</a></td>
+<td>The reagent as an ontology term, such as a CHEBI id for a small molecule or a...</td>
+</tr>
+<tr>
 <td><a href="substances/">substances</a></td>
 <td>Substances or materials the resource links to the NAM</td>
 </tr>
 <tr>
+<td><a href="substances_tested/">substances_tested</a></td>
+<td>The chemicals or other stressors the data cover, by name, or a description of...</td>
+</tr>
+<tr>
 <td><a href="substrate_type/">substrate_type</a></td>
 <td>Type of culture substrate (e</td>
+</tr>
+<tr>
+<td><a href="supplier/">supplier</a></td>
+<td>The supplier and catalogue number, where the protocol depends on a particular...</td>
 </tr>
 <tr>
 <td><a href="supporting_references/">supporting_references</a></td>
@@ -2069,6 +2281,14 @@ limitations.</p>
 <tr>
 <td><a href="synonyms/">synonyms</a></td>
 <td>Other names for the same NAM, as used in the literature or by its sources, e</td>
+</tr>
+<tr>
+<td><a href="target_cell_types/">target_cell_types</a></td>
+<td>The cell type or types the protocol is meant to produce</td>
+</tr>
+<tr>
+<td><a href="target_structure/">target_structure</a></td>
+<td>The structure the protocol is meant to produce, for a protocol whose product ...</td>
 </tr>
 <tr>
 <td><a href="test_system_components/">test_system_components</a></td>
@@ -2099,6 +2319,10 @@ limitations.</p>
 <td>Title of the referenced publication or dataset</td>
 </tr>
 <tr>
+<td><a href="total_duration/">total_duration</a></td>
+<td>How long the whole protocol takes, as a value with a unit, such as 21 days</td>
+</tr>
+<tr>
 <td><a href="training_data_size/">training_data_size</a></td>
 <td>Size of training dataset</td>
 </tr>
@@ -2108,7 +2332,7 @@ limitations.</p>
 </tr>
 <tr>
 <td><a href="twin_scope/">twin_scope</a></td>
-<td>Scope of digital twin (organ, patient, population)</td>
+<td>What part or aspect of one individual the digital twin represents (one organ,...</td>
 </tr>
 <tr>
 <td><a href="type/">type</a></td>
@@ -2121,6 +2345,10 @@ limitations.</p>
 <tr>
 <td><a href="update_frequency/">update_frequency</a></td>
 <td>Frequency of model updates based on new data</td>
+</tr>
+<tr>
+<td><a href="upstream_key_event/">upstream_key_event</a></td>
+<td>The key event whose state is the input of the function</td>
 </tr>
 <tr>
 <td><a href="url/">url</a></td>
@@ -2166,6 +2394,10 @@ limitations.</p>
 <td></td>
 </tr>
 <tr>
+<td><a href="CellSourceEnum/">CellSourceEnum</a></td>
+<td>How the cells of a cellular model were obtained</td>
+</tr>
+<tr>
 <td><a href="CellTypeEnum/">CellTypeEnum</a></td>
 <td></td>
 </tr>
@@ -2186,8 +2418,8 @@ limitations.</p>
 <td></td>
 </tr>
 <tr>
-<td><a href="DescriptionScopeEnum/">DescriptionScopeEnum</a></td>
-<td>What a model system record describes: a method in general, or one study's use...</td>
+<td><a href="DataSourceRoleEnum/">DataSourceRoleEnum</a></td>
+<td>What an in silico model used the data from a source for</td>
 </tr>
 <tr>
 <td><a href="DeviceMaterialEnum/">DeviceMaterialEnum</a></td>
@@ -2196,6 +2428,14 @@ limitations.</p>
 <tr>
 <td><a href="DigitalTwinScopeEnum/">DigitalTwinScopeEnum</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="DiseaseEnum/">DiseaseEnum</a></td>
+<td>Diseases in MONDO, rooted at the term Biolink's <code>disease</code> maps to</td>
+</tr>
+<tr>
+<td><a href="DonorTissueStateEnum/">DonorTissueStateEnum</a></td>
+<td>Whether the tissue a model's cells came from was healthy or diseased</td>
 </tr>
 <tr>
 <td><a href="FeatureTypeEnum/">FeatureTypeEnum</a></td>
@@ -2262,12 +2502,24 @@ limitations.</p>
 <td></td>
 </tr>
 <tr>
+<td><a href="QAOPCoverageEnum/">QAOPCoverageEnum</a></td>
+<td>How much of an adverse outcome pathway a quantitative AOP model covers, as Pe...</td>
+</tr>
+<tr>
+<td><a href="QAOPTypeEnum/">QAOPTypeEnum</a></td>
+<td>Which of the three kinds of quantitative AOP a model is, as Spinu et al</td>
+</tr>
+<tr>
 <td><a href="RatioTypeEnum/">RatioTypeEnum</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="RelativeTimeEnum/">RelativeTimeEnum</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="ResponseRelationshipTypeEnum/">ResponseRelationshipTypeEnum</a></td>
+<td>The form of a quantified relationship between two key events: the shape of th...</td>
 </tr>
 <tr>
 <td><a href="SampleProcessingEnum/">SampleProcessingEnum</a></td>
