@@ -14,7 +14,13 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005575
+    name: colorectal cancer
   differentiation_method: 'Colorectal tumor biopsy tissue is washed in ice-cold PBS, minced with sterile
     scissors into ~5 mm pieces and digested in Gentle Cell Dissociation Reagent at 37 C with rocking for
     60 minutes, then triturated in ice-cold DMEM with 1% BSA and passed through a 70 um strainer before

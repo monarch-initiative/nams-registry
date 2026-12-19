@@ -17,7 +17,9 @@ model:
     name: pulmonary alveolar type 2 cell
   - id: CL:0002062
     name: pulmonary alveolar type 1 cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Freshly isolated or cryopreserved primary human alveolar epithelial type II
     (ATII) cells are seeded as single cells in PneumaCult Alveolar Organoid Expansion (AvOE) Seeding Medium;
     after a full medium change on day 2 - 3 they are expanded in PneumaCult AvOE Medium to mature ATII

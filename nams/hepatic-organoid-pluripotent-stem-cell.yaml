@@ -18,7 +18,8 @@ model:
   cell_types:
   - id: CL:0000068
     name: duct epithelial cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: hPSCs maintained in mTeSR1, mTeSR Plus or eTeSR are first differentiated in
     2D to hepatic progenitors (HPs, ~day 10) or hepatocyte-like cells (HLCs, ~day 21) with the STEMdiff
     Hepatocyte Kit. HLCs (recommended) or HPs are then mechanically dissociated and replated as fragments

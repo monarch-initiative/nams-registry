@@ -14,7 +14,8 @@ model:
     name: GABAergic interneuron
   - id: CL:0011020
     name: neural progenitor cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   culture_conditions: One dorsal forebrain organoid and one ventral forebrain organoid, each 30–100 days
     old, are placed together in a well of an ultra-low-attachment 96-well round-bottom plate and merge
     over 24–72 hours. Suspension co-culture in Neural Organoid Basal Medium 2 + Supplement A (plus Supplement

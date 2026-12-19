@@ -17,7 +17,9 @@ model:
     name: endometrial multiciliated epithelial cell
   - id: CL:0009084
     name: glandular epithelial cell of endometrium
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Primary endometrial epithelial cells from tissue (proliferative or secretory
     phase), endometriosis lesions or menstrual effluent are seeded in Matrigel domes in GyneCult Endometrial
     Organoid Medium (serum-, phenol red- and sex steroid hormone-free). Estrogen and/or progesterone are

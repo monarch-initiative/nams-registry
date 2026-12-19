@@ -8,7 +8,9 @@ model:
     treatments to be applied to the apical and basolateral compartments separately.
   models:
   - biological_system_modeled: UBERON:0002107
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: Established human liver organoids expanded in HepatiCult Organoid Growth Medium
     are dissociated to a single-cell suspension with TrypLE and vigorous trituration, then reseeded on
     a dilute (1:50, 2%) Matrigel-coated surface in HepatiCult Organoid Initiation Medium. Costar 6.5 mm

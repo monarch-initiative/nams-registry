@@ -31,7 +31,8 @@ model:
   cell_types:
   - id: CL:0000740
     name: retinal ganglion cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   substrate_type: Tissue-culture surface.
   differentiation_method: >-
     Transcription-factor forward programming (Luo et al., reviewed in Wong et

@@ -46,7 +46,8 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: cell line
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   differentiation_method: >-
     None. Established colorectal cancer cell lines, HCT116 (RRID:CVCL_0291) and
     HT29 (RRID:CVCL_0320), authenticated by short tandem repeat profiling and

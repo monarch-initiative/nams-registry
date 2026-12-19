@@ -18,7 +18,9 @@ model:
     name: enteroendocrine cell
   - id: CL:0002250
     name: intestinal crypt stem cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: Human intestinal organoids expanded in IntestiCult Plus or IntestiCult Organoid
     Growth Medium (Human) are harvested with Gentle Cell Dissociation Reagent, dissociated to single cells
     or small fragments with 0.05% Trypsin-EDTA at 37 C for 5-10 minutes, and seeded onto dilute matrix

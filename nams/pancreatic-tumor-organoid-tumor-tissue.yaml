@@ -17,7 +17,13 @@ model:
     name: malignant cell
   - id: CL:0002079
     name: pancreatic ductal cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005184
+    name: pancreatic ductal adenocarcinoma
   differentiation_method: Organoids are established from dissociated primary PDAC tissue or from cryopreserved
     PDAC cells in PancreaCult Organoid Initiation Medium (Human) and maintained in PancreaCult Organoid
     Growth Medium (Human); pre-established PDAC lines can be transferred directly into Growth Medium.

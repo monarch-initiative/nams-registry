@@ -17,7 +17,9 @@ model:
     name: basal-myoepithelial cell of mammary gland
   - id: CL:4033058
     name: luminal hormone-sensing cell of mammary gland
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Primary mammary epithelial cells are differentiated into multilineage or luminal
     organoids in MammoCult Organoid Kits (serum- and phenol red-free, modular; separate human and mouse
     kits). Alternatively, mouse mammary epithelial cells can first be expanded in 2D in EpiCult Plus Medium

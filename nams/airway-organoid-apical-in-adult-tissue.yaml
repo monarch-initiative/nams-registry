@@ -19,7 +19,9 @@ model:
     name: ciliated epithelial cell
   - id: CL:0002370
     name: respiratory tract goblet cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Primary human bronchial epithelial cells (HBECs) are first expanded in 2D adherent
     culture in PneumaCult-Ex Plus or PneumaCult-NGEx Medium and passaged at 50 - 60% confluence. Expanded
     HBECs are embedded in Matrigel domes and cultured 4 - 7 days in PneumaCult Airway Organoid Seeding

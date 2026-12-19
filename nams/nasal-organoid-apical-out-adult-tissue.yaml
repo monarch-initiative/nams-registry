@@ -19,7 +19,9 @@ model:
     name: ciliated epithelial cell
   - id: CL:0002370
     name: respiratory tract goblet cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Primary human nasal epithelial cells (HNECs) are expanded in 2D at 37 C in PneumaCult-NGEx
     or PneumaCult-Ex Plus Medium, dissociated with the Animal Component-Free Cell Dissociation Kit, and
     360,000 cells are seeded per well of an AggreWell 400 24-well plate in complete PneumaCult Apical-Out

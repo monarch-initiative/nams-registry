@@ -24,7 +24,8 @@ model:
     name: mesenchymal cell
   - id: CL:0000324
     name: metanephric mesenchyme stem cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: A two-stage directed differentiation. hPSCs (previously in mTeSR1, or mTeSR
     Plus provided mTeSR1 is used for the first three days) are plated and overlaid with Corning Matrigel
     to form cavitated spheroids. On day 0 the medium is switched from mTeSR1 to the STEMdiff Kidney Organoid

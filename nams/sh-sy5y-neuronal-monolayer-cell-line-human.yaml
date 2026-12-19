@@ -1,13 +1,8 @@
 model:
   id: sh-sy5y-neuronal-monolayer-cell-line-human
-  # PROVISIONAL typing, pending issue #58. NAMO's CellLineModel is
-  # definitionally exact for SH-SY5Y and would add passage_range and
-  # authentication_method, but it exists only under TwoDCellCulture, so the
-  # paired spheroid record could not be typed to match. Both arms are
-  # therefore typed by dimensionality, keeping the pair internally consistent
-  # and carrying the line's identity in cell_source instead. The slug tail
-  # -cell-line-human anticipates a cell_source vocabulary that does not exist
-  # yet; it is also issue #58.
+  # Typed by culture format, as NAMO types every cell line (namo#95), with the
+  # line's origin in cell_source, so the monolayer and the paired spheroid
+  # record are typed alike.
   type: TwoDCellCulture
   name: Differentiated SH-SY5Y neuronal monolayer
   description: >-
@@ -38,7 +33,9 @@ model:
   cell_types:
   - id: CL:0000540
     name: neuron
-  cell_source: >-
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
     The SH-SY5Y immortalised human cell line, ATCC HTB-11, a thrice-subcloned
     derivative of the SK-N-SH neuroblastoma line, differentiated to a neuronal
     phenotype in culture.

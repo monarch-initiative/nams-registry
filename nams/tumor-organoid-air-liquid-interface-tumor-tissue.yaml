@@ -7,7 +7,13 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005070
+    name: neoplasm
   culture_conditions: Not described in the corpus. Air-liquid interface culture of patient tumour organoids
     (no details given).
 species:

@@ -24,7 +24,9 @@ model:
     name: enterocyte
   - id: CL:0009010
     name: transit amplifying cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: 'Mouse small intestine or colon is harvested, the mesentery removed, and crypts
     released and fractionated; crypt-enriched fractions are identified microscopically, counted, and resuspended
     in undiluted Matrigel with IntestiCult Organoid Growth Medium (Mouse, Cat #06005), a defined serum-free

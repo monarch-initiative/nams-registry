@@ -29,7 +29,8 @@ model:
     name: retinal rod cell
   - id: CL:0000573
     name: retinal cone cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   substrate_type: Tissue-culture surface; also organoid-derived and stirred-tank bioreactor formats.
   differentiation_method: >-
     Several protocols reviewed in Wong et al. 2023: defined differentiation

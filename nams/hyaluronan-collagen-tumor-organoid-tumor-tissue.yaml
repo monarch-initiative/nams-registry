@@ -63,10 +63,29 @@ model:
     name: fibroblast
   - id: CL:0000738
     name: leukocyte
-  cell_source: >-
-    Fresh human tumour tissue from surgical resection (including
-    cytoreductive surgery with HIPEC), or malignant pleural effusion
-    aspirate; cells are used unsorted and without expansion.
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: >-
+    Fresh human tumour tissue from surgical resection (including cytoreductive
+    surgery with HIPEC), or malignant pleural effusion aspirate; cells are used
+    unsorted and without expansion.
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0001235
+    name: appendix cancer
+  - id: MONDO:0005575
+    name: colorectal cancer
+  - id: MONDO:0005089
+    name: sarcoma
+  - id: MONDO:0005061
+    name: lung adenocarcinoma
+  - id: MONDO:0006362
+    name: peritoneal mesothelioma
+  - id: MONDO:0018177
+    name: glioblastoma
+  - id: MONDO:0021042
+    name: glioma
   differentiation_method: >-
     None; primary tumour cells are encapsulated directly. Tissue is minced
     and digested with collagenase/hyaluronidase (or collagenase HA and BP

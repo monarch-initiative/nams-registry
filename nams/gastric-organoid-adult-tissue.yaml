@@ -12,7 +12,9 @@ model:
   cell_types:
   - id: CL:0002183
     name: stem cell of gastric gland
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Not described in the corpus; Lgr5+ stomach stem cells build long-lived gastric
     units in vitro (Barker 2010, cited).
   culture_system: Not described in the corpus.

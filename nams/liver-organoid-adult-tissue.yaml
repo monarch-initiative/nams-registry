@@ -23,7 +23,9 @@ model:
     name: cholangiocyte
   - id: CL:0000182
     name: hepatocyte
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Fresh or cryopreserved liver tissue is enzymatically digested and the ductal
     material (or single cells derived from it) is seeded in extracellular matrix; outgrowth is driven
     by HepatiCult Organoid Initiation Medium (human) or HepatiCult Organoid Growth Medium, which expand

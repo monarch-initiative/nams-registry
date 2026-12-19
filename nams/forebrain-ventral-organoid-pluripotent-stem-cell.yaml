@@ -15,7 +15,8 @@ model:
     name: neural progenitor cell
   - id: CL:0011005
     name: GABAergic interneuron
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: Directed differentiation with timed small-molecule patterning, adapted from
     Pasca's protocols (Birey et al. 2017). hPSCs form embryoid bodies in AggreWell800 over 6 days, then
     grow in suspension and are patterned to the early developing ventral subpallium (FOXG1+, NKX2.1+,

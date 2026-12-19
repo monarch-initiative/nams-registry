@@ -26,7 +26,9 @@ model:
     name: paneth cell
   - id: CL:0000164
     name: enteroendocrine cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: 'Intestinal crypts (or sorted LGR5+ single stem cells) are isolated from fresh
     human colonic or small intestinal biopsies or surgical samples by mincing and incubation in Gentle
     Cell Dissociation Reagent, then filtered and embedded in extracellular matrix. The crypts self-organize

@@ -19,7 +19,8 @@ model:
     name: enteroendocrine cell
   - id: CL:0008019
     name: mesenchymal cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: 'Human ES and iPS cells are directed through a three-stage protocol with the
     STEMdiff Intestinal Organoid Kit (Cat #05140): induction of definitive endoderm (FOXA2/SOX17 co-expression
     by day 3), mid-/hindgut specification (days 5-9) during which spheroids spontaneously bud from the

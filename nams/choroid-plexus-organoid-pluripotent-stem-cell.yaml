@@ -16,7 +16,8 @@ model:
     name: ependymal cell
   - id: CL:0000540
     name: neuron
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: 'Five-stage protocol based on Pellegrini et al. (2020): embryoid body formation,
     expansion of neuroepithelia, patterning to choroid plexus-like epithelium, then epithelial maturation.'
   culture_system: Organoids are generated in 30 days; culture beyond 40 days uses the Choroid Plexus Organoid

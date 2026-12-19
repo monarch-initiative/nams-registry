@@ -9,7 +9,13 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0004992
+    name: cancer
   differentiation_method: Organoids derived from patient tumour biopsies or resections and expanded in
     tissue-specific organoid media; can be banked as living biobanks (e.g. HUB Biobank). Tissue-specific
     protocols belong to the organ groups.

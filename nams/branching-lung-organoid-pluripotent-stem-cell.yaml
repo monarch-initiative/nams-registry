@@ -18,7 +18,8 @@ model:
     name: respiratory tract epithelial cell
   - id: CL:0008019
     name: mesenchymal cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: 'Human ES and iPS cells maintained in mTeSR1 or mTeSR Plus are taken through
     four stages: (1) definitive endoderm by day 3, (2) anterior foregut endoderm, with buds released from
     the monolayer during days 3 - 6, (3) suspension of those buds to form ventralized lung bud organoids,

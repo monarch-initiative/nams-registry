@@ -20,7 +20,9 @@ model:
     name: respiratory tract goblet cell
   - id: CL:0017000
     name: pulmonary ionocyte
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: 'Primary human bronchial epithelial cells (from bronchial brushings or cadaveric
     donor tissue) or human nasal epithelial cells are expanded in submerged 2D culture in PneumaCult-Ex,
     PneumaCult-Ex Plus (passaged at 50 - 70% confluence) or PneumaCult-NGEx, then seeded on permeable

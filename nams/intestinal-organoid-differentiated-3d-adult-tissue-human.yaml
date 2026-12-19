@@ -21,7 +21,9 @@ model:
     name: enteroendocrine cell
   - id: CL:0002250
     name: intestinal crypt stem cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: 'Human intestinal organoids derived from crypts and expanded in IntestiCult
     Organoid Growth Medium (Human, Cat #06010) or IntestiCult-SF are switched into IntestiCult Organoid
     Differentiation Medium (Human, Cat #100-0214) for further differentiation in three dimensions. Organoid
