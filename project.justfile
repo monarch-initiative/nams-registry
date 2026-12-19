@@ -57,6 +57,9 @@ fetch-reference ref:
 
 # Inventory the models in DisMech entries as candidate NAM records, e.g. `just dismech-model-inventory Contact_Dermatitis`
 # Read-only: it writes no records. Pass --all for every entry, or --format tsv.
+# Or select by what the models model: --mechanism REGEX matches the mechanism
+# nodes a model is linked to, --classification REGEX its entry's classification
+# values; with either and no entries named, every entry is read.
 # DisMech is read from DISMECH_DIR if set, else ../dismech, else GitHub at the
 # commit pyproject.toml pins. A checkout is read in place; nothing is cached.
 [group('data')]

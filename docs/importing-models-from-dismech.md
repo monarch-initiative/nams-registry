@@ -226,7 +226,11 @@ and it records no answers: a curator answers by what they write in the record.
 - **Instances citing different papers**: they may be different models sharing a
   name, or one model with several papers. 62 candidates span more than one
   DisMech entry and 20 of those cite more than one paper.
-- **No publication on any instance.**
+- **No publication on any instance.** Where the instances' evidence cites
+  references, at the model, on its mechanism links or on their readouts, the
+  question lists them, since the paper is usually among them. They are also
+  in the TSV's `cited_references` column. They are not treated as the
+  publication, because evidence can cite a review or a second paper.
 - **No name**, so the candidate was not grouped with anything.
 - **A name variant shared with another candidate** — the same name without its
   brackets, or the same bracketed fragment, held by the other candidate as a
@@ -282,8 +286,46 @@ Without `--out` the report goes to standard output and is not saved. The
 markdown report carries the candidate table, the questions, the notes and any
 unmapped DisMech fields; the TSV carries one row per candidate with the slots
 it was grouped from, its DisMech type and NAMO class, any existing record and
-how it matched, then its entries, publications and whether its instances carry
+how it matched, then its entries, publications, the references its evidence
+cites, the mechanism nodes it is linked to and whether its instances carry
 evidence, and last what there is to decide and the notes.
+
+### Selecting by mechanism
+
+Naming entries selects models by where DisMech curates them. To select by what
+they model, across the whole knowledge base:
+
+```bash
+just dismech-model-inventory --mechanism 'beta[- ]cell|islet' --format tsv
+just dismech-model-inventory --classification ENDOCRINOLOGY_METABOLISM
+```
+
+- `--mechanism REGEX` keeps a model with a mechanism link whose target, the
+  name of the node it models, matches, ignoring case.
+- `--classification REGEX` keeps a model curated in an entry with a matching
+  classification value, such as Harrison's chapter `ENDOCRINOLOGY_METABOLISM`.
+  Only the values are matched, not the notes or evidence under them.
+- Given both, a model matching either is kept. Many disorders carry no
+  classification block at all (Type 2 Diabetes Mellitus is one), so the
+  classification alone misses them, and a model with no mechanism link is
+  never selected by `--mechanism`.
+- With no entries named, every entry and module is read. Named entries are
+  filtered instead.
+
+The selection is stated at the top of the markdown report and on standard
+error, so a saved report says how it was made. The TSV's `mechanism_targets`
+column shows which nodes each candidate is linked to.
+
+For example, the endocrine models behind namo#106's worked examples of a
+study, selected at DisMech `f153783`:
+
+```bash
+just dismech-model-inventory --format tsv \
+  --classification ENDOCRINOLOGY_METABOLISM \
+  --mechanism 'endocrin|hormone|insulin|thyroid|adrenal|cortisol|glucocortic|pituitar|gonad|estrogen|androgen|testosterone|parathyroid|beta[- ]cell|islet|aldosterone|leptin|GLP-1|incretin'
+```
+
+It selects 395 of the 5,388 model instances, which group into 393 candidates.
 
 ### Which DisMech is read
 
