@@ -41,7 +41,6 @@ model:
     name: cardiac muscle cell
   cell_source:
   - IPSC_DERIVED
-  cell_source_description: Human induced pluripotent stem cells
   differentiation_method: >-
     Directed differentiation towards cardiomyocytes through an early mesoderm
     intermediate, over an adherent 10-day protocol with medium changes on days

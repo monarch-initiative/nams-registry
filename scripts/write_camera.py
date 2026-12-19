@@ -355,7 +355,7 @@ def build_record(methods, accessed_on, names, catalogue, report):
     overviews = union(clean(m["testMethodOverview"]) for m in methods)
     if len(overviews) == 1:
         model["description"] = overviews[0]
-    if namo_class and first["camid"] in IMMORTALIZED:
+    if first["camid"] in IMMORTALIZED:
         model["cell_source"] = ["IMMORTALIZED_CELL_LINE"]
 
     aops, events = [], []

@@ -55,7 +55,7 @@ model:
   - id: CL:0000499
     name: stromal cell
   cell_source:
-  - SOMATIC_TISSUE_DERIVED
+  - PRIMARY
   donor_tissue_state:
   - DISEASED
   donor_disease:
@@ -71,7 +71,7 @@ model:
       id: CL:0001064
       name: malignant cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Unsorted, non-expanded cells from an enzymatically digested surgical
       tumour specimen (melanoma or Merkel cell carcinoma).
@@ -86,7 +86,7 @@ model:
       id: CL:0000499
       name: stromal cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Unsorted, non-expanded cells from an enzymatically digested surgical
       tumour specimen (melanoma or Merkel cell carcinoma).
@@ -101,7 +101,7 @@ model:
       id: CL:0000084
       name: T cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Cells from a lymph node of the same patient or, where no node was
       available, peripheral blood mononuclear cells.
@@ -109,7 +109,7 @@ model:
       id: CL:0000492
       name: CD4-positive helper T cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Cells from a lymph node of the same patient or, where no node was
       available, peripheral blood mononuclear cells.
@@ -117,7 +117,7 @@ model:
       id: CL:0000910
       name: cytotoxic T cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Cells from a lymph node of the same patient or, where no node was
       available, peripheral blood mononuclear cells.
@@ -125,7 +125,7 @@ model:
       id: CL:0000145
       name: professional antigen presenting cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Cells from a lymph node of the same patient or, where no node was
       available, peripheral blood mononuclear cells.
@@ -133,7 +133,7 @@ model:
       id: CL:2000001
       name: peripheral blood mononuclear cell
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Cells from a lymph node of the same patient or, where no node was
       available, peripheral blood mononuclear cells.
