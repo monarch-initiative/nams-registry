@@ -47,6 +47,7 @@ no entries named, the whole knowledge base is read.
 
 import argparse
 import contextlib
+import re
 import sys
 from pathlib import Path
 
@@ -247,6 +248,17 @@ def main():
             "name an entry, e.g. Contact_Dermatitis, pass --all, or select "
             "with --mechanism or --classification"
         )
+    # Checked before DisMech is read, so a typo fails at once rather than
+    # after every file in the knowledge base has been loaded.
+    for option, pattern in (
+        ("--mechanism", args.mechanism),
+        ("--classification", args.classification),
+    ):
+        if pattern:
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                parser.error(f"{option} {pattern!r} is not a valid regex: {error}")
 
     crosswalk = yaml.safe_load(CROSSWALK.read_text())
     files, provenance = dismech_files(crosswalk, entries, args.all or not entries)

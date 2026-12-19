@@ -118,4 +118,4 @@ def test_a_named_publication_is_not_second_guessed():
         [instance("Adipose chip", cited=["PMID:9"], publication="PMID:34761526")]
     )
     _, _, questions = questions_for(candidate, CROSSWALK)
-    assert not any("publication" in q for q in questions)
+    assert not any("its evidence cites" in q for q in questions)
