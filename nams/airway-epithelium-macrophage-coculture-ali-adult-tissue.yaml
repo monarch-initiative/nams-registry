@@ -21,6 +21,7 @@ model:
     name: macrophage
   cell_source:
   - SOMATIC_TISSUE_DERIVED
+  - PRIMARY
   cell_populations:
   - cell_type:
       id: CL:0002633
@@ -50,7 +51,7 @@ model:
       id: CL:0000235
       name: macrophage
     cell_source:
-    - SOMATIC_TISSUE_DERIVED
+    - PRIMARY
     cell_source_description: >-
       Monocytes isolated from leukapheresis samples and differentiated to
       macrophages.

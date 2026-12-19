@@ -40,7 +40,6 @@ model:
     name: hepatocyte
   cell_source:
   - IPSC_DERIVED
-  cell_source_description: Human induced pluripotent stem cells
   differentiation_method: >-
     Directed differentiation towards hepatocytes through an early endoderm
     intermediate, over an adherent protocol running to at least day 17, the

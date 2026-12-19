@@ -64,7 +64,7 @@ model:
   - id: CL:0000738
     name: leukocyte
   cell_source:
-  - SOMATIC_TISSUE_DERIVED
+  - PRIMARY
   cell_source_description: >-
     Fresh human tumour tissue from surgical resection (including cytoreductive
     surgery with HIPEC), or malignant pleural effusion aspirate; cells are used
