@@ -23,11 +23,11 @@ from nams_registry.dismech_models import (
 CROSSWALK = yaml.safe_load(CROSSWALK_FILE.read_text())
 
 
-def instance(name, targets=(), classes=(), cited=(), publication=None):
+def instance(name, targets=(), classes=(), cited=(), publication=None, entry="Entry"):
     """One DisMech model instance, as harvest() builds it."""
     return {
-        "entry": "Entry",
-        "entry_name": "Entry",
+        "entry": entry,
+        "entry_name": entry,
         "slot": "experimental_models",
         "index": 0,
         "name": name,
@@ -47,28 +47,50 @@ def instance(name, targets=(), classes=(), cited=(), publication=None):
 BETA = instance("EndoC-betaH1 knockdown", targets=["Beta-Cell Apoptosis"])
 ADIPOSE = instance("Adipose chip", classes=["ENDOCRINOLOGY_METABOLISM"])
 HEART = instance("Heart organoid", targets=["Cardiomyocyte Hypertrophy"])
+CANDIDATES = group([BETA, ADIPOSE, HEART])
+
+
+def names(candidates):
+    return [c["name"] for c in candidates]
 
 
 def test_mechanism_matches_a_linked_node_ignoring_case():
-    assert select([BETA, ADIPOSE, HEART], mechanism="beta[- ]cell") == [BETA]
+    kept = select(CANDIDATES, mechanism="beta[- ]cell")
+    assert names(kept) == ["EndoC-betaH1 knockdown"]
 
 
 def test_classification_matches_the_entry_classification():
-    assert select([BETA, ADIPOSE, HEART], classification="ENDOCRIN") == [ADIPOSE]
+    kept = select(CANDIDATES, classification="ENDOCRIN")
+    assert names(kept) == ["Adipose chip"]
 
 
 def test_either_pattern_keeps_a_model():
     """With both patterns, a model matching either is kept: a disorder with no
     classification block, such as Type 2 Diabetes Mellitus, is still reached
     through its mechanism links."""
-    kept = select(
-        [BETA, ADIPOSE, HEART], mechanism="beta[- ]cell", classification="ENDOCRIN"
-    )
-    assert kept == [BETA, ADIPOSE]
+    kept = select(CANDIDATES, mechanism="beta[- ]cell", classification="ENDOCRIN")
+    assert names(kept) == ["Adipose chip", "EndoC-betaH1 knockdown"]
 
 
 def test_no_pattern_keeps_everything():
-    assert select([BETA, ADIPOSE, HEART]) == [BETA, ADIPOSE, HEART]
+    assert select(CANDIDATES) == CANDIDATES
+
+
+def test_a_selected_model_keeps_the_instances_that_did_not_match():
+    """Grouping comes before selection. A model curated in an endocrine entry
+    and in one with no classification block, as the beta-cell genome-scale
+    model is in Diabetes_Mellitus and Type_2_Diabetes_Mellitus, is selected
+    with both instances, so its record is written knowing both entries."""
+    model = "Pancreatic Beta Cell Genome-Scale Metabolic Model"
+    matched = instance(
+        model, classes=["ENDOCRINOLOGY_METABOLISM"], entry="Diabetes_Mellitus"
+    )
+    unmatched = instance(model, entry="Type_2_Diabetes_Mellitus")
+    [kept] = select(group([matched, unmatched, HEART]), classification="ENDOCRIN")
+    assert sorted(i["entry"] for i in kept["instances"]) == [
+        "Diabetes_Mellitus",
+        "Type_2_Diabetes_Mellitus",
+    ]
 
 
 def test_classification_values_ignore_notes_and_evidence():

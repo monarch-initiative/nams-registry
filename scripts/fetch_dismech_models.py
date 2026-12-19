@@ -69,10 +69,16 @@ from nams_registry.dismech_models import existing as existing_record
 # Output
 
 
-def rows(candidates, crosswalk, index):
-    """Return one row per candidate, with its class, overlap, decisions and notes."""
+def rows(candidates, crosswalk, index, overlaps=None):
+    """Return one row per candidate, with its class, overlap, decisions and notes.
+
+    ``overlaps`` is variant_overlaps() over every candidate read. When a
+    selection has narrowed ``candidates``, it is passed in so that a candidate
+    is still asked about a similarly named one outside the selection.
+    """
     out = []
-    overlaps = variant_overlaps(candidates)
+    if overlaps is None:
+        overlaps = variant_overlaps(candidates)
     for candidate in sorted(candidates, key=lambda c: c["name"].lower()):
         namo_type, source, questions = questions_for(candidate, crosswalk, overlaps)
         record, how = existing_record(candidate, index)
@@ -262,8 +268,12 @@ def main():
 
     crosswalk = yaml.safe_load(CROSSWALK.read_text())
     files, provenance = dismech_files(crosswalk, entries, args.all or not entries)
-    harvested, unmapped = harvest(files, crosswalk)
-    instances = select(harvested, args.mechanism, args.classification)
+    instances, unmapped = harvest(files, crosswalk)
+    # Grouped before selecting, so a selected model keeps all its instances,
+    # and asked about similar names among every candidate, not just the
+    # selected ones.
+    grouped = group(instances)
+    candidates = select(grouped, args.mechanism, args.classification)
     selection = " or ".join(
         part
         for part in (
@@ -274,8 +284,8 @@ def main():
         )
         if part
     )
-    candidates = group(instances)
-    inventory = rows(candidates, crosswalk, registry_index())
+    inventory = rows(candidates, crosswalk, registry_index(), variant_overlaps(grouped))
+    kept = sum(len(c["instances"]) for c in candidates)
 
     with contextlib.ExitStack() as stack:
         out = stack.enter_context(args.out.open("w")) if args.out else sys.stdout
@@ -287,12 +297,12 @@ def main():
         print(f"DisMech: wrote {args.out}", file=sys.stderr)
     if selecting:
         print(
-            f"DisMech: selected {len(instances)} of {len(harvested)} model "
-            f"instance(s): {selection}",
+            f"DisMech: selected {len(candidates)} of {len(grouped)} candidate "
+            f"NAM(s): {selection}",
             file=sys.stderr,
         )
     print(
-        f"DisMech: {len(files)} file(s), {len(instances)} model instance(s), "
+        f"DisMech: {len(files)} file(s), {kept} model instance(s), "
         f"{len(candidates)} candidate NAM(s), "
         f"{sum(1 for r in inventory if not r['existing_record'])} not in the registry",
         file=sys.stderr,

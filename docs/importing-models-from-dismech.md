@@ -311,6 +311,13 @@ just dismech-model-inventory --classification ENDOCRINOLOGY_METABOLISM
   never selected by `--mechanism`.
 - With no entries named, every entry and module is read. Named entries are
   filtered instead.
+- Models are grouped into candidates first, and a candidate is selected whole
+  when any of its instances matches. Its entries, papers and questions are
+  those of every instance, as in an unselected run: the Pancreatic Beta Cell
+  Genome-Scale Metabolic Model is reached through Diabetes_Mellitus's
+  classification, and its instance in Type_2_Diabetes_Mellitus, which matches
+  neither option, is still listed. A question about a similarly named
+  candidate can name one outside the selection.
 
 The selection is stated at the top of the markdown report and on standard
 error, so a saved report says how it was made. The TSV's `mechanism_targets`
@@ -325,7 +332,8 @@ just dismech-model-inventory --format tsv \
   --mechanism 'endocrin|hormone|insulin|thyroid|adrenal|cortisol|glucocortic|pituitar|gonad|estrogen|androgen|testosterone|parathyroid|beta[- ]cell|islet|aldosterone|leptin|GLP-1|incretin'
 ```
 
-It selects 395 of the 5,388 model instances, which group into 393 candidates.
+It selects 393 of the 5,320 candidates, which hold 412 of the 5,388 model
+instances.
 
 ### Which DisMech is read
 
