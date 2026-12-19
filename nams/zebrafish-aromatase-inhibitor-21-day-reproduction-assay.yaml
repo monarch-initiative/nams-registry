@@ -22,6 +22,10 @@
 # data (aromatase-inhibition-reproductive-dysfunction-qaop-zebrafish) and its
 # cross-species extension
 # (aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow).
+#
+# The description holds this study's exposures and endpoints as well as the
+# system. They belong in a Study the model names in `studies`, once a registry
+# record has somewhere to hold one (nams-registry#110).
 model:
   id: zebrafish-aromatase-inhibitor-21-day-reproduction-assay
   type: AnimalModel
@@ -56,7 +60,6 @@ model:
   species:
     id: NCBITaxon:7955
     name: Danio rerio
-  description_scope: USE
   references:
   - id: pmid:40359424
     title: >-

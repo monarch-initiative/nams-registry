@@ -22,13 +22,13 @@ model:
     (doi:10.1016/j.tox.2023.153694), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  # USE rather than METHOD: what the abstract characterises is this study's
-  # six-data-set design and the tPOD methods applied to it, not HTTr as a
-  # protocol. The `method` slot is deliberately empty: the registry holds
-  # high-throughput-transcriptomics-temposeq as a method record, but this
-  # abstract never names its assay chemistry, so tying the two together would
-  # assert a sameness the source does not support.
-  description_scope: USE
+  # What the abstract characterises is this study's six-data-set design and
+  # the tPOD methods applied to it, not HTTr as a protocol. Those belong in a
+  # Study the model names in `studies`, once a registry record has somewhere
+  # to hold one (nams-registry#110); until then they stay in the description.
+  # The record is not tied to high-throughput-transcriptomics-temposeq: this
+  # abstract never names its assay chemistry, so doing so would assert a
+  # sameness the source does not support.
   biological_organization_level: CELLULAR
   spatial_context: >-
     A single human cell line in culture. One cell type, with no tissue
