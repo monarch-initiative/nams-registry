@@ -81,7 +81,7 @@ fallback-version = "0.0.0"
 # The NAMO branch, tag or commit downloaded when there is no local NAMO
 # checkout (see scripts/link_namo.py). The NAMO_REF environment variable
 # overrides it.
-# NAMO main at 9060b1b. It includes namo#29, which binds NAMO's ontology enums
+# NAMO main at d9017e2, the merge of namo#135. It includes namo#29, which binds NAMO's ontology enums
 # with reachable_from; before #29, no enum could be checked against its
 # ontology. It also includes namo#46, which gives PBPKCompartmentEnum its
 # UTERUS and REST_OF_BODY values, and namo#47, which moves
@@ -89,9 +89,9 @@ fallback-version = "0.0.0"
 # the records in nams/ use all three. It also includes namo#48, which adds the
 # MolecularModel class for structure-based in silico models (homology
 # modelling, docking, molecular dynamics), used by the aromatase/ZEN record.
-# It also includes namo#54 (for namo#52), which lets a model system record say
-# whether it describes a method or one study's use of it (description_scope,
-# method, studies), so the registry needs no convention of its own for that.
+# It also includes namo#112, which removes description_scope and method: a
+# record describes the system, and one study's use of it goes in a Study named
+# in studies (namo#133 gives Study a definition and references).
 # It also includes NAMO 04fe8b1, which moves the references slot from NAMModel
 # up to ModelSystem so every model system inherits it; the AnimalModel records
 # in nams/ (a-j-mouse-methacholine-airway-hyperresponsiveness,
@@ -116,11 +116,15 @@ fallback-version = "0.0.0"
 # xfail in tests/test_terms_and_references.py is removed in the same commit as
 # this bump. fe2ee69 is one commit past 9060b1b, and that commit is namo#85,
 # so the bump brings nothing else with it.
-# The pin stops before NAMO 26e6a17, which gives cell_source a CellSourceEnum
-# range and makes it a list; the records in nams/ carry free-text cell_source
-# values such as "adult tissue", so that change needs its own pass over those
-# records (nams-registry#164) and is left for a later bump.
-ref = "fe2ee69e4d12bd600bcf2703a66d282244b88ec5"
+# It also includes namo#95, which removes CellLineModel; an immortalised line
+# is typed by its culture format and says IMMORTALIZED_CELL_LINE in
+# cell_source. And it includes namo#84, namo#128 and namo#135, which make
+# cell_source a list of CellSourceEnum values, add cell_source_description,
+# donor_tissue_state and donor_disease, and add cell_populations for systems
+# whose cells come from more than one source. NAMO checks populations against
+# the model-level values in Python (namo.cell_populations.disagreements), which
+# the registry does not run yet (nams-registry#178).
+ref = "d9017e2e88604eb1c64f5341f538b20800230941"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
