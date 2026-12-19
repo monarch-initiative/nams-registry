@@ -16,12 +16,14 @@
 # below cites it. The values taken from it are listed in the limitation on
 # what was read, with the table each came from.
 #
-# `model.type` is still absent, but the reason has narrowed. A qAOP is an in
-# silico model that is explicit about the other models it pulls data from, and
-# the classes for it are now written: monarch-initiative/namo#100 adds
-# QuantitativeAOPModel and QuantitativeKERModel, with this paper as one of its
-# worked examples. The type can be set here once that merges and
-# pyproject.toml pins a NAMO that includes it.
+# `model.type` is still absent. A qAOP is an in silico model that is explicit
+# about the other models it pulls data from, and the pinned NAMO has the
+# classes for it: monarch-initiative/namo#100 added QuantitativeAOPModel and
+# QuantitativeKERModel, with this paper as one of its worked examples. But a
+# QuantitativeAOPModel must name its quantitative_kers or component_models by
+# id, so typing this record needs a record for each fitted relationship
+# first. That is #176, which turns NAMO's examples, this paper's among them,
+# into registry records.
 #
 # The in vivo exposure that produced the data this model is fitted to is its
 # own record, zebrafish-aromatase-inhibitor-21-day-reproduction-assay. The
@@ -191,16 +193,16 @@ limitations:
   supporting_references:
   - pmid:40359424
 - description: >-
-    The registry still cannot hold this NAM for what it is, though the schema
-    work is now done rather than open. A qAOP is an in silico model explicit
-    about the other models it pulls data from, assembled from quantitative key
-    event relationships, and monarch-initiative/namo#100 adds
-    QuantitativeAOPModel and QuantitativeKERModel for exactly that, with this
-    paper as one of its worked examples. Until that merges and pyproject.toml
-    pins a NAMO containing it, this record carries no `model.type`, the key
-    events it spans cannot be named as such, the fitted relationship on each
-    link has no field of its own, and queries that filter NAM records by type
-    will not return it. The schema question is monarch-initiative/namo#82.
+    This record does not yet hold this NAM for what it is, though the schema
+    can. A qAOP is an in silico model explicit about the other models it pulls
+    data from, assembled from quantitative key event relationships, and the
+    pinned NAMO has QuantitativeAOPModel and QuantitativeKERModel for exactly
+    that (monarch-initiative/namo#100), with this paper as one of its worked
+    examples. Until the fitted relationships have records of their own for
+    this one to name (#176), it carries no `model.type`, the key events it
+    spans cannot be named as such, the fitted relationship on each link has no
+    field of its own, and queries that filter NAM records by type will not
+    return it.
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
 compared_with:
