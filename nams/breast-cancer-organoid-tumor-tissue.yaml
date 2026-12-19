@@ -11,7 +11,13 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0007254
+    name: breast cancer
   differentiation_method: Not described; the webinar says only that MammoCult Organoid Kit media are compatible
     with these lines.
   culture_system: Not described in the corpus.

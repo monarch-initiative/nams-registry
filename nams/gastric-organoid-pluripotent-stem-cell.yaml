@@ -8,7 +8,8 @@ model:
   organ_modeled:
     id: UBERON:0000945
     name: stomach
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: Directed differentiation of hPSCs into gastric organoids (Wells lab); Wnt/beta-catenin
     promotes gastric fundus specification (McCracken 2017, cited). No protocol is in the corpus.
   culture_system: Not described in the corpus.

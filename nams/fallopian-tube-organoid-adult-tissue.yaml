@@ -16,7 +16,9 @@ model:
     name: fallopian tube secretory epithelial cell
   - id: CL:0000066
     name: epithelial cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Expansion and differentiation of primary human fallopian tube epithelium in
     a serum-free medium in which sex steroids can be adjusted (GyneCult Fallopian Tube Organoid Medium).
     No protocol details are in the corpus.

@@ -30,7 +30,9 @@ model:
   cell_types:
   - id: CL:0000540
     name: neuron
-  cell_source: >-
+  cell_source:
+  - PRIMARY
+  cell_source_description: >-
     Primary cells dissociated from the cerebral cortex of postnatal day 0
     Sprague-Dawley rats.
   substrate_type: planar multi-well microelectrode array

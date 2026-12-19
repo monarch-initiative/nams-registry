@@ -15,7 +15,9 @@ model:
     name: goblet cell
   - id: CL:0002250
     name: intestinal crypt stem cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: Mouse intestinal organoids maintained in IntestiCult Organoid Growth Medium (Mouse)
     are transitioned into IntestiCult Organoid Growth Medium (Human) for at least one passage, which keeps
     them more proliferative and less differentiated so they establish a monolayer more efficiently, then

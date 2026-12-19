@@ -31,7 +31,9 @@ model:
     name: M cell of gut
   - id: CL:0000584
     name: enterocyte
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: 'Crypts, intestinal fragments or single LGR5+ cells from intestinal tissue are
     seeded in IntestiCult Plus Organoid Growth Medium (Cat #100-1677), a serum- and conditioned medium-free
     formulation that supports simultaneous expansion and differentiation in a single system; a two-phase

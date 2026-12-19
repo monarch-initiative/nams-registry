@@ -18,7 +18,8 @@ model:
     name: radial glial cell
   - id: CL:0000679
     name: glutamatergic neuron
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: Directed differentiation with precisely timed small-molecule patterning factors,
     adapted from Pasca's protocols (Birey et al. 2017). hPSCs form embryoid bodies in AggreWell800 microwells
     over 6 days, then grow in suspension and are patterned to the early developing dorsal pallium (FOXG1+,

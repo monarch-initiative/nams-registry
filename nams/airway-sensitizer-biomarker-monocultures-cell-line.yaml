@@ -24,7 +24,8 @@ model:
     name: fibroblast of lung
   - id: CL:0000115
     name: endothelial cell
-  cell_source: immortalized cell lines
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   culture_conditions: >-
     Three immortalized human cell lines cultured separately as conventional 2D
     monocultures and exposed to LMW respiratory sensitizers: bronchial epithelial

@@ -19,7 +19,9 @@ model:
     name: club cell
   - id: CL:4052031
     name: respiratory airway secretory cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: 'Human small airway epithelial cells (HSAECs) are expanded in submerged 2D culture
     in PneumaCult-Ex Plus or PneumaCult-NGEx Medium, seeded on permeable inserts with expansion medium
     in both chambers, and air-lifted at confluence by removing medium from both chambers and adding PneumaCult-ALI-S

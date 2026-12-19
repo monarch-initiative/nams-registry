@@ -15,7 +15,8 @@ model:
     name: endothelial cell
   - id: CL:0000669
     name: pericyte
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: hPSCs maintained in mTeSR1 or mTeSR Plus are seeded as single cells in ultra-low
     attachment 6-well plates in Aggregation Medium; after 1-2 days they are switched to Mesoderm Medium
     for 3 days, then on day 4-5 to Vascular Induction Medium for 2 days. The aggregates are then embedded

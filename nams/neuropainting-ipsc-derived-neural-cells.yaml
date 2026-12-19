@@ -19,8 +19,7 @@ model:
   # immortalised line. NAMO does not yet separate a method from the system it
   # measures (monarch-initiative/namo#77), and has no slot for the stains or
   # features (monarch-initiative/namo#59); those are in the description and in
-  # measured_targets. cell_source is free text in NAMO at the pinned commit
-  # (monarch-initiative/namo#24).
+  # measured_targets.
   type: TwoDCellCulture
   name: NeuroPainting morphological profiling of iPSC-derived neural cells
   description: >-
@@ -55,7 +54,8 @@ model:
     name: neuron
   - id: CL:0000127
     name: astrocyte
-  cell_source: pluripotent stem cells
+  cell_source:
+  - IPSC_DERIVED
   differentiation_method: >-
     Directed differentiation of human iPSCs to neural progenitor cells, neurons
     and astrocytes by the authors' previously published protocols, with all

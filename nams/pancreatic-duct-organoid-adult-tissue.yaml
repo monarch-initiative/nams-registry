@@ -17,7 +17,9 @@ model:
     name: pancreatic ductal cell
   - id: CL:1001433
     name: epithelial cell of exocrine pancreas
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Fresh or frozen dissociated pancreatic tissue - islet-depleted exocrine tissue
     fractions, isolated ducts or sorted duct cells - is seeded in matrix. Human cultures are initiated
     in PancreaCult Organoid Initiation Medium (Human) for the first 3 days, then switched to PancreaCult

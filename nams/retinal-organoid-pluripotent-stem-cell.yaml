@@ -14,7 +14,8 @@ model:
     name: photoreceptor cell
   - id: CL:0002586
     name: retinal pigment epithelial cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: Self-organizing optic-cup morphogenesis in 3D culture (Eiraku 2011, cited);
     neuroepithelial culture from hESCs with conversion to retinal pigment epithelium (Zhu 2013, listed
     under "Retinal Spheroids"). No protocol or product is in the corpus.

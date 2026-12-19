@@ -23,7 +23,8 @@ model:
     name: astrocyte
   - id: CL:0000128
     name: oligodendrocyte
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: hESC or hiPSC are aggregated into embryoid bodies (9,000 cells/well in 96-well
     round-bottom ultra-low attachment plates, days 0-5), induced to neuroepithelium (days 5-7), embedded
     in Matrigel droplets to expand neuroepithelial buds (days 7-10), and then matured on an orbital shaker

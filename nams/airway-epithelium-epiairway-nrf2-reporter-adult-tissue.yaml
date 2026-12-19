@@ -28,7 +28,9 @@ model:
     name: ciliated epithelial cell
   - id: CL:0002370
     name: respiratory tract goblet cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: >-
     Reconstructed human airway epithelium (MatTek EpiAirway™) at the air-liquid
     interface, stably transfected with a lentiviral ARE-Nrf2-luciferase

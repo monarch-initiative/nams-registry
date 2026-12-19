@@ -14,7 +14,9 @@ model:
     name: luminal cell of prostate epithelium
   - id: CL:0002341
     name: basal cell of prostate epithelium
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Freshly dissociated human prostate cells are expanded in EpiCult Plus Medium
     for 5 days, then seeded into a human prostate organoid medium for another 11 days. Mouse prostate
     epithelial cells expanded in EpiCult Plus can likewise be differentiated as organoids. STEMCELL also

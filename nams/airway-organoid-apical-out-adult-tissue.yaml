@@ -21,7 +21,9 @@ model:
     name: respiratory tract goblet cell
   - id: CL:4052031
     name: respiratory airway secretory cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   differentiation_method: Human bronchial or airway epithelial cells (HBECs/HAECs) are expanded in 2D
     in PneumaCult-NGEx or PneumaCult-Ex Plus Medium, then seeded into AggreWell 400 microwell plates in
     PneumaCult Apical-Out Airway Organoid Medium and allowed to aggregate. Cells expanded in NGEx stay

@@ -20,7 +20,8 @@ model:
     name: colon epithelial cell
   - id: CL:0008019
     name: mesenchymal cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   differentiation_method: 'Human iPSCs are taken through a four-stage process from definitive endoderm
     to posterior hindgut endoderm and then to colonic organoids via transient BMP signaling. Mid/hindgut
     spheroids are generated with the STEMdiff Intestinal Organoid Kit (Cat #05140) and harvested on day

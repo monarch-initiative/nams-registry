@@ -13,7 +13,8 @@ model:
     name: enterocyte
   - id: CL:0002563
     name: intestinal epithelial cell
-  cell_source: pluripotent stem cells
+  cell_source:
+  - PSC_DERIVED
   culture_conditions: 'hPSC-derived intestinal organoids maintained and expanded in STEMdiff Intestinal
     Organoid Growth Medium are dissociated (Gentle Cell Dissociation Reagent then 0.05% Trypsin-EDTA)
     and seeded onto diluted Matrigel in IntestiCult Monolayer Growth Medium (IntestiCult ODM Human, Cat

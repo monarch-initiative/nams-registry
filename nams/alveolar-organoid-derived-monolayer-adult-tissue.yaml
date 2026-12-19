@@ -15,7 +15,9 @@ model:
     name: pulmonary alveolar type 2 cell
   - id: CL:0002062
     name: pulmonary alveolar type 1 cell
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_source_description: adult tissue
   culture_conditions: 'Primary isolated or cryopreserved human ATII cells are first expanded as organoids
     in PneumaCult AvOE Medium for 10 days. Single cells are then harvested from the expansion-phase organoids
     (about one dome per insert) and seeded at 30,000 cells per insert onto cell culture inserts coated

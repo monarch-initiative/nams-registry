@@ -38,7 +38,9 @@ model:
     name: pluripotent stem cell
   - id: CL:0000710
     name: neurecto-epithelial cell
-  cell_source: Human induced pluripotent stem cells
+  cell_source:
+  - IPSC_DERIVED
+  cell_source_description: Human induced pluripotent stem cells
   differentiation_method: >-
     Directed differentiation towards neural rosettes through an early neural
     ectoderm intermediate, over an adherent protocol with medium changes on
