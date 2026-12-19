@@ -81,17 +81,14 @@ fallback-version = "0.0.0"
 # The NAMO branch, tag or commit downloaded when there is no local NAMO
 # checkout (see scripts/link_namo.py). The NAMO_REF environment variable
 # overrides it.
-# NAMO main at d9017e2, the merge of namo#135. It includes namo#29, which binds NAMO's ontology enums
-# with reachable_from; before #29, no enum could be checked against its
-# ontology. It also includes namo#46, which gives PBPKCompartmentEnum its
-# UTERUS and REST_OF_BODY values, and namo#47, which moves
-# differentiation_method up to CellularSystem so a 2D culture can carry one;
-# the records in nams/ use all three. It also includes namo#48, which adds the
-# MolecularModel class for structure-based in silico models (homology
+# NAMO main at d9017e2, the merge of namo#135. It includes namo#29, which binds
+# NAMO's ontology enums with reachable_from; before #29, no enum could be
+# checked against its ontology. It also includes namo#46, which gives
+# PBPKCompartmentEnum its UTERUS and REST_OF_BODY values, and namo#47, which
+# moves differentiation_method up to CellularSystem so a 2D culture can carry
+# one; the records in nams/ use all three. It also includes namo#48, which adds
+# the MolecularModel class for structure-based in silico models (homology
 # modelling, docking, molecular dynamics), used by the aromatase/ZEN record.
-# It also includes namo#112, which removes description_scope and method: a
-# record describes the system, and one study's use of it goes in a Study named
-# in studies (namo#133 gives Study a definition and references).
 # It also includes NAMO 04fe8b1, which moves the references slot from NAMModel
 # up to ModelSystem so every model system inherits it; the AnimalModel records
 # in nams/ (a-j-mouse-methacholine-airway-hyperresponsiveness,
@@ -112,18 +109,31 @@ fallback-version = "0.0.0"
 # OrganEnum, so an organoid may model a tissue or a vessel and not only an
 # organ, as both slots' descriptions always said. This is what lets
 # blood-vessel-organoid-pluripotent-stem-cell.yaml keep UBERON:8410081 (blood
-# microvessel), which has no organ ancestor at all; its NAMO_BINDING_GAPS
-# xfail in tests/test_terms_and_references.py is removed in the same commit as
-# this bump. fe2ee69 is one commit past 9060b1b, and that commit is namo#85,
-# so the bump brings nothing else with it.
-# It also includes namo#95, which removes CellLineModel; an immortalised line
-# is typed by its culture format and says IMMORTALIZED_CELL_LINE in
-# cell_source. And it includes namo#84, namo#128 and namo#135, which make
-# cell_source a list of CellSourceEnum values, add cell_source_description,
-# donor_tissue_state and donor_disease, and add cell_populations for systems
-# whose cells come from more than one source. NAMO checks populations against
-# the model-level values in Python (namo.cell_populations.disagreements), which
-# the registry does not run yet (nams-registry#178).
+# microvessel), which has no organ ancestor at all; its NAMO_BINDING_GAPS xfail
+# in tests/test_terms_and_references.py is removed in the same commit as the
+# bump to fe2ee69.
+# The bump from fe2ee69 to d9017e2 is 83 NAMO commits. NAMO's changes/
+# directory has a note for each change, and `uv run python
+# scripts/schema_diff.py fe2ee69 d9017e2` in a NAMO checkout lists them all.
+# The records in nams/ were migrated in the same pull request
+# (nams-registry#177):
+# - namo#112 removes description_scope and method, and adds the Protocol
+#   classes. One study's use of a model system goes in a Study it names in
+#   studies; namo#133 gives Study a definition and references, but a registry
+#   record has nowhere to hold one yet (nams-registry#110).
+# - namo#95 removes CellLineModel; an immortalised line is typed by its culture
+#   format and says IMMORTALIZED_CELL_LINE in cell_source.
+# - namo#84, namo#128 and namo#135 make cell_source a list of CellSourceEnum
+#   values, and add cell_source_description, donor_tissue_state, donor_disease
+#   (bound to MONDO) and cell_populations. NAMO checks populations against the
+#   model-level values in Python (namo.cell_populations.disagreements), which
+#   the registry does not run yet (nams-registry#178).
+# It also brings changes no record uses yet: the QuantitativeKERModel and
+# QuantitativeAOPModel classes and data_sources (namo#100; the two qAOP records
+# wait on nams-registry#176 to use them); FunctionalAssay and Endpoint
+# (namo#105); four new in silico classes, BayesianNetworkModel,
+# CompartmentalPKModel, ComputationalFluidDynamicsModel and RuleBasedModel, and
+# DigitalTwin limited to a model of one individual (namo#91).
 ref = "d9017e2e88604eb1c64f5341f538b20800230941"
 
 [tool.pytest.ini_options]
