@@ -16,7 +16,7 @@ model:
   # for the stains or features, or for a perturbation library that is part of
   # the method (monarch-initiative/namo#59); those are in the description and
   # in measured_targets.
-  type: CellLineModel
+  type: TwoDCellCulture
   name: PERISCOPE pooled optical CRISPR screening with a destainable Cell Painting
     panel
   description: >-
@@ -46,7 +46,8 @@ model:
   cell_types:
   - id: CL:0001064
     name: malignant cell
-  cell_source: cell line
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   differentiation_method: >-
     None. HeLa and A549 cancer cell lines engineered to express Cas9 under
     tetracycline control (HeLa-TetR-Cas9, A549-TetR-Cas9), transduced with a

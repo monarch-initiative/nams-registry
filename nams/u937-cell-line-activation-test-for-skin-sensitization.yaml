@@ -1,6 +1,6 @@
 model:
   id: u937-cell-line-activation-test-for-skin-sensitization
-  type: CellLineModel
+  type: TwoDCellCulture
   name: U937 Cell Line Activation Test for Skin Sensitization
   description: The U937 Cell Line Activation Test (U-SENS), one of the four in vitro methods
     included in OECD TG 442E, uses U937 cells — a human histiocytic lymphoma cell line serving
@@ -17,6 +17,8 @@ model:
     with DPRA and a keratinocyte-based assay like KeratinoSens — U-SENS contributes to reducing
     or replacing traditional animal sensitization tests such as the murine Local Lymph Node
     Assay (LLNA) and guinea pig methods (Buehler test, Guinea Pig Maximization Test).
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - U-SENS
 species:

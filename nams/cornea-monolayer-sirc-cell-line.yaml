@@ -1,6 +1,6 @@
 model:
   id: cornea-monolayer-sirc-cell-line
-  type: CellLineModel
+  type: TwoDCellCulture
   name: SIRC rabbit corneal monolayer
   description: >-
     A conventional two-dimensional monolayer of SIRC (Statens Seruminstitut Rabbit
@@ -18,7 +18,9 @@ model:
   cell_types:
   - id: CL:0000575
     name: corneal epithelial cell
-  cell_source: >-
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
     The SIRC (Statens Seruminstitut Rabbit Cornea) immortalised rabbit corneal cell
     line, used here as an ocular-surface model. Its cell-type binding is provisional:
     SIRC is corneal in origin but its epithelial-versus-fibroblastic identity is

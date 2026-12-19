@@ -116,6 +116,15 @@ DEFINED_APPROACH = "Defined Approach"
 
 METHOD_QUERY = "getTestMethodByCamid"
 
+# The methods run on an immortalised cell line: h-CLAT (THP-1), KeratinoSens
+# and LuSens (HaCaT), STE (SIRC), IL-8 Luc (THP-G8), U-SENS (U937), GARDskin
+# (SenzaCell), ER-STTA (hERa-HeLa-9903), H295R. NAMO types them by culture
+# format, TwoDCellCulture, with cell_source IMMORTALIZED_CELL_LINE (namo#95).
+# THP-1, THP-G8, U937 and SenzaCell grow in suspension, which TwoDCellCulture,
+# defined as cells on a flat surface, does not quite describe; NAMO has no
+# closer class.
+IMMORTALIZED = ["4", "5", "6", "14", "29", "30", "31", "66", "67"]
+
 # The NAMO class of each CAMERA method, by CAMERA id, chosen from CAMERA's
 # description of the method (testMethodTypeDetails) and its cell line. An id
 # not listed here gets no type.
@@ -132,12 +141,8 @@ NAMO_CLASS = {
         ["3", "13", "15", "16", "21", "22", "23", "24", "27", "28"],
         "ThreeDCellCulture",
     ),
-    # An immortalised cell line: h-CLAT (THP-1), KeratinoSens and LuSens
-    # (HaCaT), STE (SIRC), IL-8 Luc (THP-G8), U-SENS (U937), GARDskin
-    # (SenzaCell), ER-STTA (hERa-HeLa-9903), H295R.
-    **dict.fromkeys(
-        ["4", "5", "6", "14", "29", "30", "31", "66", "67"], "CellLineModel"
-    ),
+    # An immortalised cell line in conventional culture; see IMMORTALIZED.
+    **dict.fromkeys(IMMORTALIZED, "TwoDCellCulture"),
     # Corrositex: a reconstituted collagen matrix, no cells.
     "26": "CellFreeSystem",
     # Microsomes carrying recombinant human aromatase, no cells.
@@ -157,7 +162,7 @@ GENERIC_WORDS = {
 # has been curated, and the script leaves it alone.
 RECORD_KEYS = {"model", "synonyms", "species", "limitations", "source_resources"}
 LIMITATION_KEYS = {"description", "source_urls"}
-MODEL_KEYS = {"id", "type", "name", "description"}
+MODEL_KEYS = {"id", "type", "name", "description", "cell_source"}
 SOURCE_KEYS = {
     "resource",
     "source_urls",
@@ -350,6 +355,8 @@ def build_record(methods, accessed_on, names, catalogue, report):
     overviews = union(clean(m["testMethodOverview"]) for m in methods)
     if len(overviews) == 1:
         model["description"] = overviews[0]
+    if namo_class and first["camid"] in IMMORTALIZED:
+        model["cell_source"] = ["IMMORTALIZED_CELL_LINE"]
 
     aops, events = [], []
     for method in methods:

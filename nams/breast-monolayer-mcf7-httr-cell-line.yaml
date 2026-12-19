@@ -1,6 +1,6 @@
 model:
   id: breast-monolayer-mcf7-httr-cell-line
-  type: CellLineModel
+  type: TwoDCellCulture
   name: High-throughput transcriptomics in MCF7 cells for transcriptional points
     of departure
   description: >-
@@ -60,6 +60,8 @@ model:
   # treated; the line itself is named under source_resources.
   - id: CL:0002327
     name: mammary gland epithelial cell
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - HTTr
 - high-throughput transcriptomics

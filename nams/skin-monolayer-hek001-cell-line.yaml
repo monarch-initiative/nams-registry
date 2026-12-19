@@ -1,6 +1,6 @@
 model:
   id: skin-monolayer-hek001-cell-line
-  type: CellLineModel
+  type: TwoDCellCulture
   name: HEK001 human keratinocyte monolayer
   description: >-
     A conventional two-dimensional monolayer of HEK001 human keratinocytes, the
@@ -17,7 +17,9 @@ model:
   cell_types:
   - id: CL:0000312
     name: keratinocyte
-  cell_source: >-
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
     The HEK001 immortalised human keratinocyte cell line, used here as a
     skin-epithelial model.
   culture_conditions: >-

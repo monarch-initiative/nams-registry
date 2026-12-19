@@ -15,7 +15,7 @@ model:
   # (monarch-initiative/namo#77). NAMO also has no slot for the stains,
   # staining cycles, channels or features (monarch-initiative/namo#59); those
   # are in the description and in measured_targets.
-  type: CellLineModel
+  type: TwoDCellCulture
   name: Cell Painting PLUS (CPP) iterative staining-elution profiling assay
   description: >-
     An image-based phenotypic profiling assay that extends Cell Painting with
@@ -40,7 +40,8 @@ model:
   # The level of the cell system, as on the registry's other monolayer records,
   # not the level the readout resolves (which is subcellular).
   biological_organization_level: CELLULAR
-  cell_source: cell line
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
   culture_conditions: >-
     Four human cell lines in multiwell plates: MCF-7/vBOS and RPTEC-TERT1
     imaged at full confluency, U2OS and HepG2 at about 80% confluency. Compound

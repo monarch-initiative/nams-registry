@@ -1,6 +1,6 @@
 model:
   id: lusens-assay
-  type: CellLineModel
+  type: TwoDCellCulture
   name: LuSens Assay
   description: The LuSens assay (OECD TG 442D) uses a transgenic HaCaT-derived human keratinocyte
     cell line stably transfected with a luciferase reporter gene under the control of an antioxidant
@@ -19,6 +19,8 @@ model:
     pig methods (Buehler test, Guinea Pig Maximization Test). As with the other key event
     related assays, a negative LuSens result alone is not considered sufficient to classify
     a chemical as a non-sensitizer.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - LuSens
 species:

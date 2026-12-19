@@ -1,6 +1,6 @@
 model:
   id: human-cell-line-activation-test
-  type: CellLineModel
+  type: TwoDCellCulture
   name: Human Cell Line Activation Test
   description: 'The Human Cell Line Activation Test (h-CLAT, OECD TG 442E) uses the THP-1
     cell line — a human monocytic leukemia cell line that serves as a surrogate for dendritic
@@ -18,6 +18,8 @@ model:
     such as the murine Local Lymph Node Assay (LLNA) and guinea pig methods (Buehler test,
     Guinea Pig Maximization Test). As with the other key event related assays, a single h-CLAT
     result alone is not considered sufficient for a full sensitization determination.'
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
 synonyms:
 - h-CLAT
 species:
