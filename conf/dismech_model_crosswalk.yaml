@@ -69,24 +69,30 @@ prefer_namo_type: true
 
 types:
   # --- experimental_model_type (ExperimentalModelTypeEnum) -------------------
+  # `cell_source` on a type is the CellSourceEnum value the type implies. NAMO
+  # types a cellular model by its culture format and records how the cells
+  # were obtained in cell_source (namo#24, namo#84), so these three DisMech
+  # types fix the cell source but not, or not surely, the class.
   CELL_LINE:
-    namo_type: CellLineModel
-    note: >-
-      The class is right but the dimensionality is not stated: NAMO separates
-      TwoDCellCulture and ThreeDCellCulture, and CellLineModel says only that
-      the cells are immortalised. Left as CellLineModel, which is true.
+    namo_type: TwoDCellCulture
+    cell_source: IMMORTALIZED_CELL_LINE
+    needs_curator: >-
+      NAMO has no cell-line class (namo#95): a cell line is typed by its
+      culture format. Most are TwoDCellCulture, but check the description for
+      a spheroid or other 3D culture, or a second cell type.
   PRIMARY_CELL_CULTURE:
     namo_type: null
+    cell_source: PRIMARY
     needs_curator: >-
       NAMO has no primary-cell class. The format decides it -- TwoDCellCulture
-      for a monolayer, ThreeDCellCulture, Organoid, CoCulture -- and the cell
-      source goes in `cell_source`. Read the description.
+      for a monolayer, ThreeDCellCulture, Organoid, CoCulture. Read the
+      description.
   IPSC_DERIVED_MODEL:
     namo_type: null
+    cell_source: IPSC_DERIVED
     needs_curator: >-
-      Derivation is not a model type. NAMO argues the format is the class and
-      the derivation belongs in `cell_source` (namo#24). Read the description
-      for the format.
+      Derivation is not a model type: the format is the class (namo#24). Read
+      the description for the format.
   ORGANOID:
     namo_type: Organoid
   CO_CULTURE:
@@ -159,7 +165,11 @@ fields:
   cell_types:
     to: model.cell_types
   cell_source:
-    to: model.cell_source
+    to: model.cell_source_description
+    note: >-
+      DisMech's cell_source is free text, so it goes to
+      cell_source_description. The CellSourceEnum value for model.cell_source
+      comes from the type's `cell_source` above, or from a curator.
   culture_system:
     to: model.culture_system
   tissue_term:
