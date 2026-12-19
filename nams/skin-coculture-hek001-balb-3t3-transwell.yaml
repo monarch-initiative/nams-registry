@@ -21,10 +21,27 @@ model:
     name: keratinocyte
   - id: CL:0000057
     name: fibroblast
-  cell_source: >-
-    HEK001 immortalised human keratinocytes over a BALB/3T3 clone A31 mouse embryonic
-    fibroblast feeder layer. The construct is therefore mixed-species: a human
-    epithelial layer and a non-human feeder.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
+    HEK001 immortalised human keratinocytes over a BALB/3T3 clone A31 mouse
+    embryonic fibroblast feeder layer. The construct is therefore mixed-species:
+    a human epithelial layer and a non-human feeder.
+  cell_populations:
+  - cell_type:
+      id: CL:0000312
+      name: keratinocyte
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      HEK001 human keratinocytes, the upper epithelial layer.
+  - cell_type:
+      id: CL:0000057
+      name: fibroblast
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      BALB/3T3 clone A31 mouse embryonic fibroblasts, the feeder layer.
   culture_conditions: >-
     Two-cell-layer construct on a porous Transwell insert, seeded in both in-contact
     and non-contact configurations, with a BALB/3T3 clone A31 feeder layer. Exposed

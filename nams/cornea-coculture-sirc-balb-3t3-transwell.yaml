@@ -23,12 +23,30 @@ model:
     name: corneal epithelial cell
   - id: CL:0000057
     name: fibroblast
-  cell_source: >-
-    SIRC (Statens Seruminstitut Rabbit Cornea) rabbit corneal cells over a BALB/3T3
-    clone A31 mouse embryonic fibroblast feeder layer. The construct is doubly
-    non-human: a rabbit epithelial layer and a mouse feeder. The SIRC cell-type
-    binding is provisional, as the line's epithelial-versus-fibroblastic identity is
-    debated.
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  cell_source_description: >-
+    SIRC (Statens Seruminstitut Rabbit Cornea) rabbit corneal cells over a
+    BALB/3T3 clone A31 mouse embryonic fibroblast feeder layer. The construct is
+    doubly non-human: a rabbit epithelial layer and a mouse feeder. The SIRC
+    cell-type binding is provisional, as the line's epithelial-versus-
+    fibroblastic identity is debated.
+  cell_populations:
+  - cell_type:
+      id: CL:0000575
+      name: corneal epithelial cell
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      SIRC (Statens Seruminstitut Rabbit Cornea) rabbit corneal cells, the upper
+      layer.
+  - cell_type:
+      id: CL:0000057
+      name: fibroblast
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      BALB/3T3 clone A31 mouse embryonic fibroblasts, the feeder layer.
   culture_conditions: >-
     Two-cell-layer construct on a porous Transwell insert, seeded in both in-contact
     and non-contact configurations, with a BALB/3T3 clone A31 feeder layer. Exposed

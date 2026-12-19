@@ -54,7 +54,89 @@ model:
     name: peripheral blood mononuclear cell
   - id: CL:0000499
     name: stromal cell
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005105
+    name: melanoma
+  - id: MONDO:0019210
+    name: Merkel cell carcinoma
+  # The tumour specimen also carries tumour-infiltrating leucocytes; the
+  # record does not type them separately, so the immune populations below
+  # are those added from the lymph node or blood.
+  cell_populations:
+  - cell_type:
+      id: CL:0001064
+      name: malignant cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Unsorted, non-expanded cells from an enzymatically digested surgical
+      tumour specimen (melanoma or Merkel cell carcinoma).
+    donor_tissue_state:
+    - DISEASED
+    donor_disease:
+    - id: MONDO:0005105
+      name: melanoma
+    - id: MONDO:0019210
+      name: Merkel cell carcinoma
+  - cell_type:
+      id: CL:0000499
+      name: stromal cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Unsorted, non-expanded cells from an enzymatically digested surgical
+      tumour specimen (melanoma or Merkel cell carcinoma).
+    donor_tissue_state:
+    - DISEASED
+    donor_disease:
+    - id: MONDO:0005105
+      name: melanoma
+    - id: MONDO:0019210
+      name: Merkel cell carcinoma
+  - cell_type:
+      id: CL:0000084
+      name: T cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Cells from a lymph node of the same patient or, where no node was
+      available, peripheral blood mononuclear cells.
+  - cell_type:
+      id: CL:0000492
+      name: CD4-positive helper T cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Cells from a lymph node of the same patient or, where no node was
+      available, peripheral blood mononuclear cells.
+  - cell_type:
+      id: CL:0000910
+      name: cytotoxic T cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Cells from a lymph node of the same patient or, where no node was
+      available, peripheral blood mononuclear cells.
+  - cell_type:
+      id: CL:0000145
+      name: professional antigen presenting cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Cells from a lymph node of the same patient or, where no node was
+      available, peripheral blood mononuclear cells.
+  - cell_type:
+      id: CL:2000001
+      name: peripheral blood mononuclear cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Cells from a lymph node of the same patient or, where no node was
+      available, peripheral blood mononuclear cells.
   coculture_configuration: DIRECT_CONTACT
   interaction_mechanisms:
   - >-
