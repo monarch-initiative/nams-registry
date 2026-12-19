@@ -516,10 +516,15 @@ def classification_values(entry):
     assignment or a list of them, with the value in ``classification_value``.
     Only the values are returned: notes and evidence under an assignment are
     not a classification, and matching them would select an entry for a word
-    in a curator's note.
+    in a curator's note. A ``classifications`` that is not a mapping, which
+    DisMech's schema does not allow but a hand-edited entry could hold, yields
+    no values rather than stopping the inventory.
     """
+    block = entry.get("classifications")
+    if not isinstance(block, dict):
+        return []
     values = set()
-    for assigned in (entry.get("classifications") or {}).values():
+    for assigned in block.values():
         for item in assigned if isinstance(assigned, list) else [assigned]:
             if isinstance(item, dict) and item.get("classification_value"):
                 values.add(str(item["classification_value"]))

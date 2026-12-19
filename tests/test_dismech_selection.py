@@ -115,6 +115,12 @@ def test_classification_values_ignore_notes_and_evidence():
     assert classification_values({}) == []
 
 
+def test_classification_values_skip_a_block_that_is_not_a_mapping():
+    """A malformed entry is passed over, not allowed to stop the inventory."""
+    malformed = {"classifications": [{"classification_value": "NEUROLOGIC"}]}
+    assert classification_values(malformed) == []
+
+
 def test_cited_references_are_found_on_links_and_readouts():
     model = {
         "evidence": [{"reference": "PMID:1"}],
