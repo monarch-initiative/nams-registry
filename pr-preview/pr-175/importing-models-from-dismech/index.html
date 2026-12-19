@@ -268,6 +268,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-models-come-from">
 <span class="md-ellipsis">
       
@@ -445,6 +454,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-models-come-from">
 <span class="md-ellipsis">
       
@@ -573,6 +591,27 @@ what was deliberately left open.</p>
 <p>The mapping itself — which DisMech type becomes which NAMO class, which field
 feeds which — is <code>conf/dismech_model_crosswalk.yaml</code>, and changing it is a
 change to that file rather than to a script.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Model instance:</strong> one item in one of a DisMech entry's model lists
+  (<code>experimental_models</code>, <code>computational_models</code> or <code>animal_models</code>), in a
+  disease entry or a mechanism module. It is a model as curated in one place,
+  identified as <code>entry:slot:index</code>. DisMech curates a model again in each entry
+  that uses it, so a model curated under three diseases is three instances.</li>
+<li><strong>Candidate NAM</strong>, or <strong>candidate:</strong> the instances this inventory judges to
+  be one model. A candidate is what would become one NAM record in <code>nams/</code>. It
+  is a proposal, not a confirmed NAM: what the inventory could not settle about
+  it is listed with it as questions, in the <code>to_decide</code> column.</li>
+</ul>
+<p><strong>How instances are judged to be one model.</strong> Two instances are the same model
+only when their whole names are identical once case, punctuation, accents and
+trademark marks are dropped and Greek letters are spelled out. A model with no
+name is a candidate on its own. A weaker resemblance, such as the same name
+without its brackets, is never merged. It is raised as a question for a curator
+instead (<a href="#pass-2--group-instances-into-candidates">Pass 2</a> explains why).
+Merging happens in <code>group()</code>, with names compared through <code>normalise()</code>, both
+in <code>src/nams_registry/dismech_models.py</code>. The resemblances that become questions
+are found by <code>variant_overlaps()</code>, and <code>questions_for()</code> writes them up.</p>
 <p>Every count on this page was measured at DisMech <code>f153783</code>, the commit
 <code>pyproject.toml</code> pins, on 2 December 2026. They will drift as DisMech is
 curated: re-run the inventory rather than trusting them.</p>
