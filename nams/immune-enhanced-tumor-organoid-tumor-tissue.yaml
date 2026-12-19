@@ -62,7 +62,7 @@ model:
   - id: MONDO:0005105
     name: melanoma
   - id: MONDO:0019210
-    name: Merkel cell carcinoma
+    name: cutaneous neuroendocrine carcinoma
   # The tumour specimen also carries tumour-infiltrating leucocytes; the
   # record does not type them separately, so the immune populations below
   # are those added from the lymph node or blood.
@@ -81,7 +81,7 @@ model:
     - id: MONDO:0005105
       name: melanoma
     - id: MONDO:0019210
-      name: Merkel cell carcinoma
+      name: cutaneous neuroendocrine carcinoma
   - cell_type:
       id: CL:0000499
       name: stromal cell
@@ -96,7 +96,7 @@ model:
     - id: MONDO:0005105
       name: melanoma
     - id: MONDO:0019210
-      name: Merkel cell carcinoma
+      name: cutaneous neuroendocrine carcinoma
   - cell_type:
       id: CL:0000084
       name: T cell

@@ -19,3 +19,5 @@ ontology_adapters:
   HP: "sqlite:obo:hp"
   MP: "sqlite:obo:mp"
   OBI: "sqlite:obo:obi"
+  # donor_disease (namo#128) binds DiseaseEnum to MONDO.
+  MONDO: "sqlite:obo:mondo"
