@@ -18,10 +18,9 @@
 # below cites it. The values taken from it are listed in the limitation on
 # what was read, with the table each came from.
 #
-# `model.type` is still absent, as on the zebrafish record: a qAOP is an in
-# silico model explicit about the other models it pulls data from, and the
-# classes for it are written but not merged, at
-# monarch-initiative/namo#100 (issue monarch-initiative/namo#82).
+# `model.type` is still absent, as on the zebrafish record. The pinned NAMO
+# has the classes for a qAOP (monarch-initiative/namo#100), but typing this
+# record needs records for the fitted relationships it names first (#176).
 model:
   id: aromatase-inhibition-reproductive-dysfunction-qaop-fathead-minnow
   name: >-
@@ -171,11 +170,11 @@ limitations:
     zebrafish record, and the cost is sharper here. This record cannot say
     which key events it spans, nor separate the species its relationships were
     fitted in from the species it predicts for, which is exactly what this arm
-    turns on. monarch-initiative/namo#100 adds the classes that would hold it,
-    including a prediction_species slot distinct from the species of each data
-    source, and uses this very case as its worked example; the type can be set
-    once that merges and pyproject.toml pins a NAMO containing it. The schema
-    question is monarch-initiative/namo#82.
+    turns on. The pinned NAMO has the classes that would hold it
+    (monarch-initiative/namo#100), including a prediction_species slot
+    distinct from the species of each data source, and uses this very case as
+    its worked example. The type can be set once the fitted relationships
+    have records of their own for this one to name (#176).
   source_urls:
   - https://doi.org/10.1021/acs.est.4c12090
 compared_with:
