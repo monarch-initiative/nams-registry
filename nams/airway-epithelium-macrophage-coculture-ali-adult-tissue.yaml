@@ -19,7 +19,41 @@ model:
     name: respiratory tract goblet cell
   - id: CL:0000235
     name: macrophage
-  cell_source: adult tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  cell_populations:
+  - cell_type:
+      id: CL:0002633
+      name: respiratory basal cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Primary human bronchial epithelial cells, expanded and differentiated at
+      the air-liquid interface.
+  - cell_type:
+      id: CL:0000067
+      name: ciliated epithelial cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Primary human bronchial epithelial cells, expanded and differentiated at
+      the air-liquid interface.
+  - cell_type:
+      id: CL:0002370
+      name: respiratory tract goblet cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Primary human bronchial epithelial cells, expanded and differentiated at
+      the air-liquid interface.
+  - cell_type:
+      id: CL:0000235
+      name: macrophage
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Monocytes isolated from leukapheresis samples and differentiated to
+      macrophages.
   culture_conditions: 'Two arms are prepared separately and combined. Primary human bronchial epithelial
     cells are expanded in PneumaCult-Ex Plus and differentiated at the air-liquid interface in PneumaCult-ALI
     Medium on Transwell inserts for 4 weeks. In parallel, monocytes isolated from leukapheresis samples

@@ -36,7 +36,34 @@ model:
     name: malignant cell
   - id: CL:0000127
     name: astrocyte
-  cell_source: cell line
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0018177
+    name: glioblastoma
+  cell_populations:
+  - cell_type:
+      id: CL:0001064
+      name: malignant cell
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      Established glioblastoma cell lines: U-87 MG, U-87 EGFRvIII, U-373 MG and
+      A172.
+    donor_tissue_state:
+    - DISEASED
+    donor_disease:
+    - id: MONDO:0018177
+      name: glioblastoma
+  - cell_type:
+      id: CL:0000127
+      name: astrocyte
+    cell_source_description: >-
+      Commercial human astrocytes (ScienCell). The paper calls them a line, but
+      the record does not say whether they are primary or immortalised, so
+      cell_source is left unset.
   differentiation_method: >-
     None. Established GBM cell lines (U-87 MG ATCC HTB-14, U-373 MG ATCC
     HTB-16, A172 ATCC CRL-1620, and a U-87 EGFRvIII line gifted by Dr. Webster

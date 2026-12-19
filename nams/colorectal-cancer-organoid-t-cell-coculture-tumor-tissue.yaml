@@ -17,7 +17,40 @@ model:
     name: T cell
   - id: CL:0000542
     name: lymphocyte
-  cell_source: tumor tissue
+  cell_source:
+  - SOMATIC_TISSUE_DERIVED
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005575
+    name: colorectal cancer
+  cell_populations:
+  - cell_type:
+      id: CL:0001064
+      name: malignant cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Colorectal cancer patient-derived organoids.
+    donor_tissue_state:
+    - DISEASED
+    donor_disease:
+    - id: MONDO:0005575
+      name: colorectal cancer
+  - cell_type:
+      id: CL:0000084
+      name: T cell
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Autologous or allogeneic T cells.
+  - cell_type:
+      id: CL:0000542
+      name: lymphocyte
+    cell_source:
+    - SOMATIC_TISSUE_DERIVED
+    cell_source_description: >-
+      Autologous or allogeneic T cells.
   culture_conditions: Colorectal cancer patient-derived organoids are established and expanded as Wnt-independent
     tumoroids (IntestiCult OGM Human Basal Medium) and grown 1-2 days after passage; T cells are isolated
     from PBMCs or whole blood with EasySep/RosetteSep kits (or paired tumor-infiltrating lymphocytes are

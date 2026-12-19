@@ -53,11 +53,45 @@ model:
     name: hepatocyte
   - id: CL:0000115
     name: endothelial cell
-  cell_source: >-
+  cell_source:
+  - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005575
+    name: colorectal cancer
+  cell_source_description: >-
     Human cancer cell lines and biofabricated host-tissue constructs: HCT-116
     red-fluorescent-protein-labelled colorectal carcinoma cells as the tumour,
     with liver (HepG2 hepatoma in the precursor system), lung, and endothelial
     constructs as downstream host tissues.
+  cell_populations:
+  - cell_type:
+      id: CL:0002253
+      name: epithelial cell of large intestine
+    cell_source:
+    - IMMORTALIZED_CELL_LINE
+    cell_source_description: >-
+      HCT-116 red-fluorescent-protein-labelled colorectal carcinoma cells, the
+      tumour.
+    donor_tissue_state:
+    - DISEASED
+    donor_disease:
+    - id: MONDO:0005575
+      name: colorectal cancer
+  - cell_type:
+      id: CL:0000182
+      name: hepatocyte
+    cell_source_description: >-
+      The downstream liver construct: HepG2 hepatoma cells in the two-chamber
+      precursor system; the liver cells of the multi-site version are not named
+      in this record.
+  - cell_type:
+      id: CL:0000115
+      name: endothelial cell
+    cell_source_description: >-
+      The downstream endothelial construct; its cells are not named in this
+      record.
   perfusion_system: >-
     A circulatory device of chambers connected in series by recirculating fluid
     flow, which carries tumour cells from the primary construct into circulation
