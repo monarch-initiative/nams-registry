@@ -268,6 +268,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-models-come-from">
 <span class="md-ellipsis">
       
@@ -344,6 +353,15 @@
 </a>
 <nav aria-label="Running it" class="md-nav">
 <ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#selecting-by-mechanism">
+<span class="md-ellipsis">
+      
+        Selecting by mechanism
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#which-dismech-is-read">
 <span class="md-ellipsis">
@@ -436,6 +454,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#terms">
+<span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#where-models-come-from">
 <span class="md-ellipsis">
       
@@ -513,6 +540,15 @@
 <nav aria-label="Running it" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#selecting-by-mechanism">
+<span class="md-ellipsis">
+      
+        Selecting by mechanism
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#which-dismech-is-read">
 <span class="md-ellipsis">
       
@@ -555,6 +591,27 @@ what was deliberately left open.</p>
 <p>The mapping itself — which DisMech type becomes which NAMO class, which field
 feeds which — is <code>conf/dismech_model_crosswalk.yaml</code>, and changing it is a
 change to that file rather than to a script.</p>
+<h2 id="terms">Terms</h2>
+<ul>
+<li><strong>Model instance:</strong> one item in one of a DisMech entry's model lists
+  (<code>experimental_models</code>, <code>computational_models</code> or <code>animal_models</code>), in a
+  disease entry or a mechanism module. It is a model as curated in one place,
+  identified as <code>entry:slot:index</code>. DisMech curates a model again in each entry
+  that uses it, so a model curated under three diseases is three instances.</li>
+<li><strong>Candidate NAM</strong>, or <strong>candidate:</strong> the instances this inventory judges to
+  be one model. A candidate is what would become one NAM record in <code>nams/</code>. It
+  is a proposal, not a confirmed NAM: what the inventory could not settle about
+  it is listed with it as questions, in the <code>to_decide</code> column.</li>
+</ul>
+<p><strong>How instances are judged to be one model.</strong> Two instances are the same model
+only when their whole names are identical once case, punctuation, accents and
+trademark marks are dropped and Greek letters are spelled out. A model with no
+name is a candidate on its own. A weaker resemblance, such as the same name
+without its brackets, is never merged. It is raised as a question for a curator
+instead (<a href="#pass-2--group-instances-into-candidates">Pass 2</a> explains why).
+Merging happens in <code>group()</code>, with names compared through <code>normalise()</code>, both
+in <code>src/nams_registry/dismech_models.py</code>. The resemblances that become questions
+are found by <code>variant_overlaps()</code>, and <code>questions_for()</code> writes them up.</p>
 <p>Every count on this page was measured at DisMech <code>f153783</code>, the commit
 <code>pyproject.toml</code> pins, on 2 December 2026. They will drift as DisMech is
 curated: re-run the inventory rather than trusting them.</p>
@@ -812,7 +869,11 @@ and it records no answers: a curator answers by what they write in the record.</
 <li><strong>Instances citing different papers</strong>: they may be different models sharing a
   name, or one model with several papers. 62 candidates span more than one
   DisMech entry and 20 of those cite more than one paper.</li>
-<li><strong>No publication on any instance.</strong></li>
+<li><strong>No publication on any instance.</strong> Where the instances' evidence cites
+  references, at the model, on its mechanism links or on their readouts, the
+  question lists them, since the paper is usually among them. They are also
+  in the TSV's <code>cited_references</code> column. They are not treated as the
+  publication, because evidence can cite a review or a second paper.</li>
 <li><strong>No name</strong>, so the candidate was not grouped with anything.</li>
 <li><strong>A name variant shared with another candidate</strong> — the same name without its
   brackets, or the same bracketed fragment, held by the other candidate as a
@@ -862,8 +923,46 @@ just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--all
 markdown report carries the candidate table, the questions, the notes and any
 unmapped DisMech fields; the TSV carries one row per candidate with the slots
 it was grouped from, its DisMech type and NAMO class, any existing record and
-how it matched, then its entries, publications and whether its instances carry
+how it matched, then its entries, publications, the references its evidence
+cites, the mechanism nodes it is linked to and whether its instances carry
 evidence, and last what there is to decide and the notes.</p>
+<h3 id="selecting-by-mechanism">Selecting by mechanism</h3>
+<p>Naming entries selects models by where DisMech curates them. To select by what
+they model, across the whole knowledge base:</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--mechanism<span class="w"> </span><span class="s1">'beta[- ]cell|islet'</span><span class="w"> </span>--format<span class="w"> </span>tsv
+just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--classification<span class="w"> </span>ENDOCRINOLOGY_METABOLISM
+</code></pre></div>
+<ul>
+<li><code>--mechanism REGEX</code> keeps a model with a mechanism link whose target, the
+  name of the node it models, matches, ignoring case.</li>
+<li><code>--classification REGEX</code> keeps a model curated in an entry with a matching
+  classification value, such as Harrison's chapter <code>ENDOCRINOLOGY_METABOLISM</code>.
+  Only the values are matched, not the notes or evidence under them.</li>
+<li>Given both, a model matching either is kept. Many disorders carry no
+  classification block at all (Type 2 Diabetes Mellitus is one), so the
+  classification alone misses them, and a model with no mechanism link is
+  never selected by <code>--mechanism</code>.</li>
+<li>With no entries named, every entry and module is read. Named entries are
+  filtered instead.</li>
+<li>Models are grouped into candidates first, and a candidate is selected whole
+  when any of its instances matches. Its entries, papers and questions are
+  those of every instance, as in an unselected run: the Pancreatic Beta Cell
+  Genome-Scale Metabolic Model is reached through Diabetes_Mellitus's
+  classification, and its instance in Type_2_Diabetes_Mellitus, which matches
+  neither option, is still listed. A question about a similarly named
+  candidate can name one outside the selection.</li>
+</ul>
+<p>The selection is stated at the top of the markdown report and on standard
+error, so a saved report says how it was made. The TSV's <code>mechanism_targets</code>
+column shows which nodes each candidate is linked to.</p>
+<p>For example, the endocrine models behind namo#106's worked examples of a
+study, selected at DisMech <code>f153783</code>:</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>dismech-model-inventory<span class="w"> </span>--format<span class="w"> </span>tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--classification<span class="w"> </span>ENDOCRINOLOGY_METABOLISM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mechanism<span class="w"> </span><span class="s1">'endocrin|hormone|insulin|thyroid|adrenal|cortisol|glucocortic|pituitar|gonad|estrogen|androgen|testosterone|parathyroid|beta[- ]cell|islet|aldosterone|leptin|GLP-1|incretin'</span>
+</code></pre></div>
+<p>It selects 393 of the 5,320 candidates, which hold 412 of the 5,388 model
+instances.</p>
 <h3 id="which-dismech-is-read">Which DisMech is read</h3>
 <p>Never a copy inside this registry. In order:</p>
 <ol>
