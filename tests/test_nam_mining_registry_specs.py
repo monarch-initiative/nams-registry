@@ -55,8 +55,8 @@ def test_field_definitions_come_from_the_schema(fields) -> None:
     for expected in (
         "`applications`",
         "`limitations`",
-        "`description_scope`",
-        "METHOD, USE",
+        "`cell_populations`",
+        "IMMORTALIZED_CELL_LINE",
         "`ThreeDCellCulture`",
         "`cell_source`",
         "**Excerpt**",
