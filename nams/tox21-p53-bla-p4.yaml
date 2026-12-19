@@ -4,7 +4,6 @@ model:
   description: TOX21_p53_BLA_p4 is a cell-based, single-readout assay that uses HCT116, a
     human intestinal cell line, with measurements taken at 24 hours after chemical dosing
     in a 1536-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

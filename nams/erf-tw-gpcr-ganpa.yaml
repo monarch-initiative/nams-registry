@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing
     in a 96-well plate. See Atrial Natriuretic Factor (ANF, Non-Selective) Guinea Pig Binding
     Assay, Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10141
   name: Cavia porcellus

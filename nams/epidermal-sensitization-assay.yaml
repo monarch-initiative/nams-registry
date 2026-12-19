@@ -21,7 +21,6 @@ model:
     EpiSensA result is typically interpreted together with assays addressing other AOP key
     events (e.g., DPRA for protein reactivity, h-CLAT for dendritic cell activation) rather
     than in isolation.
-  description_scope: METHOD
 synonyms:
 - EpiSensA
 species:

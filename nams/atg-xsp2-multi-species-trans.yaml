@@ -8,7 +8,6 @@ model:
     picta). The ECOTOX-FACTORIAL format uses HepG2, a human liver cell line, with measurements
     taken at 24 hours after chemical dosing in a 24-well plate. Xsp2 included 3 nM 6-alpha-fluorotestosterone
     and 1.5 nM norgestrel to stimulate the androgen receptor.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

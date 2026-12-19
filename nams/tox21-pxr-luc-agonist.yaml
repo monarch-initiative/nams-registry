@@ -7,7 +7,6 @@ model:
     CYP3A4 gene expression, PXR-Luc HepG2 cells were used. Cytotoxicity of the compounds was
     tested in parallel by measuring the cell viability using CellTiter-Fluor assay system
     in the same wells. See tox21-pxr-p1.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

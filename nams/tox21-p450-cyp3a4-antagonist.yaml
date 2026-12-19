@@ -5,7 +5,6 @@ model:
     p450 CYP3A4, isolated from insect cells infected with baculovirus containing human CYP3A4
     cDNA, as a source of enzyme to measure test chemical effects on enzymatic activity against
     a fluorescent substrate, P450-Glo CYP3A4. See tox21-p450-3a4-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

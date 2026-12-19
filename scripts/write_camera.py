@@ -157,7 +157,7 @@ GENERIC_WORDS = {
 # has been curated, and the script leaves it alone.
 RECORD_KEYS = {"model", "synonyms", "species", "limitations", "source_resources"}
 LIMITATION_KEYS = {"description", "source_urls"}
-MODEL_KEYS = {"id", "type", "name", "description", "description_scope"}
+MODEL_KEYS = {"id", "type", "name", "description"}
 SOURCE_KEYS = {
     "resource",
     "source_urls",
@@ -350,7 +350,6 @@ def build_record(methods, accessed_on, names, catalogue, report):
     overviews = union(clean(m["testMethodOverview"]) for m in methods)
     if len(overviews) == 1:
         model["description"] = overviews[0]
-        model["description_scope"] = "METHOD"
 
     aops, events = [], []
     for method in methods:

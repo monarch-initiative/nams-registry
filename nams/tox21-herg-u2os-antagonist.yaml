@@ -5,7 +5,6 @@ model:
     U2OS, a human osteosarcoma cell line, to measure inhibition of hERG channel activity by
     continuously measuring fluorescence intensity once per second for two minutes, taken 10
     minutes after chemical dosing in a 1536-well plate. See tox21-herg-u2os-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

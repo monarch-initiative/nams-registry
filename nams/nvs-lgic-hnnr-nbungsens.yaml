@@ -4,7 +4,6 @@ model:
   description: NVS_LGIC_hNNR_NBungSens is a biochemical, single-readout assay that uses extracted
     gene-proteins from Human neuroblastoma membrane cells in a tissue-based cell-free assay.
     Measurements were taken 2 hours after chemical dosing in a 48-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

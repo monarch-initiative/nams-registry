@@ -4,7 +4,6 @@ model:
   description: CCTE_Deisenroth_DEVTOX-GLR_Pluri assay is a cell-based, multiplex-readout assay
     that uses RUES2-GLR, a human pluripotent cell line, with measurements taken at 48 hours
     after chemical dosing in a 384-well microplate
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -4,7 +4,6 @@ model:
   description: This is a cell-based assay that evaluates apoptosis using high content imaging
     to evaluate activation of caspase-3/7 using the CellEvent Caspase 3/7 Green detection
     reagent in 384-well format.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

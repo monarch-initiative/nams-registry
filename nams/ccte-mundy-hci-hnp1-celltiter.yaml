@@ -4,7 +4,6 @@ model:
   description: 'CCTE_Mundy_HCI_hNP1_CellTiter is a multiplexed, cell-based-readout assay that
     uses neural stem cells derived from a neuroepithelial cell lineage of WA09 embryonic cells
     with measurements taken at 26.5 hours after chemical dosing in a microplate: 96-well plate.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -5,7 +5,6 @@ model:
     gene-proteins from Rat cortical membranes (pretreated with chlorethyl clonidine-CEC) in
     a tissue-based cell-free assay. Measurements were taken 1 hour after chemical dosing in
     a 48-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

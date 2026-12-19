@@ -4,7 +4,6 @@ model:
   description: UPITT_AR_TIF2_PPIB is a cell-based, high-content imaging assay that uses U2OS,
     a human osteosarcoma cell line, expressing a human androgen receptor fused to red fluorescent
     protein and the coactivator TIF2 fused to green fluorescent protein.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

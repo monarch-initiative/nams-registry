@@ -20,7 +20,6 @@ model:
     Roy 2024 (doi:10.1016/j.tox.2024.153824), in the Toxicology special issue
     "New approach methodologies: from conceptual development to regulatory
     application".
-  description_scope: METHOD
   biological_organization_level: SYSTEM
   spatial_context: >-
     None is modelled. The predicted endpoint is a whole-animal dose level in

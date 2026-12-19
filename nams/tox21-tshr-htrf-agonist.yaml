@@ -4,7 +4,6 @@ model:
   description: TOX21_TSHR_HTRF_Agonist is a cell-based, single-readout assay that uses HEK293T,
     a human kidney cell line, with measurements taken at 0.5 hours after chemical dosing in
     a 1536-well plate. See tox21-tshr-agonist-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

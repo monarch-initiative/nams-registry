@@ -18,7 +18,6 @@ model:
     such as the murine Local Lymph Node Assay (LLNA) and guinea pig methods (Buehler test,
     Guinea Pig Maximization Test). As with the other key event related assays, a single h-CLAT
     result alone is not considered sufficient for a full sensitization determination.'
-  description_scope: METHOD
 synonyms:
 - h-CLAT
 species:

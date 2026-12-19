@@ -54,7 +54,6 @@ model:
     Immune-enhanced PTOs (with patient-matched lymph node or blood immune
     cells), metastasis-on-a-chip and the glioblastoma spheroid Wnt invasion
     assay from the same review are separate records.
-  description_scope: METHOD
   three_d_architecture: HYDROGEL_EMBEDDED
   complexity_level: MODERATE
   cell_types:

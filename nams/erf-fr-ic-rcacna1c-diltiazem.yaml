@@ -5,7 +5,6 @@ model:
     extracted gene-proteins in a cell-free assay. Measurements were taken 2 hour after chemical
     dosing in a 96-well plate. See Cav1.2 (L-type) Rat Calcium Ion Channel Binding (Diltiazem
     Site) Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

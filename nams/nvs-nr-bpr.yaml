@@ -4,7 +4,6 @@ model:
   description: NVS_NR_bPR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Bovine uterine membranes in a tissue-based cell-free assay. Measurements were taken
     18 hours after chemical dosing in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9913
   name: Bos taurus

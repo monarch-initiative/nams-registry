@@ -13,7 +13,6 @@ model:
     not require classification in humans according to the UN GHS system, and the DAS approach
     serves to reduce or replace the in vivo Draize rabbit eye test (OECD TG 405) for solid
     substances.
-  description_scope: METHOD
 synonyms:
 - DAS
 species:

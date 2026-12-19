@@ -4,7 +4,6 @@ model:
   description: ERF_FR_ENZ_hIRAK4 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1.5 hour after chemical dosing
     in a 96-well plate. See IRAK4 Human TKL Kinase Enzymatic LANCE Assay [Km ATP], Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

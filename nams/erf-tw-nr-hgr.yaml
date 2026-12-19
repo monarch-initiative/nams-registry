@@ -5,7 +5,6 @@ model:
     from human recombinant cells in a cell-free assay. Measurements were taken 24 hour after
     chemical dosing in a 96-well plate. See GR Human Glucocorticoid NHR Binding Agonist Radioligand
     LeadHunter Assay - TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

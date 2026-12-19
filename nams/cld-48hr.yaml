@@ -4,7 +4,6 @@ model:
   description: CLD_48hr is a cell-based, multiplexed-readout assay that uses hepatocyte, a
     human liver primary cell, with measurements taken at 48 hours after chemical dosing in
     a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

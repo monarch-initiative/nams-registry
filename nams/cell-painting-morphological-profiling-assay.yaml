@@ -44,7 +44,6 @@ model:
     about mechanism, and detects effects of compounds whose targets are not
     stained directly. Recorded from the abstracts of the first four papers
     below.
-  description_scope: METHOD
   references:
   - id: pmid:27560178
     title: Cell Painting, a high-content image-based assay for morphological profiling

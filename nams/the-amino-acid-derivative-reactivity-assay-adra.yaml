@@ -21,7 +21,6 @@ model:
     the DPRA, so poorly soluble, hydrophobic chemicals can still be tested.
     ADRA is one of the in chemico methods of OECD Test Guideline 442C,
     alongside DPRA and kDPRA.
-  description_scope: METHOD
   references:
   - id: pmid:24928155
     title: Development of a prediction method for skin sensitization using novel cysteine and lysine derivatives.

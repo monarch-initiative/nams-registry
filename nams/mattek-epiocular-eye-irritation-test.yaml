@@ -18,7 +18,6 @@ model:
     the test helps predict whether a chemical will cause eye irritation in humans, and it
     serves as one of several validated in vitro alternatives to the in vivo Draize rabbit
     eye test (OECD TG 405) for identifying chemicals that do not require eye-hazard classification.
-  description_scope: METHOD
 synonyms:
 - EpiOcular EIT
 species:

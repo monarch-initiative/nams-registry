@@ -4,7 +4,6 @@ model:
   description: ERF_TW_NR_rI2 is a biochemical, single-readout assay that uses extracted gene-proteins
     in a cell-free assay. Measurements were taken 0.5 hour after chemical dosing in a 96-well
     plate. See Imidazoline I2, Central Rat Binding (Antagonist Radioligand) Assay, Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9986
   name: Oryctolagus cuniculus

@@ -5,7 +5,6 @@ model:
     (acetylcholinesterase) as a source for enzyme to evaluate chemicals that inhibit AChE
     activity, with measurements taken 30 minutes after compound dosing in a 1536-well plate.
     See tox21-ache-p5.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

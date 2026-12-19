@@ -5,7 +5,6 @@ model:
     the TOX21_TR_GH3_LUC_Agonist assay. The LanthaScreen TR-FRET TR coactivator assay kits
     were used to determine TR activity in a cell-free functional assay. A time-resolved fluorescence
     resonance energy transfer (TR-FRET) signal was indicative of coactivator (SRC-2) recruitment.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

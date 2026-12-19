@@ -79,7 +79,7 @@ BLANK = {"", "na", "n/a", "none", "null"}
 # The keys a record this script writes can have. A record with any other key
 # has been curated, and the script leaves it alone.
 RECORD_KEYS = {"model", "species", "measured_targets", "source_resources"}
-MODEL_KEYS = {"id", "name", "description", "description_scope"}
+MODEL_KEYS = {"id", "name", "description"}
 TARGET_KEYS = {"name", "gene", "gene_symbol", "measurement", "organism", "notes"}
 SOURCE_KEYS = {
     "resource",
@@ -372,7 +372,6 @@ def build_record(aid, rows, inputs, accessed_on, report):
     model = {"id": None, "name": name}  # id set by the caller once ids are deduplicated
     if description:
         model["description"] = description[0]
-        model["description_scope"] = "METHOD"
 
     record = {"model": model}
     species = []

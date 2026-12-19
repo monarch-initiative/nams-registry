@@ -25,7 +25,6 @@ model:
     agonist and antagonist mode. Exactly 63 of the 64 resolve to HGNC genes,
     the exception being a rat tubulin preparation. The two counts are recorded
     as the paper and its supplement give them rather than reconciled.
-  description_scope: METHOD
 synonyms:
 - IPP panel
 - IPP platform

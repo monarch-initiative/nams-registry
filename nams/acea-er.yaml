@@ -5,7 +5,6 @@ model:
     cell line, with measurements taken at 80 hours after chemical dosing in a 96-well plate,
     although TO2 (mc0.srcf) used a 384-well plate. Differences in plate size can be ignored
     given data normalization.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

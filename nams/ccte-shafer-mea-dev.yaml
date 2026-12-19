@@ -12,7 +12,6 @@ model:
     assay uses primary cultures of rat cortical neurons. Recordings are made on days post-plating
     5, 7, 9 and 12. As these cultures mature over time, neural networks develop functional
     activity and form cohesive networks in which electrical activity can be highly coordinated.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

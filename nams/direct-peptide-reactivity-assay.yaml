@@ -15,7 +15,6 @@ model:
     the Buehler test and Guinea Pig Maximization Test). Because a negative DPRA result alone
     is not sufficient to rule out sensitization, it is generally used alongside methods addressing
     later AOP key events, such as keratinocyte- or dendritic cell-based assays.
-  description_scope: METHOD
 synonyms:
 - DPRA
 limitations:

@@ -4,7 +4,6 @@ model:
   description: 'CCTE_Mundy_HCI_hN2_NOG is a multiplexed, cell-based-readout assay that uses
     immature neurons derived from hNP1 neuroprogenitor cells with measurements taken at 50.33
     hours after chemical dosing in a microplate: 96-well plate.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

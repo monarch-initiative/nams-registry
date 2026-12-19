@@ -5,7 +5,6 @@ model:
     extracted gene-proteins in a cell-free assay. Measurements were taken 0.16 hour after
     chemical dosing in a 96-well plate. See Adenylyl Cyclase Hamster Enzymatic Agonist Assay,
     Cerep.
-  description_scope: METHOD
 measured_targets:
 - name: Adcy5
   measurement: binding

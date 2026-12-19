@@ -19,7 +19,6 @@ model:
     ratio of 110, 11 or 2.5 was needed to conclude low risk at Levels 1, 2 and
     3 respectively, because a more refined exposure estimate carries less
     uncertainty.
-  description_scope: METHOD
   computational_method: physiologically based kinetic modelling, tiered by
     parameter provenance after Moxon et al. 2020
   software_platform: GastroPlus 9.8 (Simulation Plus, Lancaster, CA, United

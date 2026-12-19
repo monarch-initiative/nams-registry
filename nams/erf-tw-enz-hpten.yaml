@@ -4,7 +4,6 @@ model:
   description: ERF_TW_ENZ_hPTEN is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing
     in a 96-well plate. See PTEN Human Phosphatase Enzymatic Assay, Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

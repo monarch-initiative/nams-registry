@@ -17,7 +17,6 @@ model:
     will cause skin corrosion in humans and can further sub-categorize corrosives into UN
     GHS Categories 1A, 1B, or 1C, and it serves as a validated alternative that can replace
     the in vivo Draize skin corrosion/irritation test conducted in rabbits (OECD TG 404).
-  description_scope: METHOD
 synonyms:
 - LabCyte SCT
 species:

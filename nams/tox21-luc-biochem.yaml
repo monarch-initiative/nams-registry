@@ -4,7 +4,6 @@ model:
   description: TOX21_LUC_Biochem is a cell-free, single-readout assay that uses purified luciferase
     enzyme. Measurements were taken 24 hours after chemical dosing in a 1536-well plate. See
     tox21-luc-biochem-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:7054
   name: Photinus pyralis

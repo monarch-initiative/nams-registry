@@ -4,7 +4,6 @@ model:
   description: ERF_FR_GPCR_hGALR1 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 2 hour after chemical dosing
     in a 96-well plate. See GAL1 Human Galanin GPCR Binding (Agonist Radioligand) Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

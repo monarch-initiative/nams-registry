@@ -16,7 +16,6 @@ model:
     whether a chemical will cause skin irritation (UN GHS Category 2) in humans, and it serves
     as a validated alternative to (and can fully replace) the in vivo Draize skin irritation/corrosion
     test conducted in rabbits (OECD TG 404).
-  description_scope: METHOD
 synonyms:
 - KeraSkin SIT
 species:

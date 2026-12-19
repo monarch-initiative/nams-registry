@@ -4,7 +4,6 @@ model:
   description: ArunA_CellTiter_hNP is a cell-based, single-readout assay that uses human H9-derived
     neuroprogenitor stem cells (hNP1).Measurements were taken 72 hours after chemical dosing
     in a 96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

@@ -4,7 +4,6 @@ model:
   description: VALA_TUBIPS_Agonist is a cell-based, multiplexed assay that uses human iPS-derived
     endothelial cells (iPSC). Measurements were taken 72 hours after chemical dosing in a
     96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

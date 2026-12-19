@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing
     in a 96-well plate. See KATP Rat Potassium Ion Channel Binding (Antagonist Radioligand)
     Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

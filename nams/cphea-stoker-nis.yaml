@@ -6,7 +6,6 @@ model:
     after chemical dosing in a 96-well plate. This radioactive iodide uptake (RAIU) assay
     is used to identify inhibitors of NIS-mediated iodide uptake. A parallel cytoxicity assay
     (Cell Titer Glo, Promega) was also run in the same cell line.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

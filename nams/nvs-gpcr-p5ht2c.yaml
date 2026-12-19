@@ -4,7 +4,6 @@ model:
   description: NVS_GPCR_p5HT2C is a biochemical, single-readout assay that uses extracted
     gene-proteins from Pig choroid plexus membranes in a tissue-based cell-free assay. Measurements
     were taken 1 hour after chemical dosing in a 48-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9823
   name: Sus scrofa

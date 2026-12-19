@@ -17,7 +17,6 @@ model:
     Roy 2023 (doi:10.1016/j.tox.2023.153676), in the Toxicology special issue
     "New approach methodologies: from conceptual development to regulatory
     application".
-  description_scope: METHOD
   biological_organization_level: SUBCELLULAR
   spatial_context: >-
     None. The model operates on chemical structure alone; no biological system

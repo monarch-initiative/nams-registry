@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 0.5 hour after chemical dosing
     in a 96-well plate. See VMAT2 Rat Vesicular Monoamine Transporter Binding (Antagonist
     Radioligand) Assay, Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

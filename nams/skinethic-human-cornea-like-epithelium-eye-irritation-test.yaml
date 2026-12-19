@@ -18,7 +18,6 @@ model:
     test helps predict whether a liquid chemical will cause eye irritation in humans, and
     it serves as one of several validated in vitro alternatives to the Draize rabbit eye test
     (OECD TG 405).
-  description_scope: METHOD
 synonyms:
 - SkinEthic HCE EITL
 species:

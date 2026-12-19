@@ -5,7 +5,6 @@ model:
     (acetylcholinesterase) mixed with human liver microsomes as a source for enzyme to evaluate
     compounds that need metabolic activation for AChE inhibition, with measurements taken
     30 minutes after compound dosing in a 1536-well plate. See tox21-ms-ache-p2.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

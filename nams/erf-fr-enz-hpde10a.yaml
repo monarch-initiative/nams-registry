@@ -4,7 +4,6 @@ model:
   description: ERF_FR_ENZ_hPDE10A is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 0.33 hour after chemical dosing
     in a 96-well plate. See PDE10A2 Human Phosphodiesterase Enzymatic Assay, Cerep.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

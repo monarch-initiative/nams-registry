@@ -19,7 +19,6 @@ model:
     in humans, and it serves as a validated alternative that has replaced the in vivo Draize
     skin irritation/corrosion test conducted in rabbits (OECD TG 404) for neat chemicals and
     mixtures.
-  description_scope: METHOD
 synonyms:
 - EpiDerm SIT
 species:

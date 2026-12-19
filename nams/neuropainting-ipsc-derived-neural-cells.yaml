@@ -41,7 +41,6 @@ model:
     interpreted. Developed with 44 iPSC lines, 22 carrying the 22q11.2
     deletion and 22 matched controls, and combined with RNA sequencing of
     astrocytes from a subset of the lines.
-  description_scope: METHOD
   models:
   - biological_system_modeled: UBERON:0000955
   # The level of the cell system, as on the registry's other monolayer records,

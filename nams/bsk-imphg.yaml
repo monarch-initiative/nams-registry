@@ -4,7 +4,6 @@ model:
   description: 'BSK_IMphg is a cell-based, multiplexed-readout assay that uses venular endothelial
     cells and macrophages, a human vascular primary cell, with measurements taken at 24 hours
     after chemical dosing in a microplate: 96-well plate.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

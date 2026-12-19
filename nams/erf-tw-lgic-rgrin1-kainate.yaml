@@ -5,7 +5,6 @@ model:
     extracted gene-proteins in a cell-free assay. Measurements were taken 2 hour after chemical
     dosing in a 96-well plate. See Glutamate (Kainate, Non-Selective) Rat Ion Channel [3H]-
     Kainic acid Binding Assay, Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:10116
   name: Rattus norvegicus

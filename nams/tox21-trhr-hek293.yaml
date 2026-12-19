@@ -7,7 +7,6 @@ model:
     A compound/drug can either activate (agonist) or suppress (antagonist) GPCRs that can
     be monitored by levels of intracellular calcium. Using this assay, the Tox21 10K compound
     library was screened to identify potential TRHR agonists. See tox21-trhr-hek293-p1.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

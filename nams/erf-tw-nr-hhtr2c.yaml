@@ -5,7 +5,6 @@ model:
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing
     in a 96-well plate. See 5-HT2C Human Serotonin GPCR Binding (Antagonist Radioligand) Assay,
     Panlabs.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

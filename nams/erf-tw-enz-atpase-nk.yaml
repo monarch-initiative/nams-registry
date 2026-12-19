@@ -5,7 +5,6 @@ model:
     gene-proteins from pig heart in a tissue-based cell-free assay. Measurements were taken
     1 hour after chemical dosing in a 96-well plate. See ATPase (Na+/K+) Pig Heart Enzymatic
     LeadHunter Assay â€“ TW.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9823
   name: Sus scrofa

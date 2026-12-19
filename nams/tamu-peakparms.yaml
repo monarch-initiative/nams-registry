@@ -4,7 +4,6 @@ model:
   description: 'TAMU_PeakParms is a cell-based, multiplexed-readout assay that uses iPSC-derived
     cardiomyocytes with measurements taken at 1.5 hours after chemical dosing in a microplate:
     384-well plate.'
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens

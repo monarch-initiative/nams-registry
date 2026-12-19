@@ -37,7 +37,6 @@ model:
     MCF-7/vBOS breast cancer line and applied without changes to the staining
     protocol to U2OS, HepG2 and RPTEC-TERT1 cells; compared with Cell Painting
     on 15 reference compounds at eight concentrations.
-  description_scope: METHOD
   # The level of the cell system, as on the registry's other monolayer records,
   # not the level the readout resolves (which is subcellular).
   biological_organization_level: CELLULAR

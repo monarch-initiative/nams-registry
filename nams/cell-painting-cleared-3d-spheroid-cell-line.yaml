@@ -34,7 +34,6 @@ model:
     cell lines. Developed at Uppsala University with HCT116 and HT29
     colorectal cancer spheroids and a 52-drug library, and reproduced at a
     second site on a different microscope.
-  description_scope: METHOD
   models:
   - biological_system_modeled: UBERON:0001155
   # The level of the cell system, not the level the readout resolves.

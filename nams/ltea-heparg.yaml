@@ -4,7 +4,6 @@ model:
   description: LTEA_HepaRG is a cell based, multiplexed-readout assay that uses HepaRG, a
     human liver cell line, with measurements taken at 48 hours after chemical dosing on a
     96-well plate.
-  description_scope: METHOD
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
