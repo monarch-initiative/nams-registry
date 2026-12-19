@@ -534,30 +534,38 @@ def cited_references(model):
     return sorted(found)
 
 
-def select(instances, mechanism=None, classification=None):
-    """Return the instances a mechanism or classification pattern selects.
+def select(candidates, mechanism=None, classification=None):
+    """Return the candidates a mechanism or classification pattern selects.
 
     ``mechanism`` is a regular expression matched, ignoring case, against the
     targets of a model's mechanism links: the names of the mechanism nodes it
     is held to model. ``classification`` is matched against the classification
-    values of the entry the model is curated in. A model is kept when it
-    matches either pattern given; with neither, every instance is kept.
+    values of the entry the model is curated in. A candidate is kept when any
+    of its instances matches either pattern given; with neither, every
+    candidate is kept.
+
+    Candidates are selected whole, after grouping. A registry record is made
+    for the candidate, so the curator needs every entry, paper and question it
+    has, not only those of the instances that matched: a model curated in an
+    endocrine entry and in one with no classification block is still one
+    model.
 
     Both read what the model and its entry record. A model with no mechanism
     link is never selected by ``mechanism``, and a disease node that conforms
     to a module node is matched by its own name, not the module node's.
     """
     if not mechanism and not classification:
-        return list(instances)
+        return list(candidates)
     mech = re.compile(mechanism, re.IGNORECASE) if mechanism else None
     cls = re.compile(classification, re.IGNORECASE) if classification else None
-    kept = []
-    for instance in instances:
-        if (mech and any(mech.search(t) for t in instance["mechanism_targets"])) or (
-            cls and any(cls.search(v) for v in instance["classifications"])
-        ):
-            kept.append(instance)
-    return kept
+
+    def matches(instance):
+        return bool(
+            (mech and any(mech.search(t) for t in instance["mechanism_targets"]))
+            or (cls and any(cls.search(v) for v in instance["classifications"]))
+        )
+
+    return [c for c in candidates if any(matches(i) for i in c["instances"])]
 
 
 def harvest(files, crosswalk):
