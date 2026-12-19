@@ -20,6 +20,11 @@ model:
     pig methods (Buehler test, Guinea Pig Maximization Test).
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0004643
+    name: myeloid leukemia
 synonyms:
 - GARDskin
 species:

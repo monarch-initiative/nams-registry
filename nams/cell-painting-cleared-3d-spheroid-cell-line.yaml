@@ -48,6 +48,13 @@ model:
     name: malignant cell
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0002032
+    name: colon carcinoma
+  - id: MONDO:0002271
+    name: colon adenocarcinoma
   differentiation_method: >-
     None. Established colorectal cancer cell lines, HCT116 (RRID:CVCL_0291) and
     HT29 (RRID:CVCL_0320), authenticated by short tandem repeat profiling and

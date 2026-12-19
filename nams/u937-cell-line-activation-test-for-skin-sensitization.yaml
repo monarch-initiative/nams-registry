@@ -19,6 +19,11 @@ model:
     Assay (LLNA) and guinea pig methods (Buehler test, Guinea Pig Maximization Test).
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0000875
+    name: adult acute monocytic leukemia
 synonyms:
 - U-SENS
 species:

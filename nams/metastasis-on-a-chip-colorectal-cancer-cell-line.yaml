@@ -58,8 +58,8 @@ model:
   donor_tissue_state:
   - DISEASED
   donor_disease:
-  - id: MONDO:0005575
-    name: colorectal cancer
+  - id: MONDO:0002032
+    name: colon carcinoma
   cell_source_description: >-
     Human cancer cell lines and biofabricated host-tissue constructs: HCT-116
     red-fluorescent-protein-labelled colorectal carcinoma cells as the tumour,
@@ -77,8 +77,8 @@ model:
     donor_tissue_state:
     - DISEASED
     donor_disease:
-    - id: MONDO:0005575
-      name: colorectal cancer
+    - id: MONDO:0002032
+      name: colon carcinoma
   - cell_type:
       id: CL:0000182
       name: hepatocyte

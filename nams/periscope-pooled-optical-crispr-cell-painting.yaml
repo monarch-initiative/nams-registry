@@ -48,6 +48,13 @@ model:
     name: malignant cell
   cell_source:
   - IMMORTALIZED_CELL_LINE
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0000554
+    name: endocervical adenocarcinoma
+  - id: MONDO:0005061
+    name: lung adenocarcinoma
   differentiation_method: >-
     None. HeLa and A549 cancer cell lines engineered to express Cas9 under
     tetracycline control (HeLa-TetR-Cas9, A549-TetR-Cas9), transduced with a

@@ -24,6 +24,11 @@ model:
   cell_source_description: >-
     The A549 immortalised human lung adenocarcinoma cell line, a type II
     alveolar-epithelial-derived line used here as a lung-epithelial model.
+  donor_tissue_state:
+  - DISEASED
+  donor_disease:
+  - id: MONDO:0005061
+    name: lung adenocarcinoma
   culture_conditions: >-
     Monolayer culture. Exposed to coarse and fine PM extracts at 1, 2 and 5 mg/mL,
     with cell viability read at 24 hours by MTT assay. Finer detail of medium,
