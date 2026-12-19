@@ -17,6 +17,28 @@ The mapping itself — which DisMech type becomes which NAMO class, which field
 feeds which — is `conf/dismech_model_crosswalk.yaml`, and changing it is a
 change to that file rather than to a script.
 
+## Terms
+
+- **Model instance:** one item in one of a DisMech entry's model lists
+  (`experimental_models`, `computational_models` or `animal_models`), in a
+  disease entry or a mechanism module. It is a model as curated in one place,
+  identified as `entry:slot:index`. DisMech curates a model again in each entry
+  that uses it, so a model curated under three diseases is three instances.
+- **Candidate NAM**, or **candidate:** the instances this inventory judges to
+  be one model. A candidate is what would become one NAM record in `nams/`. It
+  is a proposal, not a confirmed NAM: what the inventory could not settle about
+  it is listed with it as questions, in the `to_decide` column.
+
+**How instances are judged to be one model.** Two instances are the same model
+only when their whole names are identical once case, punctuation, accents and
+trademark marks are dropped and Greek letters are spelled out. A model with no
+name is a candidate on its own. A weaker resemblance, such as the same name
+without its brackets, is never merged. It is raised as a question for a curator
+instead ([Pass 2](#pass-2--group-instances-into-candidates) explains why).
+Merging happens in `group()`, with names compared through `normalise()`, both
+in `src/nams_registry/dismech_models.py`. The resemblances that become questions
+are found by `variant_overlaps()`, and `questions_for()` writes them up.
+
 Every count on this page was measured at DisMech `f153783`, the commit
 `pyproject.toml` pins, on 2 December 2026. They will drift as DisMech is
 curated: re-run the inventory rather than trusting them.
