@@ -158,9 +158,14 @@ One file per system in `nams/`. The field definitions the run was given are the
 ones the record is validated against, so the report's per-system sections map
 onto the record directly.
 
-- `model` takes the most specific NAMO type that fits, and `description_scope`
-  says whether the record describes the method in general (METHOD) or this
-  study's use of it (USE).
+- `model` takes the most specific NAMO type that fits, and describes the
+  system. A cellular model is typed by its culture format, and how its cells
+  were obtained goes in `cell_source` as `CellSourceEnum` values, with any
+  detail in `cell_source_description`. A model whose cells came from more than
+  one source or tissue lists `cell_populations`. What was particular to the
+  paper's study (its treatments, endpoints and comparators) stays in the
+  description, applications and limitations until a record has somewhere to
+  hold a NAMO `Study` (#110).
 - Each `applications` and `limitations` statement carries `quotes`, each with
   its `snippet` and the one `reference` it is from. `text_consulted` says, per
   paper, whether the full text or only the abstract was read.
