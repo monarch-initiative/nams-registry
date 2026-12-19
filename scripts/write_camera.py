@@ -122,7 +122,7 @@ METHOD_QUERY = "getTestMethodByCamid"
 # format, TwoDCellCulture, with cell_source IMMORTALIZED_CELL_LINE (namo#95).
 # THP-1, THP-G8, U937 and SenzaCell grow in suspension, which TwoDCellCulture,
 # defined as cells on a flat surface, does not quite describe; NAMO has no
-# closer class.
+# closer class (monarch-initiative/namo#138).
 IMMORTALIZED = ["4", "5", "6", "14", "29", "30", "31", "66", "67"]
 
 # The NAMO class of each CAMERA method, by CAMERA id, chosen from CAMERA's
