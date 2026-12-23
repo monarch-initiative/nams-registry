@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,7 @@ from scripts.extract_oecd_tg import (
     is_in_scope_section,
     join_lines,
     normalise,
+    page_lines,
     parse_pages,
     summarise,
 )
@@ -527,3 +529,19 @@ def test_text_whose_place_is_a_guess_is_reported(caplog) -> None:
         "442D/GI/1, page 1: joined to the paragraph: Or a note.",
         f"442D/GI/1, page 1: left out as a footnote: {FOOTNOTE}",
     ]
+
+
+def test_a_pypdf_warning_is_reported_with_its_page(caplog, capsys) -> None:
+    class Page:
+        def extract_text(self, extraction_mode: str) -> str:
+            print("Rotated text discovered.", file=sys.stderr)
+            return "A line."
+
+    class Reader:
+        pages = [None, Page()]
+
+    assert page_lines(Reader(), 1) == ["A line."]
+    assert [r.getMessage() for r in caplog.records] == [
+        "page 2: pypdf: Rotated text discovered."
+    ]
+    assert capsys.readouterr().err == ""

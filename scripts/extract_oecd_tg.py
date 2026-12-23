@@ -142,12 +142,14 @@ class Paragraph:
 def page_lines(reader: PdfReader, index: int) -> list[str]:
     """Layout-mode lines for one page, with the running header and footer removed.
 
-    pypdf logs "Rotated text discovered" to stderr for some pages; it is captured so a
-    run's output stays machine-readable, and reported by the caller instead.
+    pypdf logs "Rotated text discovered" to stderr for some pages, without saying which.
+    It is captured and logged again with the page number.
     """
     captured = io.StringIO()
     with contextlib.redirect_stderr(captured):
         text = reader.pages[index].extract_text(extraction_mode="layout")
+    for warning in dict.fromkeys(captured.getvalue().splitlines()):
+        logger.warning("page %d: pypdf: %s", index + 1, warning)
     lines = [ln for ln in text.splitlines() if not NOISE_RE.match(ln)]
     return lines
 
@@ -501,7 +503,10 @@ def main() -> None:
         help="Where to write the paragraph index. Omit to print the summary only.",
     )
     args = parser.parse_args()
-    logging.basicConfig(format="CHECK %(message)s")
+    # On this logger only: a root handler would print pypdf's warnings a second time.
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("CHECK %(message)s"))
+    logger.addHandler(handler)
 
     if not args.pdf.is_file():
         parser.error(f"not a file: {args.pdf}")
