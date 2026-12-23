@@ -25,7 +25,8 @@ restarts paragraph numbering in every appendix. Its text is on one line, so any
 sentence of it is a substring of the file.
 
 Ported from DisMech's `structured_sources/oecd_tg.py` (monarch-initiative/dismech#21738).
-The output is the same, byte for byte, as DisMech's cache of the same guideline.
+The output matched DisMech's cache of TG 442D byte for byte when ported. It now differs
+in four characters: the "≥" that DisMech's index holds as an unreadable symbol.
 """
 
 from __future__ import annotations
@@ -149,6 +150,8 @@ def read_guideline(entry: dict, data_dir: Path) -> Guideline:
             raise ValueError(
                 f"{raw_id}: citation key {key!r} is not {number}/<division>/<paragraph>"
             )
+        if key in {p.citation_key for p in paragraphs}:
+            raise ValueError(f"{raw_id}: two paragraphs are both {key}")
         division = parts[1]
         paragraphs.append(
             Paragraph(

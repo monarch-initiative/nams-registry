@@ -91,6 +91,7 @@ TRADEMARK_ASCII_RE = re.compile(r"\(\s*(?:tm|r)\s*\)", re.IGNORECASE)
 #                          requirement exists to prevent.
 ABSENCE_REQUIRING_QUOTE = "NOT_APPLICABLE"
 ABSENCE_REQUIRING_NOTE = "NOT_IN_INDEXED_SCOPE"
+CITED_COMPARATOR = "CITED_COMPARATOR"
 ABSENCE_MARKERS = (ABSENCE_REQUIRING_QUOTE, ABSENCE_REQUIRING_NOTE)
 
 
@@ -142,7 +143,7 @@ def iter_quotes(records: list[dict]) -> list[tuple[str, str, str, str]]:
     found: list[tuple[str, str, str, str]] = []
     for record in records:
         method = str(record.get("method", "<unnamed>"))
-        for name, field in sorted(record.get("fields", {}).items()):
+        for name, field in sorted((record.get("fields") or {}).items()):
             if not isinstance(field, dict):
                 found.append((method, name, "", ""))
                 continue
@@ -170,9 +171,17 @@ def check(index: dict, records: list[dict]) -> list[str]:
 
     for record in records:
         method = str(record.get("method", "<unnamed>"))
-        for name, field_value in sorted(record.get("fields", {}).items()):
-            if isinstance(field_value, dict) and "absent" in field_value:
+        fields = record.get("fields") or {}
+        # A stub for a method the guideline only cites may have nothing to record.
+        if not fields and record.get("status") != CITED_COMPARATOR:
+            problems.append(f"{method}: record has no fields")
+        for name, field_value in sorted(fields.items()):
+            if not isinstance(field_value, dict):
+                continue  # reported below as carrying no quote
+            if "absent" in field_value:
                 problems.extend(check_absence(method, name, field_value))
+            elif field_value.get("value") is None or field_value["value"] == "":
+                problems.append(f"{method} / {name}: carries no value")
 
     for method, field, key, quote in iter_quotes(records):
         where = f"{method} / {field}"
