@@ -1,0 +1,30 @@
+nams-registry: third-party notices
+==================================
+
+The code and curated content of this repository are distributed under the terms
+in LICENSE. Some files also contain material owned by third parties, used under
+those parties' own terms, which are not changed by LICENSE.
+
+OECD Guidelines for the Testing of Chemicals
+--------------------------------------------
+
+This material contains content from the OECD Guidelines for the Testing of
+Chemicals, © OECD, made available under the Creative Commons Attribution 4.0
+International licence (https://creativecommons.org/licenses/by/4.0/). The OECD
+does not endorse this use, and any content reproduced here should not be
+reported as representing the official views of the OECD or of its member
+countries.
+
+OECD guideline content appears in:
+  - data/oecd_tg/*-paragraphs.json (numbered paragraphs of the in-scope
+    sections, extracted verbatim so a quoted fact can be checked against its
+    source)
+  - data/oecd_tg/*-methods.json (facts about each test method, each with the
+    guideline sentence it was taken from)
+  - references_cache/OECDTG_*.md (the same paragraphs, rendered so that a
+    quote can be checked against them)
+  - any record in nams/ that quotes a guideline paragraph
+
+Each guideline is cited by its own suggested citation and DOI, pinned with the
+sha256 of the PDF it was extracted from, in data/oecd_tg/MANIFEST.yaml. The
+PDFs themselves are not redistributed here.

@@ -29,6 +29,8 @@ dev = [
     "linkml-term-validator>=0.4.5",
     "linkml-reference-validator>=0.5.1",
     "oaklib>=0.7.4",
+    # scripts/extract_oecd_tg.py, which reads OECD Test Guideline PDFs.
+    "pypdf>=7.0.1",
 ]
 lint = [
     "pre-commit>=4.6.2",
