@@ -52,12 +52,12 @@
         },
         "measurement_basis": {
           "value": "Transgenic luciferase reporter, not an endogenous transcript",
-          "quote": "by assessing with the help of luciferase, the Nrf2-mediated activation of antioxidant response element (ARE)-dependent genes",
-          "paragraph": "442D/IA/1"
+          "quote": "stably harbouring a luciferase reporter gene",
+          "paragraph": "442D/IA/8"
         },
         "mechanism": {
           "value": "Electrophile modification of Keap1 releases Nrf2, which activates ARE-dependent genes",
-          "quote": "resulting in its dissociation from the transcription factor Nrf2 (nuclear factor-erythroid 2-related factor 2). The dissociated Nrf2 can then activate ARE-dependent genes",
+          "quote": "Small electrophilic substances such as skin sensitisers can act on the sensor protein Keap1 (Kelch-like ECH-associated protein 1), by e.g. covalent modification of its cysteine residue, resulting in its dissociation from the transcription factor Nrf2 (nuclear factor-erythroid 2-related factor 2). The dissociated Nrf2 can then activate ARE-dependent genes",
           "paragraph": "442D/IA/1"
         },
         "mechanistic_blind_spot": {
@@ -215,8 +215,8 @@
         },
         "measurement_basis": {
           "value": "Transgenic luciferase reporter, not an endogenous transcript",
-          "quote": "by assessing with the help of luciferase, the Nrf2-mediated activation of antioxidant response element (ARE)-dependent genes",
-          "paragraph": "442D/IB/1"
+          "quote": "stably harbouring a luciferase reporter gene",
+          "paragraph": "442D/IB/8"
         },
         "mechanistic_blind_spot": {
           "value": "Lysine-selective sensitisers can read negative",
@@ -235,7 +235,7 @@
         },
         "nrf2_dependence_evidence": {
           "value": "Demonstrated directly for the VRM, only indirectly for LuSens",
-          "quote": "has been directly demonstrated for the VMR (23), and indirectly demonstrated for the LuSens",
+          "quote": "the dependence of the luciferase signal in the recombinant cell line on Nrf2 has been directly demonstrated for the VMR (23), and indirectly demonstrated for the LuSens",
           "paragraph": "442D/IB/8"
         },
         "performance_caveat": {
@@ -375,7 +375,7 @@
         },
         "metabolic_competence": {
           "value": "Similar to human skin in a limited number of studies; confirmation still needed",
-          "quote": "These studies suggest that RhE models have similar metabolic capacity as human skin, but further confirmation is still needed",
+          "quote": "Metabolic capacity of RhE and human skin has been investigated in a limited number of studies (14) (15). These studies suggest that RhE models have similar metabolic capacity as human skin, but further confirmation is still needed",
           "paragraph": "442D/IC/5"
         },
         "metabolic_limit": {
@@ -415,12 +415,12 @@
         },
         "prohapten_detection": {
           "value": "Putative pro-haptens and pre-haptens rated correct-positive",
-          "quote": "were rated as correct-positives by the EpiSensA and Epi2SensA test methods",
+          "quote": "a number of putative pro-haptens (i.e. chemicals which are suspected to require enzymatic activation to exert skin sensitisation potential) and pre-haptens (i.e. chemicals that are assumed to become sensitisers via abiotic transformation) were rated as correct-positives by the EpiSensA and Epi2SensA test methods",
           "paragraph": "442D/IC/5"
         },
         "readout": {
-          "value": "Marker gene expression by RT-qPCR after a 6-hour exposure",
-          "quote": "in a RhE model following a 6-hour exposure or 1-hour + 5-hours postincubation, respectively, to the test chemical of interest",
+          "value": "Relative change in marker gene expression, by RT-qPCR",
+          "quote": "Relative changes in marker gene expression are quantified using RT-qPCR",
           "paragraph": "442D/IC/9"
         },
         "regulatory_use": {
@@ -440,7 +440,7 @@
         },
         "response_arms": {
           "value": "Both the inflammatory and the cytoprotective keratinocyte response",
-          "quote": "Two important keratinocyte responses occur in the skin sensitisation AOP: the inflammatory responses and the induction of cytoprotective gene pathways",
+          "quote": "Expression of the activating transcription factor 3 (ATF3) and interleukin-8 (IL-8) genes reflects the inflammatory response of keratinocytes, whereas expression of the glutamate-cysteine ligase modifier subunit (GCLM) and DnaJ (Hsp40) homolog subfamily B (DNAJB4) genes reflects the induction of cytoprotective gene pathways",
           "paragraph": "442D/IC/1"
         },
         "reviewing_body": {
@@ -526,7 +526,7 @@
         },
         "metabolic_competence": {
           "value": "Similar to human skin in a limited number of studies; confirmation still needed",
-          "quote": "These studies suggest that RhE models have similar metabolic capacity as human skin, but further confirmation is still needed",
+          "quote": "Metabolic capacity of RhE and human skin has been investigated in a limited number of studies (14) (15). These studies suggest that RhE models have similar metabolic capacity as human skin, but further confirmation is still needed",
           "paragraph": "442D/IC/5"
         },
         "metabolic_limit": {
@@ -546,7 +546,7 @@
         },
         "performance_vs_llna": {
           "value": "accuracy 88.3%, sensitivity 88.1%, specificity 88.9%",
-          "quote": "The accuracy observed during the validation was 88.3% with a sensitivity of 88.1% and a specificity of 88.9% when compared to LLNA results",
+          "quote": "For the Epi2SensA method, the calculated average within-laboratory reproducibility in three laboratories participating to the validation was 83.3% with the subset of 12 chemicals of the performance standard and the between-laboratory reproducibility was 85% with the 20 chemicals of the validation study. The accuracy observed during the validation was 88.3% with a sensitivity of 88.1% and a specificity of 88.9% when compared to LLNA results",
           "paragraph": "442D/IC/4"
         },
         "positive_call": {
@@ -561,27 +561,27 @@
         },
         "prohapten_detection": {
           "value": "Putative pro-haptens and pre-haptens rated correct-positive",
-          "quote": "were rated as correct-positives by the EpiSensA and Epi2SensA test methods",
+          "quote": "a number of putative pro-haptens (i.e. chemicals which are suspected to require enzymatic activation to exert skin sensitisation potential) and pre-haptens (i.e. chemicals that are assumed to become sensitisers via abiotic transformation) were rated as correct-positives by the EpiSensA and Epi2SensA test methods",
           "paragraph": "442D/IC/5"
         },
         "readout": {
-          "value": "Marker gene expression by RT-qPCR after 1-hour exposure plus 5-hours postincubation",
-          "quote": "in a RhE model following a 6-hour exposure or 1-hour + 5-hours postincubation, respectively, to the test chemical of interest",
+          "value": "Relative change in marker gene expression, by RT-qPCR",
+          "quote": "Relative changes in marker gene expression are quantified using RT-qPCR",
           "paragraph": "442D/IC/9"
         },
         "reproducibility_between_laboratory": {
           "value": "85% on the 20 chemicals of the validation study",
-          "quote": "the between-laboratory reproducibility was 85% with the 20 chemicals of the validation study",
+          "quote": "For the Epi2SensA method, the calculated average within-laboratory reproducibility in three laboratories participating to the validation was 83.3% with the subset of 12 chemicals of the performance standard and the between-laboratory reproducibility was 85% with the 20 chemicals of the validation study",
           "paragraph": "442D/IC/4"
         },
         "reproducibility_within_laboratory": {
           "value": "83.3% average across three laboratories, on a 12-chemical PS subset",
-          "quote": "the calculated average within-laboratory reproducibility in three laboratories participating to the validation was 83.3% with the subset of 12 chemicals of the performance standard",
+          "quote": "For the Epi2SensA method, the calculated average within-laboratory reproducibility in three laboratories participating to the validation was 83.3% with the subset of 12 chemicals of the performance standard",
           "paragraph": "442D/IC/4"
         },
         "response_arms": {
           "value": "Both the inflammatory and the cytoprotective keratinocyte response",
-          "quote": "Two important keratinocyte responses occur in the skin sensitisation AOP: the inflammatory responses and the induction of cytoprotective gene pathways",
+          "quote": "Expression of the activating transcription factor 3 (ATF3) and interleukin-8 (IL-8) genes reflects the inflammatory response of keratinocytes, whereas expression of the glutamate-cysteine ligase modifier subunit (GCLM) and DnaJ (Hsp40) homolog subfamily B (DNAJB4) genes reflects the induction of cytoprotective gene pathways",
           "paragraph": "442D/IC/1"
         },
         "source_gene": {
@@ -669,14 +669,14 @@
           "paragraph": "442D/ID/1"
         },
         "lipophilicity_limit": {
-          "value": "Expanded LogP domain relative to the VRM",
+          "value": "Expanded LogP domain",
           "quote": "The validation study provides evidence of an expanded LogP domain",
           "paragraph": "442D/ID/3"
         },
         "measurement_basis": {
           "value": "Transgenic luciferase reporter, not an endogenous transcript",
-          "quote": "by assessing with the help of luciferase, the Nrf2-mediated activation of antioxidant response element (ARE)-dependent genes",
-          "paragraph": "442D/ID/1"
+          "quote": "stably transfected with two reporter constructs: a Firefly luciferase gene (Luc+) under the control of quadruplicated ARE for detecting ARE activation",
+          "paragraph": "442D/ID/8"
         },
         "mechanistic_blind_spot": {
           "value": "Lysine-selective sensitisers can read negative",
@@ -852,7 +852,7 @@
       "fields": {
         "relationship_to_llna": {
           "value": "Two of three non-radioactive LLNA modifications",
-          "quote": "as well as LLNA: BrdU-ELISA and BrdU-FCM (OECD TG 442B) (21), all assess the induction response exclusively",
+          "quote": "its three non-radioactive modifications, LLNA: DA (OECD TG 442A) (20) as well as LLNA: BrdU-ELISA and BrdU-FCM (OECD TG 442B)",
           "paragraph": "442D/GI/4"
         }
       }

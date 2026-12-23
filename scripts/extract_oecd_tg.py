@@ -90,6 +90,7 @@ PRIVATE_USE_RE = re.compile(r"[\ue000-\uf8ff]")
 
 # How a sentence ends, closing bracket or quotation mark included.
 SENTENCE_END_RE = re.compile(r"[.!?:;][)\]”’\"']*$")
+FULL_STOP_RE = re.compile(r"[.!?][)\]”’\"']*$")
 
 # The guideline's own front matter repeats its title and citation; paragraph numbering
 # has not started yet, so nothing before the first division title is of interest.
@@ -207,24 +208,35 @@ def join_lines(left: str, right: str) -> str:
     return f"{left} {right}"
 
 
-def opens_with_subheading(lines: Sequence[str], start: int, before: str) -> bool:
-    """Whether the first text on a page is a subheading, not a paragraph's last lines.
+def is_subheading(
+    lines: Sequence[str], start: int, before: str, at_page_start: bool
+) -> bool:
+    """Whether the flush-left text at `start` is a subheading, not body text.
 
-    Both are flush-left and followed by a blank and a numbered paragraph. They differ
-    in that a subheading follows a finished sentence and is not itself one. `before` is
-    the text of the paragraph the previous page ended in, or empty.
+    Body text looks the same when it runs over a page, or resumes after a list or a
+    formula. A subheading differs in that it follows a finished sentence, is not
+    itself one, and has a numbered paragraph under it. `before` is the text of the
+    paragraph it would otherwise belong to, or empty.
     """
     if before and not SENTENCE_END_RE.search(before):
         return False
     end = start
-    while end < len(lines) and lines[end].strip():
-        if lines[end].startswith(" ") or PARAGRAPH_START_RE.match(lines[end]):
-            return False
+    while (
+        end < len(lines)
+        and lines[end].strip()
+        and not lines[end].startswith(" ")
+        and not PARAGRAPH_START_RE.match(lines[end])
+    ):
         end += 1
-    if SENTENCE_END_RE.search(lines[end - 1].strip()):
+    last = lines[end - 1].strip()
+    if FULL_STOP_RE.search(last):
         return False
     following = next((line for line in lines[end:] if line.strip()), "")
-    return bool(PARAGRAPH_START_RE.match(following))
+    if PARAGRAPH_START_RE.match(following):
+        return True
+    # After a blank, two headings can follow each other. At the top of a page, text
+    # with no paragraph under it is the rest of the paragraph before.
+    return not at_page_start and not SENTENCE_END_RE.search(last)
 
 
 def refuse_unusable(paragraphs: Sequence[Paragraph]) -> None:
@@ -270,6 +282,7 @@ def parse_pages(
     subheading: str | None = None
     # The unrecognised heading that closed an in-scope section, until the next known one.
     closed_by: str | None = None
+    last_number = 0
     for page_number, lines in enumerate(pages, start=1):
         # A page opens with the running header, then blank lines. Those blanks are an
         # artifact of stripping the header, not a paragraph boundary -- a paragraph that
@@ -287,7 +300,7 @@ def parse_pages(
             if division is not None:
                 division_id, appendix = division
                 section, subheading, in_scope, current = None, None, True, None
-                closed_by = None
+                closed_by, last_number = None, 0
                 at_page_start, pending_break = False, False
                 continue
 
@@ -326,12 +339,22 @@ def parse_pages(
                 continue
 
             if start:
+                number = int(start.group(1))
+                if number <= last_number:
+                    raise ValueError(
+                        f"{division_id}: paragraph {number} follows paragraph "
+                        f"{last_number} (PDF page {page_number}). Either this is a "
+                        "numbered list inside a paragraph, which PARAGRAPH_START_RE "
+                        "must stop matching, or a division title was not recognised "
+                        "(see APPENDIX_TITLE_RE)"
+                    )
+                last_number = number
                 current = Paragraph(
                     guideline=guideline,
                     division_id=division_id,
                     appendix=appendix,
                     section=section,
-                    number=int(start.group(1)),
+                    number=number,
                     text=normalise(start.group(2)),
                     subheading=subheading,
                     pdf_pages=[page_number],
@@ -344,13 +367,16 @@ def parse_pages(
             # subheading that groups the paragraphs below it -- not body text. Appending
             # it would put heading words inside a paragraph, and so inside any quote
             # taken from the end of that paragraph.
-            if was_at_page_start:
-                is_subheading = opens_with_subheading(
-                    lines, position, current.text if current else ""
+            if (
+                not line.startswith(" ")
+                and (pending_break or was_at_page_start)
+                and is_subheading(
+                    lines,
+                    position,
+                    current.text if current else "",
+                    was_at_page_start,
                 )
-            else:
-                is_subheading = not line.startswith(" ") and pending_break
-            if is_subheading:
+            ):
                 subheading = normalise(stripped)
                 current, pending_break = None, False
                 continue
@@ -422,6 +448,11 @@ def summarise(index: dict[str, object]) -> str:
         if gaps:
             detail += f", MISSING {gaps}"
         lines.append(f"  {scope}: {detail}")
+    # Body text taken for a subheading is missing from its paragraph, so list them.
+    subheadings = dict.fromkeys(p["subheading"] for p in paragraphs if p["subheading"])
+    if subheadings:
+        lines.append("subheadings (check that none is body text):")
+        lines.extend(f"  {subheading}" for subheading in subheadings)
     return "\n".join(lines)
 
 
