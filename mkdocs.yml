@@ -67,6 +67,7 @@ nav:
   - NAM records and NAMO: nam-records/index.md
 - Collecting NAMs:
   - Importing models from DisMech: importing-models-from-dismech.md
+  - Extracting OECD Test Guidelines: oecd-tg-extraction.md
 - Reports:
   - Complement-ARIE Landscape Analysis publication years: reports/complement-arie-landscape-publication-years-2026-11-13.md
 - About: about.md

@@ -173,6 +173,15 @@ paper; see "Mining a paper for NAM records" in the research README. Read
 [research/README.md](research/README.md) before committing a report: a report
 is a lead, never a source.
 
+## Quoting an OECD Test Guideline
+
+An OECD Test Guideline says what a validated test method measures, but its DOI
+caches with no text, so a quote from it could not be checked. The guidelines in
+`data/oecd_tg/` have been extracted from their PDFs paragraph by paragraph, and
+a record can quote one as `OECDTG:442D`. `just oecd-tg-list` says which there
+are. See [docs/oecd-tg-extraction.md](docs/oecd-tg-extraction.md), and the
+`extract-tg-method` skill for taking a method's facts from a guideline.
+
 ## Importing models from DisMech
 
 DisMech curates the models a paper used to establish something about a disease
@@ -236,6 +245,9 @@ without one costs kilobytes rather than the repository.
   each, that `just test` checks citations against offline;
   `just validate-references` and `just fetch-reference` add to it (commit
   what they add)
+* [data/oecd_tg/](data/oecd_tg/) - the paragraphs of OECD Test Guidelines and
+  the facts extracted from them, with a manifest pinning each source PDF (the
+  PDFs are not committed; [NOTICE](NOTICE) has the licence terms)
 * [conf/](conf/) - `oak_config.yaml`, which says where each ontology is
   looked up when the term cache is filled
 * [src/](src/) - source files (edit these)
