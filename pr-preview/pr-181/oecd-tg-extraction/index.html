@@ -1321,10 +1321,12 @@ attributed to the OECD.</p>
 <li>Get the PDF of the current edition, and add its entry to <code>data/oecd_tg/MANIFEST.yaml</code>:
    <code>id</code>, <code>title</code>, <code>citation</code>, <code>doi</code>, <code>adopted</code>, <code>sha256</code>, <code>pages</code> and <code>index</code>.</li>
 <li>Run <code>just extract-oecd-tg &lt;number&gt; &lt;pdf&gt;</code>. It refuses a PDF, and says what to change,
-   when a paragraph number goes backwards, when a heading it doesn't know ends a section
-   and numbered paragraphs follow, or when a symbol has no readable character. Read the
+   when a paragraph number goes backwards, when a heading it doesn't know falls in an
+   in-scope section, or when a symbol has no readable character. Read the
    summary it prints: <code>MISSING</code> lists paragraph numbers it did not find, and
-   body text among the subheadings is missing from its paragraph.</li>
+   body text among the subheadings is missing from its paragraph. Check each <code>CHECK</code> line
+   against the PDF too: it is text the layout alone could not place, such as a footnote
+   left out or a block joined to the paragraph above.</li>
 <li>Read the index against the PDF. The layout rules were written for TG 442D, whose
    methods are in lettered appendices. A guideline with another layout needs them
    extended, and one that yields no paragraphs is refused.</li>
