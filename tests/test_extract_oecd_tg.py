@@ -24,7 +24,9 @@ from scripts.extract_oecd_tg import (
     extract,
     is_in_scope_section,
     join_lines,
+    normalise,
     parse_pages,
+    summarise,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -317,3 +319,126 @@ def test_committed_index_paragraphs_are_whole_sentences() -> None:
         if not p["text"].rstrip().endswith((".", ".)", ".”"))
     ]
     assert truncated == []
+
+
+def numbered(number: int, text: str) -> str:
+    return f"{number}.                     {text}"
+
+
+@pytest.mark.parametrize("name", ["II", "IIA", "1", "B"])
+def test_an_appendix_may_have_any_number(name: str) -> None:
+    """Only IA to ID matched, so another's paragraphs took the division before's key."""
+    pages = [
+        [
+            DIVISION,
+            numbered(1, "The introduction."),
+            "",
+            f"        Appendix {name}: In Vitro Skin Sensitisation:",
+            "",
+            "PRINCIPLE OF THE TEST",
+            "",
+            numbered(1, "The method."),
+        ]
+    ]
+    paragraphs, _ = parse_pages(pages, "442C")
+    assert [p.citation_key for p in paragraphs] == ["442C/GI/1", f"442C/{name}/1"]
+
+
+def test_two_paragraphs_with_one_key_are_refused() -> None:
+    """What a division title in an unknown form would otherwise lead to."""
+    pages = [
+        [
+            DIVISION,
+            numbered(1, "The introduction."),
+            "        Second method",
+            numbered(1, "The method."),
+        ]
+    ]
+    with pytest.raises(ValueError, match="two paragraphs are both 442C/GI/1"):
+        parse_pages(pages, "442C")
+
+
+def test_a_table_row_that_would_drop_paragraphs_is_refused() -> None:
+    """The numbers alone cannot show it: 1 is kept, 2 is the next one, nothing is odd."""
+    pages = [
+        [
+            APPENDIX_IA,
+            "",
+            "PRINCIPLE OF THE TEST",
+            "",
+            numbered(1, "First."),
+            "",
+            "EGDMA DMSO DMSO",
+            "",
+            numbered(2, "Second."),
+        ]
+    ]
+    with pytest.raises(ValueError, match="paragraph 2 would be dropped.*EGDMA DMSO"):
+        parse_pages(pages, "442D")
+
+
+def test_a_table_row_out_of_scope_is_not_an_error() -> None:
+    """TG 442D has such rows, in annexes that are not extracted."""
+    pages = [
+        [
+            APPENDIX_IA,
+            "PRINCIPLE OF THE TEST",
+            numbered(1, "First."),
+            "PROCEDURE",
+            "EGDMA DMSO DMSO",
+            numbered(2, "Second."),
+        ]
+    ]
+    paragraphs, _ = parse_pages(pages, "442D")
+    assert [p.number for p in paragraphs] == [1]
+
+
+def test_the_summary_reports_missing_first_paragraphs() -> None:
+    paragraph = {"appendix": "IA", "paragraph_number": 3}
+    assert "MISSING [1, 2]" in summarise({"paragraphs": [paragraph]})
+
+
+def test_a_subheading_at_the_top_of_a_page_is_not_body_text() -> None:
+    pages = [
+        [DIVISION, "", numbered(3, "A paragraph that ends.")],
+        ["", "Background and principles", "", numbered(4, "Another.")],
+    ]
+    paragraphs, _ = parse_pages(pages, "442D")
+    assert paragraphs[0].text == "A paragraph that ends."
+    assert paragraphs[1].subheading == "Background and principles"
+
+
+@pytest.mark.parametrize(
+    "before,tail",
+    [
+        ("These test methods have all been", "considered valid (8)."),
+        ("A first sentence.", "A second sentence, on the next page."),
+        ("The mean fold induction of the", "Relative Luminescence Units"),
+    ],
+)
+def test_a_paragraph_s_last_lines_on_the_next_page_are_kept(before, tail) -> None:
+    """They are laid out as a subheading is: flush-left, a blank, then a paragraph."""
+    pages = [
+        [DIVISION, "", numbered(3, before)],
+        ["", tail, "", numbered(4, "Another.")],
+    ]
+    paragraphs, _ = parse_pages(pages, "442D")
+    assert paragraphs[0].text == f"{before} {tail}"
+    assert paragraphs[1].subheading is None
+
+
+def test_symbol_font_characters_are_read() -> None:
+    assert normalise("(i.e. \uf0b3 3.2)") == "(i.e. ≥ 3.2)"
+    assert normalise("\uf0a3 5") == "≤ 5"
+
+
+def test_an_unmapped_symbol_font_character_is_refused() -> None:
+    pages = [[DIVISION, numbered(1, "A value of \uf0c5 3.2.")]]
+    with pytest.raises(ValueError, match=r"442D/GI/1 contains U\+F0C5"):
+        parse_pages(pages, "442D")
+
+
+def test_committed_indexes_have_no_unreadable_character() -> None:
+    """It shows as a blank, and the quote a curator types would not match."""
+    for path in (REPO_ROOT / "data" / "oecd_tg").glob("*-paragraphs.json"):
+        assert re.findall(r"[\ue000-\uf8ff]", path.read_text(encoding="utf-8")) == []

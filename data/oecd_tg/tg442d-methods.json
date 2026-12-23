@@ -13,7 +13,7 @@
       "fields": {
         "assay_interference": {
           "value": "Chemicals acting on luciferase itself, e.g. phytoestrogens above 1 uM",
-          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence",
+          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence (13). For example, phytoestrogen concentrations higher than 1 µM were reported to interfere with the luminescence signals",
           "paragraph": "442D/IA/5"
         },
         "comparator_caveat": {
@@ -89,6 +89,11 @@
           "value": "accuracy 77%, sensitivity 78%, specificity 76%",
           "quote": "The accuracy (77% - 155/201), sensitivity (78% - 71/91) and specificity (76% - 84/110) of the KeratinoSens™ test method for discriminating skin sensitisers (i.e. UN GHS Cat. 1) from non-sensitisers when compared to LLNA results",
           "paragraph": "442D/IA/3"
+        },
+        "positive_call": {
+          "value": "Statistically significant luciferase induction >= 1.5-fold, below 1000 uM and at cellular viability above 70%",
+          "quote": "Test chemicals are considered positive in the KeratinoSens™ test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e. ≥ 1.5-fold, or 50% increase), below a defined concentration which does not significantly affect cell viability (i.e. below 1000 µM and at a concentration at which the cellular viability is above 70%",
+          "paragraph": "442D/IA/9"
         },
         "proficiency_substances": {
           "value": 10,
@@ -171,7 +176,7 @@
         },
         "assay_interference": {
           "value": "Chemicals acting on luciferase itself, e.g. phytoestrogens above 1 uM",
-          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence",
+          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence (16). For example, phytoestrogen concentrations higher than 1 µM were reported to interfere with the luminescence signals",
           "paragraph": "442D/IB/5"
         },
         "comparator_caveat": {
@@ -242,6 +247,11 @@
           "value": "accuracy 74%, sensitivity 75%, specificity 71%, on 72 in-house test chemicals",
           "quote": "Additional information from earlier in-house study on 72 test chemicals showed similar predictive capacity as the VRM (74% accuracy, 75% sensitivity, and 71% specificity) for discriminating skin sensitisers (i.e. UN GHS Cat. 1) from non-sensitisers when compared to LLNA results",
           "paragraph": "442D/IB/3"
+        },
+        "positive_call": {
+          "value": "Statistically significant luciferase induction >= 1.5-fold in at least two consecutive concentrations at which cellular viability is above 70%",
+          "quote": "Test chemicals are considered positive in the LuSens test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e. ≥ 1.5-fold, or 50% increase) in at least two consecutive concentrations which do not significantly affect cell viability (i.e. at which the cellular viability is above 70%)",
+          "paragraph": "442D/IB/9"
         },
         "proficiency_substances": {
           "value": 10,
@@ -393,6 +403,11 @@
           "quote": "the accuracy of the EpiSensA in discriminating sensitisers (i.e. UN GHS Cat. 1) from non-sensitisers is 83.3% (120/144) with a sensitivity of 88.8% (95/107) and a specificity of 67.6% (25/37) when compared to LLNA results. The balanced accuracy is 78.2%",
           "paragraph": "442D/IC/4"
         },
+        "positive_call": {
+          "value": "At least one marker gene above cut-off (ATF3 15-fold; GCLM 2-fold; DNAJB4 2-fold; IL-8 4-fold)",
+          "quote": "at least one marker gene for EpiSensA and at least two marker genes for Epi2SensA exceed the respective cut-off value (ATF3, 15-fold; GCLM, 2-fold; DNAJB4, 2-fold; IL-8, 4-fold)",
+          "paragraph": "442D/IC/9"
+        },
         "proficiency_substances": {
           "value": 10,
           "quote": "laboratories should demonstrate technical proficiency, using the ten proficiency substances listed in Annex 1 of this Appendix",
@@ -524,6 +539,11 @@
           "quote": "The test methods currently described in this Test Guideline include three in vitro ARE-Nrf2 luciferase test methods and two test methods based on gene expression quantification",
           "paragraph": "442D/GI/2"
         },
+        "performance_caveat": {
+          "value": "Stand-alone accuracy is suggestive only",
+          "quote": "the accuracy values presented here for EpiSensA and Epi2SensA as stand-alone test methods are only suggestive",
+          "paragraph": "442D/IC/4"
+        },
         "performance_vs_llna": {
           "value": "accuracy 88.3%, sensitivity 88.1%, specificity 88.9%",
           "quote": "The accuracy observed during the validation was 88.3% with a sensitivity of 88.1% and a specificity of 88.9% when compared to LLNA results",
@@ -606,7 +626,7 @@
       "fields": {
         "assay_interference": {
           "value": "Chemicals acting on luciferase itself, e.g. phytoestrogens above 1 uM",
-          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence",
+          "quote": "test chemicals that interfere with the luciferase enzyme can confound the activity of luciferase in cell-based assays causing either apparent inhibition or increased luminescence (15). For example, phytoestrogen concentrations higher than 1 µM were reported to interfere with the luminescence signals",
           "paragraph": "442D/ID/5"
         },
         "comparator_caveat": {
@@ -688,6 +708,11 @@
           "quote": "Additional information from earlier in-house study on 162 test chemicals showed similar predictive capacity as the VRM (74% (120/162) accuracy, 76% (100/131) sensitivity, and 65% (20/31) specificity) for discriminating skin sensitisers (i.e. UN GHS Cat. 1) from non-sensitisers when compared to LLNA results in DASS dataset",
           "paragraph": "442D/ID/3"
         },
+        "positive_call": {
+          "value": "Mean nAA >= 3.2 at a concentration at which mean cellular viability is >= 50%",
+          "quote": "Test chemicals are considered positive in the α-Sens® test method if they induce a mean nAA above a given threshold (i.e. ≥ 3.2) in a concentration which do not significantly affect cell viability (i.e. at which the mean cellular viability is ≥ 50%)",
+          "paragraph": "442D/ID/9"
+        },
         "proficiency_substances": {
           "value": 10,
           "quote": "laboratories should demonstrate technical proficiency, using the ten Proficiency Substances listed in ANNEX 1 of this Appendix",
@@ -732,7 +757,7 @@
           "value": "human",
           "quote": "The ARE sequence used in the reporter gene is identical to the VRM, corresponding to the regulatory region of the AKR1C2 gene",
           "paragraph": "442D/ID/8",
-          "note": "The quote names the gene but not its species. Species follows from the ARE being identical to the VRM's, which is KeratinoSens\u2122, whose own ARE is 'the human AKR1C2 gene' at 442D/IA/8."
+          "note": "The quote names the gene but not its species. Species follows from the ARE being identical to the VRM's, which is KeratinoSens™, whose own ARE is 'the human AKR1C2 gene' at 442D/IA/8."
         },
         "test_system": {
           "value": "Immortalised adherent human keratinocyte cell line",

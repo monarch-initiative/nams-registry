@@ -150,7 +150,7 @@ The KeratinoSens™ test method makes use of an immortalised adherent cell line 
 
 *Appendix IA · Principle of the Test · PDF p. 17*
 
-Test chemicals are considered positive in the KeratinoSens™ test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e.  1.5-fold, or 50% increase), below a defined concentration which does not significantly affect cell viability (i.e. below 1000 µM and at a concentration at which the cellular viability is above 70% (3) (6). For this purpose, the maximal fold induction of the luciferase activity over solvent (negative) control (Imax) is determined. Furthermore, since cells are exposed to series of concentrations of the test chemicals, the concentration needed for a statistically significant induction of luciferase activity above the threshold (i.e. EC1.5 value) should be interpolated from the dose-response curve obtained from the series of tested concentrations of the test chemical (see paragraph 26 for calculations). Finally, parallel cytotoxicity measurements should be conducted to assess whether luciferase induction occurs at sub-cytotoxic concentrations.
+Test chemicals are considered positive in the KeratinoSens™ test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e. ≥ 1.5-fold, or 50% increase), below a defined concentration which does not significantly affect cell viability (i.e. below 1000 µM and at a concentration at which the cellular viability is above 70% (3) (6). For this purpose, the maximal fold induction of the luciferase activity over solvent (negative) control (Imax) is determined. Furthermore, since cells are exposed to series of concentrations of the test chemicals, the concentration needed for a statistically significant induction of luciferase activity above the threshold (i.e. EC1.5 value) should be interpolated from the dose-response curve obtained from the series of tested concentrations of the test chemical (see paragraph 26 for calculations). Finally, parallel cytotoxicity measurements should be conducted to assess whether luciferase induction occurs at sub-cytotoxic concentrations.
 
 ### 442D/IA/10
 
@@ -216,7 +216,7 @@ The LuSens test method makes use of an immortalised adherent cell line derived f
 
 *Appendix IB · Principle of the Test · PDF p. 38*
 
-Test chemicals are considered positive in the LuSens test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e.  1.5-fold, or 50% increase) in at least two consecutive concentrations which do not significantly affect cell viability (i.e. at which the cellular viability is above 70%) (7) (8). For this purpose, induction of the luciferase activity over solvent/vehicle control is determined. Furthermore, parallel cytotoxicity measurements should be conducted to assess whether luciferase activity induction levels occur at sub-cytotoxic concentrations.
+Test chemicals are considered positive in the LuSens test method if they induce a statistically significant induction of the luciferase activity above a given threshold (i.e. ≥ 1.5-fold, or 50% increase) in at least two consecutive concentrations which do not significantly affect cell viability (i.e. at which the cellular viability is above 70%) (7) (8). For this purpose, induction of the luciferase activity over solvent/vehicle control is determined. Furthermore, parallel cytotoxicity measurements should be conducted to assess whether luciferase activity induction levels occur at sub-cytotoxic concentrations.
 
 ### 442D/IB/10
 
@@ -336,7 +336,7 @@ The α-Sens® test method employs an immortalised adherent cell line derived fro
 
 *Appendix ID · Principle of the Test · PDF p. 77*
 
-Test chemicals are considered positive in the α-Sens® test method if they induce a mean nAA above a given threshold (i.e.  3.2) in a concentration which do not significantly affect cell viability (i.e. at which the mean cellular viability is  50%) (8).
+Test chemicals are considered positive in the α-Sens® test method if they induce a mean nAA above a given threshold (i.e. ≥ 3.2) in a concentration which do not significantly affect cell viability (i.e. at which the mean cellular viability is ≥ 50%) (8).
 
 ### 442D/ID/10
 

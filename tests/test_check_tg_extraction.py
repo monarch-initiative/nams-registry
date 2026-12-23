@@ -325,3 +325,28 @@ def test_every_committed_fact_verifies_against_the_committed_index() -> None:
         records = json.loads(methods_path.read_text(encoding="utf-8"))["methods"]
         assert records
         assert check(index, records) == []
+
+
+def test_a_fact_with_no_value_is_reported() -> None:
+    quoted = {
+        "quote": "addresses the second key event of the skin sensitisation AOP",
+        "paragraph": "442D/IA/1",
+    }
+    for extra in ({}, {"val": 2}, {"value": None}, {"value": ""}):
+        assert check(INDEX, record("key_event", **quoted, **extra)) == [
+            "KeratinoSens / key_event: carries no value"
+        ]
+    assert check(INDEX, record("key_event", **quoted, value=0)) == []
+
+
+def test_a_record_with_no_fields_is_reported_unless_it_is_a_stub() -> None:
+    assert check(INDEX, [{"method": "LuSens"}]) == ["LuSens: record has no fields"]
+    assert check(INDEX, [{"method": "LLNA", "status": "CITED_COMPARATOR"}]) == []
+
+
+def test_every_method_of_442d_has_its_decision_rule_and_caveat() -> None:
+    """The docs describe both for all five, and say the facts are in this file."""
+    path = Path(__file__).resolve().parent.parent / "data/oecd_tg/tg442d-methods.json"
+    for method in json.loads(path.read_text(encoding="utf-8"))["methods"]:
+        if method.get("status") != "CITED_COMPARATOR":
+            assert {"positive_call", "performance_caveat"} <= set(method["fields"])

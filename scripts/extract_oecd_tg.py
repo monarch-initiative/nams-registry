@@ -46,7 +46,8 @@ from pypdf import PdfReader
 DIVISION_TITLES = {
     "GENERAL INTRODUCTION": ("general-introduction", None),
 }
-APPENDIX_TITLE_RE = re.compile(r"^Appendix\s+(I[A-D])\s*:", re.IGNORECASE)
+# "Appendix IA:", "Appendix II:", "Appendix 1:", "Appendix B:".
+APPENDIX_TITLE_RE = re.compile(r"^(?i:appendix)\s+([IVX]+[A-Z]?|\d+[A-Z]?|[A-Z])\s*:")
 
 # Section headings inside a division are flush-left and upper-case.
 SECTION_HEADING_RE = re.compile(r"^[A-Z][A-Z0-9 ,\-:()/&'–—’.]{5,}$")
@@ -70,6 +71,25 @@ IN_SCOPE_SECTION_PATTERNS = (
     re.compile(r"^INITIAL CONSIDERATIONS\b"),
     re.compile(r"^PRINCIPLE OF THE TEST\b"),
 )
+
+# The headings known to end an in-scope section. `SECTION_HEADING_RE` also matches an
+# upper-case table row, which would end a section early and drop the paragraphs after
+# it. So a heading in neither list that is followed by numbered paragraphs is refused,
+# for a person to say which it is.
+OUT_OF_SCOPE_SECTION_PATTERNS = (
+    re.compile(r"^PROCEDURE\b"),
+    re.compile(r"^DATA AND REPORTING\b"),
+    re.compile(r"^(?:APPENDIX\b.*)?\bANNEX\b"),
+)
+
+# Characters pypdf returns as private-use codepoints because the PDF sets them in the
+# Symbol font, at 0xF000 plus the font's own code. Left alone they show as a blank or a
+# box, and a correctly typed quote does not match them.
+SYMBOL_FONT = str.maketrans({"\uf0b3": "≥", "\uf0a3": "≤", "\uf0b7": "•"})
+PRIVATE_USE_RE = re.compile(r"[\ue000-\uf8ff]")
+
+# How a sentence ends, closing bracket or quotation mark included.
+SENTENCE_END_RE = re.compile(r"[.!?:;][)\]”’\"']*$")
 
 # The guideline's own front matter repeats its title and citation; paragraph numbering
 # has not started yet, so nothing before the first division title is of interest.
@@ -140,7 +160,8 @@ def is_in_scope_section(heading: str) -> bool:
 
 
 def normalise(text: str) -> str:
-    """Collapse the whitespace that justified typesetting leaves inside a line."""
+    """Collapse the whitespace justified typesetting leaves, and read Symbol glyphs."""
+    text = text.translate(SYMBOL_FONT)
     return close_hyphen_gaps(re.sub(r"\s+", " ", text).strip())
 
 
@@ -186,6 +207,45 @@ def join_lines(left: str, right: str) -> str:
     return f"{left} {right}"
 
 
+def opens_with_subheading(lines: Sequence[str], start: int, before: str) -> bool:
+    """Whether the first text on a page is a subheading, not a paragraph's last lines.
+
+    Both are flush-left and followed by a blank and a numbered paragraph. They differ
+    in that a subheading follows a finished sentence and is not itself one. `before` is
+    the text of the paragraph the previous page ended in, or empty.
+    """
+    if before and not SENTENCE_END_RE.search(before):
+        return False
+    end = start
+    while end < len(lines) and lines[end].strip():
+        if lines[end].startswith(" ") or PARAGRAPH_START_RE.match(lines[end]):
+            return False
+        end += 1
+    if SENTENCE_END_RE.search(lines[end - 1].strip()):
+        return False
+    following = next((line for line in lines[end:] if line.strip()), "")
+    return bool(PARAGRAPH_START_RE.match(following))
+
+
+def refuse_unusable(paragraphs: Sequence[Paragraph]) -> None:
+    """Raise when a paragraph could not be cited or quoted reliably."""
+    seen: set[str] = set()
+    for paragraph in paragraphs:
+        key = paragraph.citation_key
+        if key in seen:
+            raise ValueError(
+                f"two paragraphs are both {key}; a division title was probably not "
+                "recognised (see APPENDIX_TITLE_RE)"
+            )
+        seen.add(key)
+        unread = PRIVATE_USE_RE.search(f"{paragraph.text} {paragraph.subheading or ''}")
+        if unread:
+            raise ValueError(
+                f"{key} contains U+{ord(unread[0]):04X}, a symbol-font character with "
+                "no mapping; find what the PDF prints there and add it to SYMBOL_FONT"
+            )
+
+
 def parse_pages(
     pages: Sequence[Sequence[str]], guideline: str
 ) -> tuple[list[Paragraph], list[str]]:
@@ -194,6 +254,8 @@ def parse_pages(
     Takes lines rather than a PDF so the classification rules can be tested against
     short synthetic pages. The guideline PDF is 98 pages and is not committed.
     `guideline` is the number that starts each citation key, e.g. "442D".
+
+    Raises ValueError rather than return an index with paragraphs lost or misfiled.
     """
     paragraphs: list[Paragraph] = []
     division_id: str | None = None
@@ -206,6 +268,8 @@ def parse_pages(
     seen_sections: list[str] = []
 
     subheading: str | None = None
+    # The unrecognised heading that closed an in-scope section, until the next known one.
+    closed_by: str | None = None
     for page_number, lines in enumerate(pages, start=1):
         # A page opens with the running header, then blank lines. Those blanks are an
         # artifact of stripping the header, not a paragraph boundary -- a paragraph that
@@ -213,7 +277,7 @@ def parse_pages(
         at_page_start = True
         pending_break = False
 
-        for line in lines:
+        for position, line in enumerate(lines):
             if not line.strip():
                 if not at_page_start:
                     pending_break = True
@@ -223,6 +287,7 @@ def parse_pages(
             if division is not None:
                 division_id, appendix = division
                 section, subheading, in_scope, current = None, None, True, None
+                closed_by = None
                 at_page_start, pending_break = False, False
                 continue
 
@@ -234,7 +299,13 @@ def parse_pages(
             if not line.startswith(" ") and SECTION_HEADING_RE.match(stripped):
                 section = normalise(stripped)
                 seen_sections.append(f"{division_id}:{section}")
-                in_scope = is_in_scope_section(section)
+                was_in_scope, in_scope = in_scope, is_in_scope_section(section)
+                if in_scope or any(
+                    pattern.match(section) for pattern in OUT_OF_SCOPE_SECTION_PATTERNS
+                ):
+                    closed_by = None
+                elif was_in_scope:
+                    closed_by = section
                 subheading, current = None, None
                 at_page_start, pending_break = False, False
                 continue
@@ -243,6 +314,14 @@ def parse_pages(
             start = PARAGRAPH_START_RE.match(line)
 
             if not in_scope:
+                if start and closed_by:
+                    raise ValueError(
+                        f"{division_id}: paragraph {start.group(1)} would be dropped, "
+                        f"because {closed_by!r} (PDF page {page_number} or before) "
+                        "ended an in-scope section. If it is a heading, add it to "
+                        "IN_SCOPE_SECTION_PATTERNS or OUT_OF_SCOPE_SECTION_PATTERNS; "
+                        "if not, SECTION_HEADING_RE must stop matching it"
+                    )
                 pending_break = False
                 continue
 
@@ -265,7 +344,13 @@ def parse_pages(
             # subheading that groups the paragraphs below it -- not body text. Appending
             # it would put heading words inside a paragraph, and so inside any quote
             # taken from the end of that paragraph.
-            if not line.startswith(" ") and pending_break and not was_at_page_start:
+            if was_at_page_start:
+                is_subheading = opens_with_subheading(
+                    lines, position, current.text if current else ""
+                )
+            else:
+                is_subheading = not line.startswith(" ") and pending_break
+            if is_subheading:
                 subheading = normalise(stripped)
                 current, pending_break = None, False
                 continue
@@ -284,6 +369,7 @@ def parse_pages(
                     current.pdf_pages.append(page_number)
             pending_break = False
 
+    refuse_unusable(paragraphs)
     return paragraphs, seen_sections
 
 
@@ -330,9 +416,8 @@ def summarise(index: dict[str, object]) -> str:
         by_scope.setdefault(scope, []).append(int(item["paragraph_number"]))
     lines = [f"{len(paragraphs)} in-scope paragraphs"]
     for scope, numbers in by_scope.items():
-        gaps = [
-            n for n in range(min(numbers), max(numbers) + 1) if n not in set(numbers)
-        ]
+        # Every division numbers from 1, so a missing first paragraph is a gap too.
+        gaps = [n for n in range(1, max(numbers) + 1) if n not in set(numbers)]
         detail = f"{len(numbers)} paragraphs, {min(numbers)}-{max(numbers)}"
         if gaps:
             detail += f", MISSING {gaps}"

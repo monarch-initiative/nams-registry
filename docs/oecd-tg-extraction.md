@@ -256,7 +256,7 @@ marker-gene sentence recorded against Key Event 3, say. That needs a reader, and
 `test_the_checker_cannot_tell_whether_a_quote_supports_its_value` pins the limitation so
 nobody mistakes a green run for a correct extraction.
 
-## Four things that will bite
+## Five things that will bite
 
 **Use pypdf's `layout` extraction mode, not the default.** On this document the default
 `plain` mode inserts spaces inside words — `asses sing`, `Ker atinoSens`, `de pendent`.
@@ -287,6 +287,12 @@ the APL functional symbol, where every other mention uses U+03B1. Both fold to `
 so a quote copied from either sentence verifies — but a tool comparing the raw strings
 would see two different method names.
 
+**A symbol can arrive as an unreadable character.** The PDF sets some "≥" signs in the
+Symbol font, which pypdf returns as a private-use codepoint (U+F0B3) that shows as a
+blank. `SYMBOL_FONT` maps these to the real character, and an unmapped one is refused.
+DisMech's copy of TG 442D still has four of them, in the positivity thresholds of
+KeratinoSens™, LuSens and α-Sens®.
+
 ## Source pinning
 
 `data/oecd_tg/MANIFEST.yaml` pins each guideline's sha256, DOI, adoption date and page
@@ -306,8 +312,10 @@ attributed to the OECD.
 
 1. Get the PDF of the current edition, and add its entry to `data/oecd_tg/MANIFEST.yaml`:
    `id`, `title`, `citation`, `doi`, `adopted`, `sha256`, `pages` and `index`.
-2. Run `just extract-oecd-tg <number> <pdf>`. Read the summary it prints: a gap in the
-   paragraph numbers means a section was cut short.
+2. Run `just extract-oecd-tg <number> <pdf>`. It refuses a PDF, and says what to change,
+   when two paragraphs get the same key, when a heading it doesn't know ends a section
+   and numbered paragraphs follow, or when a symbol has no readable character. Read the
+   summary it prints: `MISSING` lists paragraph numbers it did not find.
 3. Read the index against the PDF. The layout rules were written for TG 442D, whose
    methods are in lettered appendices. A guideline with another layout needs them
    extended, and one that yields no paragraphs is refused.

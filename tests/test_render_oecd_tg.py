@@ -135,8 +135,23 @@ ENTRY = {"id": "OECD TG 442D", "index": "x.json", "sha256": "abc"}
             },
             "is not 442D/<division>/<paragraph>",
         ),
+        (
+            ENTRY,
+            {
+                "source": {"sha256": "abc"},
+                "paragraphs": [{"citation_key": "442D/GI/1", "text": "Text."}] * 2,
+            },
+            "two paragraphs are both 442D/GI/1",
+        ),
     ],
-    ids=["not-a-tg", "no-index", "other-pdf", "empty", "other-guideline"],
+    ids=[
+        "not-a-tg",
+        "no-index",
+        "other-pdf",
+        "empty",
+        "other-guideline",
+        "duplicate-key",
+    ],
 )
 def test_a_manifest_that_does_not_match_its_index_is_refused(
     tmp_path, entry, index, message
