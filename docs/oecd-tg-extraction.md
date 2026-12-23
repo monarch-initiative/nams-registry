@@ -313,9 +313,10 @@ attributed to the OECD.
 1. Get the PDF of the current edition, and add its entry to `data/oecd_tg/MANIFEST.yaml`:
    `id`, `title`, `citation`, `doi`, `adopted`, `sha256`, `pages` and `index`.
 2. Run `just extract-oecd-tg <number> <pdf>`. It refuses a PDF, and says what to change,
-   when two paragraphs get the same key, when a heading it doesn't know ends a section
+   when a paragraph number goes backwards, when a heading it doesn't know ends a section
    and numbered paragraphs follow, or when a symbol has no readable character. Read the
-   summary it prints: `MISSING` lists paragraph numbers it did not find.
+   summary it prints: `MISSING` lists paragraph numbers it did not find, and
+   body text among the subheadings is missing from its paragraph.
 3. Read the index against the PDF. The layout rules were written for TG 442D, whose
    methods are in lettered appendices. A guideline with another layout needs them
    extended, and one that yields no paragraphs is refused.

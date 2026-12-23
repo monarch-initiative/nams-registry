@@ -344,8 +344,8 @@ def test_an_appendix_may_have_any_number(name: str) -> None:
     assert [p.citation_key for p in paragraphs] == ["442C/GI/1", f"442C/{name}/1"]
 
 
-def test_two_paragraphs_with_one_key_are_refused() -> None:
-    """What a division title in an unknown form would otherwise lead to."""
+def test_a_division_title_in_an_unknown_form_is_refused() -> None:
+    """The second method's paragraphs would take the first division's keys."""
     pages = [
         [
             DIVISION,
@@ -354,7 +354,7 @@ def test_two_paragraphs_with_one_key_are_refused() -> None:
             numbered(1, "The method."),
         ]
     ]
-    with pytest.raises(ValueError, match="two paragraphs are both 442C/GI/1"):
+    with pytest.raises(ValueError, match="paragraph 1 follows paragraph 1"):
         parse_pages(pages, "442C")
 
 
@@ -394,7 +394,7 @@ def test_a_table_row_out_of_scope_is_not_an_error() -> None:
 
 
 def test_the_summary_reports_missing_first_paragraphs() -> None:
-    paragraph = {"appendix": "IA", "paragraph_number": 3}
+    paragraph = {"appendix": "IA", "paragraph_number": 3, "subheading": None}
     assert "MISSING [1, 2]" in summarise({"paragraphs": [paragraph]})
 
 
@@ -442,3 +442,43 @@ def test_committed_indexes_have_no_unreadable_character() -> None:
     """It shows as a blank, and the quote a curator types would not match."""
     for path in (REPO_ROOT / "data" / "oecd_tg").glob("*-paragraphs.json"):
         assert re.findall(r"[\ue000-\uf8ff]", path.read_text(encoding="utf-8")) == []
+
+
+def test_a_numbered_list_inside_a_paragraph_is_refused() -> None:
+    """Item 2 would pass for paragraph 2, so the list has to stop at item 1."""
+    pages = [
+        [
+            DIVISION,
+            numbered(1, "Criteria are:"),
+            "1.  first criterion",
+            "2.  second criterion",
+            "",
+            numbered(2, "The real second paragraph."),
+        ]
+    ]
+    with pytest.raises(ValueError, match="numbered list inside a paragraph"):
+        parse_pages(pages, "429")
+
+
+@pytest.mark.parametrize(
+    "before,resumed",
+    [
+        ("The criteria are:", "which all must hold."),
+        ("The result is the mean of", "the three runs"),
+    ],
+)
+def test_body_text_that_resumes_after_a_blank_is_kept(before, resumed) -> None:
+    pages = [
+        [DIVISION, numbered(1, before), "", resumed, "", numbered(2, "Another.")],
+    ]
+    paragraphs, _ = parse_pages(pages, "429")
+    assert paragraphs[0].text == f"{before} {resumed}"
+    assert paragraphs[1].subheading is None
+
+
+def test_the_summary_lists_the_subheadings() -> None:
+    pages = [[DIVISION, "", "Background", "", numbered(1, "A paragraph.")]]
+    paragraphs, _ = parse_pages(pages, "429")
+    assert "  Background" in summarise(
+        {"paragraphs": [p.to_dict() for p in paragraphs]}
+    )
