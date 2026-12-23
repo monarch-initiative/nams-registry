@@ -659,10 +659,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#four-things-that-will-bite" class="md-nav__link">
+  <a href="#five-things-that-will-bite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Four things that will bite
+        Five things that will bite
       
     </span>
   </a>
@@ -933,10 +933,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#four-things-that-will-bite" class="md-nav__link">
+  <a href="#five-things-that-will-bite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Four things that will bite
+        Five things that will bite
       
     </span>
   </a>
@@ -1274,7 +1274,7 @@ can be verbatim, correctly located, and cited for a claim it does not make — a
 marker-gene sentence recorded against Key Event 3, say. That needs a reader, and
 <code>test_the_checker_cannot_tell_whether_a_quote_supports_its_value</code> pins the limitation so
 nobody mistakes a green run for a correct extraction.</p>
-<h2 id="four-things-that-will-bite">Four things that will bite</h2>
+<h2 id="five-things-that-will-bite">Five things that will bite</h2>
 <p><strong>Use pypdf's <code>layout</code> extraction mode, not the default.</strong> On this document the default
 <code>plain</code> mode inserts spaces inside words — <code>asses sing</code>, <code>Ker atinoSens</code>, <code>de pendent</code>.
 Whitespace normalisation collapses runs of spaces but does not close a gap inside a
@@ -1300,6 +1300,11 @@ verify.</p>
 the APL functional symbol, where every other mention uses U+03B1. Both fold to <code>alpha</code>,
 so a quote copied from either sentence verifies — but a tool comparing the raw strings
 would see two different method names.</p>
+<p><strong>A symbol can arrive as an unreadable character.</strong> The PDF sets some "≥" signs in the
+Symbol font, which pypdf returns as a private-use codepoint (U+F0B3) that shows as a
+blank. <code>SYMBOL_FONT</code> maps these to the real character, and an unmapped one is refused.
+DisMech's copy of TG 442D still has four of them, in the positivity thresholds of
+KeratinoSens™, LuSens and α-Sens®.</p>
 <h2 id="source-pinning">Source pinning</h2>
 <p><code>data/oecd_tg/MANIFEST.yaml</code> pins each guideline's sha256, DOI, adoption date and page
 count. The PDFs are not committed; the index is, so it is reviewable and the extraction
@@ -1315,8 +1320,10 @@ attributed to the OECD.</p>
 <ol>
 <li>Get the PDF of the current edition, and add its entry to <code>data/oecd_tg/MANIFEST.yaml</code>:
    <code>id</code>, <code>title</code>, <code>citation</code>, <code>doi</code>, <code>adopted</code>, <code>sha256</code>, <code>pages</code> and <code>index</code>.</li>
-<li>Run <code>just extract-oecd-tg &lt;number&gt; &lt;pdf&gt;</code>. Read the summary it prints: a gap in the
-   paragraph numbers means a section was cut short.</li>
+<li>Run <code>just extract-oecd-tg &lt;number&gt; &lt;pdf&gt;</code>. It refuses a PDF, and says what to change,
+   when two paragraphs get the same key, when a heading it doesn't know ends a section
+   and numbered paragraphs follow, or when a symbol has no readable character. Read the
+   summary it prints: <code>MISSING</code> lists paragraph numbers it did not find.</li>
 <li>Read the index against the PDF. The layout rules were written for TG 442D, whose
    methods are in lettered appendices. A guideline with another layout needs them
    extended, and one that yields no paragraphs is refused.</li>
