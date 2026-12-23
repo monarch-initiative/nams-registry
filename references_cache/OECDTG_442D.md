@@ -353,6 +353,6 @@ OECD (2026), Test No. 442D: In Vitro Skin Sensitisation: Assays addressing the A
 - 98 pages
 - PDF sha256: `7c8cf491665a06dfd7371bd093e14509a98e1b7268db46652768f99479cc2bd1`
 
-The DOI resolves to whichever edition is current, which is not necessarily the edition quoted here; the sha256 above is the durable identifier for the pinned PDF. The text was extracted by `scripts/extract_oecd_tg.py` and is committed under `data/oecd_tg/`, so this record is reproducible offline and byte-identical on re-extraction.
+The DOI resolves to whichever edition is current, which is not necessarily the edition quoted here; the sha256 above is the durable identifier for the pinned PDF. The text was extracted by `scripts/extract_oecd_tg.py` and is committed under `data/oecd_tg/`, so `just oecd-tg-rebuild` reproduces this record offline.
 
 License: OECD Guidelines for the Testing of Chemicals are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Quoted guideline text is attributed to the OECD; see NOTICE.

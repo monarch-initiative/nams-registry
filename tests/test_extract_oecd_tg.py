@@ -358,22 +358,29 @@ def test_a_division_title_in_an_unknown_form_is_refused() -> None:
         parse_pages(pages, "442C")
 
 
-def test_a_table_row_that_would_drop_paragraphs_is_refused() -> None:
-    """The numbers alone cannot show it: 1 is kept, 2 is the next one, nothing is odd."""
+@pytest.mark.parametrize(
+    "after",
+    [
+        ["", numbered(2, "Second.")],
+        ["and lactic acid.", "", "PROCEDURE"],
+    ],
+)
+def test_an_upper_case_line_that_would_drop_text_is_refused(after) -> None:
+    """A table row or a wrapped line; nothing in the index would show the loss."""
     pages = [
         [
             APPENDIX_IA,
             "",
             "PRINCIPLE OF THE TEST",
             "",
-            numbered(1, "First."),
-            "",
-            "EGDMA DMSO DMSO",
-            "",
-            numbered(2, "Second."),
+            numbered(1, "Controls include"),
+            "EGDMA, DMSO",
+            *after,
         ]
     ]
-    with pytest.raises(ValueError, match="paragraph 2 would be dropped.*EGDMA DMSO"):
+    with pytest.raises(
+        ValueError, match="'EGDMA, DMSO'.* would end an in-scope section"
+    ):
         parse_pages(pages, "442D")
 
 
@@ -482,3 +489,41 @@ def test_the_summary_lists_the_subheadings() -> None:
     assert "  Background" in summarise(
         {"paragraphs": [p.to_dict() for p in paragraphs]}
     )
+
+
+FOOTNOTE = "1 In June 2013, the Joint Meeting agreed on the term."
+
+
+@pytest.mark.parametrize(
+    "pages",
+    [
+        [["", FOOTNOTE, "which wraps.", "", "Literature", "", "(1) United Nations."]],
+        [["", "Annex 1. Definitions", "", "Accuracy: the closeness of agreement."]],
+        [[], ["", "Literature", "", "(1) United Nations (2023), GHS."]],
+        [[], ["", "References", "(1) United Nations (2023), GHS."]],
+    ],
+)
+def test_notes_and_references_are_not_added_to_a_paragraph(pages) -> None:
+    first = [DIVISION, "", numbered(10, "The complex mixture."), *pages[0]]
+    paragraphs, _ = parse_pages([first, *pages[1:]], "442D")
+    assert [p.text for p in paragraphs] == ["The complex mixture."]
+
+
+def test_a_paragraph_continues_overleaf_past_a_footnote() -> None:
+    pages = [
+        [DIVISION, "", numbered(1, "It is dissolved in"), "", FOOTNOTE],
+        ["", "the exposure medium.", "", numbered(2, "Another.")],
+    ]
+    paragraphs, _ = parse_pages(pages, "442D")
+    assert paragraphs[0].text == "It is dissolved in the exposure medium."
+
+
+def test_text_whose_place_is_a_guess_is_reported(caplog) -> None:
+    pages = [
+        [DIVISION, numbered(1, "One."), "", "Or a note.", "", FOOTNOTE],
+    ]
+    parse_pages(pages, "442D")
+    assert [r.getMessage() for r in caplog.records] == [
+        "442D/GI/1, page 1: joined to the paragraph: Or a note.",
+        f"442D/GI/1, page 1: left out as a footnote: {FOOTNOTE}",
+    ]

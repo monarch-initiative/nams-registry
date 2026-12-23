@@ -33,6 +33,7 @@ import contextlib
 import hashlib
 import io
 import json
+import logging
 import re
 import sys
 from collections.abc import Sequence
@@ -40,6 +41,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pypdf import PdfReader
+
+logger = logging.getLogger(__name__)
 
 # A division is a top-level part of the guideline, rendered as an indented title block.
 # Paragraph numbering restarts in each one.
@@ -73,14 +76,23 @@ IN_SCOPE_SECTION_PATTERNS = (
 )
 
 # The headings known to end an in-scope section. `SECTION_HEADING_RE` also matches an
-# upper-case table row, which would end a section early and drop the paragraphs after
-# it. So a heading in neither list that is followed by numbered paragraphs is refused,
-# for a person to say which it is.
+# upper-case table row or a wrapped line of body text, which would end a section early
+# and drop the rest of it. So a heading in neither list is refused when it falls in an
+# in-scope section, for a person to say which it is.
 OUT_OF_SCOPE_SECTION_PATTERNS = (
     re.compile(r"^PROCEDURE\b"),
     re.compile(r"^DATA AND REPORTING\b"),
     re.compile(r"^(?:APPENDIX\b.*)?\bANNEX\b"),
+    re.compile(r"^(?:LITERATURE|REFERENCES|BIBLIOGRAPHY)$"),
 )
+
+# The same end matter with a mixed-case heading, which only follows a finished sentence.
+END_MATTER_RE = re.compile(
+    r"^(?i:literature|references|bibliography|annex\s+(?:\d+|[a-z])(?:\s*[.:–-].*)?)$"
+)
+
+# A footnote at the foot of a page: its number, no full stop, then a capital.
+FOOTNOTE_RE = re.compile(r"^[\d⁰¹²³⁴-⁹]{1,2}(?:\s+[A-Z]|[A-Z][a-z])")
 
 # Characters pypdf returns as private-use codepoints because the PDF sets them in the
 # Symbol font, at 0xF000 plus the font's own code. Left alone they show as a blank or a
@@ -267,7 +279,8 @@ def parse_pages(
     short synthetic pages. The guideline PDF is 98 pages and is not committed.
     `guideline` is the number that starts each citation key, e.g. "442D".
 
-    Raises ValueError rather than return an index with paragraphs lost or misfiled.
+    Raises ValueError rather than return an index with paragraphs lost or misfiled, and
+    logs a warning for each block of text it could only guess about.
     """
     paragraphs: list[Paragraph] = []
     division_id: str | None = None
@@ -280,9 +293,8 @@ def parse_pages(
     seen_sections: list[str] = []
 
     subheading: str | None = None
-    # The unrecognised heading that closed an in-scope section, until the next known one.
-    closed_by: str | None = None
     last_number = 0
+    in_footnote = False
     for page_number, lines in enumerate(pages, start=1):
         # A page opens with the running header, then blank lines. Those blanks are an
         # artifact of stripping the header, not a paragraph boundary -- a paragraph that
@@ -292,6 +304,7 @@ def parse_pages(
 
         for position, line in enumerate(lines):
             if not line.strip():
+                in_footnote = False
                 if not at_page_start:
                     pending_break = True
                 continue
@@ -300,7 +313,7 @@ def parse_pages(
             if division is not None:
                 division_id, appendix = division
                 section, subheading, in_scope, current = None, None, True, None
-                closed_by, last_number = None, 0
+                last_number, in_footnote = 0, False
                 at_page_start, pending_break = False, False
                 continue
 
@@ -313,13 +326,18 @@ def parse_pages(
                 section = normalise(stripped)
                 seen_sections.append(f"{division_id}:{section}")
                 was_in_scope, in_scope = in_scope, is_in_scope_section(section)
-                if in_scope or any(
-                    pattern.match(section) for pattern in OUT_OF_SCOPE_SECTION_PATTERNS
+                if was_in_scope and not (
+                    in_scope
+                    or any(p.match(section) for p in OUT_OF_SCOPE_SECTION_PATTERNS)
                 ):
-                    closed_by = None
-                elif was_in_scope:
-                    closed_by = section
-                subheading, current = None, None
+                    raise ValueError(
+                        f"{division_id}: {section!r} (PDF page {page_number}) would end "
+                        "an in-scope section and drop the rest of it. If it is a "
+                        "heading, add it to IN_SCOPE_SECTION_PATTERNS or "
+                        "OUT_OF_SCOPE_SECTION_PATTERNS; if not, SECTION_HEADING_RE must "
+                        "stop matching it"
+                    )
+                subheading, current, in_footnote = None, None, False
                 at_page_start, pending_break = False, False
                 continue
 
@@ -327,14 +345,6 @@ def parse_pages(
             start = PARAGRAPH_START_RE.match(line)
 
             if not in_scope:
-                if start and closed_by:
-                    raise ValueError(
-                        f"{division_id}: paragraph {start.group(1)} would be dropped, "
-                        f"because {closed_by!r} (PDF page {page_number} or before) "
-                        "ended an in-scope section. If it is a heading, add it to "
-                        "IN_SCOPE_SECTION_PATTERNS or OUT_OF_SCOPE_SECTION_PATTERNS; "
-                        "if not, SECTION_HEADING_RE must stop matching it"
-                    )
                 pending_break = False
                 continue
 
@@ -360,6 +370,28 @@ def parse_pages(
                     pdf_pages=[page_number],
                 )
                 paragraphs.append(current)
+                pending_break = in_footnote = False
+                continue
+
+            after_blank = not line.startswith(" ") and pending_break
+            block_start = after_blank or (
+                not line.startswith(" ") and was_at_page_start
+            )
+            finished = current is None or bool(SENTENCE_END_RE.search(current.text))
+            where = f"{current.citation_key if current else division_id}, page {page_number}"
+
+            # A footnote interrupts a paragraph that may go on overleaf, so it is left
+            # out without ending the paragraph.
+            if after_blank and FOOTNOTE_RE.match(stripped):
+                in_footnote = True
+                logger.warning("%s: left out as a footnote: %s", where, stripped)
+            if in_footnote:
+                pending_break = False
+                continue
+
+            if block_start and finished and END_MATTER_RE.match(stripped):
+                logger.warning("%s: section ended at: %s", where, stripped)
+                in_scope, subheading, current = False, None, None
                 pending_break = False
                 continue
 
@@ -367,15 +399,11 @@ def parse_pages(
             # subheading that groups the paragraphs below it -- not body text. Appending
             # it would put heading words inside a paragraph, and so inside any quote
             # taken from the end of that paragraph.
-            if (
-                not line.startswith(" ")
-                and (pending_break or was_at_page_start)
-                and is_subheading(
-                    lines,
-                    position,
-                    current.text if current else "",
-                    was_at_page_start,
-                )
+            if block_start and is_subheading(
+                lines,
+                position,
+                current.text if current else "",
+                was_at_page_start,
             ):
                 subheading = normalise(stripped)
                 current, pending_break = None, False
@@ -388,6 +416,8 @@ def parse_pages(
                     subheading = join_lines(subheading, normalise(stripped))
                 continue
 
+            if block_start and finished:
+                logger.warning("%s: joined to the paragraph: %s", where, stripped)
             addition = normalise(line)
             if addition:
                 current.text = join_lines(current.text, addition)
@@ -471,6 +501,7 @@ def main() -> None:
         help="Where to write the paragraph index. Omit to print the summary only.",
     )
     args = parser.parse_args()
+    logging.basicConfig(format="CHECK %(message)s")
 
     if not args.pdf.is_file():
         parser.error(f"not a file: {args.pdf}")
