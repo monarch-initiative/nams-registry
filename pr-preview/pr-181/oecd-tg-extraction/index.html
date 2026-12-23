@@ -1,0 +1,1445 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://monarch-initiative.github.io/nams-registry/oecd-tg-extraction/">
+      
+      
+        <link rel="prev" href="../importing-models-from-dismech/">
+      
+      
+        <link rel="next" href="../reports/complement-arie-landscape-publication-years-2026-11-13/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Extracting OECD Test Guidelines - nams-registry</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+
+      
+    
+<script src="../assets/pymdownx-extras/material-extra-theme-2ek1P7jT.js" type="text/javascript"></script>
+<script src="../assets/pymdownx-extras/material-extra-3rdparty-BUCF4rjN.js" type="text/javascript"></script>
+
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+      <link rel="stylesheet" href="../assets/pymdownx-extras/extra-c6ab11540a.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extracting-test-method-details-from-oecd-test-guidelines" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="header.title"
+  >
+    <a
+      href="https://monarch-initiative.github.io/nams-registry/"
+      title="nams-registry"
+      class="md-header__button md-logo"
+      aria-label="nams-registry"
+    >
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            nams-registry
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Extracting OECD Test Guidelines
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="md-header__options">
+      <div class="md-header-nav__scheme md-header-nav__button md-source__icon md-icon">
+          <a
+            href="javascript:toggleScheme();"
+            title="Light mode"
+            class="light-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="Dark mode"
+            class="dark-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+          </a>
+          <a
+            href="javascript:toggleScheme();"
+            title="System preference"
+            class="system-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+          </a>
+           <a
+            href="javascript:toggleScheme();"
+            title="Unknown scheme"
+            class="unknown-mode"
+          >
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+          </a>
+      </div>
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/monarch-initiative/nams-registry" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="nams-registry" class="md-nav__button md-logo" aria-label="nams-registry" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19 2-5 4.5v11l5-4.5zM6.5 5C4.55 5 2.45 5.4 1 6.5v14.66c0 .25.25.5.5.5.1 0 .15-.07.25-.07 1.35-.65 3.3-1.09 4.75-1.09 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.31 4.75 1.06.1.05.15.03.25.03.25 0 .5-.25.5-.5V6.5c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6.5C10.55 5.4 8.45 5 6.5 5"/></svg>
+
+    </a>
+    nams-registry
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/monarch-initiative/nams-registry" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schemas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nam-records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAM records and NAMO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collecting NAMs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Collecting NAMs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../importing-models-from-dismech/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing models from DisMech
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extracting OECD Test Guidelines
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extracting OECD Test Guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-method-name-is-not-enough-il-8-in-tg-442d-and-tg-442e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the method name is not enough: IL-8 in TG 442D and TG 442E
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-layers-and-why-they-are-separate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two layers, and why they are separate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-actually-distinguishes-the-five-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What actually distinguishes the five methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#citing-a-guideline-from-a-nam-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Citing a guideline from a NAM record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-rendered-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The rendered text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-checker-does-and-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the checker does and does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-things-that-will-bite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four things that will bite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-pinning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source pinning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-guideline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a guideline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/complement-arie-landscape-publication-years-2026-11-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complement-ARIE Landscape Analysis publication years
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-method-name-is-not-enough-il-8-in-tg-442d-and-tg-442e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the method name is not enough: IL-8 in TG 442D and TG 442E
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-two-layers-and-why-they-are-separate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The two layers, and why they are separate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-actually-distinguishes-the-five-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What actually distinguishes the five methods
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#citing-a-guideline-from-a-nam-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Citing a guideline from a NAM record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-rendered-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The rendered text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-checker-does-and-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the checker does and does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-things-that-will-bite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four things that will bite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-pinning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source pinning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-guideline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a guideline
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+  
+  
+
+
+<h1 id="extracting-test-method-details-from-oecd-test-guidelines">Extracting test-method details from OECD Test Guidelines</h1>
+<p>An OECD Test Guideline is the authoritative statement of what a validated test method
+measures. It is also unstructured prose, which means a claim sourced from it cannot be
+checked without re-reading the PDF.</p>
+<p>This tooling was written in DisMech and moved here
+(<a href="https://github.com/monarch-initiative/dismech/issues/21738">dismech#21738</a>), because
+the records of the test methods are here. DisMech keeps a copy of the rendered
+guideline text.</p>
+<h2 id="why-the-method-name-is-not-enough-il-8-in-tg-442d-and-tg-442e">Why the method name is not enough: IL-8 in TG 442D and TG 442E</h2>
+<p>Two guidelines in this series address different key events of the skin sensitisation
+AOP, and <strong>IL-8 appears in both, meaning something different each time.</strong></p>
+<ul>
+<li><strong>TG 442D — Key Event 2, keratinocyte activation.</strong> IL-8 is one of four marker genes
+  (with ATF3, GCLM and DNAJB4) quantified by RT-qPCR in the EpiSensA and Epi2SensA test
+  methods, in reconstructed human epidermis.</li>
+<li><strong>TG 442E — Key Event 3, dendritic cell activation.</strong> TG 442E covers the <strong>IL-8 Luc
+  assay</strong>, a luciferase reporter method. TG 442D points at it in its own paragraph 5:
+  "the OECD TG 442E addresses the activation of dendritic cells, the third key event of
+  the skin sensitisation AOP".</li>
+</ul>
+<p>Both usages are correct and they are not interchangeable. The string <code>IL-8</code> does not
+distinguish a marker gene at one key event from a reporter assay at another; only the
+guideline, the method and the paragraph do. This registry holds both, as
+<code>epidermal-sensitization-assay</code> (EpiSensA) and <code>interleukin-8-luciferase-assay</code>.</p>
+<p>It is an easy distinction to lose. While
+<a href="https://github.com/monarch-initiative/dismech/issues/16338">dismech#16338</a> was being written,
+the proposal itself claimed that a published figure had misplaced IL-8 at Key Event 3 —
+reasoning from TG 442D alone, where IL-8 is a Key Event 2 marker gene, without checking
+TG 442E, which covers the reporter assay and makes Key Event 3 correct. There was no
+error in the paper. The mistake was in the proposal, which is the sharpest argument for
+recording which guideline, which method, which key event, and which paragraph each fact
+came from: that record settles the question in one lookup.</p>
+<p>Two features of the guidelines make the distinction easy to lose, and both are things an
+extraction can preserve:</p>
+<ul>
+<li><strong>A gene symbol carries no key event on its own.</strong> <code>IL-8</code> means one thing in a list of
+  reconstructed-human-epidermis marker genes and another in the name of a reporter
+  assay. What disambiguates them is the sentence and the paragraph they sit in.</li>
+<li><strong>Adjacent paragraphs make different kinds of claim.</strong> TG 442D's paragraph 2 states
+  scope — which key event the guideline addresses. Paragraph 3 states validation status
+  — "These test methods have all been considered scientifically valid", then separates
+  the validated reference methods from the Performance-Standards-based ones, naming a
+  different peer-review body for each. A fact lifted from paragraph 3 without its
+  paragraph loses the difference between <em>what a method measures</em> and <em>how it was
+  validated</em>.</li>
+</ul>
+<h2 id="the-contract">The contract</h2>
+<p><strong>Every extracted fact carries three things: the value, the guideline's own sentence,
+and the paragraph number.</strong></p>
+<p>A field holding <code>"key_event": 2</code> is a paraphrase. It may well be right, and nothing can
+check it. The same field carrying the sentence it came from and <code>442D/IA/1</code> can be
+checked by a script and by any reader with the PDF.</p>
+<p><strong>A field may record an absence instead of a value</strong>, because omitting the key can
+only say "nobody extracted this". <code>absent: NOT_APPLICABLE</code> says the method has no
+such thing and is sourced like any other claim, with a quote and a paragraph:
+EpiSensA has no reporter construct, and the sentence naming its four endogenous
+marker genes is what establishes that. <code>absent: NOT_IN_INDEXED_SCOPE</code> says no
+in-scope paragraph states the fact, carries a note and is refused a quote — it is
+a claim about the committed index, deliberately not about the PDF, because whether
+the fact sits in <code>PROCEDURE</code> or is missing from the guideline altogether cannot be
+told from the extracted sections. The vocabulary is closed; <code>absent: UNKNOWN</code> is
+rejected, since an omitted key already means that.</p>
+<p><strong>Paragraph numbering restarts in every division</strong>, so a bare paragraph number is
+ambiguous across the five methods TG 442D describes. A citation key names both:
+<code>442D/IA/3</code> is paragraph 3 of Appendix IA, not paragraph 3 of the guideline. The
+General Introduction is <code>GI</code>.</p>
+<h2 id="scope">Scope</h2>
+<p>In scope:</p>
+<ul>
+<li>the General Introduction</li>
+<li>within each appendix, <code>Initial Considerations</code> and <code>Principle of the Test</code></li>
+</ul>
+<p>Out of scope: <code>PROCEDURE</code>, <code>DATA AND REPORTING</code>, the interpretation of results and
+prediction model sections, and the preparation details for biological elements and test
+chemicals.</p>
+<p>Note this is narrower than the whole document but wider than the introduction alone.
+Each method's biology — cell line, reporter construct, tissue model, marker genes — is
+described in its appendix, so extracting only the General Introduction would drop
+exactly what the extraction is for.</p>
+<h2 id="the-two-layers-and-why-they-are-separate">The two layers, and why they are separate</h2>
+<p><strong>Layer 1 is deterministic.</strong> <code>scripts/extract_oecd_tg.py</code> turns the PDF into a
+paragraph index: every in-scope numbered paragraph, with its division, section,
+subheading and page. It extracts text and nothing else.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>extract-oecd-tg<span class="w"> </span>442D<span class="w"> </span>path/to/TG_442D.pdf
+just<span class="w"> </span>check-tg-extraction<span class="w">                       </span><span class="c1"># reports on the index alone</span>
+</code></pre></div>
+<p><strong>Layer 2 is a judgement.</strong> Which paragraph supports which fact about which method is
+not something a script can decide, and the extraction's whole purpose is to get that
+right. It is made against the index rather than against the PDF, so the result is
+checkable.</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>check-tg-extraction<span class="w"> </span>--records<span class="w"> </span>data/oecd_tg/tg442d-methods.json
+</code></pre></div>
+<p>A record is one per <strong>test method</strong>, not one per guideline — TG 442D yields five —
+with the source guideline as a property of the record. The judgement itself is
+guided by the <code>extract-tg-method</code> skill, which carries the field vocabulary and the
+four ways a verbatim quote can still be cited for a claim it does not make.</p>
+<p><code>data/oecd_tg/tg442d-methods.json</code> holds the result: KeratinoSens™, LuSens, EpiSensA,
+Epi2SensA and α-Sens®, plus <code>CITED_COMPARATOR</code> stubs for the five animal methods TG 442D
+names but does not describe (GPMT and the Buehler Test under TG 406, the LLNA under
+TG 429, and its modifications under TG 442A and TG 442B). Every quoted
+fact is verified against the index, by <code>just check-tg-extraction</code> and by <code>just test</code>.</p>
+<h2 id="what-actually-distinguishes-the-five-methods">What actually distinguishes the five methods</h2>
+<p>The method names carry none of this, and it is the reason to extract at all. Every
+statement below is quoted and paragraph-cited in <code>tg442d-methods.json</code>.</p>
+<p><strong>The guideline's own split is two families, not five methods</strong> (GI ¶2): "three in vitro
+ARE-Nrf2 luciferase test methods and two test methods based on gene expression
+quantification". That division decides almost everything else.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>KeratinoSens™ · LuSens · α-Sens®</th>
+<th>EpiSensA · Epi2SensA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is measured</td>
+<td>a transgenic luciferase reporter</td>
+<td>four endogenous transcripts by RT-qPCR</td>
+</tr>
+<tr>
+<td>Response arms seen</td>
+<td>Nrf2–ARE cytoprotective only</td>
+<td><strong>inflammatory</strong> (ATF3, IL-8) <strong>and cytoprotective</strong> (GCLM, DNAJB4)</td>
+</tr>
+<tr>
+<td>Substrate</td>
+<td>adherent keratinocyte culture (2D is implied, never stated)</td>
+<td>3D reconstructed human epidermis, air–liquid interface</td>
+</tr>
+<tr>
+<td>Chemical delivery</td>
+<td>dissolved or dispersed in the exposure medium</td>
+<td>applied directly to the tissue surface</td>
+</tr>
+<tr>
+<td>Lipophilic range</td>
+<td>LogP above 7 may be insoluble</td>
+<td>lipophilic vehicles usable, logKow &gt; 3.5 testable</td>
+</tr>
+<tr>
+<td>Metabolic capacity</td>
+<td>"limited metabolic capability of the cell line used"</td>
+<td>"similar metabolic capacity as human skin, but further confirmation is still needed"</td>
+</tr>
+<tr>
+<td>Pro-/pre-haptens</td>
+<td>may read negative</td>
+<td>rated correct-positive, unless activation needs &gt; 6 h</td>
+</tr>
+<tr>
+<td>Readout artefact</td>
+<td>chemicals acting on luciferase itself — phytoestrogens above 1 µM over-activate the reporter</td>
+<td>none of that class; no reporter enzyme</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Both families share one mechanistic blind spot</strong>, and it is chemical rather than
+technical: the pathway is entered by "the electrophilic reaction of stressors with
+nucleophilic thiols (cysteine sulfhydryl groups) of Keap-1", so "substances with an
+exclusive reactivity towards lysine-residues can be detected as negative". That is why
+the guideline insists these methods be used inside an IATA rather than alone.</p>
+<p><strong>Within the luciferase family the differences are in the construct, not the pathway:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>KeratinoSens™ (IA)</th>
+<th>LuSens (IB)</th>
+<th>α-Sens® (ID)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response element</td>
+<td>ARE of the <strong>human</strong> <em>AKR1C2</em> gene</td>
+<td>ARE of the <strong>rat</strong> <em>NQO1</em> gene</td>
+<td>quadruplicated ARE, sequence-identical to the VRM (<em>AKR1C2</em>)</td>
+</tr>
+<tr>
+<td>Reporter</td>
+<td>luciferase, constitutive promoter fused to the ARE</td>
+<td>luciferase, promoter fused to the ARE</td>
+<td>Firefly Luc+ <strong>plus</strong> TK-driven Renilla</td>
+</tr>
+<tr>
+<td>Viability</td>
+<td>measured separately</td>
+<td>measured separately</td>
+<td><strong>same cells</strong>, via Renilla; readout is normalised ARE Activity</td>
+</tr>
+<tr>
+<td>Nrf2 dependence</td>
+<td>demonstrated directly</td>
+<td>direct for the VRM, <strong>indirect</strong> for LuSens</td>
+<td>direct for the VRM</td>
+</tr>
+<tr>
+<td>Culture</td>
+<td>—</td>
+<td>—</td>
+<td><strong>FBS-free</strong></td>
+</tr>
+<tr>
+<td>Host line</td>
+<td>not named by the guideline</td>
+<td>not named by the guideline</td>
+<td><strong>PHK 16-0b</strong> (HPV16-immortalised)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Within the RhE family the only biological difference is the tissue</strong> — LabCyte
+EPI-MODEL24 for EpiSensA, EpiDerm™ EPI-200 for Epi2SensA — with the exposure schedule
+(6 h versus 1 h + 5 h post-incubation), viability floor (≥ 80% versus ≥ 60%) and
+decision rule (one marker gene versus two) following from it.</p>
+<p><strong>Two things the guideline does not say, which matter as much as what it does.</strong>
+"HaCaT" appears nowhere in its 98 pages, and neither does "monolayer": the host line of
+KeratinoSens™ and LuSens is only ever "an immortalised adherent cell line derived from
+human keratinocytes", and the 2D format is implicit. The records leave both unstated
+rather than supplying the familiar answer from memory, and say so in a note — which is
+what the <code>absent</code> markers above now make structural rather than prose. An absent fact
+recorded as absent is a curation gap someone can close; one filled in from recall is a
+false statement about a source.</p>
+<p><strong>Performance figures are mostly agreement with a mouse assay.</strong> All five methods report
+accuracy against the LLNA; only EpiSensA and α-Sens® also report it against human data,
+and the two diverge — EpiSensA is 67.6% specific against the LLNA and 52.9% against
+human results. The comparator is therefore part of the field name
+(<code>performance_vs_llna</code>, <code>performance_vs_human</code>), not a neighbouring field that can be
+dropped while the number survives.</p>
+<h2 id="citing-a-guideline-from-a-nam-record">Citing a guideline from a NAM record</h2>
+<p><strong>A NAM record may quote a guideline, as <code>OECDTG:442D</code>.</strong> The record describes the test
+method, and the guideline is the authoritative statement of what that method measures.
+The quote goes in the <code>quotes</code> of an application or a limitation, with the paragraph
+key in <code>note</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">limitations</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">    </span><span class="no">Substances that react only with lysine residues may read as negative.</span>
+<span class="w">  </span><span class="nt">quotes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">snippet</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">      </span><span class="no">substances with an exclusive reactivity towards lysine-residues can be</span>
+<span class="w">      </span><span class="no">detected as negative</span>
+<span class="w">    </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OECDTG:442D</span>
+<span class="w">    </span><span class="nt">note</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Paragraph 442D/IA/5.</span>
+</code></pre></div>
+<p><code>just check-snippets</code> checks the quote, as it does one from a paper.</p>
+<p>DisMech decides this the other way: <code>OECDTG:</code> is not an evidence prefix there. Its
+reason is about disease mechanisms. A guideline describes an assay in the key events of
+an Adverse Outcome Pathway, a key event is not a node in a DisMech graph, and citing the
+guideline for the link between them would assert a correspondence it does not state. That
+reason still applies here to a claim about a disease mechanism, so source one of those
+from the primary literature the guideline names.</p>
+<p><strong>Cite <code>OECDTG:442D</code>, not the DOI, for a quote.</strong> The DOI caches with no text, because
+the OECD iLibrary page has no abstract, so a quote cannot be checked against it. It also
+resolves to the current edition, which may not be the one quoted.</p>
+<p><strong>Quote only the guideline's own sentences.</strong> In the rendered file those are the
+paragraphs under a <code>### 442D/&lt;division&gt;/&lt;n&gt;</code> heading. The scope note, the tables, the
+italic line under each heading and the Source section were written by the script, and a
+quote taken from them would verify and be attributed to the OECD.</p>
+<p>NAMO has no slot for the guideline a method is defined by; that is requirement 5 of
+<a href="https://github.com/monarch-initiative/namo/issues/102">namo#102</a>. Until it has one, a
+record names its guidelines in <code>source_resources</code> &gt; <code>guidelines</code>, as its source gives
+them.</p>
+<h2 id="the-rendered-text">The rendered text</h2>
+<p><code>scripts/render_oecd_tg.py</code> writes each index in the manifest to
+<code>references_cache/OECDTG_&lt;number&gt;.md</code>:</p>
+<div class="highlight"><pre><span></span><code>just<span class="w"> </span>oecd-tg-list<span class="w">            </span><span class="c1"># the guidelines that can be quoted</span>
+just<span class="w"> </span>oecd-tg-rebuild<span class="w">         </span><span class="c1"># write every references_cache/OECDTG_*.md</span>
+just<span class="w"> </span>oecd-tg-rebuild<span class="w"> </span>442D<span class="w">    </span><span class="c1"># just one</span>
+</code></pre></div>
+<p>The file is generated, so never edit it by hand. Nothing is downloaded: the index is
+committed, so a rebuild needs no network, and the text changes only when the index does.
+<code>just test</code> fails if the committed file is not what the script writes.</p>
+<h2 id="what-the-checker-does-and-does-not-establish">What the checker does and does not establish</h2>
+<p>It checks that each recorded quote is a real substring of the paragraph it cites. That
+catches a fabricated quote, a quote attributed to the wrong appendix (it says where the
+sentence actually is), and a citation to an out-of-scope paragraph.</p>
+<p>It also rejects three shapes that would otherwise pass as citations without being any:
+a bare value with no quote at all (<code>"key_event": 2</code>), a quote that normalises to nothing
+(<code>"(TM)"</code>, whitespace — the empty string is a substring of every paragraph), and a quote
+below a five-word floor (<code>MIN_QUOTE_WORDS</code>): a three-word fragment matches in many
+paragraphs, so neither the match nor the "appears in &lt;other paragraph&gt;" diagnosis
+means anything.</p>
+<p><strong>It cannot tell whether a quoted sentence supports the value attached to it.</strong> A quote
+can be verbatim, correctly located, and cited for a claim it does not make — a TG 442D
+marker-gene sentence recorded against Key Event 3, say. That needs a reader, and
+<code>test_the_checker_cannot_tell_whether_a_quote_supports_its_value</code> pins the limitation so
+nobody mistakes a green run for a correct extraction.</p>
+<h2 id="four-things-that-will-bite">Four things that will bite</h2>
+<p><strong>Use pypdf's <code>layout</code> extraction mode, not the default.</strong> On this document the default
+<code>plain</code> mode inserts spaces inside words — <code>asses sing</code>, <code>Ker atinoSens</code>, <code>de pendent</code>.
+Whitespace normalisation collapses runs of spaces but does not close a gap inside a
+word, so every quote taken from <code>plain</code> output is unusable as a verbatim quote. The
+extractor pins this, and
+<code>test_a_mid_word_gap_still_fails</code> keeps the checker from papering over it.</p>
+<p><strong>A hyphenated word breaks across a line, and the join splits it.</strong> <code>layout</code> mode has
+its own version of the same defect, and it is harder to see because the gap lands on a
+hyphen where it reads as punctuation. "non-sensitisers" printed across a line break
+arrived as <code>non- sensitisers</code>, and <code>Reverse Transcription-quantitative PCR</code> as
+<code>Transcription- quantitative</code> from justified spacing inside a single line. Seventeen
+such spots were committed in the first index, including <code>IL- 8</code> in the EpiSensA
+marker-gene list, which made that list unquotable. <code>join_lines</code> and
+<code>close_hyphen_gaps</code> close both causes, keeping the hyphen and dropping only the space;
+a suspended hyphen (<code>5- and 10-fold</code>) is exempted.
+<code>test_committed_index_has_no_word_split_at_a_hyphen</code> keeps the committed index clean.</p>
+<p><strong>The guideline writes the same method name several ways.</strong> Body text has
+<code>KeratinoSens™</code>; title blocks have <code>KeratinoSensTM</code> — and appendices IB and ID use the
+title-block spelling in running prose. The checker drops the trademark marker on both
+sides, so a quote typed <code>KeratinoSens</code>, <code>KeratinoSens(TM)</code> or <code>KeratinoSens™</code> all
+verify.</p>
+<p><strong>One α is not the other.</strong> Paragraph ID/3 writes the α-Sens® name once with U+237A,
+the APL functional symbol, where every other mention uses U+03B1. Both fold to <code>alpha</code>,
+so a quote copied from either sentence verifies — but a tool comparing the raw strings
+would see two different method names.</p>
+<h2 id="source-pinning">Source pinning</h2>
+<p><code>data/oecd_tg/MANIFEST.yaml</code> pins each guideline's sha256, DOI, adoption date and page
+count. The PDFs are not committed; the index is, so it is reviewable and the extraction
+is auditable without the 3 MB binary.</p>
+<p>A guideline is revised under the same number, and its iLibrary DOI resolves to the
+current edition rather than the pinned one. A checksum mismatch therefore usually means
+a new adoption, not a corrupt download. Record the new checksum and adoption date and
+re-extract — do not edit the checksum to make an old index validate.</p>
+<p>OECD Guidelines for the Testing of Chemicals are published under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; quoted guideline text is
+attributed to the OECD.</p>
+<h2 id="adding-a-guideline">Adding a guideline</h2>
+<ol>
+<li>Get the PDF of the current edition, and add its entry to <code>data/oecd_tg/MANIFEST.yaml</code>:
+   <code>id</code>, <code>title</code>, <code>citation</code>, <code>doi</code>, <code>adopted</code>, <code>sha256</code>, <code>pages</code> and <code>index</code>.</li>
+<li>Run <code>just extract-oecd-tg &lt;number&gt; &lt;pdf&gt;</code>. Read the summary it prints: a gap in the
+   paragraph numbers means a section was cut short.</li>
+<li>Read the index against the PDF. The layout rules were written for TG 442D, whose
+   methods are in lettered appendices. A guideline with another layout needs them
+   extended, and one that yields no paragraphs is refused.</li>
+<li>Run <code>just oecd-tg-rebuild &lt;number&gt;</code>, and commit the manifest, the index and the
+   rendered file together.</li>
+<li>Extract the methods with the <code>extract-tg-method</code> skill.</li>
+</ol>
+<p>Only TG 442D has been extracted so far. The next needed are TG 429, 442A and 442B, for
+the LLNA. Whether those three are one NAM or several is decided with their text in hand,
+not before.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        
+
+<footer class="md-footer">
+  
+    <nav
+      class="md-footer__inner md-grid"
+      aria-label="footer.title"
+    >
+      
+        <a
+          href="../importing-models-from-dismech/"
+          class="md-footer__link md-footer__link--prev"
+          rel="prev"
+        >
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              Importing models from DisMech
+            </div>
+          </div>
+        </a>
+      
+      
+        <a
+          href="../reports/complement-arie-landscape-publication-years-2026-11-13/"
+          class="md-footer__link md-footer__link--next"
+          rel="next"
+        >
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              Complement-ARIE Landscape Analysis publication years
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+        with emoji by
+        <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">
+          Twemoji
+        </a>
+      </div>
+      
+<div class="md-social">
+  
+</div>
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "header.autohide", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../assets/pymdownx-extras/extra-loader-B5CKpNQx.js"></script>
+      
+    
+  </body>
+</html>
