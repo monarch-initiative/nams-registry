@@ -25,8 +25,9 @@ restarts paragraph numbering in every appendix. Its text is on one line, so any
 sentence of it is a substring of the file.
 
 Ported from DisMech's `structured_sources/oecd_tg.py` (monarch-initiative/dismech#21738).
-The output matched DisMech's cache of TG 442D byte for byte when ported. It now differs
-in four characters: the "≥" that DisMech's index holds as an unreadable symbol.
+The output matched DisMech's cache of TG 442D byte for byte when ported. The guideline
+text now differs in four characters: the "≥" that DisMech's index holds as an unreadable
+symbol.
 """
 
 from __future__ import annotations
@@ -299,8 +300,7 @@ def render_body(rec: Guideline) -> Iterator[str]:
         "necessarily the edition quoted here; the sha256 above is the durable "
         "identifier for the pinned PDF. The text was extracted by "
         "`scripts/extract_oecd_tg.py` and is committed under `data/oecd_tg/`, "
-        "so this record is reproducible offline and byte-identical on "
-        "re-extraction."
+        "so `just oecd-tg-rebuild` reproduces this record offline."
     )
     yield ""
     yield (
