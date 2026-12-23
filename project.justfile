@@ -180,3 +180,34 @@ _templated-research label template specdir script provider slug args:
     --output "$output" \
     --validate-references --validation-cache-dir references_cache \
     {{args}}
+
+# The PDF is not committed: data/oecd_tg/MANIFEST.yaml pins the bytes each
+# committed index was built from, so add or update its entry there too.
+#
+# Index the paragraphs of an OECD Test Guideline PDF, e.g. `just extract-oecd-tg 442D TG_442D.pdf`
+[group('oecd test guidelines')]
+extract-oecd-tg guideline pdf:
+  uv run python scripts/extract_oecd_tg.py "{{pdf}}" --guideline "{{guideline}}" --out "data/oecd_tg/tg{{lowercase(guideline)}}-paragraphs.json"
+
+# A quote that is really in its paragraph can still be cited for something it
+# does not say, and that needs a reader. Defaults to the TG 442D index; without
+# --records it only counts the paragraphs.
+#
+# Check extracted facts against the paragraphs they cite, e.g. `just check-tg-extraction --records data/oecd_tg/tg442d-methods.json`
+[group('oecd test guidelines')]
+[positional-arguments]
+check-tg-extraction *args:
+  uv run python scripts/check_tg_extraction.py "$@"
+
+# Offline, from the committed indexes; commit what it writes.
+#
+# Render the guideline indexes into references_cache/OECDTG_*.md, so quotes can be checked against them
+[group('oecd test guidelines')]
+[positional-arguments]
+oecd-tg-rebuild *args:
+  uv run python scripts/render_oecd_tg.py "$@"
+
+# List the OECD Test Guidelines that can be quoted
+[group('oecd test guidelines')]
+oecd-tg-list:
+  uv run python scripts/render_oecd_tg.py --list
