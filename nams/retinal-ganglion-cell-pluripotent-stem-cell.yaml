@@ -21,12 +21,12 @@ model:
     retinal-ganglion-cell-ngn2-forward-programming-pluripotent-stem-cell,
     because its generating method is categorically different from the
     developmental-differentiation and organoid-dissociation routes here.
-  biological_organization_level: CELLULAR
-  spatial_context: >-
+
     Purified inner-retina projection neurons (retinal ganglion cells) of the
     retina (UBERON:0000966), as a monolayer or organoid-dissociation-derived
     culture.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0000740
     name: retinal ganglion cell

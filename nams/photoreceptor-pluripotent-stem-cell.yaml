@@ -17,11 +17,11 @@ model:
     product is reported both as a 2D culture and in organoid/bioreactor
     formats; the NAMO class is recorded as TwoDCellCulture for the
     differentiated product.
-  biological_organization_level: CELLULAR
-  spatial_context: >-
+
     Purified outer-retina photoreceptors (rods and cones) of the retina
     (UBERON:0000966), as a monolayer or organoid/bioreactor-derived culture.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0000210
     name: photoreceptor cell

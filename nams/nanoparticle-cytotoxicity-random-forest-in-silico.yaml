@@ -20,12 +20,13 @@ model:
     (doi:10.1016/j.tox.2023.153697), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: CELLULAR
-  spatial_context: >-
-    None. The model predicts a cell-level outcome from tabulated properties and
+
+    The model predicts a cell-level outcome from tabulated properties and
     conditions; no biological system is represented, and the cell line and
     tissue enter only as input features.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: CELLULAR
+  computational_spatial_structure: NONE
   computational_method: >-
     Supervised classification by Random Forest, selected by comparison against
     Decision Tree, Support Vector Machine, Naive Bayes and Artificial Neural

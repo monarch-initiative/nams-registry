@@ -34,15 +34,14 @@ model:
     cell lines. Developed at Uppsala University with HCT116 and HT29
     colorectal cancer spheroids and a 52-drug library, and reproduced at a
     second site on a different microscope.
-  models:
-  - biological_system_modeled: UBERON:0001155
-  # The level of the cell system, not the level the readout resolves.
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
-  spatial_context: >-
+
     A compact, solid spheroid of one colorectal cancer cell line, with no
     lumen and no second cell type. Cells are resolved individually on optical
     sections through the spheroid's depth.
-  complexity_level: MODERATE
+  models:
+  - biological_system_modeled: UBERON:0001155
+    # The level of the cell system, not the level the readout resolves.
+    biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0001064
     name: malignant cell

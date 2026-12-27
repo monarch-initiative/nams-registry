@@ -33,12 +33,12 @@ model:
     self-organising, and the two cell populations are in direct contact. The
     tumour-only platform used for chemotherapy screening is recorded
     separately as hyaluronan-collagen-tumor-organoid-tumor-tissue.
-  biological_organization_level: TISSUE
-  complexity_level: MODERATE
-  spatial_context: >-
+
     Mixed tumour/immune organoid: unsorted tumour cells with their stroma and
     tumour-infiltrating leucocytes, plus patient-matched lymph node cells or
     PBMCs, dispersed in a 5 uL hyaluronic acid/collagen hydrogel droplet.
+  models:
+  - biological_organization_level: TISSUE
   cell_types:
   - id: CL:0001064
     name: malignant cell

@@ -42,9 +42,9 @@ model:
     astrocytes from a subset of the lines.
   models:
   - biological_system_modeled: UBERON:0000955
-  # The level of the cell system, as on the registry's other monolayer records,
-  # not the level the readout resolves (which is subcellular).
-  biological_organization_level: CELLULAR
+    # The level of the cell system, as on the registry's other monolayer records,
+    # not the level the readout resolves (which is subcellular).
+    biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0002248
     name: pluripotent stem cell

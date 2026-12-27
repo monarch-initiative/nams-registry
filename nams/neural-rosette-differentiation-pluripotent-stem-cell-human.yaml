@@ -24,15 +24,15 @@ model:
     (doi:10.1016/j.tox.2023.153684), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
-  spatial_context: >-
+
     An adherent culture in a multi-well plate in which differentiating
     neuroepithelial cells self-organise into radial rosettes, so unlike the
     other two arms the endpoint has a local multicellular arrangement as well
     as a transcript level. It is still a flat culture: there is no neural tube
     closure, no dorsoventral patterning, no neural crest emigration and no
     non-neural tissue.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0002248
     name: pluripotent stem cell

@@ -14,7 +14,8 @@ model:
     special issue "New approach methodologies: from conceptual development to
     regulatory application". Only the abstract was retrievable, so this record is
     bounded to what it reports.
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
+  models:
+  - biological_organization_level: CELLULAR_NEIGHBORHOOD
   coculture_configuration: TRANSWELL
   cell_types:
   - id: CL:0000312

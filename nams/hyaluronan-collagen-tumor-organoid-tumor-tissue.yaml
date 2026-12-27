@@ -55,7 +55,6 @@ model:
     cells), metastasis-on-a-chip and the glioblastoma spheroid Wnt invasion
     assay from the same review are separate records.
   three_d_architecture: HYDROGEL_EMBEDDED
-  complexity_level: MODERATE
   cell_types:
   - id: CL:0001064
     name: malignant cell
