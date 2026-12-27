@@ -36,13 +36,13 @@ model:
     organoid rather than connected chambers, so it may warrant its own record
     (NAMO Organoid rather than OrganOnChip). It is described here as the
     precursor to the chip rather than curated separately.
-  biological_organization_level: ORGAN
-  spatial_context: >-
+
     A circulatory microfluidic device of separate chambers connected in series
     by fluid flow: an upstream tumour/gut construct (colorectal cancer cells)
     and one or more downstream healthy-tissue constructs (liver, and in the
     multi-site version lung and endothelium), each a 3D hydrogel construct.
-  complexity_level: HIGH
+  models:
+  - biological_organization_level: ORGAN
   organ_modeled:
     id: UBERON:0001155
     name: colon

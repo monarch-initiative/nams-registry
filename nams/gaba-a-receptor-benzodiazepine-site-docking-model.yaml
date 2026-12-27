@@ -36,14 +36,15 @@ model:
     affinity for the benzodiazepine site, not relaxation of airway smooth
     muscle, and it is built on alpha1beta3gamma2 rather than the alpha4- and
     alpha5-containing subtypes the paper names as the airway target.
-  biological_organization_level: SUBCELLULAR
-  spatial_context: >-
+
     The three-dimensional structure of one subunit interface of a pentameric
     ligand-gated ion channel, covering the allosteric benzodiazepine binding
     pocket between the alpha and gamma subunits. No membrane, cell, tissue or
     organ context is represented, and the receptor's chloride channel and its
     gating are not modelled.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: MOLECULAR
+  computational_spatial_structure: GEOMETRIC
   molecular_target: >-
     GABA_A receptor, alpha1beta3gamma2 subtype (GABRA1, GABRB3, GABRG2); the
     benzodiazepine site at the alpha1+/gamma2- interface

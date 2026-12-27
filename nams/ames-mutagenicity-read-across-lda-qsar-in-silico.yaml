@@ -18,13 +18,14 @@ model:
     Roy 2023 (doi:10.1016/j.tox.2023.153676), in the Toxicology special issue
     "New approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: SUBCELLULAR
-  spatial_context: >-
-    None. The model operates on chemical structure and on similarity to
-    structures with measured Ames outcomes; no biological system is
-    represented, and the bacterial reverse-mutation assay that produced the
-    training outcomes is not simulated.
-  complexity_level: LOW
+
+    The model operates on chemical structure and on similarity to structures
+    with measured Ames outcomes; no biological system is represented, and the
+    bacterial reverse-mutation assay that produced the training outcomes is
+    not simulated.
+  models:
+  - biological_organization_level: CELLULAR
+  computational_spatial_structure: NONE
   computational_method: >-
     Linear discriminant analysis over similarity-derived features extracted by
     read-across.

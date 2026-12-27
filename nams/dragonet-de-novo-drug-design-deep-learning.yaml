@@ -16,12 +16,12 @@ model:
     Analysis dashboard. Only the paper's abstract is cached here, so the network
     architecture details, the training corpus and the generation and evaluation
     procedures beyond those named in the abstract are not itemised.
-  spatial_context: >-
-    None. The disease state enters only as a patient gene expression profile (a
-    transcriptomic vector) and the chemical space as molecular substructures; no
-    cellular, tissue or organ system is represented. The model maps an
+
+    The disease state enters only as a patient gene expression profile (a
+    transcriptomic vector) and the chemical space as molecular substructures;
+    no cellular, tissue or organ system is represented. The model maps an
     expression signature to generated small-molecule structures.
-  complexity_level: LOW
+  computational_spatial_structure: NONE
   computational_method: >-
     A transformer-based variational autoencoder whose latent space is explored
     to generate new molecular structures, with the substructures of

@@ -22,15 +22,14 @@ model:
     agonist (BIO) or antagonist (XAV939); that invasion experiment is not in
     the cached text of the primary paper and is recorded here as an
     application of this model, not as a separate system.
-  models:
-  - biological_system_modeled: UBERON:0000955
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
-  spatial_context: >-
+
     Glioblastoma of the brain (UBERON:0000955), represented by a spheroid of
     tumour cell lines (with or without astrocytes) inside a hyaluronic
     acid-rich, low-collagen hydrogel standing in for brain extracellular
     matrix.
-  complexity_level: MODERATE
+  models:
+  - biological_system_modeled: UBERON:0000955
+    biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0001064
     name: malignant cell

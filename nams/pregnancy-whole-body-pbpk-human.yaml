@@ -24,14 +24,15 @@ model:
     Moreau et al. 2023 (doi:10.1016/j.tox.2023.153684), in the Toxicology
     special issue "New approach methodologies: from conceptual development to
     regulatory application".
-  biological_organization_level: SYSTEM
-  spatial_context: >-
+
     Whole-body maternal physiology represented as well-mixed, flow-limited
     compartments linked by blood flow. There is no spatial structure within a
     compartment, no maternal-fetal transport, and no fetus: "Our PBPK model
     captures compound distribution in the pregnant woman without consideration
     of the fetus."
-  complexity_level: MODERATE
+  models:
+  - biological_organization_level: ORGANISM
+  computational_spatial_structure: COMPARTMENTAL
   computational_method: >-
     Flow-limited compartmental ordinary differential equations with a
     three-compartment oral absorption model, hepatic and blood metabolism, and

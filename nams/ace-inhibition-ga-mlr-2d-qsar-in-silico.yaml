@@ -20,13 +20,15 @@ model:
     motivation. Recorded in the registry from the primary paper, Shah et al.
     2023/2024 (doi:10.1080/07391102.2023.2203261), found through the
     Complement-ARIE Landscape Analysis disease-paper corpus.
-  biological_organization_level: SUBCELLULAR
-  spatial_context: >-
-    None for the QSAR itself: it operates on chemical structure alone and
-    simulates no biological system. The constraint-based molecular docking
-    reported alongside it represents the ACE active site to characterise
-    ligand-enzyme binding, but the predictive model is structure-based QSAR.
-  complexity_level: LOW
+
+    The QSAR itself represents no space: it operates on chemical structure
+    alone and simulates no biological system. The constraint-based molecular
+    docking reported alongside it represents the ACE active site to
+    characterise ligand-enzyme binding, but the predictive model is
+    structure-based QSAR.
+  models:
+  - biological_organization_level: MOLECULAR
+  computational_spatial_structure: NONE
   computational_method: >-
     Genetic algorithm-multiple linear regression (GA-MLR) over selected
     two-dimensional molecular descriptors, with constraint-based molecular

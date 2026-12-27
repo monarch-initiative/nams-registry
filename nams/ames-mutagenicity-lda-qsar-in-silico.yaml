@@ -17,12 +17,13 @@ model:
     Roy 2023 (doi:10.1016/j.tox.2023.153676), in the Toxicology special issue
     "New approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: SUBCELLULAR
-  spatial_context: >-
-    None. The model operates on chemical structure alone; no biological system
-    is represented, and the bacterial reverse-mutation assay that produced the
+
+    The model operates on chemical structure alone; no biological system is
+    represented, and the bacterial reverse-mutation assay that produced the
     training outcomes is not simulated.
-  complexity_level: LOW
+  models:
+  - biological_organization_level: CELLULAR
+  computational_spatial_structure: NONE
   computational_method: >-
     Linear discriminant analysis over selected two-dimensional molecular
     descriptors.

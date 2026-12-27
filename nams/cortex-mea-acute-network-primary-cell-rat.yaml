@@ -16,14 +16,14 @@ model:
     (doi:10.1016/j.tox.2024.153842), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
-  spatial_context: >-
+
     A two-dimensional cortical culture on a planar grid of extracellular
     electrodes. The measured quantity is emergent: spontaneous spiking and
     bursting synchronised across the electrodes of one well, rather than any
     single cell's property. There is no cortical layering, no vasculature and
     no intact circuit architecture.
-  complexity_level: MODERATE
+  models:
+  - biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0000540
     name: neuron

@@ -14,7 +14,8 @@ model:
     methodologies: from conceptual development to regulatory application". Only the
     paper's abstract was retrievable in the curation environment, so this record is
     bounded to what the abstract reports.
-  biological_organization_level: CELLULAR
+  models:
+  - biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0000575
     name: corneal epithelial cell

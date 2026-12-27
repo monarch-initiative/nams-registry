@@ -134,7 +134,25 @@ fallback-version = "0.0.0"
 # (namo#105); four new in silico classes, BayesianNetworkModel,
 # CompartmentalPKModel, ComputationalFluidDynamicsModel and RuleBasedModel, and
 # DigitalTwin limited to a model of one individual (namo#91).
-ref = "d9017e2e88604eb1c64f5341f538b20800230941"
+# The bump from d9017e2 to e65b412 is 29 NAMO commits. The records in nams/
+# were migrated in the same pull request:
+# - namo#143 (for namo#140) removes NAMModel, complexity_level and
+#   spatial_context. Every kind of model system is now a direct child of
+#   ModelSystem. An in silico model says how its computation is structured in
+#   space with computational_spatial_structure; what a record's spatial_context
+#   said beyond that was moved into its description.
+# - namo#141 (for namo#103) moves biological_organization_level from the model
+#   onto its `models` entry, as the level at which the model stands in for a
+#   biological system. SYSTEM is split into ORGAN_SYSTEM and ORGANISM,
+#   SUBCELLULAR is removed, and MOLECULAR and POPULATION are added.
+# - namo#154 (for namo#153) adds database_entries, DatabaseEntry and Database,
+#   for the databases that hold a model system. No record uses it yet
+#   (nams-registry#159).
+# It also brings changes no record uses yet: ExplantSystem and
+# PrecisionCutTissueSlice for ex vivo methods (namo#55; nams-registry#180 and
+# nams-registry#158 wait on it), UnclassifiedModelSystem, and CellularSystem
+# and InSilicoModel usable directly.
+ref = "e65b4127bf6399a585decdf7e97692bacf10e751"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

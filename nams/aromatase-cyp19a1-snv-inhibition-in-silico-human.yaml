@@ -17,13 +17,14 @@ model:
     (doi:10.1016/j.tox.2023.153686), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: SUBCELLULAR
-  spatial_context: >-
+
     The three-dimensional structure of a single protein, including the site
     where ZEN and alpha-zearalenol act as inhibitors. No cellular, tissue, or
-    organ context is represented, and the enzyme's estrogen-receptor-activation
-    route for ZEN is outside the model.
-  complexity_level: LOW
+    organ context is represented, and the enzyme's
+    estrogen-receptor-activation route for ZEN is outside the model.
+  models:
+  - biological_organization_level: MOLECULAR
+  computational_spatial_structure: GEOMETRIC
   computational_method: 3D molecular modelling.
   prediction_scope: >-
     Predicted inhibitory potential of zearalenone and alpha-zearalenol against

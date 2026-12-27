@@ -24,16 +24,16 @@ model:
     et al. 2023 (doi:10.1016/j.tox.2023.153684), in the Toxicology special
     issue "New approach methodologies: from conceptual development to
     regulatory application".
-  biological_organization_level: CELLULAR
-  spatial_context: >-
+
     An adherent culture in a multi-well plate, differentiating from
     pluripotency towards a single lineage. The measured quantity is the
     population's transcript level for two marker genes, so the readout is
     cell-identity acquisition rather than tissue architecture. There is no
-    chamber formation, no conduction system, no vasculature and no
-    non-cardiac cell type. Beating is observed but scored subjectively and
-    does not enter the classification.
-  complexity_level: LOW
+    chamber formation, no conduction system, no vasculature and no non-cardiac
+    cell type. Beating is observed but scored subjectively and does not enter
+    the classification.
+  models:
+  - biological_organization_level: CELLULAR
   cell_types:
   - id: CL:0002248
     name: pluripotent stem cell

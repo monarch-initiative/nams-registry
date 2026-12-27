@@ -25,8 +25,7 @@ model:
     (doi:10.1016/j.tox.2023.153715), in the Toxicology special issue "New
     approach methodologies: from conceptual development to regulatory
     application".
-  biological_organization_level: CELLULAR_NEIGHBORHOOD
-  spatial_context: >-
+
     A free-floating spherical aggregate of about 9,000 cells, with cell-cell
     contact in three dimensions and a diffusion path from the medium to the
     core. Some of its endpoints are properties of the aggregate rather than of
@@ -35,7 +34,8 @@ model:
     is still no vasculature, no non-neuronal cell type and no circuit
     architecture, and the aggregate is not organised like any region of the
     nervous system.
-  complexity_level: MODERATE
+  models:
+  - biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0000540
     name: neuron
