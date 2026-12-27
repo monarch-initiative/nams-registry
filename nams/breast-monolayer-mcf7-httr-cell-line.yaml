@@ -26,7 +26,6 @@ model:
     A single human cell line in culture. One cell type, with no tissue
     architecture, no co-culture and no barrier; the paper's own conclusion is
     that one cell type is not enough for in vitro hazard screening.
-  models:
   # What the abstract characterises is this study's six-data-set design and
   # the tPOD methods applied to it, not HTTr as a protocol. Those belong in a
   # Study the model names in `studies`, once a registry record has somewhere
@@ -34,6 +33,7 @@ model:
   # The record is not tied to high-throughput-transcriptomics-temposeq: this
   # abstract never names its assay chemistry, so doing so would assert a
   # sameness the source does not support.
+  models:
   - biological_organization_level: CELLULAR
   references:
   - id: pmid:38043774
