@@ -24,3 +24,4 @@ date	change	added	removed	count_after	reason	reference	records
 2026-12-11	added	2	0	1297	Add the Cell Painting and HTPP NAM records	commit 8069240	
 2026-12-11	added	4	0	1301	Add four Cell Painting variant records	commit 916f4bd	
 2026-12-17	added	3	0	1304	Add three NAM records from Yao et al. 2025 on a zebrafish qAOP (AOP 25)	commit 3cb7a04	
+2026-12-27	merged	0	1	1303	CAMERA entry 5 and NAMs.network entry 288 are the same assay: both give OECD TG 442D, AOP 40 and key event 826, and the NAMs.network record held only its name and source entry	issue #159	keratinosens-test-method -> keratinosens-assay

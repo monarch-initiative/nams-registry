@@ -23,6 +23,7 @@ model:
   - IMMORTALIZED_CELL_LINE
 synonyms:
 - KeratinoSens
+- KeratinoSens test method
 species:
 - id: NCBITaxon:9606
   name: Homo sapiens
@@ -63,3 +64,29 @@ source_resources:
   - aop:40
   key_events:
   - aop.events:826
+- resource: namsnetwork
+  source_urls:
+  - https://nams.network/details/288
+  accessed_on: '2026-11-09'
+  source_holds_more_details: true
+  source_ids:
+  - '288'
+  method_type: in vitro
+  development_status: Regulatory accepted NAMs
+  endpoints:
+  - Skin sensitisation in vitro/in chemico
+  organs:
+  - Skin
+  guidelines:
+  - OECD TG 442D
+  regulations:
+  - (EC) 1907/2006
+  - (EU) 528/2012
+  - (EC) 1223/2009
+  - (EC) 429/2008
+  - (EC) 1831/2003
+  aops:
+  - aop:40
+  key_events:
+  - aop.events:826
+last_modified_date: '2026-12-27'
