@@ -219,6 +219,12 @@ without one costs kilobytes rather than the repository.
 * [project/](project/) - project files (these files are auto-generated, do not edit)
 * [resources/](resources/) - one file per resource in the registry (edit these)
 * [nams/](nams/) - one file per NAM extracted from the resources (edit these)
+* [nam-count-log.tsv](nam-count-log.tsv) - one row for each change to how
+  many NAM records `nams/` holds: whether records were added, removed,
+  merged or split, how many, the count afterwards, and why. A merge names
+  the records that went away and the one that holds them now. `just test`
+  fails when the last row's count is not the number of files in `nams/`, so
+  a pull request that changes the count adds a row.
 * [scripts/](scripts/) - scripts that fetch content from resources
   (`fetch_*.py`) and write NAM records from it (`write_*.py`), to be
   listed in the resource's `supporting_scripts`. Also `link_namo.py`,

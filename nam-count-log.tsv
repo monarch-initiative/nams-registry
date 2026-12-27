@@ -1,0 +1,26 @@
+date	change	added	removed	count_after	reason	reference	records
+2026-11-07	added	46	0	46	Add 46 NAM records from STEMCELL Technologies	commit 03fc19f	
+2026-11-12	added	2	0	48	Add the two EPA microelectrode array neural network assays (AcN and NFA)	commit 8fd3e5f	
+2026-11-12	added	2	0	50	Add the paired SH-SY5Y 2D monolayer and 3D spheroid neuronal models	commit 9de8130	
+2026-11-13	added	4	0	54	Add the ReproTracker differentiation arms and its pregnancy PBPK model	commit df151b5	
+2026-11-13	added	2	0	56	Add Parkinson 6-OHDA mouse and hMO-graft NAM records from PMID:37215566	commit 58d6dfb	
+2026-11-13	added	1	0	57	Add compartment-resolved airway monoculture biomarker panel NAM (PMID:38360295)	commit 39f3f47	
+2026-11-14	added	452	0	509	Make the NAMs.network partial records regular NAM records	commit 3d85134	
+2026-11-14	added	1	0	510	Add aromatase/zearalenone MolecularModel NAM record (PMID:38036094)	commit eff16a0	
+2026-11-14	added	2	0	512	Add EpiAirway NAMRecords from the glo HTP battery (PMID:38614204)	commit 1220b0b	
+2026-11-14	removed	0	1	511	Drop the generated EpiAirway record and cache the EpiAirway references	commit ee73a8c	epiairway (generated record dropped; the curated EpiAirway records stay)
+2026-11-15	added	2	0	513	Add iPSC retinal NAM records from PMID:37686457 (Complement-ARIE round)	commit 8fcc902	
+2026-11-15	added	4	0	517	Add the NAMs from Cable et al. 2025, and a slot for what a NAM measures	commit a201ee1	
+2026-11-15	added	6	0	523	Add six PM co-culture / monolayer records from PMID:38029955	commit 2dd28c7	
+2026-11-15	split	1	0	524	Split NGN2 forward-programming RGCs into their own NAM record	commit 2b388e9	
+2026-11-17	added	717	0	1241	Add a NAM record for each of the 717 ToxCast and Tox21 assays	commit 4d0fa3e	
+2026-11-18	added	5	0	1246	Add the five Toxicology special-issue NAMs that have no DisMech anchor	commit 6cc98a1	
+2026-11-19	added	1	0	1247	Add ACE-inhibition QSAR NAM record from PMID:37128759 (Complement-ARIE round)	commit 6c6abf0	
+2026-11-19	added	3	0	1250	Add abstract-only OA records from PMID:36623796 (Complement-ARIE round)	commit 41d7747	
+2026-11-19	added	4	0	1254	Add the four NAMs from Anderson et al. 2023 (bioprinted tumour models)	commit 346b283	
+2026-11-21	added	8	0	1262	Add eight NAMs from the GABA_A bronchodilator paper	commit ac88db0	
+2026-11-21	added	1	0	1263	Add the DRAGONET deep-learning de novo drug design NAM (PMID 37475603)	commit 1939490	
+2026-12-07	added	32	0	1295	Add 32 NAM records from CAMERA	commit ef0b07a	
+2026-12-11	added	2	0	1297	Add the Cell Painting and HTPP NAM records	commit 8069240	
+2026-12-11	added	4	0	1301	Add four Cell Painting variant records	commit 916f4bd	
+2026-12-17	added	3	0	1304	Add three NAM records from Yao et al. 2025 on a zebrafish qAOP (AOP 25)	commit 3cb7a04	
