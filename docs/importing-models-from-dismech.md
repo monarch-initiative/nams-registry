@@ -268,7 +268,7 @@ and it records no answers: a curator answers by what they write in the record.
 - **The NAMO class**, where the crosswalk cannot derive one. DisMech's
   `namo_type`, where populated, states the class directly and wins. Otherwise
   the type enums are mapped through the crosswalk, and a type with no rule —
-  or one NAMO has no class for, such as an ex vivo tissue — is never guessed:
+  or one NAMO has no class for — is never guessed:
   the inventory reports no class, and a record drafted from it would carry no
   `model.type`, which the schema permits.
 - **Instances disagreeing on the DisMech type**, or declaring more than one

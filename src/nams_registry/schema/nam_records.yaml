@@ -352,7 +352,8 @@ slots:
       not an organoid, and the cell source, e.g.
       kidney-organoid-pluripotent-stem-cell. The type is left out when what
       the source gives does not make the NAMO class clear, or NAMO has no
-      class for the method (ex vivo, defined approach).
+      class for the method, such as a defined approach
+      (monarch-initiative/namo#70).
   species:
     range: OrganismTaxon
     multivalued: true

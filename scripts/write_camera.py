@@ -24,9 +24,9 @@ What a record holds:
   cell lines, reconstructed tissues, excised tissue and a recombinant
   enzyme), so each class was chosen by reading CAMERA's description of the
   method and its cell line. A record has no type when NAMO has no class for
-  it: a defined approach (monarch-initiative/namo#70) and a method on
-  excised animal tissue. A method CAMERA adds later has none until it is
-  added to the table; the run reports the records without a type.
+  it: a defined approach (monarch-initiative/namo#70). A method CAMERA adds
+  later has none until it is added to the table; the run reports the records
+  without a type.
 - ``synonyms``: CAMERA's short name, e.g. DPRA.
 - ``species``: the species CAMERA gives for the cells, named as the
   registry's term cache names it (CAMERA calls NCBITaxon:9986 "Lepus
@@ -147,8 +147,8 @@ NAMO_CLASS = {
     "26": "CellFreeSystem",
     # Microsomes carrying recombinant human aromatase, no cells.
     "65": "BiochemicalAssay",
-    # No class: BCOP (12, excised bovine cornea) and the TER test (25,
-    # excised rat skin) are ex vivo, and NAMO has none for that.
+    # Excised animal tissue: BCOP (bovine cornea), the TER test (rat skin).
+    **dict.fromkeys(["12", "25"], "ExplantSystem"),
 }
 
 # Words too common in method names to suggest two records are the same NAM.

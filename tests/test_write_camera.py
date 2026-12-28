@@ -301,8 +301,10 @@ def test_namo_type_comes_from_the_table(written):
     assert written["human-cell-line-activation-test"]["model"]["cell_source"] == [
         "IMMORTALIZED_CELL_LINE"
     ]
-    # NAMO has no class for excised tissue or for a defined approach.
-    assert "type" not in written["bovine-corneal-opacity-and-permeability"]["model"]
+    assert written["bovine-corneal-opacity-and-permeability"]["model"]["type"] == (
+        "ExplantSystem"
+    )
+    # NAMO has no class for a defined approach.
     assert "type" not in written["defined-approach-for-solids"]["model"]
 
 
