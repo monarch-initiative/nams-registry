@@ -40,7 +40,9 @@ model:
     sections through the spheroid's depth.
   models:
   - biological_system_modeled: UBERON:0001155
-    # The level of the cell system, not the level the readout resolves.
+    # CELLULAR_NEIGHBORHOOD because the spheroid stands in for tumour cells among
+    # their neighbours in three dimensions. The readout is still taken cell by
+    # cell, and what it resolves inside each cell NAMO counts as cellular.
     biological_organization_level: CELLULAR_NEIGHBORHOOD
   cell_types:
   - id: CL:0001064
