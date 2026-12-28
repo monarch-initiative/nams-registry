@@ -140,7 +140,7 @@ date from it at the end of the round.
 | `method_kinds` | The kinds of method or model the abstract shows, separated by `;`: `in-vitro`, `in-silico`, `in-chemico`, `bioanalytical`, `clinical`, `epidemiological`, `animal`, `ecotox` |
 | `dismech_issue` | The DisMech issue for a paper kept, e.g. `dismech#17401` |
 | `dismech_entries` | The DisMech disease entries and modules the paper changed, by file name and separated by `;`, e.g. `Parkinson_Disease;dopaminergic_neuron_loss`. Empty if it had no DisMech anchor |
-| `dismech_gaps` | DisMech issues opened for mechanisms with no node, separated by `;` |
+| `dismech_gaps` | The gap issues the paper opened in DisMech, separated by `;`. Either kind counts: a mechanism with no node, or a schema gap, where DisMech can hold the biology but has no field for something the paper reports. A schema gap often has a NAMO counterpart; name it in `note` |
 | `dismech_prs` | The DisMech pull requests for the paper, separated by `;` |
 | `registry_outcome` | Empty until processed; then one of the values below |
 | `nam_ids` | The ids of the records in `nams/` the paper led to, separated by `;` |
