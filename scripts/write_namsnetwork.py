@@ -118,11 +118,10 @@ NAMO_CLASS = {
     "328": "ExplantSystem",  # Isolated Rabbit Eye (IRE) model
     "335": "ExplantSystem",  # Rat Skin Transcutaneous Electrical Resistance (TER)
     "391": "ExplantSystem",  # Skin Absorption: In Vitro Method
-    # Named as 2D, or a method CAMERA describes as a cell line in conventional
-    # culture. MucilAir is typed as the registry types EpiAirway and other airway
-    # epithelia grown at the air-liquid interface.
+    # Named as 2D; a method CAMERA describes as a cell line in conventional
+    # culture; or cells on a flat recording surface (patch clamp by hand,
+    # microelectrode arrays).
     "363": "TwoDCellCulture",  # 2D epithelial tissue in-vitro model of in situ detection of ENM ...
-    "292": "TwoDCellCulture",  # Air Liquid Interface: MucilAir™ Reconstituted primary human airway ...
     "113": "TwoDCellCulture",  # Genomic Allergen Rapid Detection for assessment of skin sensitisers ...
     "418": "TwoDCellCulture",  # H295R Steroidogenesis Assay
     "510": "TwoDCellCulture",  # Human Cell Line Activation (h-CLAT) Test
@@ -130,9 +129,14 @@ NAMO_CLASS = {
     "143": "TwoDCellCulture",  # Interleukin-8 Reporter Gene Assay (IL-8 Luc assay)
     "288": "TwoDCellCulture",  # KeratinoSens™ test method
     "286": "TwoDCellCulture",  # LuSens™ test method
+    "499": "TwoDCellCulture",  # Manual patch-clamp: cardiac ion channels
+    "46": "TwoDCellCulture",  # Micro Electrode Array: human induced pluripotent stem cell ...
+    "51": "TwoDCellCulture",  # Micro Electrode Array: human induced pluripotent stem cell neuronal ...
     "318": "TwoDCellCulture",  # Short Time Exposure In Vitro Test Method for Identifying i) Chemicals ...
     "284": "TwoDCellCulture",  # U937 cell line activation (U-SENS™) Test
-    # Reconstructed human epidermis or cornea-like epithelium.
+    # Reconstructed human airway epithelium at the air-liquid interface,
+    # epidermis or cornea-like epithelium.
+    "292": "ThreeDCellCulture",  # Air Liquid Interface: MucilAir™ Reconstituted primary human airway ...
     "333": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Corrosion Test
     "336": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Irritation Test
     "302": "ThreeDCellCulture",  # EpiDERM TM Skin Irritation Test (SIT)
@@ -197,9 +201,6 @@ NAMO_CLASS = {
     "85": "CellularSystem",  # Label-free cell impedance technology for toxicity assessment ...
     "83": "CellularSystem",  # Lymphocyte stimulation indices and cytokine profiling: peripheral blood ...
     "358": "CellularSystem",  # Macrophage differentiation from THP-1 cells
-    "499": "CellularSystem",  # Manual patch-clamp: cardiac ion channels
-    "46": "CellularSystem",  # Micro Electrode Array: human induced pluripotent stem cell ...
-    "51": "CellularSystem",  # Micro Electrode Array: human induced pluripotent stem cell neuronal ...
     "396": "CellularSystem",  # Micromass Test - an In Vitro Test for Embryotoxicity
     "311": "CellularSystem",  # Mono and multi-cellular models of the gastrointestinal system
     "137": "CellularSystem",  # Mouse lymphoma assay (MLA)
