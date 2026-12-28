@@ -2,7 +2,7 @@
 
 The parts two scripts need: finding a DisMech knowledge base, reading its model
 slots, grouping instances into candidate NAMs, matching those against the
-records already in ``nams/``, and deriving a candidate's NAMO class through
+records already in ``namo_records/``, and deriving a candidate's NAMO class through
 conf/dismech_model_crosswalk.yaml.
 
 scripts/fetch_dismech_models.py reports what is here as an inventory, and
@@ -23,7 +23,7 @@ Terms, as docs/importing-models-from-dismech.md defines them:
   identified as entry:slot:index. A model curated under three diseases is three
   instances.
 - A *candidate NAM*, or *candidate*, is the instances this module judges to be
-  one model. It is what would become one NAM record in nams/, and a proposal
+  one model. It is what would become one NAM record in namo_records/, and a proposal
   rather than a confirmed NAM: what could not be settled about it is raised as
   questions.
 
@@ -777,10 +777,10 @@ RegistryIndex = namedtuple("RegistryIndex", "keys variants token_sets references
 
 
 def registry_index(directory=None):
-    """Return (keys, tokens, references) indexes of the NAM records in nams/.
+    """Return (keys, tokens, references) indexes of the NAM records in namo_records/.
 
     The directory is an argument so that the index can be built over a few
-    records in a test; it defaults to this repository's ``nams/``.
+    records in a test; it defaults to this repository's ``namo_records/``.
 
     keys maps a record's whole name, synonym or id to its file, for equality
     matching, and variants does the same for the weaker keys: the name with its
@@ -796,7 +796,7 @@ def registry_index(directory=None):
     it, which catches a model the registry holds under a quite different name.
     """
     keys, variants, token_sets, references = {}, {}, [], defaultdict(set)
-    for path in sorted(Path(directory or REPO / "nams").glob("*.yaml")):
+    for path in sorted(Path(directory or REPO / "namo_records").glob("*.yaml")):
         try:
             record = yaml.safe_load(path.read_text())
         except yaml.YAMLError:

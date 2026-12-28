@@ -1,5 +1,5 @@
 # This full record supersedes the generated NAMs.network record for EpiAirway
-# cytotoxicity (nams/air-liquid-interface-epiairway-cytotoxicity-model.yaml,
+# cytotoxicity (namo_records/air-liquid-interface-epiairway-cytotoxicity-model.yaml,
 # NAMs.network id 130): it names that page in source_resources, so
 # write_namsnetwork.py drops the generated record on its next run, and the file
 # is deleted in this PR to reflect that end-state. What that record held from

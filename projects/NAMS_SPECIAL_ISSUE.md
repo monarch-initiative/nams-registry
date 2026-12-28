@@ -7,7 +7,7 @@ screened in DisMech, which keeps the screening log and a rationale per paper in
 and the open questions in
 [`NAMS_SPECIAL_ISSUE/open-questions.md`](https://github.com/monarch-initiative/dismech/blob/main/projects/NAMS_SPECIAL_ISSUE/open-questions.md)
 there. This page is only the registry's side: which of those papers have records
-here, and where the ones that do not fit `nams/` are parked.
+here, and where the ones that do not fit `namo_records/` are parked.
 
 Most of the issue's papers reached the registry through DisMech curation, one
 pull request per paper, and their records carry `dismech_status` with the
@@ -29,11 +29,11 @@ These records are the answer to it.
 
 | Paper | NAM | Record |
 |---|---|---|
-| PMID:37993082 | Read-across-derived LDA QSAR for Ames mutagenicity | [`ames-mutagenicity-read-across-lda-qsar-in-silico`](../nams/ames-mutagenicity-read-across-lda-qsar-in-silico.yaml) |
-| PMID:37993082 | Classical LDA QSAR for Ames mutagenicity, the comparator built in the same study | [`ames-mutagenicity-lda-qsar-in-silico`](../nams/ames-mutagenicity-lda-qsar-in-silico.yaml) |
-| PMID:38043774 | HTTr in MCF7 cells for transcriptional points of departure | [`breast-monolayer-mcf7-httr-cell-line`](../nams/breast-monolayer-mcf7-httr-cell-line.yaml) |
-| PMID:38056590 | Random Forest classifier for nanoparticle-induced cell death | [`nanoparticle-cytotoxicity-random-forest-in-silico`](../nams/nanoparticle-cytotoxicity-random-forest-in-silico.yaml) |
-| PMID:38705560 | q-RASAR PLS model for subchronic oral NOAEL in rats | [`subchronic-oral-noael-q-rasar-pls-in-silico`](../nams/subchronic-oral-noael-q-rasar-pls-in-silico.yaml) |
+| PMID:37993082 | Read-across-derived LDA QSAR for Ames mutagenicity | [`ames-mutagenicity-read-across-lda-qsar-in-silico`](../namo_records/ames-mutagenicity-read-across-lda-qsar-in-silico.yaml) |
+| PMID:37993082 | Classical LDA QSAR for Ames mutagenicity, the comparator built in the same study | [`ames-mutagenicity-lda-qsar-in-silico`](../namo_records/ames-mutagenicity-lda-qsar-in-silico.yaml) |
+| PMID:38043774 | HTTr in MCF7 cells for transcriptional points of departure | [`breast-monolayer-mcf7-httr-cell-line`](../namo_records/breast-monolayer-mcf7-httr-cell-line.yaml) |
+| PMID:38056590 | Random Forest classifier for nanoparticle-induced cell death | [`nanoparticle-cytotoxicity-random-forest-in-silico`](../namo_records/nanoparticle-cytotoxicity-random-forest-in-silico.yaml) |
+| PMID:38705560 | q-RASAR PLS model for subchronic oral NOAEL in rats | [`subchronic-oral-noael-q-rasar-pls-in-silico`](../namo_records/subchronic-oral-noael-q-rasar-pls-in-silico.yaml) |
 | PMID:38719068 | Workflow for true dose considerations in in vitro testing | deferred, see below |
 
 ### Granularity
@@ -61,10 +61,10 @@ paper characterises one of them properly, that is the case to revisit this on.
 ### Deferred records
 
 `NAMS_SPECIAL_ISSUE/deferred-records/<id>.yaml` holds a record that cannot go
-into `nams/` yet, following the `NAMRecord` shape as far as the schema allows,
+into `namo_records/` yet, following the `NAMRecord` shape as far as the schema allows,
 with a comment at the top saying what does not fit and which issue will settle
 it. These files are not validated. Once the schema can hold a record, it is
-checked, moved into `nams/`, and this page is updated.
+checked, moved into `namo_records/`, and this page is updated.
 
 One record is deferred:
 

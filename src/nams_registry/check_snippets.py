@@ -17,9 +17,9 @@ package's dependencies, so ``uv sync`` does not install it by default. Run
 this module through ``just check-snippets``, which passes ``--group
 research``; running it any other way needs DisMech on the path.
 
-    just check-snippets                     # every record in nams/
+    just check-snippets                     # every record in namo_records/
     just check-snippets --strict            # exit 1 on an unverified quote
-    just check-snippets nams/<id>.yaml      # one record
+    just check-snippets namo_records/<id>.yaml      # one record
 
 A quote whose reference is cached as an abstract is reported apart, because
 nothing is established either way: the full text may well contain it. That is
@@ -41,7 +41,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent.parent
 SCHEMA = REPO / "src/nams_registry/schema/nam_records.yaml"
 CONFIG = REPO / ".linkml-reference-validator.yaml"
-NAMS_DIR = REPO / "nams"
+NAMS_DIR = REPO / "namo_records"
 
 #: References whose quotes were checked against a full text that cannot be
 #: cached, because no open licence allows it to be redistributed. Each is
@@ -88,7 +88,7 @@ def main(argv=None):
         "files",
         nargs="*",
         type=Path,
-        help="NAM record files to check (default: every record in nams/)",
+        help="NAM record files to check (default: every record in namo_records/)",
     )
     parser.add_argument(
         "--strict",

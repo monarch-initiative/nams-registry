@@ -15,7 +15,7 @@ import pytest
 from nams_registry.check_records import reference_problems, term_problems
 
 REPO = Path(__file__).parent.parent
-NAM_FILES = sorted(glob.glob(os.path.join(REPO, "nams", "*.yaml")))
+NAM_FILES = sorted(glob.glob(os.path.join(REPO, "namo_records", "*.yaml")))
 RESOURCE_FILES = sorted(glob.glob(os.path.join(REPO, "resources", "*.yaml")))
 
 # Records whose terms are right but which a NAMO binding rejects, until NAMO

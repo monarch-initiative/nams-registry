@@ -3,7 +3,7 @@
     python -m nams_registry.check_records terms [FILE ...] [--offline]
     python -m nams_registry.check_records references [FILE ...] [--offline]
 
-With no FILE, every NAM record in nams/ is checked, and for references every
+With no FILE, every NAM record in namo_records/ is checked, and for references every
 resource in resources/ as well.
 
 terms: each ontology term a NAM record binds must exist, sit under the root
@@ -40,7 +40,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent.parent
-NAMS_DIR = REPO / "nams"
+NAMS_DIR = REPO / "namo_records"
 RESOURCES_DIR = REPO / "resources"
 NAM_SCHEMA = REPO / "src/nams_registry/schema/nam_records.yaml"
 OAK_CONFIG = REPO / "conf/oak_config.yaml"

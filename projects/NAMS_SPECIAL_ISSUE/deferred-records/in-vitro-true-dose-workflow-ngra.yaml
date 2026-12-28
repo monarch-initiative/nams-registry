@@ -1,4 +1,4 @@
-# DEFERRED. Not in nams/, and not validated.
+# DEFERRED. Not in namo_records/, and not validated.
 #
 # What does not fit: this NAM is not a model system. It is a decision workflow
 # that characterises the "true dose" in an in vitro test -- what fraction of
@@ -14,7 +14,7 @@
 # method NAMO's taxonomy does not cover) and nams-registry#90 (whether and how
 # the registry holds methods of this kind). The registry schema does allow a
 # model with no `type` where NAMO has no class, so this record could be moved
-# into nams/ before either issue closes; it is parked here instead so the
+# into namo_records/ before either issue closes; it is parked here instead so the
 # typing decision is made once, in those issues, rather than per record.
 #
 # Where it came from: the Toxicology special issue "New approach

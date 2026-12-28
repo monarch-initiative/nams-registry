@@ -7,7 +7,7 @@ description: >
   (442D first), when deciding which paragraph supports which fact, when a
   `just check-tg-extraction` run passes but the record still looks wrong, when
   recording a method the guideline only cites as a comparator, or when carrying
-  an extracted fact into a NAM record in nams/. Not for fetching or
+  an extracted fact into a NAM record in namo_records/. Not for fetching or
   re-indexing the PDF — that is `just extract-oecd-tg`.
 ---
 
@@ -345,10 +345,10 @@ the stub by extracting its own guideline.
 
 ## Step 7 — carrying a fact into a NAM record
 
-The extraction is the audited source, not a record. A method's record is in `nams/`, and
+The extraction is the audited source, not a record. A method's record is in `namo_records/`, and
 the extraction improves it. Do not copy the JSON into it.
 
-**Find the record first.** Search `nams/` for the method's name and for the guideline.
+**Find the record first.** Search `namo_records/` for the method's name and for the guideline.
 The skin-sensitisation methods are mostly there already, several of them twice, once from
 CAMERA and once from NAMs.network. Edit the record that exists. Merging duplicates is
 [#159](https://github.com/monarch-initiative/nams-registry/issues/159), not this step. If
@@ -385,7 +385,7 @@ limitations:
     note: Paragraph 442D/IA/5.
 ```
 
-Then run `just check-snippets --strict nams/<id>.yaml` and `just test`.
+Then run `just check-snippets --strict namo_records/<id>.yaml` and `just test`.
 
 A guideline says what a method measures, in the key events of an Adverse Outcome
 Pathway. It is not evidence for a claim about a disease mechanism: source that from the

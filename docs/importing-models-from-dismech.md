@@ -8,7 +8,7 @@ DisMech because a disease needed it, not because anyone set out to inventory
 methods.
 
 `just dismech-model-inventory <entry>` reads what is there and reports it as
-candidate NAMs. It is **read-only**: it writes nothing to `nams/`, and the
+candidate NAMs. It is **read-only**: it writes nothing to `namo_records/`, and the
 decisions it surfaces belong to a curator. This page is the logic it follows,
 so that a candidate list can be read knowing what was decided mechanically and
 what was deliberately left open.
@@ -25,7 +25,7 @@ change to that file rather than to a script.
   identified as `entry:slot:index`. DisMech curates a model again in each entry
   that uses it, so a model curated under three diseases is three instances.
 - **Candidate NAM**, or **candidate:** the instances this inventory judges to
-  be one model. A candidate is what would become one NAM record in `nams/`. It
+  be one model. A candidate is what would become one NAM record in `namo_records/`. It
   is a proposal, not a confirmed NAM: what the inventory could not settle about
   it is listed with it as questions, in the `to_decide` column.
 
@@ -183,7 +183,7 @@ from its description. There are 420 of them.
 
 ### Pass 3 — compare each candidate with the registry
 
-The records in `nams/` are indexed once, and split the same way as the DisMech
+The records in `namo_records/` are indexed once, and split the same way as the DisMech
 side and for the same reason: each record's id, whole name and synonyms give
 *whole-name* keys, while their names with the parentheses stripped and the
 fragments inside those parentheses give *variant* keys. Each name's

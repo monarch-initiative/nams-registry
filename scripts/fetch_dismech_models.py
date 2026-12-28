@@ -8,7 +8,7 @@ DisMech entries and modules, groups the instances into candidate NAMs, works out
 what each candidate's NAMO class would be, and says which candidates the
 registry already holds.
 
-It is read-only. It writes no records and does not touch ``nams/``: drafting is
+It is read-only. It writes no records and does not touch ``namo_records/``: drafting is
 scripts/write_dismech_models.py, and the decisions in between belong to a
 curator. See https://github.com/monarch-initiative/nams-registry/issues/150.
 

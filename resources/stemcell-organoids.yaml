@@ -29,7 +29,7 @@ holds_nams: primary
 relevance_note: >-
   Organoid systems, which are NAMs, are what the pages describe, but only as
   prose: there is no API and no downloadable data. 46 systems were extracted
-  from 412 pages read on 2026-11-06 and recorded in nams/, each linked back
+  from 412 pages read on 2026-11-06 and recorded in namo_records/, each linked back
   to this resource. 34 are organoids, 5 are organoid-derived monolayers, 4
   are air-liquid interface cultures, 2 are co-cultures and 1 is an
   assembloid. 18 start from
@@ -54,7 +54,7 @@ priority: high
 priority_rationale: >-
   The pages describe individual NAMs, each with what it is used for and
   where it falls short: 46 organoid, organoid-derived monolayer, air-liquid
-  interface and co-culture systems, now extracted to nams/, the first NAM
+  interface and co-culture systems, now extracted to namo_records/, the first NAM
   records in the registry. They cover only the systems STEMCELL sells, and
   the limitations are thin for some of them.
 supporting_scripts:
