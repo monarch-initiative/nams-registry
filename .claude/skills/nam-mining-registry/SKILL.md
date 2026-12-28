@@ -161,7 +161,7 @@ onto the record directly.
 
 - `model` takes the most specific NAMO type that fits, and describes the
   system. A cellular model is typed by its culture format (a culture at the
-  air-liquid interface is a `ThreeDCellCulture`), and how its cells
+  air-liquid interface is an `AirLiquidInterfaceCulture`), and how its cells
   were obtained goes in `cell_source` as `CellSourceEnum` values, with any
   detail in `cell_source_description`. A model whose cells came from more than
   one source or tissue lists `cell_populations`. What was particular to the

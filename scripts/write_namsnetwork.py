@@ -62,10 +62,10 @@ CLASS_PATTERNS = {
             r"co-?culture|bi-culture|tri-culture|triple|tetra-culture|quadruple",
         ),
         ("ThreeDCellCulture", r"\b3d\b|spheroid|reconstructed human"),
-        # A culture at the air-liquid interface is 3D. "Air-liquid interface"
-        # alone is not enough: some of those names are of an exposure device,
-        # with no cells given.
-        ("ThreeDCellCulture", r"air[- ]liquid interface.*mono-?culture"),
+        # "Air-liquid interface" alone is not enough: some of those names are of
+        # an exposure device, with no cells given. NAMO's own class for these
+        # cultures is neither 2D nor 3D (namo#159); a co-culture stays CoCulture.
+        ("AirLiquidInterfaceCulture", r"air[- ]liquid interface.*mono-?culture"),
         ("TwoDCellCulture", r"mono-?culture"),
     ],
     # NAMs.network files organoids grown from tissue under ex vivo.
@@ -138,9 +138,10 @@ NAMO_CLASS = {
     "51": "TwoDCellCulture",  # Micro Electrode Array: human induced pluripotent stem cell neuronal ...
     "318": "TwoDCellCulture",  # Short Time Exposure In Vitro Test Method for Identifying i) Chemicals ...
     "284": "TwoDCellCulture",  # U937 cell line activation (U-SENS™) Test
-    # Reconstructed human airway epithelium at the air-liquid interface,
-    # epidermis or cornea-like epithelium.
-    "292": "ThreeDCellCulture",  # Air Liquid Interface: MucilAir™ Reconstituted primary human airway ...
+    # Reconstructed human airway epithelium at the air-liquid interface.
+    "292": "AirLiquidInterfaceCulture",  # Air Liquid Interface: MucilAir™ Reconstituted primary human airway ...
+    # Reconstructed human epidermis or cornea-like epithelium. Also grown at the
+    # air-liquid interface; 3D until namo#159 settles whether they are typed so.
     "333": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Corrosion Test
     "336": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Irritation Test
     "302": "ThreeDCellCulture",  # EpiDERM TM Skin Irritation Test (SIT)

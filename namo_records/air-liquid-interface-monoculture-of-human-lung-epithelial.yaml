@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-monoculture-of-human-lung-epithelial
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air Liquid Interface: monoculture of human lung epithelial (NCI-H441) cell line'
 source_resources:
 - resource: namsnetwork

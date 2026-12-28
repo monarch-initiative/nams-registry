@@ -11,7 +11,7 @@
 # NAMs.network tracks EpiAirway as its own entry.
 model:
   id: airway-epithelium-epiairway-reconstructed-adult-tissue
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: EpiAirway™ reconstructed human airway tissue
   description: >-
     MatTek EpiAirway™, a reconstructed pseudostratified mucociliary human airway

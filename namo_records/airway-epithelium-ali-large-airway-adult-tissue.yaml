@@ -1,6 +1,6 @@
 model:
   id: airway-epithelium-ali-large-airway-adult-tissue
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: Large airway (bronchial and nasal) epithelium at the air-liquid interface
   description: 'The most well-characterized in vitro lung model: primary large airway epithelial cells
     differentiated on a permeable insert with their apical surface exposed to air. The result is a pseudostratified
