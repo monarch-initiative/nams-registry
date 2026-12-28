@@ -755,7 +755,7 @@
 
 
 <h1 id="slot-microfluidic_design">Slot: microfluidic_design</h1>
-<p><em>Detailed design specifications of the microfluidic device</em></p>
+<p><em>Detailed design specifications of the microfluidic device the system is built in or kept on. Shared by MicrophysiologicalSystem, which is built from cells in such a device, and ExplantSystem, for an explant held or perfused on one.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/microfluidic_design">nams_registry:microfluidic_design</a></p>
 <!-- no inheritance hierarchy -->
@@ -775,6 +775,11 @@
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../ExplantSystem/">ExplantSystem</a></td>
+<td>Tissue or an organ, or a piece of one, removed from an organism and kept aliv...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../OrganOnChip/">OrganOnChip</a></td>
 <td>A model system that simulates the physiological functions of an organ using a...</td>
 <td>no</td>
@@ -782,6 +787,11 @@
 <tr>
 <td><a href="../TissueOnChip/">TissueOnChip</a></td>
 <td>Tissue-level microphysiological systems that model specific tissue functions ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../PrecisionCutTissueSlice/">PrecisionCutTissueSlice</a></td>
+<td>An explant cut from fresh tissue as slices of uniform, reproducible thickness...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -802,25 +812,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
-</tr>
-<tr>
-<td>### Slot Characteristics</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></td>
+<td><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a>, <a href="../ExplantSystem/">ExplantSystem</a></td>
 </tr>
 </tbody>
 </table>
@@ -851,12 +843,14 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">microfluidic_design</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Detailed design specifications of the microfluidic device</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Detailed design specifications of the microfluidic device the system</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">is built in or kept on. Shared by MicrophysiologicalSystem, which is built from</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cells in such a device, and ExplantSystem, for an explant held or perfused on one.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
 <span class="nt">domain_of</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrophysiologicalSystem</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExplantSystem</span>
 <span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MicrofluidicDesign</span>
 <span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>

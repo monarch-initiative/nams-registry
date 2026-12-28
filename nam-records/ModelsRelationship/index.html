@@ -408,6 +408,17 @@
 <pre class="mermaid"><code> classDiagram
     class ModelsRelationship
     click ModelsRelationship href "../ModelsRelationship/"
+      ModelsRelationship : biological_organization_level
+
+
+
+
+
+        ModelsRelationship --&gt; "0..1" BiologicalOrganizationLevelEnum : biological_organization_level
+        click BiologicalOrganizationLevelEnum href "../BiologicalOrganizationLevelEnum/"
+
+
+
       ModelsRelationship : biological_system_modeled
 
 
@@ -463,6 +474,12 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../biological_organization_level/">biological_organization_level</a></td>
+<td>0..1 <br/> <a href="../BiologicalOrganizationLevelEnum/">BiologicalOrganizationLevelEnum</a></td>
+<td>The level of biological organization at which the model system stands in for ...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../is_computed/">is_computed</a></td>
 <td>0..1 <br/> <a href="../Boolean/">Boolean</a></td>
 <td>Indicates whether the model is computed or derived from experimental data</td>
@@ -501,12 +518,6 @@
 </tr>
 <tr>
 <td><a href="../AnimalModel/">AnimalModel</a></td>
-<td><a href="../models/">models</a></td>
-<td>range</td>
-<td><a href="./">ModelsRelationship</a></td>
-</tr>
-<tr>
-<td><a href="../NAMModel/">NAMModel</a></td>
 <td><a href="../models/">models</a></td>
 <td>range</td>
 <td><a href="./">ModelsRelationship</a></td>
@@ -585,6 +596,18 @@
 </tr>
 <tr>
 <td><a href="../PhysicochemicalAssay/">PhysicochemicalAssay</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../ExplantSystem/">ExplantSystem</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
+<tr>
+<td><a href="../PrecisionCutTissueSlice/">PrecisionCutTissueSlice</a></td>
 <td><a href="../models/">models</a></td>
 <td>range</td>
 <td><a href="./">ModelsRelationship</a></td>
@@ -691,6 +714,12 @@
 <td>range</td>
 <td><a href="./">ModelsRelationship</a></td>
 </tr>
+<tr>
+<td><a href="../UnclassifiedModelSystem/">UnclassifiedModelSystem</a></td>
+<td><a href="../models/">models</a></td>
+<td>range</td>
+<td><a href="./">ModelsRelationship</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -733,6 +762,29 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalSystem</span>
+<span class="w">  </span><span class="nt">biological_organization_level</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biological_organization_level</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">organization</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">stands</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">system:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">being</span><span class="nv"> </span><span class="s">modelled,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">made</span><span class="nv"> </span><span class="s">of.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">hepatocyte</span><span class="nv"> </span><span class="s">monolayer</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">hepatocyte</span>
+<span class="w">      </span><span class="s">metabolism</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">liver</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">CELLULAR</span><span class="nv"> </span><span class="s">level,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">perfused</span><span class="nv"> </span><span class="s">liver</span>
+<span class="w">      </span><span class="s">chip</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">organ</span><span class="nv"> </span><span class="s">clearance</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ORGAN</span><span class="nv"> </span><span class="s">level.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">model</span>
+<span class="w">      </span><span class="s">that</span><span class="nv"> </span><span class="s">predicts</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">outcome</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">person</span><span class="nv"> </span><span class="s">takes</span><span class="nv"> </span><span class="s">ORGANISM</span><span class="nv"> </span><span class="s">whatever</span>
+<span class="w">      </span><span class="s">its</span><span class="nv"> </span><span class="s">inputs</span><span class="nv"> </span><span class="s">are.'</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recorded on the relationship, not on the model system or the biological system,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">because one biological system can be modelled at several levels and one model</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system can stand in for systems at different levels. Any model system can state</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it, an animal model included.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Single-valued:</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">spans</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">levels,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">quantitative</span><span class="nv"> </span><span class="s">AOP</span><span class="nv"> </span><span class="s">does</span>
+<span class="w">      </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">molecular</span><span class="nv"> </span><span class="s">initiating</span><span class="nv"> </span><span class="s">event</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">adverse</span><span class="nv"> </span><span class="s">outcome,</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">outcome</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">predict.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">levels</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">intermediate</span><span class="nv"> </span><span class="s">events</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">measures</span>
+<span class="w">      </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">matter</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">measures</span><span class="nv"> </span><span class="s">(namo#59).'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalOrganizationLevelEnum</span>
 <span class="w">  </span><span class="nt">is_computed</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is_computed</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indicates whether the model is computed or derived from experimental</span>
@@ -778,6 +830,30 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalSystem</span>
+<span class="w">  </span><span class="nt">biological_organization_level</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biological_organization_level</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">organization</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">which</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">stands</span>
+<span class="w">      </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">system:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">being</span><span class="nv"> </span><span class="s">modelled,</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">what</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">made</span><span class="nv"> </span><span class="s">of.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">hepatocyte</span><span class="nv"> </span><span class="s">monolayer</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">hepatocyte</span>
+<span class="w">      </span><span class="s">metabolism</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">liver</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">CELLULAR</span><span class="nv"> </span><span class="s">level,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">perfused</span><span class="nv"> </span><span class="s">liver</span>
+<span class="w">      </span><span class="s">chip</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">study</span><span class="nv"> </span><span class="s">organ</span><span class="nv"> </span><span class="s">clearance</span><span class="nv"> </span><span class="s">stands</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ORGAN</span><span class="nv"> </span><span class="s">level.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">model</span>
+<span class="w">      </span><span class="s">that</span><span class="nv"> </span><span class="s">predicts</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">outcome</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">animal</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">person</span><span class="nv"> </span><span class="s">takes</span><span class="nv"> </span><span class="s">ORGANISM</span><span class="nv"> </span><span class="s">whatever</span>
+<span class="w">      </span><span class="s">its</span><span class="nv"> </span><span class="s">inputs</span><span class="nv"> </span><span class="s">are.'</span>
+<span class="w">    </span><span class="nt">comments</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Recorded on the relationship, not on the model system or the biological system,</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">because one biological system can be modelled at several levels and one model</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">system can stand in for systems at different levels. Any model system can state</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">it, an animal model included.</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Single-valued:</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">spans</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">levels,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">quantitative</span><span class="nv"> </span><span class="s">AOP</span><span class="nv"> </span><span class="s">does</span>
+<span class="w">      </span><span class="s">from</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">molecular</span><span class="nv"> </span><span class="s">initiating</span><span class="nv"> </span><span class="s">event</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">adverse</span><span class="nv"> </span><span class="s">outcome,</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">outcome</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">predict.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">levels</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">intermediate</span><span class="nv"> </span><span class="s">events</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">measures</span>
+<span class="w">      </span><span class="s">are</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">matter</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">measures</span><span class="nv"> </span><span class="s">(namo#59).'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelsRelationship</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalOrganizationLevelEnum</span>
 <span class="w">  </span><span class="nt">is_computed</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">is_computed</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indicates whether the model is computed or derived from experimental</span>

@@ -667,6 +667,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -727,6 +749,7 @@
 
 
 <h1 id="enum-biologicalorganizationlevelenum">Enum: BiologicalOrganizationLevelEnum</h1>
+<p><em>Levels of biological organization, from molecules to populations. The levels from MOLECULAR to POPULATION align with the scheme AOP-Wiki uses for key events (Molecular, Cellular, Tissue, Organ, Individual, Population), with two levels added that models distinguish and key events do not: CELLULAR_NEIGHBORHOOD and ORGAN_SYSTEM.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/BiologicalOrganizationLevelEnum">nams_registry:BiologicalOrganizationLevelEnum</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
@@ -740,14 +763,14 @@
 </thead>
 <tbody>
 <tr>
-<td>SUBCELLULAR</td>
+<td>MOLECULAR</td>
 <td>None</td>
-<td>Within a cell - subcellular components and molecular interactions</td>
+<td>Molecules and their interactions, described without regard to the cell they o...</td>
 </tr>
 <tr>
 <td>CELLULAR</td>
 <td>None</td>
-<td>Individual cell level - single cell behavior and properties</td>
+<td>A cell, or cells of one type: the state or behaviour of cells, such as prolif...</td>
 </tr>
 <tr>
 <td>CELLULAR_NEIGHBORHOOD</td>
@@ -765,9 +788,19 @@
 <td>Organ-level physiology and function</td>
 </tr>
 <tr>
-<td>SYSTEM</td>
+<td>ORGAN_SYSTEM</td>
 <td>None</td>
-<td>Organ system and whole-body physiological integration</td>
+<td>Several organs working together, as an anatomical organ system or as organs l...</td>
+</tr>
+<tr>
+<td>ORGANISM</td>
+<td>None</td>
+<td>The whole individual: survival, growth, body weight, behaviour, reproduction,...</td>
+</tr>
+<tr>
+<td>POPULATION</td>
+<td>None</td>
+<td>A group of organisms considered as a group rather than as individuals: popula...</td>
 </tr>
 </tbody>
 </table>
@@ -782,10 +815,20 @@
 <tbody>
 <tr>
 <td><a href="../biological_organization_level/">biological_organization_level</a></td>
-<td>The level of biological organization represented by the model</td>
+<td>The level of biological organization at which the model system stands in for ...</td>
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>A location within a cell is not a level of organization, so there is no subcellular level. An interaction between molecules, described without regard to the cell it occurs in, is MOLECULAR. A process inside a cell, such as mitochondrial function or ion flux, is CELLULAR: the cell is the unit whose state changes. The AOP Evidence Model keeps the two apart in the same way, with the level in one slot and the location, a Gene Ontology cellular component term, in another; NAMO has no slot for the location.</li>
+<li>Community and ecosystem levels are not included. No record has needed them, and the AOP-Wiki scheme stops at the population.</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://aopwiki.org/handbooks/4">https://aopwiki.org/handbooks/4</a></li>
+<li><a href="https://github.com/EHS-Data-Standards/linkml-aop">https://github.com/EHS-Data-Standards/linkml-aop</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -794,15 +837,36 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalOrganizationLevelEnum</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Levels</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">biological</span><span class="nv"> </span><span class="s">organization,</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">molecules</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">populations.</span><span class="nv"> </span><span class="s">The</span>
+<span class="w">  </span><span class="s">levels</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">MOLECULAR</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">POPULATION</span><span class="nv"> </span><span class="s">align</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">scheme</span><span class="nv"> </span><span class="s">AOP-Wiki</span><span class="nv"> </span><span class="s">uses</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">key</span>
+<span class="w">  </span><span class="s">events</span><span class="nv"> </span><span class="s">(Molecular,</span><span class="nv"> </span><span class="s">Cellular,</span><span class="nv"> </span><span class="s">Tissue,</span><span class="nv"> </span><span class="s">Organ,</span><span class="nv"> </span><span class="s">Individual,</span><span class="nv"> </span><span class="s">Population),</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">levels</span>
+<span class="w">  </span><span class="s">added</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">models</span><span class="nv"> </span><span class="s">distinguish</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">key</span><span class="nv"> </span><span class="s">events</span><span class="nv"> </span><span class="s">do</span><span class="nv"> </span><span class="s">not:</span><span class="nv"> </span><span class="s">CELLULAR_NEIGHBORHOOD</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">ORGAN_SYSTEM.'</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">location</span><span class="nv"> </span><span class="s">within</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">organization,</span><span class="nv"> </span><span class="s">so</span><span class="nv"> </span><span class="s">there</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">subcellular</span>
+<span class="w">  </span><span class="s">level.</span><span class="nv"> </span><span class="s">An</span><span class="nv"> </span><span class="s">interaction</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">molecules,</span><span class="nv"> </span><span class="s">described</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">regard</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">it</span>
+<span class="w">  </span><span class="s">occurs</span><span class="nv"> </span><span class="s">in,</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">MOLECULAR.</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">inside</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">cell,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">mitochondrial</span><span class="nv"> </span><span class="s">function</span>
+<span class="w">  </span><span class="s">or</span><span class="nv"> </span><span class="s">ion</span><span class="nv"> </span><span class="s">flux,</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">CELLULAR:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cell</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">unit</span><span class="nv"> </span><span class="s">whose</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">changes.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">AOP</span><span class="nv"> </span><span class="s">Evidence</span>
+<span class="w">  </span><span class="s">Model</span><span class="nv"> </span><span class="s">keeps</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">two</span><span class="nv"> </span><span class="s">apart</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">same</span><span class="nv"> </span><span class="s">way,</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">level</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">location,</span>
+<span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">Gene</span><span class="nv"> </span><span class="s">Ontology</span><span class="nv"> </span><span class="s">cellular</span><span class="nv"> </span><span class="s">component</span><span class="nv"> </span><span class="s">term,</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">another;</span><span class="nv"> </span><span class="s">NAMO</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">location.'</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Community and ecosystem levels are not included. No record has needed them, and</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the AOP-Wiki scheme stops at the population.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
+<span class="nt">see_also</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://aopwiki.org/handbooks/4</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/EHS-Data-Standards/linkml-aop</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">permissible_values</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">SUBCELLULAR</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUBCELLULAR</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Within a cell - subcellular components and molecular interactions</span>
+<span class="w">  </span><span class="nt">MOLECULAR</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MOLECULAR</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Molecules</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">their</span><span class="nv"> </span><span class="s">interactions,</span><span class="nv"> </span><span class="s">described</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">regard</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">cell</span><span class="nv"> </span><span class="s">they</span><span class="nv"> </span><span class="s">occur</span><span class="nv"> </span><span class="s">in:</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">chemical</span><span class="nv"> </span><span class="s">binding</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">reacting</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">protein,</span><span class="nv"> </span><span class="s">peptide</span><span class="nv"> </span><span class="s">or</span>
+<span class="w">      </span><span class="s">nucleic</span><span class="nv"> </span><span class="s">acid,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">activity</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">enzyme</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">receptor,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">expression</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span>
+<span class="w">      </span><span class="s">gene.'</span>
 <span class="w">  </span><span class="nt">CELLULAR</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CELLULAR</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Individual cell level - single cell behavior and properties</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">cell,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">cells</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">type:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">behaviour</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">cells,</span><span class="nv"> </span><span class="s">such</span>
+<span class="w">      </span><span class="s">as</span><span class="nv"> </span><span class="s">proliferation,</span><span class="nv"> </span><span class="s">differentiation</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">death,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">process</span><span class="nv"> </span><span class="s">inside</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">cell,</span><span class="nv"> </span><span class="s">such</span>
+<span class="w">      </span><span class="s">as</span><span class="nv"> </span><span class="s">mitochondrial</span><span class="nv"> </span><span class="s">function,</span><span class="nv"> </span><span class="s">ion</span><span class="nv"> </span><span class="s">flux</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">signalling</span><span class="nv"> </span><span class="s">pathway</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">activity.'</span>
 <span class="w">  </span><span class="nt">CELLULAR_NEIGHBORHOOD</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CELLULAR_NEIGHBORHOOD</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell-cell interactions and local microenvironments</span>
@@ -812,9 +876,24 @@
 <span class="w">  </span><span class="nt">ORGAN</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ORGAN</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organ-level physiology and function</span>
-<span class="w">  </span><span class="nt">SYSTEM</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SYSTEM</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Organ system and whole-body physiological integration</span>
+<span class="w">  </span><span class="nt">ORGAN_SYSTEM</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ORGAN_SYSTEM</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'Several</span><span class="nv"> </span><span class="s">organs</span><span class="nv"> </span><span class="s">working</span><span class="nv"> </span><span class="s">together,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">anatomical</span><span class="nv"> </span><span class="s">organ</span><span class="nv"> </span><span class="s">system</span><span class="nv"> </span><span class="s">or</span>
+<span class="w">      </span><span class="s">as</span><span class="nv"> </span><span class="s">organs</span><span class="nv"> </span><span class="s">linked</span><span class="nv"> </span><span class="s">by</span><span class="nv"> </span><span class="s">circulation:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">hypothalamic-pituitary-gonadal</span><span class="nv"> </span><span class="s">axis,</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">cardiovascular</span><span class="nv"> </span><span class="s">system,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">gut</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">liver</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">first-pass</span><span class="nv"> </span><span class="s">metabolism.</span><span class="nv"> </span><span class="s">Not</span><span class="nv"> </span><span class="s">the</span>
+<span class="w">      </span><span class="s">whole</span><span class="nv"> </span><span class="s">organism;</span><span class="nv"> </span><span class="s">see</span><span class="nv"> </span><span class="s">ORGANISM.'</span>
+<span class="w">  </span><span class="nt">ORGANISM</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ORGANISM</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'The</span><span class="nv"> </span><span class="s">whole</span><span class="nv"> </span><span class="s">individual:</span><span class="nv"> </span><span class="s">survival,</span><span class="nv"> </span><span class="s">growth,</span><span class="nv"> </span><span class="s">body</span><span class="nv"> </span><span class="s">weight,</span><span class="nv"> </span><span class="s">behaviour,</span>
+<span class="w">      </span><span class="s">reproduction,</span><span class="nv"> </span><span class="s">whole-body</span><span class="nv"> </span><span class="s">exposure,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">clinical</span><span class="nv"> </span><span class="s">sign,</span><span class="nv"> </span><span class="s">symptom</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">disease</span><span class="nv"> </span><span class="s">of</span>
+<span class="w">      </span><span class="s">the</span><span class="nv"> </span><span class="s">individual.'</span>
+<span class="w">    </span><span class="nt">aliases</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">individual</span>
+<span class="w">  </span><span class="nt">POPULATION</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POPULATION</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'A</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">organisms</span><span class="nv"> </span><span class="s">considered</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">group</span><span class="nv"> </span><span class="s">rather</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">individuals:</span>
+<span class="w">      </span><span class="s">population</span><span class="nv"> </span><span class="s">size,</span><span class="nv"> </span><span class="s">growth</span><span class="nv"> </span><span class="s">rate,</span><span class="nv"> </span><span class="s">abundance,</span><span class="nv"> </span><span class="s">recruitment</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">sex</span><span class="nv"> </span><span class="s">ratio,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">distribution</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">outcome</span><span class="nv"> </span><span class="s">across</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">human</span><span class="nv"> </span><span class="s">population.'</span>
 </code></pre></div>
 </details>
 </div>

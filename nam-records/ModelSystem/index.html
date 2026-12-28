@@ -445,8 +445,29 @@
 
       ModelSystem &lt;|-- AnimalModel
         click AnimalModel href "../AnimalModel/"
-      ModelSystem &lt;|-- NAMModel
-        click NAMModel href "../NAMModel/"
+      ModelSystem &lt;|-- CellularSystem
+        click CellularSystem href "../CellularSystem/"
+      ModelSystem &lt;|-- MicrophysiologicalSystem
+        click MicrophysiologicalSystem href "../MicrophysiologicalSystem/"
+      ModelSystem &lt;|-- CellFreeSystem
+        click CellFreeSystem href "../CellFreeSystem/"
+      ModelSystem &lt;|-- ExplantSystem
+        click ExplantSystem href "../ExplantSystem/"
+      ModelSystem &lt;|-- InSilicoModel
+        click InSilicoModel href "../InSilicoModel/"
+      ModelSystem &lt;|-- UnclassifiedModelSystem
+        click UnclassifiedModelSystem href "../UnclassifiedModelSystem/"
+
+
+      ModelSystem : database_entries
+
+
+
+
+
+        ModelSystem --&gt; "*" DatabaseEntry : database_entries
+        click DatabaseEntry href "../DatabaseEntry/"
+
 
 
       ModelSystem : description
@@ -507,7 +528,12 @@
 <li><a href="../NamedThing/">NamedThing</a><ul>
 <li><strong>ModelSystem</strong><ul>
 <li><a href="../AnimalModel/">AnimalModel</a></li>
-<li><a href="../NAMModel/">NAMModel</a></li>
+<li><a href="../CellularSystem/">CellularSystem</a></li>
+<li><a href="../MicrophysiologicalSystem/">MicrophysiologicalSystem</a></li>
+<li><a href="../CellFreeSystem/">CellFreeSystem</a></li>
+<li><a href="../ExplantSystem/">ExplantSystem</a></li>
+<li><a href="../InSilicoModel/">InSilicoModel</a></li>
+<li><a href="../UnclassifiedModelSystem/">UnclassifiedModelSystem</a></li>
 </ul>
 </li>
 </ul>
@@ -546,6 +572,12 @@
 <td><a href="../references/">references</a></td>
 <td>* <br/> <a href="../Reference/">Reference</a></td>
 <td>Literature references that describe, validate, or support this model system</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../database_entries/">database_entries</a></td>
+<td>* <br/> <a href="../DatabaseEntry/">DatabaseEntry</a></td>
+<td>The entries for this model system in databases that hold it, one item per ent...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -744,6 +776,20 @@
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reference</span>
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">database_entries</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database_entries</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The entries for this model system in databases that hold it, one</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">item per entry. A database that lists the model system more than once, for example</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">once per endpoint, gets one item for each entry. Two records that name the same</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entry describe the same model system. A publication goes in `references`, not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">here.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DatabaseEntry</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 <h3 id="induced">Induced</h3>
@@ -850,6 +896,22 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">database_entries</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database_entries</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The entries for this model system in databases that hold it, one</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">item per entry. A database that lists the model system more than once, for example</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">once per endpoint, gets one item for each entry. Two records that name the same</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entry describe the same model system. A publication goes in `references`, not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">here.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DatabaseEntry</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A unique identifier for a thing</span>
@@ -876,6 +938,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Database</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>

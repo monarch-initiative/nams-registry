@@ -343,6 +343,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
 <span class="md-ellipsis">
       
@@ -412,17 +421,14 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-insilicomodel">Class: InSilicoModel</h1>
-<p><em>Computational models that simulate biological processes without physical biological components.</em></p>
+<p><em>Computational models that simulate biological processes without physical biological components. Use this class directly for a computational model that none of its subclasses fits, or when the source says only that a method is in silico.</em></p>
 <div>
-<ul>
-<li><strong>NOTE</strong>: this is an abstract class and should not be instantiated directly</li>
-</ul>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/InSilicoModel">nams_registry:InSilicoModel</a></p>
 <pre class="mermaid"><code> classDiagram
     class InSilicoModel
     click InSilicoModel href "../InSilicoModel/"
-      NAMModel &lt;|-- InSilicoModel
-        click NAMModel href "../NAMModel/"
+      ModelSystem &lt;|-- InSilicoModel
+        click ModelSystem href "../ModelSystem/"
 
 
       InSilicoModel &lt;|-- QSARModel
@@ -457,29 +463,18 @@
         click QuantitativeAOPModel href "../QuantitativeAOPModel/"
 
 
-      InSilicoModel : biological_organization_level
-
-
-
-
-
-        InSilicoModel --&gt; "0..1" BiologicalOrganizationLevelEnum : biological_organization_level
-        click BiologicalOrganizationLevelEnum href "../BiologicalOrganizationLevelEnum/"
-
-
-
-      InSilicoModel : complexity_level
-
-
-
-
-
-        InSilicoModel --&gt; "0..1" ComplexityLevelEnum : complexity_level
-        click ComplexityLevelEnum href "../ComplexityLevelEnum/"
-
-
-
       InSilicoModel : computational_method
+
+      InSilicoModel : computational_spatial_structure
+
+
+
+
+
+        InSilicoModel --&gt; "0..1" ComputationalSpatialStructureEnum : computational_spatial_structure
+        click ComputationalSpatialStructureEnum href "../ComputationalSpatialStructureEnum/"
+
+
 
       InSilicoModel : data_sources
 
@@ -489,6 +484,17 @@
 
         InSilicoModel --&gt; "*" ModelDataSource : data_sources
         click ModelDataSource href "../ModelDataSource/"
+
+
+
+      InSilicoModel : database_entries
+
+
+
+
+
+        InSilicoModel --&gt; "*" DatabaseEntry : database_entries
+        click DatabaseEntry href "../DatabaseEntry/"
 
 
 
@@ -535,8 +541,6 @@
 
       InSilicoModel : software_platform
 
-      InSilicoModel : spatial_context
-
       InSilicoModel : studies
 
 
@@ -557,7 +561,6 @@
 <ul>
 <li><a href="../NamedThing/">NamedThing</a><ul>
 <li><a href="../ModelSystem/">ModelSystem</a><ul>
-<li><a href="../NAMModel/">NAMModel</a><ul>
 <li><strong>InSilicoModel</strong><ul>
 <li><a href="../QSARModel/">QSARModel</a></li>
 <li><a href="../MolecularModel/">MolecularModel</a></li>
@@ -574,8 +577,6 @@
 <li><a href="../MetabolicModel/">MetabolicModel</a></li>
 <li><a href="../QuantitativeKERModel/">QuantitativeKERModel</a></li>
 <li><a href="../QuantitativeAOPModel/">QuantitativeAOPModel</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -607,6 +608,12 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../computational_spatial_structure/">computational_spatial_structure</a></td>
+<td>0..1 <br/> <a href="../ComputationalSpatialStructureEnum/">ComputationalSpatialStructureEnum</a></td>
+<td>How the computation is structured in space: not at all, as well-mixed compart...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../validation_datasets/">validation_datasets</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
 <td>Datasets used for model training and validation</td>
@@ -623,24 +630,6 @@
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Scope and limitations of model predictions</td>
 <td>direct</td>
-</tr>
-<tr>
-<td><a href="../biological_organization_level/">biological_organization_level</a></td>
-<td>0..1 <br/> <a href="../BiologicalOrganizationLevelEnum/">BiologicalOrganizationLevelEnum</a></td>
-<td>The level of biological organization represented by the model</td>
-<td><a href="../NAMModel/">NAMModel</a></td>
-</tr>
-<tr>
-<td><a href="../spatial_context/">spatial_context</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Description of spatial organization and context captured by the model</td>
-<td><a href="../NAMModel/">NAMModel</a></td>
-</tr>
-<tr>
-<td><a href="../complexity_level/">complexity_level</a></td>
-<td>0..1 <br/> <a href="../ComplexityLevelEnum/">ComplexityLevelEnum</a></td>
-<td>Level of biological complexity represented (subcellular, cellular, tissue, or...</td>
-<td><a href="../NAMModel/">NAMModel</a></td>
 </tr>
 <tr>
 <td><a href="../models/">models</a></td>
@@ -664,6 +653,12 @@
 <td><a href="../references/">references</a></td>
 <td>* <br/> <a href="../Reference/">Reference</a></td>
 <td>Literature references that describe, validate, or support this model system</td>
+<td><a href="../ModelSystem/">ModelSystem</a></td>
+</tr>
+<tr>
+<td><a href="../database_entries/">database_entries</a></td>
+<td>* <br/> <a href="../DatabaseEntry/">DatabaseEntry</a></td>
+<td>The entries for this model system in databases that hold it, one item per ent...</td>
 <td><a href="../ModelSystem/">ModelSystem</a></td>
 </tr>
 <tr>
@@ -717,6 +712,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>Concrete, as CellFreeSystem is, so that a computational model whose kind is not stated, or has no class yet, can be typed as what it is known to be. Prefer a subclass whenever one fits. (namo#55)</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -747,10 +746,14 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Computational models that simulate biological processes without physical</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">biological components.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">biological components. Use this class directly for a computational model that none</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of its subclasses fits, or when the source says only that a method is in silico.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concrete, as CellFreeSystem is, so that a computational model whose kind is not</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">stated, or has no class yet, can be typed as what it is known to be. Prefer a subclass</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whenever one fits. (namo#55)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
-<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
-<span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">computational_method</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">computational_method</span>
@@ -766,6 +769,19 @@
 <span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">  </span><span class="nt">computational_spatial_structure</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">computational_spatial_structure</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">computation</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">space:</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">all,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">well-mixed</span>
+<span class="w">      </span><span class="s">compartments,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">geometry.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">mathematics,</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">body</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">modelled</span><span class="nv"> </span><span class="s">biology</span><span class="nv"> </span><span class="s">sits;</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`models`.</span><span class="nv"> </span><span class="s">Leave</span>
+<span class="w">      </span><span class="s">it</span><span class="nv"> </span><span class="s">unset</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">say.</span><span class="nv"> </span><span class="s">Single-valued:</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">parts</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">kind,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">airway</span><span class="nv"> </span><span class="s">flow</span><span class="nv"> </span><span class="s">simulation</span><span class="nv"> </span><span class="s">coupled</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">compartmental</span>
+<span class="w">      </span><span class="s">kinetic</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">one.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ComputationalSpatialStructureEnum</span>
 <span class="w">  </span><span class="nt">validation_datasets</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">validation_datasets</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Datasets used for model training and validation</span>
@@ -802,10 +818,14 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Computational models that simulate biological processes without physical</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">biological components.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">biological components. Use this class directly for a computational model that none</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">of its subclasses fits, or when the source says only that a method is in silico.</span>
+<span class="nt">comments</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Concrete, as CellFreeSystem is, so that a computational model whose kind is not</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">stated, or has no class yet, can be typed as what it is known to be. Prefer a subclass</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whenever one fits. (namo#55)</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/nams-registry/nam_records</span>
-<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
-<span class="nt">abstract</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">is_a</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">computational_method</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">computational_method</span>
@@ -825,6 +845,20 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">  </span><span class="nt">computational_spatial_structure</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">computational_spatial_structure</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">'How</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">computation</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">structured</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">space:</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">all,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">well-mixed</span>
+<span class="w">      </span><span class="s">compartments,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">geometry.</span><span class="nv"> </span><span class="s">It</span><span class="nv"> </span><span class="s">describes</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">model</span><span class="se">''</span><span class="s">s</span><span class="nv"> </span><span class="s">mathematics,</span>
+<span class="w">      </span><span class="s">not</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">body</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">modelled</span><span class="nv"> </span><span class="s">biology</span><span class="nv"> </span><span class="s">sits;</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">`models`.</span><span class="nv"> </span><span class="s">Leave</span>
+<span class="w">      </span><span class="s">it</span><span class="nv"> </span><span class="s">unset</span><span class="nv"> </span><span class="s">when</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">source</span><span class="nv"> </span><span class="s">does</span><span class="nv"> </span><span class="s">not</span><span class="nv"> </span><span class="s">say.</span><span class="nv"> </span><span class="s">Single-valued:</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">model</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">parts</span>
+<span class="w">      </span><span class="s">of</span><span class="nv"> </span><span class="s">more</span><span class="nv"> </span><span class="s">than</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">kind,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">airway</span><span class="nv"> </span><span class="s">flow</span><span class="nv"> </span><span class="s">simulation</span><span class="nv"> </span><span class="s">coupled</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">compartmental</span>
+<span class="w">      </span><span class="s">kinetic</span><span class="nv"> </span><span class="s">model,</span><span class="nv"> </span><span class="s">give</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">explicit</span><span class="nv"> </span><span class="s">one.'</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ComputationalSpatialStructureEnum</span>
 <span class="w">  </span><span class="nt">validation_datasets</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">validation_datasets</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Datasets used for model training and validation</span>
@@ -861,34 +895,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">biological_organization_level</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biological_organization_level</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The level of biological organization represented by the model</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiologicalOrganizationLevelEnum</span>
-<span class="w">  </span><span class="nt">spatial_context</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spatial_context</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Description of spatial organization and context captured by the model</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
-<span class="w">  </span><span class="nt">complexity_level</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">complexity_level</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Level of biological complexity represented (subcellular, cellular,</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">tissue, organ, system)</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NAMModel</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ComplexityLevelEnum</span>
 <span class="w">  </span><span class="nt">models</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models</span>
 <span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
@@ -936,6 +942,22 @@
 <span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">database_entries</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database_entries</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The entries for this model system in databases that hold it, one</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">item per entry. A database that lists the model system more than once, for example</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">once per endpoint, gets one item for each entry. Two records that name the same</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">entry describe the same model system. A publication goes in `references`, not</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">here.</span>
+<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/monarch-initiative/namo</span>
+<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">InSilicoModel</span>
+<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelSystem</span>
+<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DatabaseEntry</span>
+<span class="w">    </span><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A unique identifier for a thing</span>
@@ -962,6 +984,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Product</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NamedThing</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KeyEventReference</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Database</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BiolinkEntity</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 <span class="w">  </span><span class="nt">description</span><span class="p">:</span>
