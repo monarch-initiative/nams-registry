@@ -11,17 +11,21 @@ registry never commits a copy. This script puts it at
    not at the commit pyproject.toml pins, since the tests may then fail.
 2. GitHub, when there is no local checkout, at the branch, tag or commit set
    by ``ref`` under ``[tool.nams-registry.namo]`` in pyproject.toml, or by
-   ``NAMO_REF``. It is downloaded again on every run.
+   ``NAMO_REF``. It is downloaded again on every run, and a failure that may
+   pass, such as a server error or a timeout, is retried.
 
     uv run python scripts/link_namo.py
     NAMO_DIR=~/src/namo uv run python scripts/link_namo.py
     NAMO_REF=some-branch uv run python scripts/link_namo.py
 """
 
+import http.client
 import os
 import subprocess
 import sys
+import time
 import tomllib
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -76,6 +80,28 @@ def warn_if_not_pinned(schema):
         )
 
 
+def download(url, attempts=5, pause=2.0):
+    """Return what is at a URL, as bytes, waiting longer before each new attempt."""
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                return response.read()
+        except (OSError, http.client.HTTPException) as error:
+            # An HTTPError is an OSError. Of those, only rate limiting (429) and
+            # server errors (5xx) may pass on a later attempt.
+            permanent = (
+                isinstance(error, urllib.error.HTTPError)
+                and error.code != 429
+                and error.code < 500
+            )
+            if permanent or attempt == attempts - 1:
+                raise
+            wait = pause * 2**attempt
+            print(f"NAMO: {error}; trying again in {wait:g} s", file=sys.stderr)
+            time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def main(quiet=False):
     say = (lambda _: None) if quiet else print
     schema = local_namo()
@@ -91,8 +117,7 @@ def main(quiet=False):
         return
     ref = os.environ.get("NAMO_REF") or configured_ref()
     url = f"https://raw.githubusercontent.com/monarch-initiative/namo/{ref}/{SCHEMA_IN_NAMO}"
-    with urllib.request.urlopen(url, timeout=30) as response:
-        TARGET.write_bytes(response.read())
+    TARGET.write_bytes(download(url))
     say(f"NAMO: downloaded {ref} from GitHub")
 
 
