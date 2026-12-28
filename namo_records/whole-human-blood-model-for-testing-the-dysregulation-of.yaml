@@ -1,5 +1,6 @@
 model:
   id: whole-human-blood-model-for-testing-the-dysregulation-of
+  type: CellularSystem
   name: Whole human blood model for testing the dysregulation of fibrinolysis
 source_resources:
 - resource: namsnetwork

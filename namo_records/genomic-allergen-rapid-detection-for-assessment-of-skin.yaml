@@ -1,5 +1,6 @@
 model:
   id: genomic-allergen-rapid-detection-for-assessment-of-skin
+  type: TwoDCellCulture
   name: Genomic Allergen Rapid Detection for assessment of skin sensitisers (GARD™skin)
 source_resources:
 - resource: namsnetwork

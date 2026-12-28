@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-hrar-antagonist
+  type: BiochemicalAssay
   name: NVS_NR_hRAR_Antagonist
   description: NVS_NR_hRAR_Antagonist is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 2 hours after chemical dosing

@@ -1,5 +1,6 @@
 model:
   id: ceetox-h295r
+  type: CellularSystem
   name: CEETOX_H295R
   description: CEETOX_H295R is a cell-based, multiplexed-readout assay that uses H295R, a
     human adrenal gland cell line, with measurements taken at 48 hours after chemical dosing

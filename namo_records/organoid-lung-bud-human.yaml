@@ -1,5 +1,6 @@
 model:
   id: organoid-lung-bud-human
+  type: Organoid
   name: Organoid lung bud human
 source_resources:
 - resource: namsnetwork

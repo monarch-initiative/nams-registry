@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-rglunmda-mk801-agonist
+  type: BiochemicalAssay
   name: NVS_LGIC_rGluNMDA_MK801_Agonist
   description: NVS_LGIC_rGluNMDA_MK801_Agonist is a biochemical, single-readout assay that
     uses extracted gene-proteins from Rat forebrain membranes in a tissue-based cell-free

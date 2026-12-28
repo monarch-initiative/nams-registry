@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-hltb4-blt1
+  type: BiochemicalAssay
   name: NVS_GPCR_hLTB4_BLT1
   description: NVS_GPCR_hLTB4_BLT1 is a biochemical, single-readout assay that uses extracted
     gene-proteins from Human neutrophils in a cell-free assay. Measurements were taken 1 hour

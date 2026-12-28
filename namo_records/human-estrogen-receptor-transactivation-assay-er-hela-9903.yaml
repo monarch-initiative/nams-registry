@@ -1,5 +1,6 @@
 model:
   id: human-estrogen-receptor-transactivation-assay-er-hela-9903
+  type: TwoDCellCulture
   name: Human Estrogen Receptor-α Transactivation Assay (ERα-HeLa-9903 cell line)
 source_resources:
 - resource: namsnetwork

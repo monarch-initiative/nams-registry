@@ -1,5 +1,6 @@
 model:
   id: bsk-4h
+  type: CellularSystem
   name: BSK_4H
   description: BSK_4H is a cell-based, multiplexed-readout assay that uses umbilical vein
     endothelium, a human vascular primary cell, with measurements taken at 24 hours after

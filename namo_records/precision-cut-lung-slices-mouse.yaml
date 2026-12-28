@@ -1,5 +1,6 @@
 model:
   id: precision-cut-lung-slices-mouse
+  type: PrecisionCutTissueSlice
   name: Precision cut lung slices mouse
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: consensus-models-for-endocrine-disrupting-chemical-receptor
+  type: InSilicoModel
   name: Consensus models for endocrine-disrupting chemical receptor binding (PXR)
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: v-i-g-o-alkaline-single-cell-gel-electrophoresis-in-thp-1
+  type: CellularSystem
   name: V.I.G.O. “Alkaline single cell gel electrophoresis in THP-1 cells v1.0
 source_resources:
 - resource: namsnetwork

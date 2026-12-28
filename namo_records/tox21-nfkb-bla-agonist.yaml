@@ -1,5 +1,6 @@
 model:
   id: tox21-nfkb-bla-agonist
+  type: CellularSystem
   name: TOX21_NFkB_BLA_Agonist
   description: TOX21_NFkB_BLA_Agonist is a cell-based, single-readout assay that uses ME-180,
     a human cervix cell line, with measurements taken at 24 hours after chemical dosing in

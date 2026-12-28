@@ -1,5 +1,6 @@
 model:
   id: atg-ecotox2
+  type: CellularSystem
   name: ATG_EcoTox2
   description: 'ATG_EcoTox2 is a cell-based, multiplexed assay created by modifying the existing
     Attagene TRANS-FACTORIAL system to include a panel of nuclear receptors from some or all

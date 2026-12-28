@@ -1,5 +1,6 @@
 model:
   id: erf-us-nr-hppara
+  type: CellularSystem
   name: ERF_US_NR_hPPARA
   description: ERF_US_NR_hPPARA is a cell-based, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 5 hours after chemical dosing

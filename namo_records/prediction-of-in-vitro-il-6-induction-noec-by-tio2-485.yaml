@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-il-6-induction-noec-by-tio2-485
+  type: InSilicoModel
   name: Prediction of in vitro IL-6 induction (NOEC) by TiO2 nanoforms - RAW 264.70
 source_resources:
 - resource: namsnetwork

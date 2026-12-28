@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-tio2-nanoforms-493
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on TiO2 nanoforms - HEK293
 source_resources:
 - resource: namsnetwork

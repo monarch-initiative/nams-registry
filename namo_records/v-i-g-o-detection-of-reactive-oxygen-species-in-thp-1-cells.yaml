@@ -1,5 +1,6 @@
 model:
   id: v-i-g-o-detection-of-reactive-oxygen-species-in-thp-1-cells
+  type: CellularSystem
   name: V.I.G.O. “Detection of reactive oxygen species in THP-1 cells v1.0”
 source_resources:
 - resource: namsnetwork

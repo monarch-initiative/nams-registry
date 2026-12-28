@@ -1,5 +1,6 @@
 model:
   id: tox21-tr-luc-gh3-agonist-followup
+  type: CellularSystem
   name: TOX21_TR_LUC_GH3_Agonist_Followup
   description: TOX21_TR_LUC_GH3_Agonist_Followup is a secondary assay for specificity for
     the TOX21_TR_LUC_GH3_Agonist assay. TOX21_TR_LUC_GH3_Agonist_Followup is a cell-based,

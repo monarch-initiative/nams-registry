@@ -1,5 +1,6 @@
 model:
   id: mouse-lymphoma-assay-mla
+  type: CellularSystem
   name: Mouse lymphoma assay (MLA)
 source_resources:
 - resource: namsnetwork

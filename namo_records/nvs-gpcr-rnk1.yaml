@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-rnk1
+  type: BiochemicalAssay
   name: NVS_GPCR_rNK1
   description: NVS_GPCR_rNK1 is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat submaxillary gland membranes in a tissue-based cell-free assay. Measurements

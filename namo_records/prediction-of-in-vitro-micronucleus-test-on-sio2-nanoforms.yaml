@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-sio2-nanoforms
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on SiO2 nanoforms - FE1
 source_resources:
 - resource: namsnetwork

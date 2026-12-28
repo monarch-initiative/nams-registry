@@ -1,5 +1,6 @@
 model:
   id: ccte-deisenroth-5ar-nbte
+  type: CellularSystem
   name: CCTE_Deisenroth_5AR_NBTE
   description: CCTE_Deisenroth_5AR NBTE (5alpha-reductase NanoBRET Target Engagement Assay)
     is a cell-based, single-readout assay that uses HEK293T, a human kidney cell line, with

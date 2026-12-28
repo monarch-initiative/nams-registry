@@ -1,5 +1,6 @@
 model:
   id: in-vitro-mammalian-cell-micronucleus-test
+  type: CellularSystem
   name: In vitro mammalian cell micronucleus test
 source_resources:
 - resource: namsnetwork

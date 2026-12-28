@@ -1,5 +1,6 @@
 model:
   id: synthetic-microvascular-networks-smns-immortalized-rbe4
+  type: CellularSystem
   name: 'Synthetic microvascular networks (SMNs): immortalized RBE4 cells'
 source_resources:
 - resource: namsnetwork

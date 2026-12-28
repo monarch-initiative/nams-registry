@@ -1,5 +1,6 @@
 model:
   id: tox21-p53-bla-ms-human
+  type: CellularSystem
   name: TOX21_p53_BLA_ms_human
   description: TOX21_p53_BLA_ms_human is a cell-based, single-readout assay that uses HCT116,
     a human intestinal cell line, incubated in the presence of human liver microsomes with

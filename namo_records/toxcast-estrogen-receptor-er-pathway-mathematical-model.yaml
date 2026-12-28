@@ -1,5 +1,6 @@
 model:
   id: toxcast-estrogen-receptor-er-pathway-mathematical-model
+  type: InSilicoModel
   name: ToxCast estrogen receptor (ER) pathway mathematical model
 source_resources:
 - resource: namsnetwork

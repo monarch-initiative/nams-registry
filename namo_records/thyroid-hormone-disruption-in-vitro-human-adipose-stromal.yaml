@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-in-vitro-human-adipose-stromal
+  type: CoCulture
   name: 'Thyroid hormone disruption: In vitro human adipose stromal cell—human umbilical vein
     endothelial cell (hASC-HUVEC) vasculogenesis/angiogenesis method'
 source_resources:

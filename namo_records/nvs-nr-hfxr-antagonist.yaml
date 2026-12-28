@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-hfxr-antagonist
+  type: BiochemicalAssay
   name: NVS_NR_hFXR_Antagonist
   description: NVS_NR_hFXR_Antagonist is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing

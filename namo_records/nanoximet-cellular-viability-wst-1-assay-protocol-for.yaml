@@ -1,5 +1,6 @@
 model:
   id: nanoximet-cellular-viability-wst-1-assay-protocol-for
+  type: CellularSystem
   name: nanOxiMet “Cellular viability – WST-1 assay Protocol for adherent cells v2.0”
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: platelet-aggregation-using-single-cell-counts
+  type: CellularSystem
   name: Platelet aggregation using single cell counts
 source_resources:
 - resource: namsnetwork

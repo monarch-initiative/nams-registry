@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-hpr
+  type: BiochemicalAssay
   name: NVS_NR_hPR
   description: NVS_NR_hPR is a biochemical, single-readout assay that uses extracted gene-proteins
     from T47D in a cell-free assay. Measurements were taken 18 hours after chemical dosing

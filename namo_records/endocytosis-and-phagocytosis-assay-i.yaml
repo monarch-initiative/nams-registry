@@ -1,5 +1,6 @@
 model:
   id: endocytosis-and-phagocytosis-assay-i
+  type: CellularSystem
   name: Endocytosis and phagocytosis assay I
 source_resources:
 - resource: namsnetwork

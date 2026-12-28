@@ -1,5 +1,6 @@
 model:
   id: immortalized-human-trophoblast-cell-line-htr-8-svneo
+  type: CellularSystem
   name: Immortalized human trophoblast cell line (HTR-8/SVneo)
 source_resources:
 - resource: namsnetwork

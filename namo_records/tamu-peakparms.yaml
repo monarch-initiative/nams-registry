@@ -1,5 +1,6 @@
 model:
   id: tamu-peakparms
+  type: CellularSystem
   name: TAMU_PeakParms
   description: 'TAMU_PeakParms is a cell-based, multiplexed-readout assay that uses iPSC-derived
     cardiomyocytes with measurements taken at 1.5 hours after chemical dosing in a microplate:

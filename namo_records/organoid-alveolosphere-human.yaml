@@ -1,5 +1,6 @@
 model:
   id: organoid-alveolosphere-human
+  type: Organoid
   name: Organoid alveolosphere human
 source_resources:
 - resource: namsnetwork

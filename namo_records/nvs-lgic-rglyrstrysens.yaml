@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-rglyrstrysens
+  type: BiochemicalAssay
   name: NVS_LGIC_rGlyRStrySens
   description: NVS_LGIC_rGlyRStrySens is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rat spinal cord membranes in a tissue-based cell-free assay. Measurements

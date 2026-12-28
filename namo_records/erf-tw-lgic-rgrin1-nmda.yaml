@@ -1,5 +1,6 @@
 model:
   id: erf-tw-lgic-rgrin1-nmda
+  type: BiochemicalAssay
   name: ERF_TW_LGIC_rGRIN1_NMDA
   description: ERF_TW_LGIC_rGRIN1_NMDA is a biochemical, single-readout assay that uses extracted
     gene-proteins from male rat cerebral cortices in a tissue-based cell-free assay. Measurements

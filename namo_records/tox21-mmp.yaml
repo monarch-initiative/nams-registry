@@ -1,5 +1,6 @@
 model:
   id: tox21-mmp
+  type: CellularSystem
   name: TOX21_MMP
   description: TOX21_MMP (Mitochondrial Membrane Potential) is a cell-based, single-readout
     assay that uses HepG2, a human liver cell line, with measurements taken at 24 hours after

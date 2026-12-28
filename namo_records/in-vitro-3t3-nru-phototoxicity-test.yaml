@@ -1,5 +1,6 @@
 model:
   id: in-vitro-3t3-nru-phototoxicity-test
+  type: CellularSystem
   name: In vitro 3T3 NRU phototoxicity test
 source_resources:
 - resource: namsnetwork

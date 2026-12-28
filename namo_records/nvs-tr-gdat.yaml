@@ -1,5 +1,6 @@
 model:
   id: nvs-tr-gdat
+  type: BiochemicalAssay
   name: NVS_TR_gDAT
   description: NVS_TR_gDAT is a biochemical, single-readout assay that uses extracted gene-proteins
     from Guinea pig striatal membranes in a tissue-based cell-free assay. Measurements were

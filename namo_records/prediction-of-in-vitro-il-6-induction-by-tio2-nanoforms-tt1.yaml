@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-il-6-induction-by-tio2-nanoforms-tt1
+  type: InSilicoModel
   name: Prediction of in vitro IL-6 induction by TiO2 nanoforms - TT1
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: erf-fr-enz-hmmp9
+  type: BiochemicalAssay
   name: ERF_FR_ENZ_hMMP9
   description: ERF_FR_ENZ_hMMP9 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1.5 hour after chemical dosing

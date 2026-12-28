@@ -1,5 +1,6 @@
 model:
   id: complement-activation-in-human-whole-blood
+  type: CellularSystem
   name: Complement activation in human whole blood
 source_resources:
 - resource: namsnetwork

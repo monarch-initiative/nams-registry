@@ -1,5 +1,6 @@
 model:
   id: lymphocyte-stimulation-indices-and-cytokine-profiling
+  type: CellularSystem
   name: 'Lymphocyte stimulation indices and cytokine profiling: peripheral blood mononuclear
     cells'
 source_resources:

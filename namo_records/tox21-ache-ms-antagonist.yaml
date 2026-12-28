@@ -1,5 +1,6 @@
 model:
   id: tox21-ache-ms-antagonist
+  type: BiochemicalAssay
   name: TOX21_AChE_ms_Antagonist
   description: TOX21_AChE_ms_Antagonist is a cell-free assay that uses recombinant human AChE
     (acetylcholinesterase) mixed with human liver microsomes as a source for enzyme to evaluate

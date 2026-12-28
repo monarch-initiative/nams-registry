@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-rghb
+  type: BiochemicalAssay
   name: NVS_GPCR_rGHB
   description: NVS_GPCR_rGHB is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat forebrain in a tissue-based cell-free assay. Measurements were taken 1 hour after

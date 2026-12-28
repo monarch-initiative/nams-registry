@@ -1,5 +1,6 @@
 model:
   id: ccte-mundy-hci-hn2-nog
+  type: CellularSystem
   name: CCTE_Mundy_HCI_hN2_NOG
   description: 'CCTE_Mundy_HCI_hN2_NOG is a multiplexed, cell-based-readout assay that uses
     immature neurons derived from hNP1 neuroprogenitor cells with measurements taken at 50.33

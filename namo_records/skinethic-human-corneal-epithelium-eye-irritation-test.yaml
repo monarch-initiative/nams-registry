@@ -1,5 +1,6 @@
 model:
   id: skinethic-human-corneal-epithelium-eye-irritation-test
+  type: ThreeDCellCulture
   name: SkinEthic™ Human Corneal Epithelium Eye Irritation Test
 source_resources:
 - resource: namsnetwork

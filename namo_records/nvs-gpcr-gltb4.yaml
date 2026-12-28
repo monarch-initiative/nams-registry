@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-gltb4
+  type: BiochemicalAssay
   name: NVS_GPCR_gLTB4
   description: NVS_GPCR_gLTB4 is a biochemical, single-readout assay that uses extracted gene-proteins
     from Guinea pig spleen membranes in a tissue-based cell-free assay. Measurements were

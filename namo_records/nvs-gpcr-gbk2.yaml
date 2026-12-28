@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-gbk2
+  type: BiochemicalAssay
   name: NVS_GPCR_gBK2
   description: NVS_GPCR_gBK2 is a biochemical, single-readout assay that uses extracted gene-proteins
     from Guinea pig ileum membranes in a tissue-based cell-free assay. Measurements were taken

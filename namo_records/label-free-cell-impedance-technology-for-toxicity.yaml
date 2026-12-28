@@ -1,5 +1,6 @@
 model:
   id: label-free-cell-impedance-technology-for-toxicity
+  type: CellularSystem
   name: Label-free cell impedance technology for toxicity assessment (xCELLigence System,
     ACEA Biosciences)
 source_resources:

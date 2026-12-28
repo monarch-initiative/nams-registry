@@ -1,5 +1,6 @@
 model:
   id: tox21-luc-biochem
+  type: BiochemicalAssay
   name: TOX21_LUC_Biochem
   description: TOX21_LUC_Biochem is a cell-free, single-readout assay that uses purified luciferase
     enzyme. Measurements were taken 24 hours after chemical dosing in a 1536-well plate. See

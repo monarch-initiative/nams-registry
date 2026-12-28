@@ -1,5 +1,6 @@
 model:
   id: interaction-between-nanoparticles-and-food-proteins-albumin
+  type: CellFreeSystem
   name: Interaction between nanoparticles and food proteins (albumin, casein, and zein)
 source_resources:
 - resource: namsnetwork

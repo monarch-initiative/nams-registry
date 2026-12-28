@@ -1,5 +1,6 @@
 model:
   id: tox21-dt40-luc
+  type: CellularSystem
   name: TOX21_DT40_LUC
   description: TOX21_DT40_LUC is a cell-based, single-readout assay that uses DT40, a chicken
     lymphoblast cell line, with measurements taken at 40 hours after chemical dosing in a

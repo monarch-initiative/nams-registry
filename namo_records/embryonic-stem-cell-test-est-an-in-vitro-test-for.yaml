@@ -1,5 +1,6 @@
 model:
   id: embryonic-stem-cell-test-est-an-in-vitro-test-for
+  type: CellularSystem
   name: Embryonic Stem Cell Test (EST) - an In Vitro Test for Embryotoxicity
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: v-i-g-o-flow-cytometric-annexin-v-propidium-iodide
+  type: CellularSystem
   name: V.I.G.O “Flow cytometric Annexin V/Propidium Iodide measurement in A549 cells v1.0”
 source_resources:
 - resource: namsnetwork

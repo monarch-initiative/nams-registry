@@ -1,5 +1,6 @@
 model:
   id: vala-tubhuv-antagonist
+  type: CellularSystem
   name: VALA_TUBHUV_Antagonist
   description: VALA_TUBHUV_Antagonist is a cell-based, multiplexed assay that uses human umbilical
     vein endothelial cells (HUVEC). Measurements were taken 72 hours after chemical dosing

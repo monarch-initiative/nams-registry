@@ -1,5 +1,6 @@
 model:
   id: ukn2-hcs-imr90
+  type: CellularSystem
   name: UKN2_HCS_IMR90
   description: 'UKN2_HCS_IMR90 is a cell-based, multiplexed-readout assay screening for neural
     crest cell migration and cell viability that uses IMR90 (neural crest cells differentiated

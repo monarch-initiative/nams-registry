@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-rsst
+  type: BiochemicalAssay
   name: NVS_GPCR_rSST
   description: NVS_GPCR_rSST is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat forebrain membranes in a tissue-based cell-free assay. Measurements were taken

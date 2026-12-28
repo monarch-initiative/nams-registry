@@ -1,5 +1,6 @@
 model:
   id: dynamic-nanoparticle-digestion-simulator-dnds
+  type: SimulatedFluidSystem
   name: Dynamic Nanoparticle Digestion Simulator (DNDS)
 source_resources:
 - resource: namsnetwork

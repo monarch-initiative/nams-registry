@@ -1,5 +1,6 @@
 model:
   id: cytochrome-p450-cyp-enzyme-induction-in-vitro-on-human
+  type: CellularSystem
   name: Cytochrome P450 (CYP) enzyme induction in vitro on human HepaRG™ cells
 source_resources:
 - resource: namsnetwork

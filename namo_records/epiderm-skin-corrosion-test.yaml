@@ -1,5 +1,6 @@
 model:
   id: epiderm-skin-corrosion-test
+  type: ThreeDCellCulture
   name: EpiDermTM Skin Corrosion Test
 source_resources:
 - resource: namsnetwork

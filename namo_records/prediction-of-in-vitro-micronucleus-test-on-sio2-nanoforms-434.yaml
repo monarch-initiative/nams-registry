@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-sio2-nanoforms-434
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on SiO2 nanoforms - HUVECs
 source_resources:
 - resource: namsnetwork

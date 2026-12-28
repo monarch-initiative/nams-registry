@@ -1,5 +1,6 @@
 model:
   id: ccte-harrill-httr-viability
+  type: CellularSystem
   name: CCTE_Harrill_HTTr_Viability
   description: This is a cell-based assay that evaluates cell viability using high content
     imaging to evaluate membrane integrity using propidium iodide dye exclusion in a 384 well

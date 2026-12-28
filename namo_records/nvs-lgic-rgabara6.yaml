@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-rgabara6
+  type: BiochemicalAssay
   name: NVS_LGIC_rGABARa6
   description: NVS_LGIC_rGABARa6 is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rat cerebellar membranes in a tissue-based cell-free assay. Measurements

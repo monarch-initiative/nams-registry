@@ -1,5 +1,6 @@
 model:
   id: hemolysis-test-in-vitro-ii
+  type: CellularSystem
   name: Hemolysis test in vitro II
 source_resources:
 - resource: namsnetwork

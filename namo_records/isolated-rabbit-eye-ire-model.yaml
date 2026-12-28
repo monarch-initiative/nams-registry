@@ -1,5 +1,6 @@
 model:
   id: isolated-rabbit-eye-ire-model
+  type: ExplantSystem
   name: Isolated Rabbit Eye (IRE) model
 source_resources:
 - resource: namsnetwork

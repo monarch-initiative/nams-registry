@@ -1,5 +1,6 @@
 model:
   id: nvs-ic-rkcach
+  type: BiochemicalAssay
   name: NVS_IC_rKCaCh
   description: NVS_IC_rKCaCh is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat forebrain membranes in a tissue-based cell-free assay. Measurements were taken

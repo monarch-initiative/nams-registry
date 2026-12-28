@@ -1,5 +1,6 @@
 model:
   id: epiderm-skin-irritation-test-sit
+  type: ThreeDCellCulture
   name: EpiDERM TM Skin Irritation Test (SIT)
 source_resources:
 - resource: namsnetwork

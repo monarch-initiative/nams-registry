@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-bgabara5
+  type: BiochemicalAssay
   name: NVS_LGIC_bGABARa5
   description: NVS_LGIC_bGABARa5 is a biochemical, single-readout assay that uses extracted
     gene-proteins from Bovine hippocampal membranes in a tissue-based cell-free assay. Measurements

@@ -1,5 +1,6 @@
 model:
   id: stably-transfected-human-androgen-receptor-transcriptional
+  type: CellularSystem
   name: Stably Transfected Human Androgen Receptor Transcriptional Activation Assay for Detection
     of Androgenic Agonist and Antagonist Activity of Chemicals (22Rv1/MMTV_GR-KO cell line)
 source_resources:

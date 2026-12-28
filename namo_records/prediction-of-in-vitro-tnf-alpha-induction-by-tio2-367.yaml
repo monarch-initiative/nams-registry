@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-tnf-alpha-induction-by-tio2-367
+  type: InSilicoModel
   name: Prediction of in vitro TNF-alpha induction by TiO2 nanoforms - A549
 source_resources:
 - resource: namsnetwork

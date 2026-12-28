@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-rabi2c
+  type: BiochemicalAssay
   name: NVS_ENZ_rabI2C
   description: NVS_ENZ_rabI2C is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rabbit brain membranes in a tissue-based cell-free assay. Measurements were taken

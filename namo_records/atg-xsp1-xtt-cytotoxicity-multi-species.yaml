@@ -1,5 +1,6 @@
 model:
   id: atg-xsp1-xtt-cytotoxicity-multi-species
+  type: CellularSystem
   name: ATG_XSP1_XTT_Cytotoxicity_multi-species
   description: ATG_XSP1_XTT_Cytotoxicity_multi-species is a cell-based, single-readout assay
     that uses HepG2, a human liver cell line, with measurements taken at 24 hours after chemical

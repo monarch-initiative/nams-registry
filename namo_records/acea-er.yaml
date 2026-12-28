@@ -1,5 +1,6 @@
 model:
   id: acea-er
+  type: CellularSystem
   name: ACEA_ER
   description: ACEA_ER is a cell-based, single-readout assay that uses T47D, a human breast
     cell line, with measurements taken at 80 hours after chemical dosing in a 96-well plate,

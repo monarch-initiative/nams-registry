@@ -1,5 +1,6 @@
 model:
   id: acd-percepta-eye-irritation
+  type: InSilicoModel
   name: 'ACD/Percepta: Eye Irritation'
 source_resources:
 - resource: namsnetwork

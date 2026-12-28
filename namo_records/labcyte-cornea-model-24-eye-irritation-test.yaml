@@ -1,5 +1,6 @@
 model:
   id: labcyte-cornea-model-24-eye-irritation-test
+  type: ThreeDCellCulture
   name: LabCyte CORNEA-MODEL 24 Eye Irritation Test
 source_resources:
 - resource: namsnetwork

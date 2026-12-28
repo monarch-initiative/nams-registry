@@ -1,5 +1,6 @@
 model:
   id: stimulation-of-fibroblasts-in-vitro
+  type: CellularSystem
   name: Stimulation of fibroblasts in vitro
 source_resources:
 - resource: namsnetwork

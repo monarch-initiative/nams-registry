@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-human-thyroid-hormone-receptor
+  type: CellularSystem
   name: 'Thyroid hormone disruption: Human thyroid hormone receptor beta (TRβ) reporter gene
     transactivation assay (TRβ CALUX®)'
 source_resources:

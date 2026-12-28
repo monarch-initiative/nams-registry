@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-bat2
+  type: BiochemicalAssay
   name: NVS_GPCR_bAT2
   description: NVS_GPCR_bAT2 is a biochemical, single-readout assay that uses extracted gene-proteins
     from Bovine cerebellar membranes in a tissue-based cell-free assay. Measurements were

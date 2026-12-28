@@ -1,5 +1,6 @@
 model:
   id: tox21-car-luc-antagonist
+  type: CellularSystem
   name: TOX21_CAR_LUC_Antagonist
   description: TOX21_CAR_LUC_Antagonist is a cell-based, single-readout assay that uses HepG2,
     a human liver cell line, with measurements taken at 24 hours after chemical dosing in

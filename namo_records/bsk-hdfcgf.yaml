@@ -1,5 +1,6 @@
 model:
   id: bsk-hdfcgf
+  type: CellularSystem
   name: BSK_hDFCGF
   description: BSK_hDFCGF is a cell-based, multiplexed-readout assay that uses foreskin fibroblast,
     a human skin primary cell, with measurements taken at 24 hours after chemical dosing in

@@ -1,5 +1,6 @@
 model:
   id: in-vitro-mts-assay-for-measuring-the-cytotoxic-effect-of
+  type: CellularSystem
   name: In vitro MTS assay for measuring the cytotoxic effect of nanoparticles
 source_resources:
 - resource: namsnetwork

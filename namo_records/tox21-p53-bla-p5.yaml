@@ -1,5 +1,6 @@
 model:
   id: tox21-p53-bla-p5
+  type: CellularSystem
   name: TOX21_p53_BLA_p5
   description: TOX21_p53_BLA_p5 is a cell-based, single-readout assay that uses HCT116, a
     human intestinal cell line, with measurements taken at 24 hours after chemical dosing

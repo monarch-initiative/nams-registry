@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-thyrotropin-stimulating-hormone
+  type: CellularSystem
   name: 'Thyroid hormone disruption: Thyrotropin-stimulating hormone (TSH) receptor activation
     based on cAMP measurement'
 source_resources:

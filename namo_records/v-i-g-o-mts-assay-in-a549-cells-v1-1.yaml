@@ -1,5 +1,6 @@
 model:
   id: v-i-g-o-mts-assay-in-a549-cells-v1-1
+  type: CellularSystem
   name: V.I.G.O. “MTS assay in A549 cells v1.1”
 source_resources:
 - resource: namsnetwork

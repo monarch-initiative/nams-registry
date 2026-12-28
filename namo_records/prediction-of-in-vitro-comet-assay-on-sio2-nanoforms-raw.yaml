@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-comet-assay-on-sio2-nanoforms-raw
+  type: InSilicoModel
   name: Prediction of in vitro Comet assay on SiO2 nanoforms - RAW 264.70
 source_resources:
 - resource: namsnetwork

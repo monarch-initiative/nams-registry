@@ -1,5 +1,6 @@
 model:
   id: lusens-test-method
+  type: TwoDCellCulture
   name: LuSens™ test method
 source_resources:
 - resource: namsnetwork

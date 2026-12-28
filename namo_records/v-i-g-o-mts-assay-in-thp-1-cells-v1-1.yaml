@@ -1,5 +1,6 @@
 model:
   id: v-i-g-o-mts-assay-in-thp-1-cells-v1-1
+  type: CellularSystem
   name: V.I.G.O. "MTS assay in THP-1 cells v1.1"
 source_resources:
 - resource: namsnetwork

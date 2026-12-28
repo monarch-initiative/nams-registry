@@ -4,8 +4,8 @@
 # shape recorded as dismech#16882 -- a method that belongs in the registry with
 # no DisMech home. See dismech_status below.
 #
-# `type:` is left out: NAMO has no class for a cell-free in chemico assay, as
-# src/nams_registry/schema/nam_records.yaml notes for the model slot.
+# Typed PhysicochemicalAssay, whose definition in NAMO names passive permeability
+# across an artificial membrane.
 #
 # The paper is not open access. The membrane composition, the DMSO
 # concentration, the 18-hour equilibration and the reference standards below
@@ -14,6 +14,7 @@
 # ligands have "low permeability".
 model:
   id: pampa-artificial-membrane-permeability-assay
+  type: PhysicochemicalAssay
   name: Parallel artificial membrane permeability assay (PAMPA)
   description: >-
     A cell-free assay that measures passive transcellular permeability across an

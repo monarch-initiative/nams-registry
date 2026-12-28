@@ -1,5 +1,6 @@
 model:
   id: bsk-bf4t
+  type: CoCulture
   name: BSK_BF4T
   description: 'BSK_BF4T is a cell-based, multiplexed-readout assay that uses bronchial epithelial
     cells and dermal fibroblasts, a human vascular primary cell, with measurements taken at

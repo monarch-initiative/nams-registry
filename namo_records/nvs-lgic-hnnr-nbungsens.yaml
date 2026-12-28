@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-hnnr-nbungsens
+  type: BiochemicalAssay
   name: NVS_LGIC_hNNR_NBungSens
   description: NVS_LGIC_hNNR_NBungSens is a biochemical, single-readout assay that uses extracted
     gene-proteins from Human neuroblastoma membrane cells in a tissue-based cell-free assay.

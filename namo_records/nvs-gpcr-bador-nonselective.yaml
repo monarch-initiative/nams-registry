@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-bador-nonselective
+  type: BiochemicalAssay
   name: NVS_GPCR_bAdoR_NonSelective
   description: NVS_GPCR_bAdoR_NonSelective is a biochemical, single-readout assay that uses
     extracted gene-proteins from Bovine striatal membranes in a tissue-based cell-free assay.

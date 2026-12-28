@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-hat1
+  type: BiochemicalAssay
   name: NVS_GPCR_hAT1
   description: NVS_GPCR_hAT1 is a biochemical, single-readout assay that uses extracted gene-proteins
     from KAN-TS in a tissue-based cell-free assay. Measurements were taken 3 hours after chemical

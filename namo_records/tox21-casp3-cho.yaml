@@ -1,5 +1,6 @@
 model:
   id: tox21-casp3-cho
+  type: CellularSystem
   name: TOX21_CASP3_CHO
   description: 'The TOX21_CASP3_CHO is a cell-based, single-readout assay that uses CHO-K1,
     a hamster ovary cell line, with measurements taken at 16 hours after chemical dosing on

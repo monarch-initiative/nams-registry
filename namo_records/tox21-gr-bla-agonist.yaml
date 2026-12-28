@@ -1,5 +1,6 @@
 model:
   id: tox21-gr-bla-agonist
+  type: CellularSystem
   name: TOX21_GR_BLA_Agonist
   description: TOX21_GR_BLA_Agonist is a cell-based, single-readout assay that uses HeLa,
     a human cervix cell line, with measurements taken at 24 hours after chemical dosing in

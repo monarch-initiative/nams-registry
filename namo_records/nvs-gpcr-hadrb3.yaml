@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-hadrb3
+  type: BiochemicalAssay
   name: NVS_GPCR_hAdrb3
   description: NVS_GPCR_hAdrb3 is a biochemical, single-readout assay that uses extracted
     gene-proteins from SK-N-MC pretreated with isoproteronol and 8-bromo-cAMP in a cell-free

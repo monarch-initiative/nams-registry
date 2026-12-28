@@ -1,5 +1,6 @@
 model:
   id: tox21-ar-luc-mdakb2-agonist-3um-nilutamide
+  type: CellularSystem
   name: TOX21_AR_LUC_MDAKB2_Agonist_3uM_Nilutamide
   description: TOX21_AR_LUC_MDAKB2_Agonist_3uM_Nilutamide is a cell-based, single-readout
     assay that uses MDA-kb2, a human breast cell line, with measurements taken at 24 hours

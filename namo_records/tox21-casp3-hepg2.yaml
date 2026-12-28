@@ -1,5 +1,6 @@
 model:
   id: tox21-casp3-hepg2
+  type: CellularSystem
   name: TOX21_CASP3_HEPG2
   description: 'The TOX21_CASP3_HEPG2 is a cell-based, single-readout assay that uses HepG2,
     a human liver cell line, with measurements taken at 16 hours after chemical dosing on

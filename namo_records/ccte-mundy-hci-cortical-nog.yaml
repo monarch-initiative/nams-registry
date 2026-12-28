@@ -1,5 +1,6 @@
 model:
   id: ccte-mundy-hci-cortical-nog
+  type: CellularSystem
   name: CCTE_Mundy_HCI_Cortical_NOG
   description: 'CCTE_Mundy_HCI_Cortical_NOG is a multiplexed, cell-based-readout assay that
     uses rat primary cortical cells with measurements taken at 50.33 hours after chemical

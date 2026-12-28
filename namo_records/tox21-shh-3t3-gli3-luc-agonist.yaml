@@ -1,5 +1,6 @@
 model:
   id: tox21-shh-3t3-gli3-luc-agonist
+  type: CellularSystem
   name: TOX21_SHH_3T3_GLI3_LUC_Agonist
   description: TOX21_SHH_3T3_GLI3_LUC_Agonist is a cell-based, single-readout assay that uses
     NIH/3T3, a mouse embryo cell line, with measurements taken at 24 hours after chemical

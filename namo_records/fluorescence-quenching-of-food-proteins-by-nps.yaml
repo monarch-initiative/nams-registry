@@ -1,5 +1,6 @@
 model:
   id: fluorescence-quenching-of-food-proteins-by-nps
+  type: CellFreeSystem
   name: Fluorescence Quenching of Food Proteins by NPs
 source_resources:
 - resource: namsnetwork

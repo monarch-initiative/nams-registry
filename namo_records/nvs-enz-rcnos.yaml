@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-rcnos
+  type: BiochemicalAssay
   name: NVS_ENZ_rCNOS
   description: NVS_ENZ_rCNOS is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat brain membranes in a tissue-based cell-free assay. Measurements were taken 1

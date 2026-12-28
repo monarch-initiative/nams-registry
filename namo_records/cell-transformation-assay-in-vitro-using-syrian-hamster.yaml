@@ -1,5 +1,6 @@
 model:
   id: cell-transformation-assay-in-vitro-using-syrian-hamster
+  type: CellularSystem
   name: Cell Transformation Assay in vitro using Syrian hamster embryonic (SHE) cells at pH
     7
 source_resources:

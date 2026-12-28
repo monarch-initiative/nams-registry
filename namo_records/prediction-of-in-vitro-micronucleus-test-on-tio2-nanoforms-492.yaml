@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-tio2-nanoforms-492
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on TiO2 nanoforms - HEPG2
 source_resources:
 - resource: namsnetwork

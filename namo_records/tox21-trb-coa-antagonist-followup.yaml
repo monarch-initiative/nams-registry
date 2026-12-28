@@ -1,5 +1,6 @@
 model:
   id: tox21-trb-coa-antagonist-followup
+  type: BiochemicalAssay
   name: TOX21_TRB_COA_Antagonist_Followup
   description: TOX21_TRb_COA_Antagonist_Followup is a secondary assay for specificity for
     the TOX21_TR_GH3_LUC_Agonist assay. The LanthaScreen TR-FRET TR coactivator assay kits

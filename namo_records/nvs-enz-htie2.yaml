@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-htie2
+  type: BiochemicalAssay
   name: NVS_ENZ_hTie2
   description: NVS_ENZ_hTie2 is a biochemical, single-readout assay that uses extracted gene-proteins
     in a cell-free assay. Measurements were taken 1 hour after chemical dosing in a 384-well

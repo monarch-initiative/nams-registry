@@ -1,5 +1,6 @@
 model:
   id: skin-absorption-in-vitro-method
+  type: ExplantSystem
   name: 'Skin Absorption: In Vitro Method'
 source_resources:
 - resource: namsnetwork

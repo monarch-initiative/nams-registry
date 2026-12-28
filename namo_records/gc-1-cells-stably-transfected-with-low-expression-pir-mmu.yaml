@@ -1,5 +1,6 @@
 model:
   id: gc-1-cells-stably-transfected-with-low-expression-pir-mmu
+  type: CellularSystem
   name: GC-1 cells stably transfected with low expression piR-mmu-32362259 lentiviral vector
 source_resources:
 - resource: namsnetwork

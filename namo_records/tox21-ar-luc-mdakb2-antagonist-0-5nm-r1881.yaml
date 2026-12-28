@@ -1,5 +1,6 @@
 model:
   id: tox21-ar-luc-mdakb2-antagonist-0-5nm-r1881
+  type: CellularSystem
   name: TOX21_AR_LUC_MDAKB2_Antagonist_0.5nM_R1881
   description: TOX21_AR_LUC_MDAKB2_Antagonist_0.5nM_R1881 is a cell-based, single-readout
     assay that uses MDA-kb2, a human breast cell line, with measurements taken at 24 hours

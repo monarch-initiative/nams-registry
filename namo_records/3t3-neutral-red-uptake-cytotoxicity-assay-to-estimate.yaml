@@ -1,5 +1,6 @@
 model:
   id: 3t3-neutral-red-uptake-cytotoxicity-assay-to-estimate
+  type: CellularSystem
   name: 3T3 Neutral Red Uptake cytotoxicity assay to estimate starting doses for acute oral
     systemic toxicity tests
 source_resources:

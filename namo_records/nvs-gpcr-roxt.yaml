@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-roxt
+  type: BiochemicalAssay
   name: NVS_GPCR_rOXT
   description: NVS_GPCR_rOXT is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat uterine membranes in a tissue-based cell-free assay. Measurements were taken

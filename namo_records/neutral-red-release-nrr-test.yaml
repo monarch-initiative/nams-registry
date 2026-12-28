@@ -1,5 +1,6 @@
 model:
   id: neutral-red-release-nrr-test
+  type: CellularSystem
   name: Neutral Red Release (NRR) test
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-tio2-nanoforms-441
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on TiO2 nanoforms - L-929
 source_resources:
 - resource: namsnetwork

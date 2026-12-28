@@ -1,5 +1,6 @@
 model:
   id: organoid-tracheosphere-mouse
+  type: Organoid
   name: Organoid tracheosphere mouse
 source_resources:
 - resource: namsnetwork

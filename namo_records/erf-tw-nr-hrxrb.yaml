@@ -1,5 +1,6 @@
 model:
   id: erf-tw-nr-hrxrb
+  type: BiochemicalAssay
   name: ERF_TW_NR_hRXRb
   description: ERF_TW_NR_hRXRb is a biochemical, single-readout assay that uses extracted
     gene-proteins from human recombinant insect cells in a cell-free assay. Measurements were

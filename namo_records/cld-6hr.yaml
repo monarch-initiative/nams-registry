@@ -1,5 +1,6 @@
 model:
   id: cld-6hr
+  type: CellularSystem
   name: CLD_6hr
   description: CLD_6hr is a cell-based, multiplexed-readout assay that uses hepatocyte, a
     human liver primary cell, with measurements taken at 6 hours after chemical dosing in

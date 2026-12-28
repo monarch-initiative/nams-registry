@@ -1,5 +1,6 @@
 model:
   id: use-and-application-of-acellular-in-vitro-tests-and
+  type: SimulatedFluidSystem
   name: Use and application of acellular in vitro tests and methodologies to assess nanomaterial
     biodurability
 source_resources:

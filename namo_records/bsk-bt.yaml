@@ -1,5 +1,6 @@
 model:
   id: bsk-bt
+  type: CoCulture
   name: BSK_BT
   description: 'BSK_BT is a cell-based, multiplexed-readout assay that uses B cell and peripheral
     blood mononuclear cells, a human vascular primary cell co-culture, with measurements taken

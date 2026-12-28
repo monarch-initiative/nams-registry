@@ -1,5 +1,6 @@
 model:
   id: ccte-mundy-hci-icellgaba-nog
+  type: CellularSystem
   name: CCTE_Mundy_HCI_iCellGABA_NOG
   description: 'CCTE_Mundy_HCI_iCellGABA_NOG is a multiplexed, cell-based-readout assay that
     uses iCell GABANeurons from FUJIFILM Cellular Dynamics, Inc. (FCDI), human GABAergic enriched

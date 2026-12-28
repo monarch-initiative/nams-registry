@@ -1,5 +1,6 @@
 model:
   id: nlrp3-inflammasome-and-pro-fibrotic-markers-induction-in
+  type: CellularSystem
   name: NLRP3 inflammasome and pro-fibrotic markers induction in bronchial epithelial and
     fibroblast cells in vitro
 source_resources:

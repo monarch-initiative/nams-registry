@@ -1,5 +1,6 @@
 model:
   id: macrophage-differentiation-from-thp-1-cells
+  type: CellularSystem
   name: Macrophage differentiation from THP-1 cells
 source_resources:
 - resource: namsnetwork

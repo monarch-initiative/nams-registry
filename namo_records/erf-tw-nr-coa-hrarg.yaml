@@ -1,5 +1,6 @@
 model:
   id: erf-tw-nr-coa-hrarg
+  type: BiochemicalAssay
   name: ERF_TW_NR_COA_hRARG
   description: ERF_TW_NR_COA_hRARG is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 16 hours after chemical dosing

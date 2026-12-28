@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-gmperipheral-nonselective
+  type: BiochemicalAssay
   name: NVS_GPCR_gMPeripheral_NonSelective
   description: NVS_GPCR_gMPeripheral_NonSelective is a biochemical, single-readout assay that
     uses extracted gene-proteins from Guinea pig bladder membranes in a tissue-based cell-free

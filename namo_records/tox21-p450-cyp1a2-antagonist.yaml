@@ -1,5 +1,6 @@
 model:
   id: tox21-p450-cyp1a2-antagonist
+  type: BiochemicalAssay
   name: TOX21_p450_CYP1A2_Antagonist
   description: TOX21_p450_CYP1A2_Antagonist is a cell-free assay that uses recombinant human
     p450 CYP1A2 as a source for enzyme to measure test chemical effects on enzymatic activity

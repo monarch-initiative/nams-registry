@@ -1,5 +1,6 @@
 model:
   id: increased-production-of-tgf-1b-by-bronchial-epithelial
+  type: CellularSystem
   name: Increased production of TGF-1b by bronchial epithelial cells in vitro
 source_resources:
 - resource: namsnetwork

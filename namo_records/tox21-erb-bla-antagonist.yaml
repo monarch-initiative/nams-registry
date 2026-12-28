@@ -1,5 +1,6 @@
 model:
   id: tox21-erb-bla-antagonist
+  type: CellularSystem
   name: TOX21_ERb_BLA_Antagonist
   description: TOX21_ERb_BLA_Antagonist is a cell-based, single-readout assay that uses HEK293T,
     a human kidney cell line, with measurements taken at 24 hours after chemical dosing in

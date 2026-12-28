@@ -1,5 +1,6 @@
 model:
   id: tox21-aromatase-luc-antagonist
+  type: CellularSystem
   name: TOX21_Aromatase_LUC_Antagonist
   description: TOX21_Aromatase_LUC_Antagonist is a cell-based, single-readout assay that uses
     MCF-7, a human breast cell line, with measurements taken at 24 hours after chemical dosing

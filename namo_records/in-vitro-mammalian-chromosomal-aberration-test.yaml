@@ -1,5 +1,6 @@
 model:
   id: in-vitro-mammalian-chromosomal-aberration-test
+  type: CellularSystem
   name: In Vitro Mammalian Chromosomal Aberration Test
 source_resources:
 - resource: namsnetwork

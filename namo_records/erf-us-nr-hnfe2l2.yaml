@@ -1,5 +1,6 @@
 model:
   id: erf-us-nr-hnfe2l2
+  type: CellularSystem
   name: ERF_US_NR_hNFE2L2
   description: ERF_US_NR_hNFE2L2 is a cell-based, single-readout assay that uses extracted
     gene-proteins in a cell-line assay. Measurements were taken 6 hours after chemical dosing

@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-thyroperoxidase-tpo-inhibition
+  type: BiochemicalAssay
   name: 'Thyroid hormone disruption: Thyroperoxidase (TPO) inhibition assay based on oxidation
     of Amplex UltraRed'
 source_resources:

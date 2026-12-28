@@ -1,5 +1,6 @@
 model:
   id: fluorescein-leakage-fl-assay
+  type: CellularSystem
   name: Fluorescein leakage (FL) assay
 source_resources:
 - resource: namsnetwork

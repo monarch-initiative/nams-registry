@@ -1,5 +1,6 @@
 model:
   id: bsk-myof
+  type: CellularSystem
   name: BSK_MyoF
   description: 'BSK_MyoF is a cell-based, multiplexed-readout assay that uses lung fibroblasts,
     a human vascular primary cell, with measurements taken at 24 hours after chemical dosing

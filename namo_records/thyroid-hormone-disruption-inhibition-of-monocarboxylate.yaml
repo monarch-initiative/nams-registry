@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-inhibition-of-monocarboxylate
+  type: CellularSystem
   name: 'Thyroid hormone disruption: Inhibition of monocarboxylate transporter 8 (MCT8) based
     on Sandell-Kolthoff reaction'
 source_resources:

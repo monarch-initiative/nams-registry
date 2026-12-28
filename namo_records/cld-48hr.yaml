@@ -1,5 +1,6 @@
 model:
   id: cld-48hr
+  type: CellularSystem
   name: CLD_48hr
   description: CLD_48hr is a cell-based, multiplexed-readout assay that uses hepatocyte, a
     human liver primary cell, with measurements taken at 48 hours after chemical dosing in

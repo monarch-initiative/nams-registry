@@ -1,5 +1,6 @@
 model:
   id: ccte-deisenroth-tshr-3d-agonist
+  type: ThreeDCellCulture
   name: CCTE_Deisenroth_TSHR_3D_Agonist
   description: CCTE_Deisenroth_TSHR_3D_Agonist is a cell-based, single-readout assay that
     uses human primary thyrocytes. Measurements were taken 288 hours after repeated chemical

@@ -1,5 +1,6 @@
 model:
   id: erf-tw-nr-coa-hvdr
+  type: BiochemicalAssay
   name: ERF_TW_NR_COA_hVDR
   description: ERF_TW_NR_COA_hVDR is a biochemical, single-readout assay that uses extracted
     gene-proteins from human recombinant cells in a cell-free assay. Measurements were taken

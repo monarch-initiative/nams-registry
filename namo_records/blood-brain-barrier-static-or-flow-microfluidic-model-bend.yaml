@@ -1,5 +1,6 @@
 model:
   id: blood-brain-barrier-static-or-flow-microfluidic-model-bend
+  type: CellularSystem
   name: 'Blood-Brain Barrier: static or flow microfluidic model: bEnd.3 cells'
 source_resources:
 - resource: namsnetwork

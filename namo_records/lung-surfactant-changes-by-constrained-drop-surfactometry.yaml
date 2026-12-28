@@ -1,5 +1,6 @@
 model:
   id: lung-surfactant-changes-by-constrained-drop-surfactometry
+  type: CellFreeSystem
   name: Lung surfactant changes by constrained drop surfactometry
 source_resources:
 - resource: namsnetwork

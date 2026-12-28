@@ -1,5 +1,6 @@
 model:
   id: hcan-aur-htpo
+  type: BiochemicalAssay
   name: HCAN_AUR_hTPO
   description: HCAN_AUR_hTPO is a biochemical, single-readout assay that uses Lenti-TPO, derived
     from human kidney Lenti-X 293T cells, in a cell-free assay. Measurements were taken 0.5
