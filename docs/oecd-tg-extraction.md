@@ -327,5 +327,7 @@ attributed to the OECD.
 5. Extract the methods with the `extract-tg-method` skill.
 
 Only TG 442D has been extracted so far. The next needed are TG 429, 442A and 442B, for
-the LLNA. Whether those three are one NAM or several is decided with their text in hand,
-not before.
+the LLNA (monarch-initiative/nams-registry#184). The LLNA is not a NAM: it is an animal
+test that needs to be replaced by NAMs. It gets no record in `nams/`. Its facts stay in
+`data/oecd_tg/`, to show what a replacement has to cover and to read the accuracy
+figures that NAMs report against it.
