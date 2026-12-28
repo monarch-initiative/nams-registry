@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-bronchial-206
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air-Liquid Interface: mono-culture human bronchial epithelium (Calu-3) for diesel
     exhaust particles exposure'
 source_resources:

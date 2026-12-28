@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-nasal-epithelial-56
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air-Liquid Interface: mono-culture human nasal epithelial cells (HNE) for ozone'
 source_resources:
 - resource: namsnetwork

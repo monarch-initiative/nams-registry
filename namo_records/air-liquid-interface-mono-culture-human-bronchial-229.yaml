@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-bronchial-229
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air Liquid Interface: mono-culture human bronchial epithelial (BEAS-2B) for conventional
     substances'
 source_resources:

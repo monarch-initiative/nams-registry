@@ -1,6 +1,6 @@
 model:
   id: intestinal-organoid-derived-ali-adult-tissue-human
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: Human intestinal organoid-derived air-liquid interface (ALI) cultures
   description: An air-exposed intestinal epithelial culture that drives differentiation further than submerged
     monolayers. RT-qPCR shows progenitor markers LGR5 and AXIN2 significantly reduced and enterocyte (KRT20),
