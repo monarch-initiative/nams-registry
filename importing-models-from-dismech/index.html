@@ -596,7 +596,7 @@ records available to this registry, and a secondary source: a model is in
 DisMech because a disease needed it, not because anyone set out to inventory
 methods.</p>
 <p><code>just dismech-model-inventory &lt;entry&gt;</code> reads what is there and reports it as
-candidate NAMs. It is <strong>read-only</strong>: it writes nothing to <code>nams/</code>, and the
+candidate NAMs. It is <strong>read-only</strong>: it writes nothing to <code>namo_records/</code>, and the
 decisions it surfaces belong to a curator. This page is the logic it follows,
 so that a candidate list can be read knowing what was decided mechanically and
 what was deliberately left open.</p>
@@ -611,7 +611,7 @@ change to that file rather than to a script.</p>
   identified as <code>entry:slot:index</code>. DisMech curates a model again in each entry
   that uses it, so a model curated under three diseases is three instances.</li>
 <li><strong>Candidate NAM</strong>, or <strong>candidate:</strong> the instances this inventory judges to
-  be one model. A candidate is what would become one NAM record in <code>nams/</code>. It
+  be one model. A candidate is what would become one NAM record in <code>namo_records/</code>. It
   is a proposal, not a confirmed NAM: what the inventory could not settle about
   it is listed with it as questions, in the <code>to_decide</code> column.</li>
 </ul>
@@ -766,7 +766,7 @@ organoid, so substring matching invents duplicates.</p>
 match on, so each is its own candidate and carries a question asking for a name
 from its description. There are 420 of them.</p>
 <h3 id="pass-3-compare-each-candidate-with-the-registry">Pass 3 — compare each candidate with the registry</h3>
-<p>The records in <code>nams/</code> are indexed once, and split the same way as the DisMech
+<p>The records in <code>namo_records/</code> are indexed once, and split the same way as the DisMech
 side and for the same reason: each record's id, whole name and synonyms give
 <em>whole-name</em> keys, while their names with the parentheses stripped and the
 fragments inside those parentheses give <em>variant</em> keys. Each name's
