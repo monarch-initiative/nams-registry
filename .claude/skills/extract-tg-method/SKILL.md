@@ -395,6 +395,9 @@ primary literature its reference list names. This is also why DisMech does not a
 ## What this skill does not cover
 
 Adding a guideline (see "Adding a guideline" in `docs/oecd-tg-extraction.md`), or
-deciding whether several guidelines describe one NAM. TG 429, 442A and 442B are three
-guidelines for the LLNA with different readouts: raise that with the extraction in hand
-rather than deciding it silently.
+deciding whether several guidelines describe one NAM: raise that with the extraction in
+hand rather than deciding it silently.
+
+The LLNA (TG 429, 442A and 442B) is not a NAM. It is an animal test that needs to be
+replaced by NAMs, so its extracted facts stay in `data/oecd_tg/` and never become a
+record in `nams/`.
