@@ -399,5 +399,4 @@ deciding whether several guidelines describe one NAM: raise that with the extrac
 hand rather than deciding it silently.
 
 The LLNA (TG 429, 442A and 442B) is not a NAM. It is an animal test that needs to be
-replaced by NAMs, so its extracted facts stay in `data/oecd_tg/` and never become a
-record in `nams/`.
+replaced by NAMs.
