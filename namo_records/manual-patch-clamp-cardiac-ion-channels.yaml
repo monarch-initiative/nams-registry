@@ -1,6 +1,6 @@
 model:
   id: manual-patch-clamp-cardiac-ion-channels
-  type: CellularSystem
+  type: TwoDCellCulture
   name: 'Manual patch-clamp: cardiac ion channels'
 source_resources:
 - resource: namsnetwork
