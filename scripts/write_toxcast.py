@@ -19,9 +19,11 @@ writer only applies that file; a value it does not list is left out and
 reported, and ``--check`` exits 1 while any is. What a record holds:
 
 - ``model``: the assay's name and EPA's description of it, with EPA's text
-  repaired as the decoder says. No NAMO type: the annotation does not make the
-  class clear, and over half the assays are cell-free, for which NAMO has no
-  class.
+  repaired as the decoder says. The NAMO type follows from what EPA gives, by
+  the rules in ``namo_class``: a cell-free assay is a BiochemicalAssay, and a
+  cell-based one a CellularSystem, or a subclass where EPA states the culture
+  format. An assay on whole organisms has no type: which class zebrafish
+  embryo assays belong in is not settled.
 - ``species``: the organism the assay ran in.
 - ``measured_targets``: the intended gene targets of the assay's endpoints,
   one per target and measurement, leaving out endpoints the decoder marks as
@@ -79,7 +81,7 @@ BLANK = {"", "na", "n/a", "none", "null"}
 # The keys a record this script writes can have. A record with any other key
 # has been curated, and the script leaves it alone.
 RECORD_KEYS = {"model", "species", "measured_targets", "source_resources"}
-MODEL_KEYS = {"id", "name", "description"}
+MODEL_KEYS = {"id", "type", "name", "description"}
 TARGET_KEYS = {"name", "gene", "gene_symbol", "measurement", "organism", "notes"}
 SOURCE_KEYS = {
     "resource",
@@ -160,6 +162,36 @@ def aop_numbers(records):
                 found = True
         unparsed += not found
     return events, aops, unparsed
+
+
+#: Cell-free assays that are not a BiochemicalAssay, by assay id: TOX21_MSTI
+#: measures the reaction of a substance with a synthetic chemical probe, not
+#: with a protein or a peptide.
+CELL_FREE_WITHOUT_A_BIOMOLECULE = {689, 859}
+
+#: The culture format, where EPA puts it in the assay's name.
+FORMAT_IN_NAME = re.compile(r"_([23])D_")
+
+
+def namo_class(aid, name, description, method_type, cells):
+    """The NAMO class of an assay, from EPA's annotation; None when no rule gives one.
+
+    CellularSystem is NAMO's class for a cell culture whose source does not
+    say in what format the cells are grown, which is most of ToxCast: EPA names
+    the plate but not whether the cells are a monolayer.
+    """
+    if method_type == "in chemico":
+        if aid in CELL_FREE_WITHOUT_A_BIOMOLECULE:
+            return "CellFreeSystem"
+        return "BiochemicalAssay"
+    if method_type != "in vitro":
+        return None
+    if len(cells) > 1 or re.search(r"\bco-?culture", description or "", re.I):
+        return "CoCulture"
+    found = FORMAT_IN_NAME.search(name)
+    if found:
+        return {"2": "TwoDCellCulture", "3": "ThreeDCellCulture"}[found.group(1)]
+    return "CellularSystem"
 
 
 MODE_IN_NAME = re.compile(r"(?i)(?:^|_)(agonist|antagonist)(?:_|$)")
@@ -369,7 +401,15 @@ def build_record(aid, rows, inputs, accessed_on, report):
     name = union(r.get("assayName") for r in rows)
     name = name[0] if name else f"ToxCast assay {aid}"
     description = union(r.get("assayDesc") for r in rows)
-    model = {"id": None, "name": name}  # id set by the caller once ids are deduplicated
+    method_type = "; ".join(union(decoder.method_type(r) for r in rows)) or None
+    cell_lines = union(c["name"] for r in rows for c in decoder.cells(r))
+    model = {"id": None}  # set by the caller once ids are deduplicated
+    model_type = namo_class(
+        aid, name, description[0] if description else None, method_type, cell_lines
+    )
+    if model_type:
+        model["type"] = model_type
+    model["name"] = name
     if description:
         model["description"] = description[0]
 
@@ -405,8 +445,8 @@ def build_record(aid, rows, inputs, accessed_on, report):
         "source_urls": [ENDPOINT_URL.format(r["aeid"]) for r in rows],
         "accessed_on": accessed_on,
         "source_ids": [f"aid:{aid}"] + [f"aeid:{r['aeid']}" for r in rows],
-        "method_type": "; ".join(union(decoder.method_type(r) for r in rows)) or None,
-        "cell_lines": union(c["name"] for r in rows for c in decoder.cells(r)),
+        "method_type": method_type,
+        "cell_lines": cell_lines,
         "organs": union(o for r in rows for o in decoder.organs(r)),
         "aops": [f"aop:{n}" for n in union(aops)],
         "key_events": [f"aop.events:{n}" for n in union(events)],

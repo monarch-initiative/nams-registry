@@ -16,9 +16,20 @@ curated, and is left alone, and no record is written for its NAMs.network
 pages. The script's own records are rewritten on each run, and those of NAMs
 no longer listed, or now named by a curated record, are removed.
 
-The model's NAMO class is set only when the method type and the NAM's name
-make it clear, e.g. "co-culture" in an in vitro NAM's name; otherwise the
-model has no type. NAMO has no class for in chemico or ex vivo methods.
+The model's NAMO class comes from the first of these that gives one:
+
+1. NAMO_CLASS, a reviewed table by NAMs.network id. NAMs.network files cell
+   cultures, cell-free tests and excised tissue alike under "in vitro", so
+   for most methods the method type does not give the class. Each entry was
+   chosen from the NAM's name, method type, cell lines and test guideline,
+   without opening its NAMs.network page. Where CAMERA describes the same
+   method, the class is the one write_camera.py gives it.
+2. CLASS_PATTERNS, words in the name that make the class clear, by method
+   type, e.g. "co-culture" in an in vitro NAM's name.
+3. InSilicoModel for any other in silico NAM.
+
+Otherwise the model has no type, and the run lists it. NOT_ONE_MODEL lists the
+in silico NAMs that are not a single model, so rule 3 does not take them.
 
     uv run python scripts/fetch_namsnetwork.py
     uv run python scripts/write_namsnetwork.py
@@ -53,12 +64,185 @@ CLASS_PATTERNS = {
         ("ThreeDCellCulture", r"\b3d\b|spheroid|reconstructed human"),
         ("TwoDCellCulture", r"mono-?culture"),
     ],
+    # NAMs.network files organoids grown from tissue under ex vivo.
+    "ex vivo": [
+        ("Organoid", r"^organoid"),
+        ("PrecisionCutTissueSlice", r"precision[- ]cut .*slice"),
+    ],
     "in silico": [
         ("QSARModel", r"q?sar\b|qspr|structural alert|toxtree|derek"),
         ("PBPKModel", r"\bpb[p]?k\b"),
         ("MLModel", r"machine learning|deep learning|neural network|random forest"),
     ],
 }
+
+# The NAMO class of NAMs whose method type and name pattern do not give it, by
+# NAMs.network id. A record merged from several ids is listed by its first.
+NAMO_CLASS = {
+    # No cells, and no closer class.
+    "334": "CellFreeSystem",  # Corroxites® (in vitro membrane barrier test method)
+    "365": "CellFreeSystem",  # Endotoxin contamination testing I
+    "366": "CellFreeSystem",  # Endotoxin contamination testing II
+    "68": "CellFreeSystem",  # Fluorescence Quenching of Food Proteins by NPs
+    "419": "CellFreeSystem",  # Interaction between nanoparticles and food proteins (albumin, casein, ...
+    "228": "CellFreeSystem",  # Lung surfactant changes by constrained drop surfactometry
+    "326": "CellFreeSystem",  # Ocular Irritection
+    # A defined protein: receptor or carrier binding, or enzyme activity.
+    "413": "BiochemicalAssay",  # The Freyberger-Wilson (FW) In Vitro Estrogen Receptor (ER) Binding ...
+    "189": "BiochemicalAssay",  # Thyroid hormone disruption: Deiodinase 1 activity based on ...
+    "404": "BiochemicalAssay",  # Thyroid hormone disruption: Inhibition of thyroid hormone sulfation ...
+    "412": "BiochemicalAssay",  # Thyroid hormone disruption: Thyroperoxidase (TPO) inhibition assay ...
+    "351": "BiochemicalAssay",  # Thyroid hormone disruption: Thyroxine-binding prealbumin (TTR) / ...
+    "402": "BiochemicalAssay",  # Thyroid hormone disruption: Thyroxine-binding prealbumin (TTR) binding ...
+    "277": "BiochemicalAssay",  # Thyroid hormone disruption: Tyrosine iodination measured using liquid ...
+    # Digestion, dissolution or stability in simulated body fluids.
+    "426": "SimulatedFluidSystem",  # Dynamic Nanoparticle Digestion Simulator (DNDS)
+    "80": "SimulatedFluidSystem",  # In vitro simulated gastrointestinal digestion system in either a ...
+    "420": "SimulatedFluidSystem",  # In vitro simulated human digestive system I
+    "421": "SimulatedFluidSystem",  # In vitro simulated human digestive system II
+    "79": "SimulatedFluidSystem",  # In vitro simulated human digestive system III
+    "422": "SimulatedFluidSystem",  # In vitro simulated human digestive system IV
+    "423": "SimulatedFluidSystem",  # In vitro simulated human digestive system V
+    "429": "SimulatedFluidSystem",  # Nanomaterial pre-treatment in vitro with simulant fluids to mimic oral ...
+    "407": "SimulatedFluidSystem",  # Stability in lysosomal fluid
+    "424": "SimulatedFluidSystem",  # The in vitro dynamic gastrointestinal simulator (simgi®)
+    "425": "SimulatedFluidSystem",  # The integrated methodology for dissolution of NPs along the ...
+    "382": "SimulatedFluidSystem",  # Use and application of acellular in vitro tests and methodologies to ...
+    # A property of the substance itself.
+    "344": "PhysicochemicalAssay",  # Reactive Oxygen Species Assay for Photoreactivity
+    "250": "PhysicochemicalAssay",  # Ultraviolet (UV)-induced nicotine adenine dinucleotide hydrogen (NADH) ...
+    "406": "PhysicochemicalAssay",  # Water Solubility
+    # Excised tissue or a whole excised organ.
+    "112": "ExplantSystem",  # Bovine Corneal Opacity and Permeability (BCOP OP-KIT) test method
+    "115": "ExplantSystem",  # Isolated Chicken Eye (ICE) test
+    "328": "ExplantSystem",  # Isolated Rabbit Eye (IRE) model
+    "335": "ExplantSystem",  # Rat Skin Transcutaneous Electrical Resistance (TER)
+    "391": "ExplantSystem",  # Skin Absorption: In Vitro Method
+    # Named as 2D, or a method CAMERA describes as a cell line in conventional
+    # culture. MucilAir is typed as the registry types EpiAirway and other airway
+    # epithelia grown at the air-liquid interface.
+    "363": "TwoDCellCulture",  # 2D epithelial tissue in-vitro model of in situ detection of ENM ...
+    "292": "TwoDCellCulture",  # Air Liquid Interface: MucilAir™ Reconstituted primary human airway ...
+    "113": "TwoDCellCulture",  # Genomic Allergen Rapid Detection for assessment of skin sensitisers ...
+    "418": "TwoDCellCulture",  # H295R Steroidogenesis Assay
+    "510": "TwoDCellCulture",  # Human Cell Line Activation (h-CLAT) Test
+    "349": "TwoDCellCulture",  # Human Estrogen Receptor-α Transactivation Assay (ERα-HeLa-9903 cell ...
+    "143": "TwoDCellCulture",  # Interleukin-8 Reporter Gene Assay (IL-8 Luc assay)
+    "288": "TwoDCellCulture",  # KeratinoSens™ test method
+    "286": "TwoDCellCulture",  # LuSens™ test method
+    "318": "TwoDCellCulture",  # Short Time Exposure In Vitro Test Method for Identifying i) Chemicals ...
+    "284": "TwoDCellCulture",  # U937 cell line activation (U-SENS™) Test
+    # Reconstructed human epidermis or cornea-like epithelium.
+    "333": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Corrosion Test
+    "336": "ThreeDCellCulture",  # epiCS (previously named EST-1000) Skin Irritation Test
+    "302": "ThreeDCellCulture",  # EpiDERM TM Skin Irritation Test (SIT)
+    "331": "ThreeDCellCulture",  # EpiDermTM Skin Corrosion Test
+    "279": "ThreeDCellCulture",  # EpiOcular™ Eye Irritation Test
+    "301": "ThreeDCellCulture",  # EpiSkinTM Skin Corrosion Test
+    "337": "ThreeDCellCulture",  # EpiSkinTM Skin Irritation Test
+    "275": "ThreeDCellCulture",  # LabCyte CORNEA-MODEL 24 Eye Irritation Test
+    "332": "ThreeDCellCulture",  # LabCyte EPI-MODEL24 Skin Corrosion Test
+    "338": "ThreeDCellCulture",  # LabCyte EPI-MODEL24 Skin Irritation Test
+    "299": "ThreeDCellCulture",  # SkinEthicTM Human Corneal Epithelium model
+    "298": "ThreeDCellCulture",  # SkinEthic™ Human Corneal Epithelium Eye Irritation Test
+    "255": "ThreeDCellCulture",  # The Vitrigel-Eye Irritancy Test (Vitrigel EIT)
+    # More than one cell type together. EpiAlveolar is typed as its bi-culture
+    # entry is.
+    "266": "CoCulture",  # Air Liquid Interface: EpiAlveolar cytotoxicity model (Mattek™)
+    "155": "CoCulture",  # Bioprinting lung human (Print lung A549/EA.hy 926-human)
+    "159": "CoCulture",  # Bioprinting lung human (Print lung A549/EA.hy 926/MRC-5-human)
+    "160": "CoCulture",  # Bioprinting lung human (Print ...
+    "401": "CoCulture",  # Thyroid hormone disruption: In vitro human adipose stromal cell—human ...
+    # A microvessel in a microfluidic device.
+    "373": "TissueOnChip",  # Endothelialized microfluidic device to probe nanoparticle translocation ...
+    # Cells, with no culture format given. NAMO places whole blood and blood
+    # cells here, not with explants.
+    "387": "CellularSystem",  # 3T3 Neutral Red Uptake cytotoxicity assay to estimate starting doses ...
+    "167": "CellularSystem",  # An in vitro alveolar macrophage assay for predicting the short‑term ...
+    "296": "CellularSystem",  # Atherosclerosis in vitro model caused by serum amyloid A response in ...
+    "19": "CellularSystem",  # Automated patch-clamp: cardiac ion channels
+    "20": "CellularSystem",  # Automated patch-clamp: seizure ion channels
+    "442": "CellularSystem",  # Bacterial Reverse Mutation Test
+    "25": "CellularSystem",  # Biomarkers of lung fibrosis in human lung fibroblasts
+    "73": "CellularSystem",  # Blood-Brain Barrier: static or flow microfluidic model: bEnd.3 cells
+    "95": "CellularSystem",  # CD59 gene loci mutation assay in vitro
+    "131": "CellularSystem",  # Cell Transformation Assay in vitro on Syrian hamster embryonic (SHE) ...
+    "389": "CellularSystem",  # Cell Transformation Assay in vitro on the Bhas 42 cells
+    "390": "CellularSystem",  # Cell Transformation Assay in vitro using Syrian hamster embryonic (SHE) ...
+    "427": "CellularSystem",  # Colony Forming Unit-Granulocyte Macrophage (CFU-GM) assay
+    "380": "CellularSystem",  # Complement activation in human whole blood
+    "378": "CellularSystem",  # Complement activation in pig whole blood
+    "127": "CellularSystem",  # Cytochrome P450 (CYP) enzyme induction in vitro on human HepaRG™ cells
+    "308": "CellularSystem",  # Cytosensor Microphysiometer
+    "165": "CellularSystem",  # Embryonic Stem Cell Test (EST) - an In Vitro Test for Embryotoxicity
+    "428": "CellularSystem",  # Endocytosis and phagocytosis assay I
+    "431": "CellularSystem",  # Endocytosis and phagocytosis assay II
+    "309": "CellularSystem",  # Estrogen Receptor Transactivation Assay (ERalpha-CALUX)
+    "439": "CellularSystem",  # FE1 MutaTM Mouse Lung Epithelial Cell Line gene mutation assay
+    "55": "CellularSystem",  # Fibroblast proliferation and expression of pro-fibrotic biomarkers
+    "285": "CellularSystem",  # Fluorescein leakage (FL) assay
+    "274": "CellularSystem",  # GC-1 cells stably transfected with low expression piR-mmu-32362259 ...
+    "27": "CellularSystem",  # Hemolysis test in vitro I
+    "204": "CellularSystem",  # Hemolysis test in vitro II
+    "98": "CellularSystem",  # High content imaging of DNA double strain breaks DSBs (phosphorylated ...
+    "281": "CellularSystem",  # Immortalized human trophoblast cell line (HTR-8/SVneo)
+    "117": "CellularSystem",  # In vitro 3T3 NRU phototoxicity test
+    "444": "CellularSystem",  # In Vitro Mammalian Cell Gene Mutation Tests using the Hprt and xprt ...
+    "435": "CellularSystem",  # In vitro mammalian cell micronucleus test
+    "141": "CellularSystem",  # In Vitro Mammalian Chromosomal Aberration Test
+    "93": "CellularSystem",  # In vitro MTS assay for measuring the cytotoxic effect of nanoparticles
+    "4": "CellularSystem",  # In vitro ROS generation in RAW 264.7 macrophage cells
+    "188": "CellularSystem",  # Increased production of TGF-1b by bronchial epithelial cells in vitro
+    "369": "CellularSystem",  # Intestinal Transport: Follicle-associated epithelial model mimicking ...
+    "85": "CellularSystem",  # Label-free cell impedance technology for toxicity assessment ...
+    "83": "CellularSystem",  # Lymphocyte stimulation indices and cytokine profiling: peripheral blood ...
+    "358": "CellularSystem",  # Macrophage differentiation from THP-1 cells
+    "499": "CellularSystem",  # Manual patch-clamp: cardiac ion channels
+    "46": "CellularSystem",  # Micro Electrode Array: human induced pluripotent stem cell ...
+    "51": "CellularSystem",  # Micro Electrode Array: human induced pluripotent stem cell neuronal ...
+    "396": "CellularSystem",  # Micromass Test - an In Vitro Test for Embryotoxicity
+    "311": "CellularSystem",  # Mono and multi-cellular models of the gastrointestinal system
+    "137": "CellularSystem",  # Mouse lymphoma assay (MLA)
+    "48": "CellularSystem",  # nanOxiMet “Cellular DCF-DA assay v1.0”
+    "348": "CellularSystem",  # nanOxiMet “Cellular viability – WST-1 assay in NR8383 macrophages v1.0”
+    "42": "CellularSystem",  # nanOxiMet “Cellular viability – WST-1 assay Protocol for adherent cells ...
+    "393": "CellularSystem",  # Neuronal-like cells derived from human umibilical cord lining membranes ...
+    "123": "CellularSystem",  # Neutral Red Release (NRR) test
+    "26": "CellularSystem",  # NLRP3 inflammasome and pro-fibrotic markers induction in bronchial ...
+    "31": "CellularSystem",  # Platelet aggregation using single cell counts
+    "327": "CellularSystem",  # Red Blood Cell (RBC) test
+    "120": "CellularSystem",  # Stably Transfected Human Androgen Receptor Transcriptional Activation ...
+    "174": "CellularSystem",  # Stably Transfected Human Androgen Receptor Transcriptional Activation ...
+    "414": "CellularSystem",  # Stably Transfected Human Androgen Receptor Transcriptional Activation ...
+    "52": "CellularSystem",  # Stimulation of fibroblasts in vitro
+    "75": "CellularSystem",  # Synthetic microvascular networks (SMNs): immortalized RBE4 cells
+    "350": "CellularSystem",  # Thyroid hormone disruption: Activation of the sodium iodide symporter ...
+    "411": "CellularSystem",  # Thyroid hormone disruption: Human thyroid hormone receptor alpha (TRα) ...
+    "353": "CellularSystem",  # Thyroid hormone disruption: Human thyroid hormone receptor beta (TRβ) ...
+    "183": "CellularSystem",  # Thyroid hormone disruption: Inhibition of monocarboxylate transporter 8 ...
+    "352": "CellularSystem",  # Thyroid hormone disruption: Measurement of proliferation of rat ...
+    "408": "CellularSystem",  # Thyroid hormone disruption: PATHHUNTER® BETA-ARRESTIN ...
+    "354": "CellularSystem",  # Thyroid hormone disruption: Thyrotropin-stimulating hormone (TSH) ...
+    "443": "CellularSystem",  # TK6 test using the thymidine kinase (TK) locus
+    "199": "CellularSystem",  # Toll-like receptors (TLRs) activation by ENMs on monocytes
+    "97": "CellularSystem",  # ToxTracker assay
+    "45": "CellularSystem",  # V.I.G.O “Flow cytometric Annexin V/Propidium Iodide measurement in A549 ...
+    "356": "CellularSystem",  # V.I.G.O. "MTS assay in THP-1 cells v1.1"
+    "433": "CellularSystem",  # V.I.G.O. “Alkaline single cell gel electrophoresis in A549 cells v1.0”
+    "92": "CellularSystem",  # V.I.G.O. “Alkaline single cell gel electrophoresis in THP-1 cells v1.0
+    "50": "CellularSystem",  # V.I.G.O. “Detection of reactive oxygen species in A549 cells v1.1”
+    "357": "CellularSystem",  # V.I.G.O. “Detection of reactive oxygen species in THP-1 cells v1.0”
+    "355": "CellularSystem",  # V.I.G.O. “MTS assay in A549 cells v1.1”
+    "317": "CellularSystem",  # VenaFluxTM Platform (Cellix Ltd): studying endothelial cells under ...
+    "16": "CellularSystem",  # Whole human blood model for testing the dysregulation of fibrinolysis
+    # Computational, though NAMs.network files it under in vitro.
+    "312": "InSilicoModel",  # ToxCast estrogen receptor (ER) pathway mathematical model
+}
+
+# In silico NAMs that are not one model: a defined approach (ITS), a decision
+# support system for read-across, and a framework joining in vivo, in vitro
+# and computational methods.
+NOT_ONE_MODEL = {"341", "498", "544"}
 
 
 # Misspellings in the NAMs.network catalogue, corrected in the records:
@@ -103,10 +287,16 @@ def slug(name):
     return text
 
 
-def propose_class(method_type, name):
+def propose_class(method_type, name, ids):
+    """The NAMO class of a NAM, by the order in the module's docstring, or None."""
+    for nam_id in ids:
+        if nam_id in NAMO_CLASS:
+            return NAMO_CLASS[nam_id]
     for namo_class, pattern in CLASS_PATTERNS.get(method_type, []):
         if re.search(pattern, name, re.I):
             return namo_class
+    if method_type == "in silico" and not NOT_ONE_MODEL.intersection(ids):
+        return "InSilicoModel"
     return None
 
 
@@ -192,13 +382,14 @@ def build_record(rows, accessed_on):
     rows = sorted(rows, key=lambda r: r["qsar_id"])
     name = clean(rows[0]["name"])
     method_type = single(rows, "nam_type")
+    ids = [str(r["qsar_id"]) for r in rows]
 
     def linked(facet):
         return union(rows, lambda r: linked_labels(facet, r))
 
     model = {
         "id": None,  # set by the caller once ids are deduplicated
-        "type": propose_class(method_type, name),
+        "type": propose_class(method_type, name, ids),
         "name": name,
     }
     source = {
@@ -206,7 +397,7 @@ def build_record(rows, accessed_on):
         "source_urls": [PAGE.format(r["qsar_id"]) for r in rows],
         "accessed_on": accessed_on,
         "source_holds_more_details": True,
-        "source_ids": [str(r["qsar_id"]) for r in rows],
+        "source_ids": ids,
         "method_type": method_type,
         "development_status": single(rows, "development_status"),
         "endpoints": union(rows, lambda r: [r["endpoint"]]),
@@ -304,6 +495,9 @@ def main():
                 "have_curated_record": skipped,
                 "removed": len(removed),
                 "namo_class": dict(sorted(classes.items(), key=lambda kv: -kv[1])),
+                "without_type": [
+                    r["model"]["id"] for r in records if "type" not in r["model"]
+                ],
             },
             indent=1,
         ),
