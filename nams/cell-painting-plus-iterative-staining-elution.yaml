@@ -38,8 +38,9 @@ model:
     protocol to U2OS, HepG2 and RPTEC-TERT1 cells; compared with Cell Painting
     on 15 reference compounds at eight concentrations.
   models:
-  # The level of the cell system, as on the registry's other monolayer records,
-  # not the level the readout resolves (which is subcellular).
+  # CELLULAR because the cells stand in for cells of one type, and NAMO counts
+  # what happens inside a cell as cellular: the organelle and compartment
+  # morphology the readout resolves is a cell's state, not a level of its own.
   - biological_organization_level: CELLULAR
   cell_source:
   - IMMORTALIZED_CELL_LINE
