@@ -1,11 +1,34 @@
 model:
   id: decellularized-lung-scaffolds-mouse
   name: Decellularized lung scaffolds mouse
+  references:
+  - id: pmid:21756220
+    title: Initial binding and recellularization of decellularized mouse lung scaffolds with bone marrow-derived mesenchymal stromal cells.
+    journal: Tissue Eng Part A
+    year: 2012
+    url: https://doi.org/10.1089/ten.tea.2011.0301
+  - id: pmid:25962111
+    title: Recellularization of decellularized lung scaffolds is enhanced by dynamic suspension culture.
+    journal: PLoS One
+    year: 2015
+    url: https://doi.org/10.1371/journal.pone.0126846
 source_resources:
+- resource: scientific-literature
+  source_urls:
+  - https://doi.org/10.1089/ten.tea.2011.0301
+  - https://doi.org/10.1371/journal.pone.0126846
+  accessed_on: '2026-12-28'
+  text_consulted:
+  - source_url: https://doi.org/10.1089/ten.tea.2011.0301
+    text: ABSTRACT_ONLY
+  - source_url: https://doi.org/10.1371/journal.pone.0126846
+    text: FULL_TEXT
 - resource: namsnetwork
   source_urls:
   - https://nams.network/details/149
   - https://nams.network/details/254
+  - https://doi.org/10.1089/ten.tea.2011.0301
+  - https://doi.org/10.1371/journal.pone.0126846
   accessed_on: '2026-11-09'
   source_holds_more_details: true
   source_ids:
