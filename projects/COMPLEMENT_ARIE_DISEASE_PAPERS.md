@@ -44,7 +44,7 @@ review log.
    run on the issue. A session then checks the report against the paper and
    curates in DisMech: model links in disease entries, changes to modules,
    and issues for mechanisms DisMech has no node for.
-5. **Add** the NAM records to `nams/`, and record the outcome in the review
+5. **Add** the NAM records to `namo_records/`, and record the outcome in the review
    log.
 
 Steps 3 and 4 run in [DisMech](https://github.com/monarch-initiative/dismech),
@@ -143,28 +143,28 @@ date from it at the end of the round.
 | `dismech_gaps` | The gap issues the paper opened in DisMech, separated by `;`. Either kind counts: a mechanism with no node, or a schema gap, where DisMech can hold the biology but has no field for something the paper reports. A schema gap often has a NAMO counterpart; name it in `note` |
 | `dismech_prs` | The DisMech pull requests for the paper, separated by `;` |
 | `registry_outcome` | Empty until processed; then one of the values below |
-| `nam_ids` | The ids of the records in `nams/` the paper led to, separated by `;` |
+| `nam_ids` | The ids of the records in `namo_records/` the paper led to, separated by `;` |
 | `note` | Anything a later reader needs, e.g. why an outcome is `deferred` |
 | `updated_on` | The date of the last change to the row, as `YYYY-MM-DD` |
 
 | Registry outcome | Meaning |
 |---|---|
-| `added` | The paper's NAMs are now records in `nams/` |
+| `added` | The paper's NAMs are now records in `namo_records/` |
 | `duplicate` | The paper's NAM was already a record; its id goes in `nam_ids` |
-| `deferred` | Written but not yet in `nams/`, e.g. it needs a term or a schema change; saved in `deferred-records/` (see below), with the reason in `note` |
+| `deferred` | Written but not yet in `namo_records/`, e.g. it needs a term or a schema change; saved in `deferred-records/` (see below), with the reason in `note` |
 
 ### Deferred records
 
-A record that can't go into `nams/` yet is saved as
+A record that can't go into `namo_records/` yet is saved as
 `COMPLEMENT_ARIE_DISEASE_PAPERS/deferred-records/<id>.yaml`. It follows the
 `NAMRecord` shape as far as the schema allows, and a comment at the top says
 what doesn't fit and which issue will settle it. These files are not
 validated. Once the schema can hold a record, it is checked, moved into
-`nams/`, and its row's `registry_outcome` becomes `added`.
+`namo_records/`, and its row's `registry_outcome` becomes `added`.
 
 ## How a NAM record names the paper
 
-A record in `nams/` from one of these papers names two sources, each with the
+A record in `namo_records/` from one of these papers names two sources, each with the
 paper's DOI link:
 
 ```yaml

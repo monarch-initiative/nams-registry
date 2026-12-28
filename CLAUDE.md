@@ -15,7 +15,8 @@ and they apply beyond that round.
 
 **A single NAM can have multiple endpoints; create one record for the NAM.**
 For example, a paper describing an organoid, a lesioned mouse and the chimera
-made by grafting one into the other yields three records. An assay can be a readout or a
+made by grafting one into the other yields three records. Only the organoid
+is a NAM: the mouse and the chimera are animal models, typed `AnimalModel`. An assay can be a readout or a
 record, depending on the case. When a paper uses assays, stains, reporter
 lines or behavioural batteries to measure its models, they are readouts on the
 model's record, or entries in `applications`. When an assay is itself the NAM,
@@ -26,6 +27,14 @@ until NAMO separates a method from the system it measures
 (monarch-initiative/namo#77). If a variant of a protocol differs enough that it looks like
 its own system, say so rather than deciding silently — the granularity rule is
 meant to be revisited with a case in hand.
+
+**`namo_records/` holds more than NAMs.** It also takes animal models that are
+used as references, such as a test that NAMs are meant to replace. They are
+added through use cases, such as skin sensitisation, not by importing
+DisMech's animal models in bulk. A mouse is not a NAM, and neither is a human
+organoid grafted into one. People disagree on whether zebrafish models are
+NAMs, and the registry does not take a side: `model.type` says what a model
+is, and nothing in the path says whether it is a NAM.
 
 **Do not rule a model out of a mechanism before reading the evidence.** A
 disease can be modelled in more than one way, and several models on one
@@ -81,7 +90,7 @@ attribute of a NAM, but curation does not wait for NAMO. In order:
    includes it, move the values into each record's `model` and remove the
    property from `nam_records.yaml`.
 
-Only the property moves. The NAM records in `nams/` stay in this registry.
+Only the property moves. The NAM records in `namo_records/` stay in this registry.
 
 ## Working habits
 

@@ -8,9 +8,10 @@ The registry records a landscape analysis of New Approach Methodologies
   `resources/`. Each records what the source holds, how relevant it is, and
   how its NAMs can be extracted.
 - **NAM records**: the NAMs found in those resources, one file per NAM in
-  `nams/`. Each record holds the NAM as a [NAMO](https://github.com/monarch-initiative/namo)
+  `namo_records/`. Each record holds the NAM as a [NAMO](https://github.com/monarch-initiative/namo)
   model, and around it what the registry adds: the resources the NAM was
-  found in, what it is used for, and its limitations.
+  found in, what it is used for, and its limitations. Animal models that are
+  used as references are kept there too, in the same form.
 
 [Browse the records](resources/index.html) to see both, with a tab for each.
 

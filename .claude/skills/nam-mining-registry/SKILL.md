@@ -2,7 +2,7 @@
 name: nam-mining-registry
 description: >
   The registry's NAM mining: take one paper, named by PMID or DOI, to NAM
-  records in nams/, through a committed spec in
+  records in namo_records/, through a committed spec in
   templates/nam_mining_registry/ and a deep-research run when the paper earns
   one. Use when asked to mine, mill or screen a paper for NAMs; when a paper's
   systems need describing for the registry; when deciding whether a paper earns
@@ -154,7 +154,8 @@ A report is a lead, never a source. The rules are in
 
 ## Writing the records
 
-One file per system in `nams/`. The field definitions the run was given are the
+One file per system in `namo_records/`, animal models included (`CLAUDE.md` says
+which belong there). The field definitions the run was given are the
 ones the record is validated against, so the report's per-system sections map
 onto the record directly.
 
@@ -179,8 +180,8 @@ onto the record directly.
 Then check, in this order:
 
 ```bash
-just validate-terms nams/<file>.yaml       # network; commit what it adds to cache/
-just validate-references nams/<file>.yaml  # network; commit references_cache/
+just validate-terms namo_records/<file>.yaml       # network; commit what it adds to cache/
+just validate-references namo_records/<file>.yaml  # network; commit references_cache/
 just check-snippets --strict               # every quote is in its reference
 just test
 ```

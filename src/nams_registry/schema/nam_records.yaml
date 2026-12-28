@@ -4,10 +4,11 @@ name: nam_records
 title: NAM records
 description: |-
   Individual NAMs extracted from the resources in the nams-registry, one
-  file per NAM in nams/. Each record holds the NAM as an unmodified NAMO
+  file per NAM in namo_records/. Each record holds the NAM as an unmodified NAMO
   model (https://github.com/monarch-initiative/namo), plus what NAMO does
   not hold: where the NAM was found, what it is used for, and its
-  limitations.
+  limitations. The directory also holds animal models that are used as
+  references, in the same form.
 license: MIT
 
 prefixes:
@@ -33,7 +34,7 @@ classes:
     description: >-
       One NAM, as a NAMO model with what the registry adds around it: where
       the NAM was found, what it is used for, and its limitations. The file in
-      nams/ is named after the model's id.
+      namo_records/ is named after the model's id.
     slots:
     - model
     - synonyms
@@ -57,7 +58,7 @@ classes:
       nam:
         required: true
         description: >-
-          The id of the other NAM record in nams/, e.g.
+          The id of the other NAM record in namo_records/, e.g.
           sh-sy5y-neuronal-spheroid-cell-line-human.
       reference:
         range: uriorcurie

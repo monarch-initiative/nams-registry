@@ -1,6 +1,6 @@
-"""Build the registry's browse page from resources/ and nams/.
+"""Build the registry's browse page from resources/ and namo_records/.
 
-The page has two views: NAM records (nams/*.yaml), which it opens on, and
+The page has two views: NAM records (namo_records/*.yaml), which it opens on, and
 resources (resources/*.yaml). The current view's name is the heading above
 the table, and a "Go to" link at the top right switches to the other. Each
 view lists one row per record, 25 to a page; clicking a row shows the rest of
@@ -137,7 +137,7 @@ def nam_row(record, resource_names):
             if s.get("source_holds_more_details")
         ],
         "record": record,
-        **record_link(f"nams/{model['id']}.yaml"),
+        **record_link(f"namo_records/{model['id']}.yaml"),
     }
 
 
@@ -701,7 +701,9 @@ def main(argv=None):
         help="Directory of resource files (default: resources)",
     )
     parser.add_argument(
-        "--nams", default="nams", help="Directory of NAM records (default: nams)"
+        "--nams",
+        default="namo_records",
+        help="Directory of NAM records (default: namo_records)",
     )
     parser.add_argument(
         "--output",

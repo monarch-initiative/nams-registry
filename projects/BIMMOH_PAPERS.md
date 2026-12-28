@@ -58,7 +58,7 @@ source from [scripts/write_bimmoh.py](../scripts/write_bimmoh.py).
 4. **Mine** each paper kept with the `nam-mining-registry` skill and
    `just nam-mining-registry`, which decides whether the paper earns a
    deep-research run or a record written straight from the paper.
-5. **Add** the NAM records to `nams/`, and record the outcome in the review
+5. **Add** the NAM records to `namo_records/`, and record the outcome in the review
    log.
 
 A record from a BimmoH paper names two resources, as the project
@@ -82,7 +82,7 @@ paper picked. A paper not in it has not been looked at.
 | `method_kinds` | The kinds of method or model the abstract shows, as in the Complement-ARIE log: `in-vitro`, `in-silico`, `in-chemico`, `bioanalytical`, `clinical`, `epidemiological`, `animal`, `ecotox` |
 | `research_report` | The deep-research report in `research/`, if the paper had a run |
 | `registry_outcome` | Empty until processed; then `added`, `duplicate` or `deferred`, as in the Complement-ARIE log |
-| `nam_ids` | The ids of the records in `nams/` the paper led to, separated by `;` |
+| `nam_ids` | The ids of the records in `namo_records/` the paper led to, separated by `;` |
 | `note` | Anything a later reader needs |
 | `updated_on` | The date of the last change to the row, as `YYYY-MM-DD` |
 

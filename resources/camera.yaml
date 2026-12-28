@@ -40,7 +40,7 @@ supporting_scripts:
   path: scripts/write_camera.py
   command: uv run python scripts/write_camera.py
   description: >-
-    Writes a NAM record into nams/ for each test method fetched by
+    Writes a NAM record into namo_records/ for each test method fetched by
     fetch_camera.py and one for each defined approach rule, merging the
     entries CAMERA lists once per combination of methods, and reports the
     existing records that may be the same NAM. Writes and removes nothing

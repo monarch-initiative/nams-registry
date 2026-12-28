@@ -59,7 +59,7 @@ def test_part_of_names_an_organization(filepath, resources):
         )
 
 
-NAMS_DIR = Path(__file__).parent.parent / "nams"
+NAMS_DIR = Path(__file__).parent.parent / "namo_records"
 
 NAM_FILES = sorted(glob.glob(os.path.join(NAMS_DIR, "*.yaml")))
 
@@ -167,7 +167,7 @@ def load_nam(nam_id):
 
 @pytest.mark.parametrize("filepath", NAM_FILES, ids=lambda p: Path(p).stem)
 def test_nam_comparisons_are_paired(filepath):
-    """Test that each record a NAM is compared with is another file in nams/,
+    """Test that each record a NAM is compared with is another file in namo_records/,
     and that it names this NAM back with the same paper."""
     own_id = Path(filepath).stem
     nam_ids = {Path(p).stem for p in NAM_FILES}
@@ -179,7 +179,7 @@ def test_nam_comparisons_are_paired(filepath):
         if other == own_id:
             wrong.append("compared with itself")
         elif other not in nam_ids:
-            wrong.append(f"{other} is not a record in nams/")
+            wrong.append(f"{other} is not a record in namo_records/")
         elif {"nam": own_id, "reference": comparison["reference"]} not in (
             load_nam(other).get("compared_with", [])
         ):

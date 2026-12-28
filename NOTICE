@@ -23,7 +23,7 @@ OECD guideline content appears in:
     guideline sentence it was taken from)
   - references_cache/OECDTG_*.md (the same paragraphs, rendered so that a
     quote can be checked against them)
-  - any record in nams/ that quotes a guideline paragraph
+  - any record in namo_records/ that quotes a guideline paragraph
 
 Each guideline is cited by its own suggested citation and DOI, pinned with the
 sha256 of the PDF it was extracted from, in data/oecd_tg/MANIFEST.yaml. The

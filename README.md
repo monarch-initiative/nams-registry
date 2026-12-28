@@ -28,7 +28,9 @@ A change is made to a record, to the schema, or to both:
   it. An example is [resources/camera.yaml](resources/camera.yaml), the NIH's
   CAMERA database of validated NAMs.
 - **A NAM record** describes one NAM extracted from those resources, such
-  as an organoid system, in `nams/<id>.yaml`. Its `model` is the NAM as an
+  as an organoid system, in `namo_records/<id>.yaml`. The directory also
+  holds animal models that are used as references, typed `AnimalModel`, in
+  the same form. Its `model` is the NAM as an
   unmodified [NAMO](https://github.com/monarch-initiative/namo) model, whose
   `type` names the NAMO class, such as `Organoid`. Around it the record
   holds what NAMO does not: the resources the NAM was found in
@@ -83,7 +85,7 @@ attribute of a NAM, but curation does not wait for NAMO. In order:
    includes it, move the values into each record's `model` and remove the
    property from `nam_records.yaml`.
 
-Only the property moves. The NAM records in `nams/` stay in this registry.
+Only the property moves. The NAM records in `namo_records/` stay in this registry.
 
 Make each change on a branch, and run `just test` before opening a pull
 request.
@@ -127,7 +129,7 @@ text and reports the ones that are not there; `--strict` makes that a
 failure, which is what a pull request wants.
 
 ```bash
-just check-snippets                      # every record in nams/
+just check-snippets                      # every record in namo_records/
 just check-snippets --strict             # exit 1 on an unverified quote
 
 # A real run, keyed on the paper rather than on a DisMech entity:
@@ -191,7 +193,7 @@ model slots of DisMech entries and modules and reports what is there as
 candidate NAMs: the NAMO class
 [conf/dismech_model_crosswalk.yaml](conf/dismech_model_crosswalk.yaml) gives
 each one, whether a registry record already covers it, and what a curator has
-to decide. It is read-only and writes nothing to `nams/`.
+to decide. It is read-only and writes nothing to `namo_records/`.
 
 ```bash
 just dismech-model-inventory Contact_Dermatitis          # one entry
@@ -227,7 +229,7 @@ without one costs kilobytes rather than the repository.
 * [examples/](examples/) - Examples of using the schema
 * [project/](project/) - project files (these files are auto-generated, do not edit)
 * [resources/](resources/) - one file per resource in the registry (edit these)
-* [nams/](nams/) - one file per NAM extracted from the resources (edit these)
+* [namo_records/](namo_records/) - one file per NAM, or reference animal model, extracted from the resources (edit these)
 * [scripts/](scripts/) - scripts that fetch content from resources
   (`fetch_*.py`) and write NAM records from it (`write_*.py`), to be
   listed in the resource's `supporting_scripts`. Also `link_namo.py`,

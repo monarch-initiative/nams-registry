@@ -181,7 +181,7 @@ def fetched(tmp_path):
 
 
 def test_incomplete_fetch_writes_and_removes_nothing(tmp_path, fetched):
-    output = tmp_path / "nams"
+    output = tmp_path / "namo_records"
     assert run(output, fetched=fetched) == 0
     before = {p.name: p.read_text() for p in output.glob("*.yaml")}
 
@@ -211,7 +211,7 @@ def test_failed_reference_chemicals_query_does_not_stop_the_writer(tmp_path, fet
         {"camid": "12", "query": "getAllReferenceChemicalsByCamid", "error": "x"}
     ]
     (fetched / "manifest.json").write_text(json.dumps(manifest))
-    assert run(tmp_path / "nams", fetched=fetched) == 0
+    assert run(tmp_path / "namo_records", fetched=fetched) == 0
 
 
 def test_record_keeps_its_id_when_the_record_it_collided_with_goes(tmp_path):

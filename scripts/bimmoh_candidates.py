@@ -13,7 +13,7 @@ to have a record, the tags in SPECIFIC_TAGS, and writes them to a TSV, one
 row per paper, for the BimmoH papers project
 (projects/BIMMOH_PAPERS.md) to pick from.
 
-Left out: retracted papers, and papers a NAM record in nams/ already cites
+Left out: retracted papers, and papers a NAM record in namo_records/ already cites
 in its model's references or its scientific-literature source_urls (those
 get their BimmoH source from scripts/write_bimmoh.py).
 
@@ -91,7 +91,7 @@ COLUMNS = [
 
 def cited_papers():
     papers = set()
-    for path in (ROOT / "nams").glob("*.yaml"):
+    for path in (ROOT / "namo_records").glob("*.yaml"):
         papers |= record_papers(yaml.safe_load(path.read_text()))
     return papers
 

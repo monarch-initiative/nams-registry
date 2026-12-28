@@ -3,7 +3,7 @@
 
 Reads what scripts/fetch_toxcast.py saves (``assay_annotations.json`` and the
 files beside it) and writes one NAMRecord (see
-src/nams_registry/schema/nam_records.yaml) per assay into nams/.
+src/nams_registry/schema/nam_records.yaml) per assay into namo_records/.
 
 One record per assay, not per endpoint. invitrodb's assay (``aid``) is the
 experiment: agonist and antagonist screens are separate assays, e.g.
@@ -36,7 +36,7 @@ reported, and ``--check`` exits 1 while any is. What a record holds:
   cells and organs, and the AOP-Wiki AOPs and Key Events EPA links to the
   endpoints; ``tox21`` as well for an assay Tox21 ran.
 
-The script owns only the records it writes. A record in nams/ with anything
+The script owns only the records it writes. A record in namo_records/ with anything
 the script does not write (applications, limitations, another source, ...) has
 been curated and is left alone, and an assay that a curated record already
 names (by ``aid:`` in a toxcast source_ids) gets no record of its own. The
@@ -425,7 +425,7 @@ def build_record(aid, rows, inputs, accessed_on, report):
 
 
 def is_generated(record):
-    """Whether a record in nams/ is one this script writes, not a curated one."""
+    """Whether a record in namo_records/ is one this script writes, not a curated one."""
     sources = record.get("source_resources") or []
     resources = [s.get("resource") for s in sources]
     return (
@@ -439,7 +439,7 @@ def is_generated(record):
 
 
 def read_nams(nams_dir):
-    """The records in nams/, split into this script's and curated ones, by path."""
+    """The records in namo_records/, split into this script's and curated ones, by path."""
     generated, curated = {}, {}
     for path in sorted(nams_dir.glob("*.yaml")):
         record = yaml.safe_load(path.read_text())
@@ -628,7 +628,7 @@ def main(argv=None):
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "nams",
+        default=ROOT / "namo_records",
         help="Directory of NAM records to write into (default: nams)",
     )
     parser.add_argument(

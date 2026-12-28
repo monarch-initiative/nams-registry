@@ -3,14 +3,14 @@
 
 Reads the public catalogue that scripts/fetch_namsnetwork.py writes
 (``nams.json``) and writes one NAMRecord (see
-src/nams_registry/schema/nam_records.yaml) per NAM into nams/. Each record
+src/nams_registry/schema/nam_records.yaml) per NAM into namo_records/. Each record
 holds only what the public catalogue gives, on its namsnetwork source
 record, which sets source_holds_more_details, because a NAM's full record on
 NAMs.network needs a logged-in account.
 
 NAMs.network lists some NAMs more than once, once per endpoint; records whose
 names match, ignoring case, spaces and punctuation, are merged into one
-record. The script owns only the records it writes: a record in nams/ that
+record. The script owns only the records it writes: a record in namo_records/ that
 holds anything more (a description, species, another source, ...) has been
 curated, and is left alone, and no record is written for its NAMs.network
 pages. The script's own records are rewritten on each run, and those of NAMs
@@ -153,7 +153,7 @@ SOURCE_KEYS = {
 
 
 def is_generated(record):
-    """Whether a record in nams/ is one this script writes, not a curated one."""
+    """Whether a record in namo_records/ is one this script writes, not a curated one."""
     sources = record.get("source_resources") or []
     return (
         set(record) <= RECORD_KEYS
@@ -165,7 +165,7 @@ def is_generated(record):
 
 
 def read_nams(nams_dir):
-    """The records in nams/, split into this script's and curated ones, by path."""
+    """The records in namo_records/, split into this script's and curated ones, by path."""
     generated, curated = {}, {}
     for path in sorted(nams_dir.glob("*.yaml")):
         record = yaml.safe_load(path.read_text())
@@ -236,7 +236,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "nams",
+        default=ROOT / "namo_records",
         help="Directory of NAM records to write into (default: nams)",
     )
     parser.add_argument(

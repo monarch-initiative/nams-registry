@@ -3,7 +3,7 @@
 
 Reads what scripts/fetch_camera.py saves (``methods/<camid>.json`` and
 ``manifest.json``) and writes NAMRecords (see
-src/nams_registry/schema/nam_records.yaml) into nams/.
+src/nams_registry/schema/nam_records.yaml) into namo_records/.
 
 One record per test method, and one per defined approach rule. CAMERA lists a
 defined approach once for every combination of methods it can be run with,
@@ -64,7 +64,7 @@ CAMERA's performance values, reference chemicals, supporting documents and valid
 the records: the schema has no slot for them. They are on the CAMERA page
 each record links to, and in the fetched files, which are not committed.
 
-The script owns only the records it writes. A record in nams/ with anything
+The script owns only the records it writes. A record in namo_records/ with anything
 the script does not write (applications, another source, a limitation that
 does not link a CAMERA page, ...) has been curated and is left alone, and a CAMERA entry that a curated record already
 names (in a camera source_ids) gets no record of its own. Nor does any other
@@ -402,7 +402,7 @@ def build_record(methods, accessed_on, names, catalogue, report):
 
 
 def is_generated(record):
-    """Whether a record in nams/ is one this script writes, not a curated one.
+    """Whether a record in namo_records/ is one this script writes, not a curated one.
 
     The script's limitations each link CAMERA pages and nothing else; one
     without a link, or with another page or a quote, was added by a person.
@@ -425,7 +425,7 @@ def is_generated(record):
 
 
 def read_nams(nams_dir):
-    """The records in nams/, split into this script's and curated ones, by path."""
+    """The records in namo_records/, split into this script's and curated ones, by path."""
     generated, curated = {}, {}
     for path in sorted(nams_dir.glob("*.yaml")):
         record = yaml.safe_load(path.read_text())
@@ -524,7 +524,7 @@ def main(argv=None):
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "nams",
+        default=ROOT / "namo_records",
         help="Directory of NAM records to write into (default: nams)",
     )
     parser.add_argument(

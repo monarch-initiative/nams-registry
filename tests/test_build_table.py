@@ -23,7 +23,7 @@ def test_page_lists_resources_and_nams(tmp_path):
             "--resources",
             str(ROOT / "resources"),
             "--nams",
-            str(ROOT / "nams"),
+            str(ROOT / "namo_records"),
             "--output",
             str(output),
         ]
@@ -31,7 +31,7 @@ def test_page_lists_resources_and_nams(tmp_path):
     rows = page_data(output)
     kinds = {k: [r for r in rows if r["kind"] == k] for k in ("resource", "nam")}
     assert len(kinds["resource"]) == len(list((ROOT / "resources").glob("*.yaml")))
-    assert len(kinds["nam"]) == len(list((ROOT / "nams").glob("*.yaml")))
+    assert len(kinds["nam"]) == len(list((ROOT / "namo_records").glob("*.yaml")))
     assert len(rows) == len(kinds["resource"]) + len(kinds["nam"])
     assert all(r["kind_label"] for r in rows)
 
@@ -45,7 +45,7 @@ def test_page_marks_nams_whose_source_holds_more(tmp_path):
             "--resources",
             str(ROOT / "resources"),
             "--nams",
-            str(ROOT / "nams"),
+            str(ROOT / "namo_records"),
             "--output",
             str(output),
         ]

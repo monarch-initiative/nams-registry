@@ -10,7 +10,7 @@ the kinds of model it uses, not models: it has no record per NAM, so it
 cannot supply NAM records of its own. What it can say is that a paper a
 NAM record was taken from is in BimmoH, and how BimmoH tagged it. This
 script reads the dataset that scripts/fetch_bimmoh.py downloads and, for
-each record in nams/ whose papers BimmoH holds, writes a ``bimmoh`` entry
+each record in namo_records/ whose papers BimmoH holds, writes a ``bimmoh`` entry
 in the record's source_resources:
 
 - source_urls: the BimmoH page of each paper, https://bimmoh.eu/detail/<PMID>;
@@ -193,7 +193,7 @@ def main():
     accessed_on = args.accessed_on or manifest["fetched_on"]
 
     records = {}
-    for path in sorted((ROOT / "nams").glob("*.yaml")):
+    for path in sorted((ROOT / "namo_records").glob("*.yaml")):
         text = path.read_text()
         record = yaml.safe_load(text)
         records[path] = (text, record, record_papers(record))

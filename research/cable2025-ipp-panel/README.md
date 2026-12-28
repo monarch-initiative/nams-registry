@@ -63,7 +63,7 @@ nuclear receptors run as agonist and antagonist pairs, which is what separates
 A second step mapped these targets onto DisMech's `kb/`, classifying each as
 bound, mentioned in prose, or absent. It was dropped: the targets went into the
 registry instead, as `measured_targets` on
-[`nams/in-vitro-pharmacological-profiling-panel.yaml`](../../nams/in-vitro-pharmacological-profiling-panel.yaml),
+[`namo_records/in-vitro-pharmacological-profiling-panel.yaml`](../../namo_records/in-vitro-pharmacological-profiling-panel.yaml),
 and nothing here needs a DisMech checkout any more.
 
 Three traps that step hit are worth recording, because the next cross-reference
