@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mucilair-reconstituted-primary-human
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air Liquid Interface: MucilAir™ Reconstituted primary human airway epithelial model
     with Vitrocell® Cloud exposure system'
 source_resources:

@@ -1,6 +1,6 @@
 model:
   id: tumor-organoid-air-liquid-interface-tumor-tissue
-  type: ThreeDCellCulture
+  type: Organoid
   name: Patient tumor organoids cultured at the air-liquid interface
   description: Patient tumour organoids cultured at the air-liquid interface to study tumour microenvironments,
     presented by Dr. Calvin Kuo (Stanford) at the 2019 Nature Research Round Table.

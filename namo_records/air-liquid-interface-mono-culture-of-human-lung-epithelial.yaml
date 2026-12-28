@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-of-human-lung-epithelial
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air Liquid Interface: mono-culture of human lung epithelial cells (16HBE14o)'
 source_resources:
 - resource: namsnetwork

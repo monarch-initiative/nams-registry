@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-epithelial-lung-192
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air-Liquid Interface: mono-culture human epithelial lung carcinoma (A549) for urban
     air pollutant mixture'
 source_resources:

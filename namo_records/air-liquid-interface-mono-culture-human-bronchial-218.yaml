@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-bronchial-218
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air Liquid Interface: mono-culture human bronchial epithelial (BEAS-2B) for gasoline
     exhaust particles exposure'
 source_resources:

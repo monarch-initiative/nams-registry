@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-monoculture-of-human-lung-epithelial-157
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: 'Air Liquid Interface: monoculture of human lung epithelial cells (lung cancer A549)
     using VITROCELL System'
 source_resources:

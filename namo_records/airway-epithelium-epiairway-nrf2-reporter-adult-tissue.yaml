@@ -10,7 +10,7 @@
 # Discussion); the cached references hold only the two abstracts.
 model:
   id: airway-epithelium-epiairway-nrf2-reporter-adult-tissue
-  type: ThreeDCellCulture
+  type: AirLiquidInterfaceCulture
   name: EpiAirway™ Nrf2 ARE-luciferase oxidative-stress reporter tissue
   description: >-
     MatTek EpiAirway™, a reconstructed pseudostratified human airway epithelium
