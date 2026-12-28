@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-moving-air-liquid-interface-mali-38
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air-Liquid Interface: Moving Air-Liquid Interface (MALI) bioreactor, mono-culture
     bronchial epithelial (16HBE14o-)'
 source_resources:

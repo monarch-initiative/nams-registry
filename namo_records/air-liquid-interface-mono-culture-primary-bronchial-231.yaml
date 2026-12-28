@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-primary-bronchial-231
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air Liquid Interface: mono-culture primary bronchial epithelial cells (PBEC) for
     wood smoke'
 source_resources:

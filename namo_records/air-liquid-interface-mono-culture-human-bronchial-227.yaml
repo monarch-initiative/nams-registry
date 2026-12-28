@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-bronchial-227
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air Liquid Interface: mono-culture human bronchial epithelial (HBE) for particulate
     matter exposure'
 source_resources:

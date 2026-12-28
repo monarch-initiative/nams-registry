@@ -1,6 +1,6 @@
 model:
   id: small-airway-epithelium-ali-adult-tissue
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: Small airway epithelium at the air-liquid interface
   description: A regionally specific model of the human small airway. HSAECs differentiated in PneumaCult-ALI-S
     form a thin cuboidal epithelial layer, distinct from the pseudostratified epithelium that bronchial

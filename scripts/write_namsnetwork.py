@@ -62,6 +62,10 @@ CLASS_PATTERNS = {
             r"co-?culture|bi-culture|tri-culture|triple|tetra-culture|quadruple",
         ),
         ("ThreeDCellCulture", r"\b3d\b|spheroid|reconstructed human"),
+        # A culture at the air-liquid interface is 3D. "Air-liquid interface"
+        # alone is not enough: some of those names are of an exposure device,
+        # with no cells given.
+        ("ThreeDCellCulture", r"air[- ]liquid interface.*mono-?culture"),
         ("TwoDCellCulture", r"mono-?culture"),
     ],
     # NAMs.network files organoids grown from tissue under ex vivo.

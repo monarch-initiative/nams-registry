@@ -107,6 +107,20 @@ def test_toxcast_type_rules(args, expected):
     assert toxcast.namo_class(*args) == expected
 
 
+def test_air_liquid_interface_culture_is_3d():
+    propose = namsnetwork.propose_class
+    ali = "Air-Liquid Interface: "
+    assert propose("in vitro", ali + "mono-culture (A549)", ["1"]) == (
+        "ThreeDCellCulture"
+    )
+    assert propose("in vitro", ali + "co-culture (A549, THP-1)", ["1"]) == "CoCulture"
+    assert propose("in vitro", "Submerged mono-culture (A549)", ["1"]) == (
+        "TwoDCellCulture"
+    )
+    # An exposure device: no cells named.
+    assert propose("in vitro", ali + "P.R.I.T. ExpoCube", ["1"]) is None
+
+
 def test_in_silico_nam_that_is_not_one_model_has_no_type():
     propose = namsnetwork.propose_class
     assert propose("in silico", "Some prediction", ["1"]) == "InSilicoModel"

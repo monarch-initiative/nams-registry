@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-lung-adenocarcinoma-calu
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air Liquid Interface: mono-culture lung adenocarcinoma (Calu-3) using Vitrocell®
     Cloud system'
 source_resources:

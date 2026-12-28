@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-normal-human-bronchial-222
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air-Liquid Interface: mono-culture normal human bronchial epithelial (NHBE) for air
     pollution particles exposure'
 source_resources:

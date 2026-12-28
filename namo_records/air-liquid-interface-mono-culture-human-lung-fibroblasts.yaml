@@ -1,6 +1,6 @@
 model:
   id: air-liquid-interface-mono-culture-human-lung-fibroblasts
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: 'Air Liquid Interface: mono-culture human lung fibroblasts (Lk004)'
 source_resources:
 - resource: namsnetwork

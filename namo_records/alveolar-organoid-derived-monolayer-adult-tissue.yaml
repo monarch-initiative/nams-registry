@@ -1,6 +1,6 @@
 model:
   id: alveolar-organoid-derived-monolayer-adult-tissue
-  type: TwoDCellCulture
+  type: ThreeDCellCulture
   name: Alveolar monolayers at the air-liquid interface derived from ATII organoids
   description: A two-dimensional, apically accessible alveolar culture generated from expansion-phase
     ATII organoids. Plating organoid-derived single cells on ECM-coated inserts and air-lifting them gives
