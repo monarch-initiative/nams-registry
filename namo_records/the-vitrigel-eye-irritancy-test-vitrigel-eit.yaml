@@ -1,5 +1,6 @@
 model:
   id: the-vitrigel-eye-irritancy-test-vitrigel-eit
+  type: ThreeDCellCulture
   name: The Vitrigel-Eye Irritancy Test (Vitrigel EIT)
 source_resources:
 - resource: namsnetwork

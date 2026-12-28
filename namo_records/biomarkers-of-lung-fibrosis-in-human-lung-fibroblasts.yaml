@@ -1,5 +1,6 @@
 model:
   id: biomarkers-of-lung-fibrosis-in-human-lung-fibroblasts
+  type: CellularSystem
   name: Biomarkers of lung fibrosis in human lung fibroblasts
 source_resources:
 - resource: namsnetwork

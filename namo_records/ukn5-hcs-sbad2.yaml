@@ -1,5 +1,6 @@
 model:
   id: ukn5-hcs-sbad2
+  type: CellularSystem
   name: UKN5_HCS_SBAD2
   description: 'UKN5_HCS_SBAD2 is a cell-based, multiplexed-readout assay screening for neurite
     outgrowth and cell viability that uses SBAD2 (peripheral neurons differentiated from iPSC),

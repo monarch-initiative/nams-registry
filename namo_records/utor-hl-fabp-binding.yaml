@@ -1,5 +1,6 @@
 model:
   id: utor-hl-fabp-binding
+  type: BiochemicalAssay
   name: UTOR_hL-FABP_binding
   description: UTOR_hL-FABP_binding is a cell-free, single-readout assay that uses extracted
     liver fatty acid binding proteins (hL-FABP) from E. coli lysates with measurements taken

@@ -1,5 +1,6 @@
 model:
   id: bioprinting-lung-human-print-nci-h1703-nci-h441-hulec-5a
+  type: CoCulture
   name: Bioprinting lung human (Print NCI-H1703/NCI-H441/HULEC-5a/MRC-5/lung-human)
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-rampa
+  type: BiochemicalAssay
   name: NVS_LGIC_rAMPA
   description: NVS_LGIC_rAMPA is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat forebrain membranes in a tissue-based cell-free assay. Measurements were taken

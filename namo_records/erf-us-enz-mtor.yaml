@@ -1,5 +1,6 @@
 model:
   id: erf-us-enz-mtor
+  type: BiochemicalAssay
   name: ERF_US_ENZ_MTOR
   description: ERF_US_ENZ_MTOR is a biochemical, single -readout assay that uses extracted
     gene-proteins from human recombinant cells in a cell-free assay. Measurements were taken

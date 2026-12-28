@@ -1,5 +1,6 @@
 model:
   id: tox21-p53-bla-ms-rat
+  type: CellularSystem
   name: TOX21_p53_BLA_ms_rat
   description: TOX21_p53_BLA_ms_rat is a cell-based, single-readout assay that uses HCT116,
     a human intestinal cell line, incubated in the presence of rat liver microsomes with measurements

@@ -1,5 +1,6 @@
 model:
   id: micro-electrode-array-human-induced-pluripotent-stem-cell
+  type: CellularSystem
   name: 'Micro Electrode Array: human induced pluripotent stem cell cardiomyocytes'
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: vala-tubips-antagonist
+  type: CellularSystem
   name: VALA_TUBIPS_Antagonist
   description: VALA_TUBIPS_Agonist is a cell-based, multiplexed assay that uses human iPS-derived
     endothelial cells (iPSC). Measurements were taken 72 hours after chemical dosing in a

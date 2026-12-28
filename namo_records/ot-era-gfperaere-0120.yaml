@@ -1,5 +1,6 @@
 model:
   id: ot-era-gfperaere-0120
+  type: CellularSystem
   name: OT_ERa_GFPERaERE_0120
   description: OT_ERa_GFPERaERE_0120 is a cell-based, single-readout assay that uses HeLa,
     a human cervix cell line, with measurements taken at 2 hours after chemical dosing in

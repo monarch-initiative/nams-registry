@@ -1,5 +1,6 @@
 model:
   id: episkin-skin-corrosion-test
+  type: ThreeDCellCulture
   name: EpiSkinTM Skin Corrosion Test
 source_resources:
 - resource: namsnetwork

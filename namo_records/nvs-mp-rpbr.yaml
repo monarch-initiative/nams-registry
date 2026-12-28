@@ -1,5 +1,6 @@
 model:
   id: nvs-mp-rpbr
+  type: BiochemicalAssay
   name: NVS_MP_rPBR
   description: NVS_MP_rPBR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat kidney membranes in a tissue-based cell-free assay. Measurements were taken 1

@@ -1,5 +1,6 @@
 model:
   id: fibroblast-proliferation-and-expression-of-pro-fibrotic
+  type: CellularSystem
   name: Fibroblast proliferation and expression of pro-fibrotic biomarkers
 source_resources:
 - resource: namsnetwork

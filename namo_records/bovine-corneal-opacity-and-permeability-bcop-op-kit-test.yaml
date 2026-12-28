@@ -1,5 +1,6 @@
 model:
   id: bovine-corneal-opacity-and-permeability-bcop-op-kit-test
+  type: ExplantSystem
   name: Bovine Corneal Opacity and Permeability (BCOP OP-KIT) test method
 source_resources:
 - resource: namsnetwork

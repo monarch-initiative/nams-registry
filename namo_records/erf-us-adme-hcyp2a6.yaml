@@ -1,5 +1,6 @@
 model:
   id: erf-us-adme-hcyp2a6
+  type: BiochemicalAssay
   name: ERF_US_ADME_hCYP2A6
   description: ERF_US_ADME_hCYP2A6 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 0.5 hour after chemical dosing

@@ -1,5 +1,6 @@
 model:
   id: ccte-mundy-hci-hnp1-pro
+  type: CellularSystem
   name: CCTE_Mundy_HCI_hNP1_Pro
   description: 'CCTE_Mundy_HCI_hNP1_Pro is a multiplexed, cell-based-readout assay that uses
     neural stem cells derived from a neuroepithelial cell lineage of WA09 embryonic cells

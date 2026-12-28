@@ -1,5 +1,6 @@
 model:
   id: micromass-test-an-in-vitro-test-for-embryotoxicity
+  type: CellularSystem
   name: Micromass Test - an In Vitro Test for Embryotoxicity
 source_resources:
 - resource: namsnetwork

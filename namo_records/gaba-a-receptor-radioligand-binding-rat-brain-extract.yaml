@@ -3,11 +3,9 @@
 # represented in its graph: benzodiazepine-site occupancy of a GABA_A receptor
 # has no DisMech node. See dismech_status below.
 #
-# NAMO has no class for a radioligand competition binding assay on a tissue
-# extract. NAMModel is abstract and defined as not involving animal use, which
-# this does; AnimalModel does not fit, because the animal is not the model, its
-# brain extract is. `type:` is therefore left unset pending a NAMO proposal,
-# rather than forced into a class that would misdescribe the system.
+# Typed BiochemicalAssay, which in NAMO covers ligand binding to a receptor
+# carried by a tissue membrane preparation. AnimalModel does not fit, because
+# the animal is not the model, its brain extract is.
 #
 # The paper is not open access. The assay details below (rat brain extract, the
 # PDSP program, the 10 uM screening concentration, the brain subtype
@@ -17,6 +15,7 @@
 # data" and that compound 5c has "an affinity of 9 nM for GABAARs".
 model:
   id: gaba-a-receptor-radioligand-binding-rat-brain-extract
+  type: BiochemicalAssay
   name: GABA_A receptor radioligand competition binding assay on rat brain extract
   description: >-
     A competition binding assay that measures displacement of the

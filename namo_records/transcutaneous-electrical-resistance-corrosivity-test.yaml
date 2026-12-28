@@ -1,5 +1,6 @@
 model:
   id: transcutaneous-electrical-resistance-corrosivity-test
+  type: ExplantSystem
   name: Transcutaneous Electrical Resistance Corrosivity Test
   description: The Transcutaneous Electrical Resistance (TER) test, under OECD TG 430, uses
     ex vivo epidermal skin discs excised from young rats (28–30 days old) rather than any

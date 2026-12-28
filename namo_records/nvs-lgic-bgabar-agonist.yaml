@@ -1,5 +1,6 @@
 model:
   id: nvs-lgic-bgabar-agonist
+  type: BiochemicalAssay
   name: NVS_LGIC_bGABAR_Agonist
   description: NVS_LGIC_bGABAR_Agonist is a biochemical, single-readout assay that uses extracted
     gene-proteins from Bovine cerebellar membranes in a tissue-based cell-free assay. Measurements

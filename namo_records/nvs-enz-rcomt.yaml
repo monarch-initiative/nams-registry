@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-rcomt
+  type: BiochemicalAssay
   name: NVS_ENZ_rCOMT
   description: NVS_ENZ_rCOMT is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat dorsal striatum in a tissue-based cell-free assay. Measurements were taken 0

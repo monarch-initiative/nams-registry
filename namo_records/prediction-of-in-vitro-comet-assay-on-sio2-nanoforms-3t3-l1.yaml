@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-comet-assay-on-sio2-nanoforms-3t3-l1
+  type: InSilicoModel
   name: Prediction of in vitro Comet assay on SiO2 nanoforms - 3T3-L1
 source_resources:
 - resource: namsnetwork

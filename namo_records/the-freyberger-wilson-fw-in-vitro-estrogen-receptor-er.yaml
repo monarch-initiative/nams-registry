@@ -1,5 +1,6 @@
 model:
   id: the-freyberger-wilson-fw-in-vitro-estrogen-receptor-er
+  type: BiochemicalAssay
   name: The Freyberger-Wilson (FW) In Vitro Estrogen Receptor (ER) Binding Assay Using a Full
     Length Human Recombinant ERα
 source_resources:

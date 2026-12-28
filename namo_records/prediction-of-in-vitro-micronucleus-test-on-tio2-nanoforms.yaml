@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-tio2-nanoforms
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on TiO2 nanoforms - SH-SY5Y
 source_resources:
 - resource: namsnetwork

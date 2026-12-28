@@ -1,5 +1,6 @@
 model:
   id: labcyte-epi-model24-skin-irritation-test
+  type: ThreeDCellCulture
   name: LabCyte EPI-MODEL24 Skin Irritation Test
 source_resources:
 - resource: namsnetwork

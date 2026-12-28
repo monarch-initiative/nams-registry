@@ -1,5 +1,6 @@
 model:
   id: ot-ar-areluc-ag-1440
+  type: CellularSystem
   name: OT_AR_ARELUC_AG_1440
   description: OT_AR_ARELUC_AG_1440 is a cell-based, single-readout assay that uses CHO-K1,
     a chinese hamster ovary cell line, with measurements taken at 24 hours after chemical

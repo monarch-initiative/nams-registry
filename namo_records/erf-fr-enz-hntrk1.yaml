@@ -1,5 +1,6 @@
 model:
   id: erf-fr-enz-hntrk1
+  type: BiochemicalAssay
   name: ERF_FR_ENZ_hNTRK1
   description: ERF_FR_ENZ_hNTRK1 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 0.16 hour after chemical dosing

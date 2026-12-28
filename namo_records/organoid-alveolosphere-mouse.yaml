@@ -1,5 +1,6 @@
 model:
   id: organoid-alveolosphere-mouse
+  type: Organoid
   name: Organoid alveolosphere mouse
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: erf-tw-ic-rkcnn1
+  type: BiochemicalAssay
   name: ERF_TW_IC_rKCNN1
   description: ERF_TW_IC_rKCNN1 is a biochemical, single-readout assay that uses extracted
     gene-proteins from rat cerebral cortices in a tissue-based cell-free assay. Measurements

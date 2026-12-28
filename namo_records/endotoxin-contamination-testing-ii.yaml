@@ -1,5 +1,6 @@
 model:
   id: endotoxin-contamination-testing-ii
+  type: CellFreeSystem
   name: Endotoxin contamination testing II
 source_resources:
 - resource: namsnetwork

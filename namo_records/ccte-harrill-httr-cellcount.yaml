@@ -1,5 +1,6 @@
 model:
   id: ccte-harrill-httr-cellcount
+  type: CellularSystem
   name: CCTE_Harrill_HTTr_CellCount
   description: This is a cell-based assay that evaluates cell viability and cell growth using
     high content imaging to count the number of Hoechst-labeled nuclei that are present in

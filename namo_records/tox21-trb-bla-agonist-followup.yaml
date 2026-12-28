@@ -1,5 +1,6 @@
 model:
   id: tox21-trb-bla-agonist-followup
+  type: CellularSystem
   name: TOX21_TRB_BLA_Agonist_Followup
   description: The GeneBLAzer TRb-UAS-bla HEK293T assay kit for human TRb (ThermoFisherScientific
     Catalog No. K1684) was used as a secondary assay for specificity (TRb-bla). This assay

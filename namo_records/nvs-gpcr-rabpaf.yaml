@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-rabpaf
+  type: BiochemicalAssay
   name: NVS_GPCR_rabPAF
   description: NVS_GPCR_rabPAF is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rabbit platelets in a tissue-based cell-free assay. Measurements were

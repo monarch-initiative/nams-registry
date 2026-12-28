@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-pathhunter-beta-arrestin
+  type: CellularSystem
   name: 'Thyroid hormone disruption: PATHHUNTER® BETA-ARRESTIN thyrotropin-releasing hormone
     (TRH) receptor activation (beta-galactosidase)'
 source_resources:

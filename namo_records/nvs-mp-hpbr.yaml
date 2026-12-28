@@ -1,5 +1,6 @@
 model:
   id: nvs-mp-hpbr
+  type: BiochemicalAssay
   name: NVS_MP_hPBR
   description: NVS_MP_hPBR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Human colonic cell membranes in a tissue-based cell-free assay. Measurements were

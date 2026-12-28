@@ -1,5 +1,6 @@
 model:
   id: neuronal-like-cells-derived-from-human-umibilical-cord
+  type: CellularSystem
   name: Neuronal-like cells derived from human umibilical cord lining membranes mesenchymal
     stem cells as a tool for the neurotoxicity and developmental neurotoxicity testing
 source_resources:

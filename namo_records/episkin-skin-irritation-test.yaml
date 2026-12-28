@@ -1,5 +1,6 @@
 model:
   id: episkin-skin-irritation-test
+  type: ThreeDCellCulture
   name: EpiSkinTM Skin Irritation Test
 source_resources:
 - resource: namsnetwork

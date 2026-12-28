@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-hdyrk1a
+  type: BiochemicalAssay
   name: NVS_ENZ_hDYRK1a
   description: NVS_ENZ_hDYRK1a is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing

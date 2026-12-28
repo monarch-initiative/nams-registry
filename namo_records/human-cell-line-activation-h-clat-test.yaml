@@ -1,5 +1,6 @@
 model:
   id: human-cell-line-activation-h-clat-test
+  type: TwoDCellCulture
   name: Human Cell Line Activation (h-CLAT) Test
 source_resources:
 - resource: namsnetwork

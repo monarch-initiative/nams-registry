@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-measurement-of-proliferation-of
+  type: CellularSystem
   name: 'Thyroid hormone disruption: Measurement of proliferation of rat pituitary-derived
     cell line GH3'
 source_resources:

@@ -1,5 +1,6 @@
 model:
   id: toxtracker-assay
+  type: CellularSystem
   name: ToxTracker assay
 source_resources:
 - resource: namsnetwork

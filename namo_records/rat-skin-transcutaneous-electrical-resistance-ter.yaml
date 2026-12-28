@@ -1,5 +1,6 @@
 model:
   id: rat-skin-transcutaneous-electrical-resistance-ter
+  type: ExplantSystem
   name: Rat Skin Transcutaneous Electrical Resistance (TER)
 source_resources:
 - resource: namsnetwork

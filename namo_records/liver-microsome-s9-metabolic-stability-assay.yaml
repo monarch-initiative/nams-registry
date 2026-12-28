@@ -3,9 +3,8 @@
 # mechanism, so there is no node to anchor it to -- the dismech#16882 shape.
 # See dismech_status below.
 #
-# `type:` is left out: NAMO has no class for an in vitro assay on a subcellular
-# liver fraction, as src/nams_registry/schema/nam_records.yaml notes for the
-# model slot.
+# Typed BiochemicalAssay, which in NAMO covers the enzyme activity of a
+# subcellular fraction such as microsomes.
 #
 # The paper is not open access. The preparation details below are from the PMC
 # full text (PMC10833105, section 2.7 and Experimental Section 4.7); the cached
@@ -21,6 +20,7 @@
 # paper. Both are named in the description for that reason.
 model:
   id: liver-microsome-s9-metabolic-stability-assay
+  type: BiochemicalAssay
   name: Human and mouse liver microsome and S9 metabolic stability assay
   description: >-
     An in vitro assay measuring how fast a compound is cleared by hepatic

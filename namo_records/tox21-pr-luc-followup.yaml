@@ -1,5 +1,6 @@
 model:
   id: tox21-pr-luc-followup
+  type: CellularSystem
   name: TOX21_PR_LUC_Followup
   description: TOX21_PR_LUC_Followup is a secondary assay for specificity for the TOX21_PR_BLA_Agonist
     assay. To differentiate true PR agonists from cytotoxic substances, this follow up assay

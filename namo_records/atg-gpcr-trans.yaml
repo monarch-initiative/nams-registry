@@ -1,5 +1,6 @@
 model:
   id: atg-gpcr-trans
+  type: CellularSystem
   name: ATG_GPCR_TRANS
   description: ATG_GPCR is a cell-based, multiplexed-readout assay that uses HepG2, a human
     liver cell line, with measurements taken at 24 hours after chemical dosing in a 24-well

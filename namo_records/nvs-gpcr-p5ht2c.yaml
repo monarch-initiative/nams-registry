@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-p5ht2c
+  type: BiochemicalAssay
   name: NVS_GPCR_p5HT2C
   description: NVS_GPCR_p5HT2C is a biochemical, single-readout assay that uses extracted
     gene-proteins from Pig choroid plexus membranes in a tissue-based cell-free assay. Measurements

@@ -1,5 +1,6 @@
 model:
   id: ukn4-hcs-luhmes
+  type: CellularSystem
   name: UKN4_HCS_LUHMES
   description: 'UKN4_HCS_LUHMES is a cell-based, multiplexed-readout assay screening for neurite
     outgrowth and cell viability that uses LUHMES, a human central nervous system cell line,

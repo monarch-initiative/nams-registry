@@ -1,5 +1,6 @@
 model:
   id: endothelialized-microfluidic-device-to-probe-nanoparticle
+  type: TissueOnChip
   name: Endothelialized microfluidic device to probe nanoparticle translocation over a permeable
     microvessel
 source_resources:

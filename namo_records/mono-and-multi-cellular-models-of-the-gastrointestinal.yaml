@@ -1,5 +1,6 @@
 model:
   id: mono-and-multi-cellular-models-of-the-gastrointestinal
+  type: CellularSystem
   name: Mono and multi-cellular models of the gastrointestinal system
 source_resources:
 - resource: namsnetwork

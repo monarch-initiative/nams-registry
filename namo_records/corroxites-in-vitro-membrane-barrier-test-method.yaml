@@ -1,5 +1,6 @@
 model:
   id: corroxites-in-vitro-membrane-barrier-test-method
+  type: CellFreeSystem
   name: Corroxites® (in vitro membrane barrier test method)
 source_resources:
 - resource: namsnetwork

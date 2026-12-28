@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-activation-of-the-sodium-iodide
+  type: CellularSystem
   name: 'Thyroid hormone disruption: Activation of the sodium iodide symporter (NIS) based
     on Sandell-Kolthoff reaction'
 source_resources:

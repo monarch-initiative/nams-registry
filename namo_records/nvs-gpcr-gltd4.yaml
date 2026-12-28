@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-gltd4
+  type: BiochemicalAssay
   name: NVS_GPCR_gLTD4
   description: NVS_GPCR_gLTD4 is a biochemical, single-readout assay that uses extracted gene-proteins
     from Guinea pig lung membranes in a tissue-based cell-free assay. Measurements were taken

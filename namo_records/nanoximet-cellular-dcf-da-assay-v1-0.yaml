@@ -1,5 +1,6 @@
 model:
   id: nanoximet-cellular-dcf-da-assay-v1-0
+  type: CellularSystem
   name: nanOxiMet “Cellular DCF-DA assay v1.0”
 source_resources:
 - resource: namsnetwork

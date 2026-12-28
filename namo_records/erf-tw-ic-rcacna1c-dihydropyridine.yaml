@@ -1,5 +1,6 @@
 model:
   id: erf-tw-ic-rcacna1c-dihydropyridine
+  type: BiochemicalAssay
   name: ERF_TW_IC_rCACNA1C_Dihydropyridine
   description: ERF_TW_IC_rCACNA1C_Dihydropyridine is a biochemical, single-readout assay that
     uses extracted gene-proteins from rat cerebral cortex in a tissue-based cell-free assay.

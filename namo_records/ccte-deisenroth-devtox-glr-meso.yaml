@@ -1,5 +1,6 @@
 model:
   id: ccte-deisenroth-devtox-glr-meso
+  type: CellularSystem
   name: CCTE_Deisenroth_DEVTOX-GLR_Meso
   description: CCTE_Deisenroth_DEVTOX-GLR_Meso assay is a cell-based, multiplex-readout assay
     that uses RUES2-GLR, a human pluripotent cell line, with measurements taken at 48 hours

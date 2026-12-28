@@ -1,5 +1,6 @@
 model:
   id: apr-hepg2-24hr
+  type: CellularSystem
   name: APR_HepG2_24hr
   description: APR_HepG2_24hr is a cell-based, multiplexed-readout assay that uses HepG2,
     a human liver cell line, with measurements taken at 24 hours after chemical dosing in

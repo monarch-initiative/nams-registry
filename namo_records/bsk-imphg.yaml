@@ -1,5 +1,6 @@
 model:
   id: bsk-imphg
+  type: CoCulture
   name: BSK_IMphg
   description: 'BSK_IMphg is a cell-based, multiplexed-readout assay that uses venular endothelial
     cells and macrophages, a human vascular primary cell, with measurements taken at 24 hours

@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-ber
+  type: BiochemicalAssay
   name: NVS_NR_bER
   description: NVS_NR_bER is a biochemical, single-readout assay that uses extracted gene-proteins
     from Bovine uterine membranes in a tissue-based cell-free assay. Measurements were taken

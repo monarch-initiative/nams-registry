@@ -1,5 +1,6 @@
 model:
   id: 2d-epithelial-tissue-in-vitro-model-of-in-situ-detection-of
+  type: TwoDCellCulture
   name: 2D epithelial tissue in-vitro model of in situ detection of ENM elemental distribution
 source_resources:
 - resource: namsnetwork

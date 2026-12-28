@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-comet-assay-on-tio2-nanoforms-hek293
+  type: InSilicoModel
   name: Prediction of in vitro Comet assay on TiO2 nanoforms - HEK293
 source_resources:
 - resource: namsnetwork

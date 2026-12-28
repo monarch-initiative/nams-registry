@@ -1,5 +1,6 @@
 model:
   id: ccte-simmons-mito
+  type: CellularSystem
   name: CCTE_Simmons_MITO
   description: 'CCTE_Simmons_MITO is cell-based, respirometric assay using HepG2 cells and
     a Seahorse XF Analyzer to measure oxygen consumption rates over four temporal phases spanning

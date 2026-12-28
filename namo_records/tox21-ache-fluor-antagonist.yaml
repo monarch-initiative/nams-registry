@@ -1,5 +1,6 @@
 model:
   id: tox21-ache-fluor-antagonist
+  type: CellularSystem
   name: TOX21_AChE_Fluor_Antagonist
   description: TOX21_AChE_Fluor_Antagonist is a cell-based, single-readout assay that uses
     SH-SY5Y, a human bone marrow cell line, with measurements taken at 24 hours after chemical

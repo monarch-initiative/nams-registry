@@ -16,6 +16,7 @@
 # write the line as HEK-293 while Experimental Section 4.5 writes HEK293T.
 model:
   id: hek293-celltiter-glo-cytotoxicity-webb
+  type: CellularSystem
   name: HEK293 CellTiter-Glo cytotoxicity assay (Webb 2023 compound screen)
   description: >-
     A single-readout in vitro viability assay used to bound the general toxicity

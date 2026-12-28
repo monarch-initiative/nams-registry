@@ -1,5 +1,6 @@
 model:
   id: cytosensor-microphysiometer
+  type: CellularSystem
   name: Cytosensor Microphysiometer
 source_resources:
 - resource: namsnetwork

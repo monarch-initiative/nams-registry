@@ -1,5 +1,6 @@
 model:
   id: in-vitro-ros-generation-in-raw-264-7-macrophage-cells
+  type: CellularSystem
   name: In vitro ROS generation in RAW 264.7 macrophage cells
 source_resources:
 - resource: namsnetwork

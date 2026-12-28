@@ -1,5 +1,6 @@
 model:
   id: tox21-tr-rxr-bla-agonist-followup
+  type: CellularSystem
   name: TOX21_TR_RXR_BLA_Agonist_Followup
   description: GeneBLAzer RXRa-UAS-bla HEK293T assay (RXRa-bla) (ThermoFisherScientific Catalog
     No. K1697) was run in qHTS 1536 well format as a secondary assay for specificity of response

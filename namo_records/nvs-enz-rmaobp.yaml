@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-rmaobp
+  type: BiochemicalAssay
   name: NVS_ENZ_rMAOBP
   description: NVS_ENZ_rMAOBP is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat brain in a tissue-based cell-free assay. Measurements were taken 1.17 hours after

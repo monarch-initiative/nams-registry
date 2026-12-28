@@ -1,5 +1,6 @@
 model:
   id: red-blood-cell-rbc-test
+  type: CellularSystem
   name: Red Blood Cell (RBC) test
 source_resources:
 - resource: namsnetwork

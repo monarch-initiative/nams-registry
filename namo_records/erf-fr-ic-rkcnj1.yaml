@@ -1,5 +1,6 @@
 model:
   id: erf-fr-ic-rkcnj1
+  type: BiochemicalAssay
   name: ERF_FR_IC_rKCNJ1
   description: ERF_FR_IC_rKCNJ1 is a biochemical, single-readout assay that uses extracted
     gene-proteins in a cell-free assay. Measurements were taken 1 hour after chemical dosing

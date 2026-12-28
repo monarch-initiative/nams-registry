@@ -1,5 +1,6 @@
 model:
   id: nvs-ic-rcabtzchl
+  type: BiochemicalAssay
   name: NVS_IC_rCaBTZCHL
   description: NVS_IC_rCaBTZCHL is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rat cortical membranes in a tissue-based cell-free assay. Measurements

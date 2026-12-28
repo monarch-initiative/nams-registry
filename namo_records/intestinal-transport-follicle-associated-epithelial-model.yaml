@@ -1,5 +1,6 @@
 model:
   id: intestinal-transport-follicle-associated-epithelial-model
+  type: CellularSystem
   name: 'Intestinal Transport: Follicle-associated epithelial model mimicking microfold (M)
     cells'
 source_resources:

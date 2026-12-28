@@ -1,5 +1,6 @@
 model:
   id: estrogen-receptor-transactivation-assay-eralpha-calux
+  type: CellularSystem
   name: Estrogen Receptor Transactivation Assay (ERalpha-CALUX)
 source_resources:
 - resource: namsnetwork

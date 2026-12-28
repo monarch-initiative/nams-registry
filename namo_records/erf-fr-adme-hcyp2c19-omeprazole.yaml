@@ -1,5 +1,6 @@
 model:
   id: erf-fr-adme-hcyp2c19-omeprazole
+  type: BiochemicalAssay
   name: ERF_FR_ADME_hCYP2C19_Omeprazole
   description: ERF_FR_ADME_hCYP2C19_Omeprazole is a biochemical, single-readout assay that
     uses extracted gene-proteins in a cell-free assay. Measurements were taken 0.16 hour after

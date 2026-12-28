@@ -1,5 +1,6 @@
 model:
   id: nvs-tr-hsert
+  type: BiochemicalAssay
   name: NVS_TR_hSERT
   description: NVS_TR_hSERT is a biochemical, single-readout assay that uses extracted gene-proteins
     from Human platelet membranes in a tissue-based cell-free assay. Measurements were taken

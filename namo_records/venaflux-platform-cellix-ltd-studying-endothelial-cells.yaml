@@ -1,5 +1,6 @@
 model:
   id: venaflux-platform-cellix-ltd-studying-endothelial-cells
+  type: CellularSystem
   name: 'VenaFluxTM Platform (Cellix Ltd): studying endothelial cells under regulated shear
     stress conditions'
 source_resources:

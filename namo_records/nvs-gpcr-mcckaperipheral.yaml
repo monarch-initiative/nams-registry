@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-mcckaperipheral
+  type: BiochemicalAssay
   name: NVS_GPCR_mCCKAPeripheral
   description: NVS_GPCR_mCCKAPeripheral is a biochemical, single-readout assay that uses extracted
     gene-proteins from Mouse pancreatic membranes in a tissue-based cell-free assay. Measurements

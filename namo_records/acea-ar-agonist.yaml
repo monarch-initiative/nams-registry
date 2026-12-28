@@ -1,5 +1,6 @@
 model:
   id: acea-ar-agonist
+  type: CellularSystem
   name: ACEA_AR_agonist
   description: ACEA_AR_agonist is a cell-based, single-readout assay that uses 22Rv1, a human
     prostate cancer cell line, with measurements taken at 80 hours after chemical dosing in

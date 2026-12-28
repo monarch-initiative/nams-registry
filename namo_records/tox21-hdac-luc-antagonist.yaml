@@ -1,5 +1,6 @@
 model:
   id: tox21-hdac-luc-antagonist
+  type: CellularSystem
   name: TOX21_HDAC_LUC_Antagonist
   description: TOX21_HDAC_LUC_Antagonist is a cell-based, single-readout assay that uses HCT-116,
     a human colon cell line, with measurements taken at 24 hours after chemical dosing in

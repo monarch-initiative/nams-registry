@@ -1,5 +1,6 @@
 model:
   id: high-content-imaging-of-dna-double-strain-breaks-dsbs
+  type: CellularSystem
   name: High content imaging of DNA double strain breaks DSBs (phosphorylated H2AX staining)
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: ccte-deisenroth-tshr-3d-antagonist
+  type: ThreeDCellCulture
   name: CCTE_Deisenroth_TSHR_3D_Antagonist
   description: CCTE_Deisenroth_TSHR_3D_Antagonist is a cell-based, single-readout assay that
     uses human primary thyrocytes. Measurements were taken 144 hours after repeated chemical

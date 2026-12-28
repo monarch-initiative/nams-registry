@@ -6,8 +6,7 @@
 # DisMech does not have; linking into the beta2 module instead would assert a
 # cAMP transducer this paper never measured. See dismech_status below.
 #
-# `type:` is left out: NAMO has no class for an ex vivo tissue preparation, as
-# src/nams_registry/schema/nam_records.yaml notes for the model slot.
+# Typed ExplantSystem: the rings are excised airway that keeps its architecture.
 #
 # The paper is not open access. The whole protocol below (the substance P
 # contraction, the epithelium removal, the tetrodotoxin, pyrilamine,
@@ -19,6 +18,7 @@
 # smooth muscle".
 model:
   id: guinea-pig-tracheal-ring-organ-bath
+  type: ExplantSystem
   name: Guinea pig tracheal ring organ bath for airway smooth muscle relaxation
   description: >-
     An ex vivo contractility preparation measuring the force of guinea pig

@@ -1,5 +1,6 @@
 model:
   id: h295r-steroidogenesis-assay
+  type: TwoDCellCulture
   name: H295R Steroidogenesis Assay
 source_resources:
 - resource: namsnetwork

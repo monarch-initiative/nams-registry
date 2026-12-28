@@ -1,5 +1,6 @@
 model:
   id: organoid-bronchiolospheres-human
+  type: Organoid
   name: Organoid bronchiolospheres human
 source_resources:
 - resource: namsnetwork

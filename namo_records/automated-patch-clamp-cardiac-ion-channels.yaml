@@ -1,5 +1,6 @@
 model:
   id: automated-patch-clamp-cardiac-ion-channels
+  type: CellularSystem
   name: 'Automated patch-clamp: cardiac ion channels'
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: tox21-era-luc-vm7-agonist-10nm-ici182780
+  type: CellularSystem
   name: TOX21_ERa_LUC_VM7_Agonist_10nM_ICI182780
   description: TOX21_ERa_LUC_VM7_Agonist_10nM_ICI182780 is a cell-based, single-readout assay
     that uses VM7, a human breast tissue cell line, with measurements taken at 22 hours after

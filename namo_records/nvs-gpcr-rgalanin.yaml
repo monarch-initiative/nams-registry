@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-rgalanin
+  type: BiochemicalAssay
   name: NVS_GPCR_rGalanin
   description: NVS_GPCR_rGalanin is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rat brain membranes in a tissue-based cell-free assay. Measurements

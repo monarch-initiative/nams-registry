@@ -1,5 +1,6 @@
 model:
   id: tox21-era-luc-vm7-antagonist-0-5nm-e2
+  type: CellularSystem
   name: TOX21_ERa_LUC_VM7_Antagonist_0.5nM_E2
   description: TOX21_ERa_LUC_VM7_Antagonist_0.5nM_E2 is a cell-based, single-readout assay
     that uses VM7, a human breast tissue cell line, with measurements taken at 22 hours after

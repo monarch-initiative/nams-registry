@@ -1,5 +1,6 @@
 model:
   id: automated-patch-clamp-seizure-ion-channels
+  type: CellularSystem
   name: 'Automated patch-clamp: seizure ion channels'
 source_resources:
 - resource: namsnetwork

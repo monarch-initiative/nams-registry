@@ -1,5 +1,6 @@
 model:
   id: short-time-exposure-in-vitro-test-method-for-identifying-i
+  type: TwoDCellCulture
   name: Short Time Exposure In Vitro Test Method for Identifying i) Chemicals Inducing Serious
     Eye Damage and ii) Chemicals Not Requiring Classification for Eye Irritation or Serious
     Eye Damage

@@ -1,5 +1,6 @@
 model:
   id: nvs-gpcr-h5ht2a
+  type: BiochemicalAssay
   name: NVS_GPCR_h5HT2A
   description: NVS_GPCR_h5HT2A is a biochemical, single-readout assay that uses extracted
     gene-proteins from Human cortex in a tissue-based cell-free assay. Measurements were taken

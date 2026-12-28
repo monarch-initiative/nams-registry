@@ -1,5 +1,6 @@
 model:
   id: erf-us-nr-hpparg
+  type: CellularSystem
   name: ERF_US_NR_hPPARG
   description: ERF_US_NR_hPPARG is a cell-based, single-readout assay that uses extracted
     gene-proteins in a cell-line assay. Measurements were taken 5 hours after chemical dosing

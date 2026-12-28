@@ -1,5 +1,6 @@
 model:
   id: iuf-npc2-5
+  type: CellularSystem
   name: IUF_NPC2-5
   description: IUF_NPC2-5 is a cell-based, multiplexed assay that uses hNPC, a human primary
     neural progenitor cells, with measurements taken at 72 or 120 hours after chemical dosing

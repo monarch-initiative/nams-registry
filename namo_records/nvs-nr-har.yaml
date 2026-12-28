@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-har
+  type: BiochemicalAssay
   name: NVS_NR_hAR
   description: NVS_NR_hAR is a biochemical, single-readout assay that uses extracted gene-proteins
     from LnCAP in a cell-free assay. Measurements were taken 20 hours after chemical dosing

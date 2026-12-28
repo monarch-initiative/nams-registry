@@ -1,5 +1,6 @@
 model:
   id: ccte-shafer-mea-acute
+  type: CellularSystem
   name: CCTE_Shafer_MEA_acute
   description: CCTE_Shafer_MEA_acute assay is conducted using Axion Biosystems 48 well microelectrode
     array (MEA) plates and Maestro recording system. Each well of the MEA plate contains a

@@ -1,5 +1,6 @@
 model:
   id: an-in-vitro-alveolar-macrophage-assay-for-predicting-the
+  type: CellularSystem
   name: An in vitro alveolar macrophage assay for predicting the short‑term inhalation toxicity
     of nanomaterials
 source_resources:

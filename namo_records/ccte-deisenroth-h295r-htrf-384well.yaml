@@ -1,5 +1,6 @@
 model:
   id: ccte-deisenroth-h295r-htrf-384well
+  type: CellularSystem
   name: CCTE_Deisenroth_H295R-HTRF_384WELL
   description: CCTE_Deisenroth_H295R-HTRF_384WELL assay is a cell-based, multiplex-readout
     assay that uses H295R, a human adrenocortical carcinoma cell line, with measurements taken

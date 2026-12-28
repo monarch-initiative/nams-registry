@@ -1,5 +1,6 @@
 model:
   id: bsk-kf3ct
+  type: CoCulture
   name: BSK_KF3CT
   description: BSK_KF3CT is a cell-based, multiplexed-readout assay that uses keratinocytes
     and foreskin fibroblasts, a human skin primary cell co-culture, with measurements taken

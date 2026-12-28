@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-micronucleus-test-on-tio2-nanoforms-209
+  type: InSilicoModel
   name: Prediction of in vitro micronucleus test on TiO2 nanoforms - BEAS-2B
 source_resources:
 - resource: namsnetwork

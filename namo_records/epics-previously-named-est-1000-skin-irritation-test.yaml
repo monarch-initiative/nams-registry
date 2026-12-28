@@ -1,5 +1,6 @@
 model:
   id: epics-previously-named-est-1000-skin-irritation-test
+  type: ThreeDCellCulture
   name: epiCS (previously named EST-1000) Skin Irritation Test
 source_resources:
 - resource: namsnetwork

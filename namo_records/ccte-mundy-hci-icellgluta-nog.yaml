@@ -1,5 +1,6 @@
 model:
   id: ccte-mundy-hci-icellgluta-nog
+  type: CellularSystem
   name: CCTE_Mundy_HCI_iCellGluta_NOG
   description: 'CCTE_Mundy_HCI_iCellGluta_NOG is a multiplexed, cell-based-readout assay that
     uses iCell GlutaNeurons from FUJIFILM Cellular Dynamics, Inc. (FCDI), human glutamatergic

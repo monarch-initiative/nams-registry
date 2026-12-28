@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-rar
+  type: BiochemicalAssay
   name: NVS_NR_rAR
   description: NVS_NR_rAR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Testosterone pre-treated rat prostate in a tissue-based cell-free assay. Measurements

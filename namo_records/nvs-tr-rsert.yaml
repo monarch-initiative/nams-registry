@@ -1,5 +1,6 @@
 model:
   id: nvs-tr-rsert
+  type: BiochemicalAssay
   name: NVS_TR_rSERT
   description: NVS_TR_rSERT is a biochemical, single-readout assay that uses extracted gene-proteins
     from Rat forebrain membranes in a tissue-based cell-free assay. Measurements were taken

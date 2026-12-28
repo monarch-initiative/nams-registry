@@ -1,5 +1,6 @@
 model:
   id: bovine-corneal-opacity-and-permeability
+  type: ExplantSystem
   name: Bovine Corneal Opacity and Permeability
   description: 'The Bovine Corneal Opacity and Permeability (BCOP) test, under OECD TG 437,
     uses whole, isolated corneas excised from the eyes of cattle slaughtered for commercial

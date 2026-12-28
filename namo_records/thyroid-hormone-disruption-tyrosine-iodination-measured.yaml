@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-tyrosine-iodination-measured
+  type: BiochemicalAssay
   name: 'Thyroid hormone disruption: Tyrosine iodination measured using liquid chromatography'
 source_resources:
 - resource: namsnetwork

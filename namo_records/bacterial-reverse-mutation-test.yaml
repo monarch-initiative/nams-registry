@@ -1,5 +1,6 @@
 model:
   id: bacterial-reverse-mutation-test
+  type: CellularSystem
   name: Bacterial Reverse Mutation Test
 source_resources:
 - resource: namsnetwork

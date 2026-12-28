@@ -1,5 +1,6 @@
 model:
   id: cphea-stoker-nis
+  type: CellularSystem
   name: CPHEA_Stoker_NIS
   description: CPHEA_Stoker_NIS is a cell-based, single-readout assay that uses hNIS-HEK293T-EPA,
     a novel human kidney cell line expressing human NIS, with measurements taken at 2 hours

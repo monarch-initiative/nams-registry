@@ -1,5 +1,6 @@
 model:
   id: nvs-ic-rcadhprch-l
+  type: BiochemicalAssay
   name: NVS_IC_rCaDHPRCh_L
   description: NVS_IC_rCaDHPRCh_L is a biochemical, single-readout assay that uses extracted
     gene-proteins from Rat cortical membranes in a tissue-based cell-free assay. Measurements

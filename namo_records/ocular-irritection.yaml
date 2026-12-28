@@ -1,5 +1,6 @@
 model:
   id: ocular-irritection
+  type: CellFreeSystem
   name: Ocular Irritection
 source_resources:
 - resource: namsnetwork

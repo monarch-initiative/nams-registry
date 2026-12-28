@@ -1,5 +1,6 @@
 model:
   id: nvs-nr-hppara
+  type: BiochemicalAssay
   name: NVS_NR_hPPARa
   description: NVS_NR_hPPARa is a biochemical, single-readout assay that uses extracted gene-proteins
     in a cell-free assay. Measurements were taken 1 hour after chemical dosing in a 384-well

@@ -1,5 +1,6 @@
 model:
   id: the-integrated-methodology-for-dissolution-of-nps-along-the
+  type: SimulatedFluidSystem
   name: The integrated methodology for dissolution of NPs along the gastrointestinal tract
 source_resources:
 - resource: namsnetwork

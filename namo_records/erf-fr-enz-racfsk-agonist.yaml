@@ -1,5 +1,6 @@
 model:
   id: erf-fr-enz-racfsk-agonist
+  type: BiochemicalAssay
   name: ERF_FR_ENZ_rACFSK_Agonist
   description: ERF_FR_ENZ_rACFSK_Agonist is a biochemical, single-readout assay that uses
     extracted gene-proteins in a cell-free assay. Measurements were taken 0.16 hour after

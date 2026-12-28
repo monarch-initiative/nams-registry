@@ -1,5 +1,6 @@
 model:
   id: tox21-tr-luc-gh3-agonist
+  type: CellularSystem
   name: TOX21_TR_LUC_GH3_Agonist
   description: TOX21_TR_LUC_GH3_Agonist is a cell-based, single-readout assay that uses GH3,
     a rat pituitary gland cell line, with measurements taken at 28 hours after chemical dosing

@@ -1,5 +1,6 @@
 model:
   id: iuf-npc1
+  type: CellularSystem
   name: IUF_NPC1
   description: IUF_NPC1 is a cell-based, multiplexed assay that uses hNPC, a human primary
     neural progenitor cells, with measurements taken at 72 hours after chemical dosing in

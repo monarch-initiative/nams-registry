@@ -1,5 +1,6 @@
 model:
   id: micro-electrode-array-human-induced-pluripotent-stem-cell-51
+  type: CellularSystem
   name: 'Micro Electrode Array: human induced pluripotent stem cell neuronal cells'
 source_resources:
 - resource: namsnetwork

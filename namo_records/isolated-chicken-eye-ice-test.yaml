@@ -1,5 +1,6 @@
 model:
   id: isolated-chicken-eye-ice-test
+  type: ExplantSystem
   name: Isolated Chicken Eye (ICE) test
 source_resources:
 - resource: namsnetwork

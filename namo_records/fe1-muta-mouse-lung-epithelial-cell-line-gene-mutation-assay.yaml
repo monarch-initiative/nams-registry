@@ -1,5 +1,6 @@
 model:
   id: fe1-muta-mouse-lung-epithelial-cell-line-gene-mutation-assay
+  type: CellularSystem
   name: FE1 MutaTM Mouse Lung Epithelial Cell Line gene mutation assay
 source_resources:
 - resource: namsnetwork

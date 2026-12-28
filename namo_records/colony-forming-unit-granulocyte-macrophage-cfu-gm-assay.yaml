@@ -1,5 +1,6 @@
 model:
   id: colony-forming-unit-granulocyte-macrophage-cfu-gm-assay
+  type: CellularSystem
   name: Colony Forming Unit-Granulocyte Macrophage (CFU-GM) assay
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: thyroid-hormone-disruption-deiodinase-1-activity-based-on
+  type: BiochemicalAssay
   name: 'Thyroid hormone disruption: Deiodinase 1 activity based on Sandell-Kolthoff reaction'
 source_resources:
 - resource: namsnetwork

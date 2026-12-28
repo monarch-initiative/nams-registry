@@ -1,5 +1,6 @@
 model:
   id: ltea-heparg
+  type: CellularSystem
   name: LTEA_HepaRG
   description: LTEA_HepaRG is a cell based, multiplexed-readout assay that uses HepaRG, a
     human liver cell line, with measurements taken at 48 hours after chemical dosing on a

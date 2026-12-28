@@ -1,5 +1,6 @@
 model:
   id: prediction-of-in-vitro-tnf-alpha-induction-noec-by-tio2
+  type: InSilicoModel
   name: Prediction of in vitro TNF-alpha induction (NOEC) by TiO2 nanoforms - NR8383
 source_resources:
 - resource: namsnetwork

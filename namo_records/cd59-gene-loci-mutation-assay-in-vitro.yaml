@@ -1,5 +1,6 @@
 model:
   id: cd59-gene-loci-mutation-assay-in-vitro
+  type: CellularSystem
   name: CD59 gene loci mutation assay in vitro
 source_resources:
 - resource: namsnetwork

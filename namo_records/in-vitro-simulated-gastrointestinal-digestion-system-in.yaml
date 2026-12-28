@@ -1,5 +1,6 @@
 model:
   id: in-vitro-simulated-gastrointestinal-digestion-system-in
+  type: SimulatedFluidSystem
   name: In vitro simulated gastrointestinal digestion system in either a fasting food model,
     a standardized food model, or a high fat food model
 source_resources:

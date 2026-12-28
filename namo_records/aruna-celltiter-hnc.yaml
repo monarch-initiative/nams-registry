@@ -1,5 +1,6 @@
 model:
   id: aruna-celltiter-hnc
+  type: CellularSystem
   name: ArunA_CellTiter_hNC
   description: ArunA_CellTiter_hNC is a cell-based, single-readout assay that uses human H9-derived
     embryonic neural crest stem cells (hNC). Measurements were taken 72 hours after chemical

@@ -1,5 +1,6 @@
 model:
   id: u937-cell-line-activation-u-sens-test
+  type: TwoDCellCulture
   name: U937 cell line activation (U-SENS™) Test
 source_resources:
 - resource: namsnetwork

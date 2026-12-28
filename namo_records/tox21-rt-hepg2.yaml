@@ -1,5 +1,6 @@
 model:
   id: tox21-rt-hepg2
+  type: CellularSystem
   name: TOX21_RT_HEPG2
   description: TOX21_RT_HEPG2 is a cell-based, single-readout assay that uses HepG2, a human
     liver cell line, with measurements taken at 24 hours after chemical dosing in a 1536-well

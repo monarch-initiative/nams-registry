@@ -1,5 +1,6 @@
 model:
   id: cell-transformation-assay-in-vitro-on-the-bhas-42-cells
+  type: CellularSystem
   name: Cell Transformation Assay in vitro on the Bhas 42 cells
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: bsk-lps
+  type: CoCulture
   name: BSK_LPS
   description: BSK_LPS is a cell-based, multiplexed-readout assay that uses umbilical vein
     endothelium and peripheral blood mononuclear cells, a human vascular primary cell co-culture,

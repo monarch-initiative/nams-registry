@@ -1,5 +1,6 @@
 model:
   id: tk6-test-using-the-thymidine-kinase-tk-locus
+  type: CellularSystem
   name: TK6 test using the thymidine kinase (TK) locus
 source_resources:
 - resource: namsnetwork

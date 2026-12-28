@@ -1,5 +1,6 @@
 model:
   id: skinethic-human-corneal-epithelium-model
+  type: ThreeDCellCulture
   name: SkinEthicTM Human Corneal Epithelium model
 source_resources:
 - resource: namsnetwork

@@ -1,5 +1,6 @@
 model:
   id: air-liquid-interface-epialveolar-cytotoxicity-model-mattek
+  type: CoCulture
   name: 'Air Liquid Interface: EpiAlveolar cytotoxicity model (Mattek™)'
 source_resources:
 - resource: namsnetwork

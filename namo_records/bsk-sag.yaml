@@ -1,5 +1,6 @@
 model:
   id: bsk-sag
+  type: CoCulture
   name: BSK_SAg
   description: BSK_SAg is a cell-based, multiplexed-readout assay that uses umbilical vein
     endothelium and peripheral blood mononuclear cells, a human vascular primary cell co-culture,

@@ -1,5 +1,6 @@
 model:
   id: nvs-enz-pmthfr
+  type: BiochemicalAssay
   name: NVS_ENZ_pMTHFR
   description: NVS_ENZ_pMTHFR is a biochemical, single-readout assay that uses extracted gene-proteins
     from Porcine kidney in a tissue-based cell-free assay. Measurements were taken 1 hour

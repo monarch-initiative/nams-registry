@@ -1,5 +1,6 @@
 model:
   id: tox21-ache-antagonist
+  type: BiochemicalAssay
   name: TOX21_AChE_Antagonist
   description: TOX21_AChE_Antagonist is a cell-free assay that uses recombinant human AChE
     (acetylcholinesterase) as a source for enzyme to evaluate chemicals that inhibit AChE

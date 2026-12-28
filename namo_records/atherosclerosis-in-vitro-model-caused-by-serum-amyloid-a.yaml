@@ -1,5 +1,6 @@
 model:
   id: atherosclerosis-in-vitro-model-caused-by-serum-amyloid-a
+  type: CellularSystem
   name: Atherosclerosis in vitro model caused by serum amyloid A response in lungs after exposure
     to ENMs
 source_resources:

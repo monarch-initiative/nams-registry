@@ -1,5 +1,6 @@
 model:
   id: bioprinting-lung-human-print-lung-a549-ea-hy-926-mrc-5-human
+  type: CoCulture
   name: Bioprinting lung human (Print lung A549/EA.hy 926/MRC-5-human)
 source_resources:
 - resource: namsnetwork

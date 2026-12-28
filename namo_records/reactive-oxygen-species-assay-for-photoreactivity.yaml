@@ -1,5 +1,6 @@
 model:
   id: reactive-oxygen-species-assay-for-photoreactivity
+  type: PhysicochemicalAssay
   name: Reactive Oxygen Species Assay for Photoreactivity
 source_resources:
 - resource: namsnetwork

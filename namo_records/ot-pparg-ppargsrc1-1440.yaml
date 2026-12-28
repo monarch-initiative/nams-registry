@@ -1,5 +1,6 @@
 model:
   id: ot-pparg-ppargsrc1-1440
+  type: CellularSystem
   name: OT_PPARg_PPARgSRC1_1440
   description: OT_PPARg_PPARgSRC1_1440 is a cell-based assay that uses HEK293T, a human kidney
     cell line, with measurements taken at 24 hours after chemical dosing in a 384-well plate.

@@ -1,5 +1,6 @@
 model:
   id: toll-like-receptors-tlrs-activation-by-enms-on-monocytes
+  type: CellularSystem
   name: Toll-like receptors (TLRs) activation by ENMs on monocytes
 source_resources:
 - resource: namsnetwork
