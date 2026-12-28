@@ -154,7 +154,11 @@ fallback-version = "0.0.0"
 # PrecisionCutTissueSlice for ex vivo methods (namo#55; nams-registry#180 and
 # nams-registry#158 wait on it), UnclassifiedModelSystem, and CellularSystem
 # and InSilicoModel usable directly.
-ref = "e65b4127bf6399a585decdf7e97692bacf10e751"
+# The bump from e65b412 to b42b298 is the two NAMO commits of namo#160 (for
+# namo#159), which add AirLiquidInterfaceCulture, for cells grown on a permeable
+# support with their apical surface exposed to air. Nothing is removed, so no
+# record needs migrating.
+ref = "b42b29899c24b5e48f19381662772fd5c200e756"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
