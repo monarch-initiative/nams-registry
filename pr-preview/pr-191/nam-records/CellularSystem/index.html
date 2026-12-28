@@ -433,7 +433,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-cellularsystem">Class: CellularSystem</h1>
-<p><em>Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what format the cells are grown.</em></p>
+<p><em>Cell-based model systems that use living cells to model biological processes. Includes 2D cultures, 3D systems, air-liquid interface cultures, and co-cultures. Use this class directly when the source says the model is a cell culture and does not say in what format the cells are grown.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/monarch-initiative/nams-registry/CellularSystem">nams_registry:CellularSystem</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -447,6 +447,8 @@
         click TwoDCellCulture href "../TwoDCellCulture/"
       CellularSystem &lt;|-- ThreeDCellCulture
         click ThreeDCellCulture href "../ThreeDCellCulture/"
+      CellularSystem &lt;|-- AirLiquidInterfaceCulture
+        click AirLiquidInterfaceCulture href "../AirLiquidInterfaceCulture/"
       CellularSystem &lt;|-- CoCulture
         click CoCulture href "../CoCulture/"
 
@@ -587,6 +589,7 @@
 <li><strong>CellularSystem</strong><ul>
 <li><a href="../TwoDCellCulture/">TwoDCellCulture</a></li>
 <li><a href="../ThreeDCellCulture/">ThreeDCellCulture</a></li>
+<li><a href="../AirLiquidInterfaceCulture/">AirLiquidInterfaceCulture</a></li>
 <li><a href="../CoCulture/">CoCulture</a></li>
 </ul>
 </li>
@@ -762,9 +765,9 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell-based model systems that use living cells to model biological processes.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures. Use this class directly when</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the source says the model is a cell culture and does not say in what format the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cells are grown.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, air-liquid interface cultures, and co-cultures.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Use this class directly when the source says the model is a cell culture and does</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not say in what format the cells are grown.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA (Minimum Information About a Cellular Assay) is a reporting guideline for</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cellular assays. This class has not been checked against it.</span>
@@ -808,9 +811,9 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CellularSystem</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cell-based model systems that use living cells to model biological processes.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, and co-cultures. Use this class directly when</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">the source says the model is a cell culture and does not say in what format the</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cells are grown.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Includes 2D cultures, 3D systems, air-liquid interface cultures, and co-cultures.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">Use this class directly when the source says the model is a cell culture and does</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">not say in what format the cells are grown.</span>
 <span class="nt">comments</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MIACA (Minimum Information About a Cellular Assay) is a reporting guideline for</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">cellular assays. This class has not been checked against it.</span>
